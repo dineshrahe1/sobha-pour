@@ -729,6 +729,8 @@ let currentCP = 'CP1';
 let cpLocked = false;
 let currentRole = 'Owner';
 let adminPin = '1234';
+let deviceId = '';
+let cpLocks = {};
 let geminiKey = '';
 let fbConfig = null;
 let currentAction = 'Approved';
@@ -761,6 +763,12 @@ function loadConfig() {
   activeTowerId = localStorage.getItem('horizon_active_tower') || towers[0].id;
   if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
   cpLocked = localStorage.getItem('horizon_cp_locked') === '1';
+  deviceId = localStorage.getItem('horizon_device_id');
+  if (!deviceId) {
+    deviceId = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+    localStorage.setItem('horizon_device_id', deviceId);
+  }
+  try { cpLocks = JSON.parse(localStorage.getItem('horizon_cp_locks') || '{}'); } catch { cpLocks = {}; }
   const savedCp = localStorage.getItem('horizon_active_cp');
   if (savedCp) currentCP = savedCp;
   currentRole = localStorage.getItem('horizon_role') || 'Owner';
@@ -775,6 +783,7 @@ function saveConfig() {
   localStorage.setItem('horizon_active_tower', activeTowerId);
   localStorage.setItem('horizon_active_cp', currentCP);
   localStorage.setItem('horizon_cp_locked', cpLocked ? '1' : '0');
+  localStorage.setItem('horizon_cp_locks', JSON.stringify(cpLocks));
   localStorage.setItem('horizon_role', currentRole);
   localStorage.setItem('horizon_pin', adminPin);
   localStorage.setItem('horizon_gemini_key', geminiKey);
@@ -856,51 +865,103 @@ function compressImage(file) {
 
 /* Gemini Vision Auto-Fill for Oryx Mix batch sheets */
 async function scanTicketWithAI() {
-  if (!currentTicketPhoto) { toast('Take or import a batch sheet photo first'); return; }
-  if (!navigator.onLine) { toast('Offline: AI auto-fill needs internet'); return; }
-  if (!geminiKey) {
-    document.getElementById('adminModal').classList.add('open');
-    toast('Enter your Gemini API Key in Admin settings');
+  const st = document.getElementById('ocrStatus');
+  if (!currentTicketPhoto) {
+    st.textContent = 'Upload Batch Sheet photo first';
+    st.className = 'badge badge-fail';
+    toast('Take or import a Batch Sheet photo first');
     return;
   }
-  const st = document.getElementById('ocrStatus');
-  st.textContent = 'Scanning sheet...';
-  try {
-    const base64 = currentTicketPhoto.split(',')[1];
-    const prompt = `Extract concrete delivery note fields as strict JSON only (no markdown):
-{"delNote":"","truckNo":"","grade":"","qty":"","batchTime":"","pump":"","slump":"","temp":""}
-Use 24-hour HH:MM for batchTime (Loading Time). Numeric only for qty, slump, temp.`;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: 'image/jpeg', data: base64 } }
-          ]
-        }]
-      })
-    });
-    const data = await res.json();
-    const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g,'').trim();
-    const parsed = JSON.parse(raw);
-    if (parsed.delNote) document.getElementById('fNote').value = parsed.delNote;
-    if (parsed.truckNo) document.getElementById('fTruck').value = parsed.truckNo;
-    if (parsed.grade) document.getElementById('fGrade').value = parsed.grade;
-    if (parsed.qty) document.getElementById('fQty').value = parsed.qty;
-    if (parsed.batchTime) document.getElementById('fBatch').value = parsed.batchTime;
-    if (parsed.pump) document.getElementById('fPump').value = parsed.pump;
-    if (parsed.slump) document.getElementById('fSlump').value = parsed.slump;
-    if (parsed.temp) document.getElementById('fTemp').value = parsed.temp;
-    updateAutoFields();
-    st.textContent = 'Auto-Filled ✓ (Please verify)';
-    st.className = 'badge badge-pass';
-    toast('Ticket scanned & filled! Please verify.');
-  } catch (err) {
-    st.textContent = 'Scan failed — enter manually';
+  if (!navigator.onLine) {
+    st.textContent = 'Offline — enter manually';
     st.className = 'badge badge-fail';
-    toast('AI scan error — check API key or photo clarity');
+    toast('Offline: AI auto-fill needs internet');
+    return;
+  }
+  if (!geminiKey) {
+    st.textContent = 'API Key missing — open Admin';
+    st.className = 'badge badge-fail';
+    document.getElementById('adminModal').classList.add('open');
+    toast('Paste Gemini API Key in 👑 Admin → Save');
+    return;
+  }
+  st.textContent = 'Scanning sheet...';
+  st.className = 'badge badge-purple';
+  try {
+    const base64 = currentTicketPhoto.includes(',') ? currentTicketPhoto.split(',')[1] : currentTicketPhoto;
+    const prompt = `Read this concrete delivery note photo (e.g. Oryx Mix) and return ONLY a valid JSON object (no markdown, no explanation):
+{
+  "delNote": "Delivery Note No.",
+  "truckNo": "Truck No / TM number",
+  "grade": "Strength Class / Mix Grade",
+  "qty": "Del. This Load m3 (number only)",
+  "batchTime": "Loading Time in 24-hour HH:MM format",
+  "pump": "Pump No",
+  "slump": "Slump in mm (number only)",
+  "temp": "Concrete temp in Celsius (number only)"
+}
+Use empty string "" for any field not clearly visible.`;
+
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    let data = null;
+    let lastErr = '';
+    for (const model of models) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+            ]
+          }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+      const json = await res.json();
+      if (res.ok && json.candidates && json.candidates[0]?.content?.parts?.[0]?.text) {
+        data = json;
+        break;
+      } else {
+        lastErr = json.error?.message || `HTTP ${res.status}`;
+      }
+    }
+
+    if (!data) throw new Error(lastErr || 'No response from Gemini API');
+
+    const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+
+    const setField = (id, val) => {
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        const el = document.getElementById(id);
+        el.value = String(val).trim();
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+
+    setField('fNote', parsed.delNote);
+    setField('fTruck', parsed.truckNo);
+    setField('fGrade', parsed.grade);
+    setField('fQty', parsed.qty);
+    setField('fBatch', parsed.batchTime);
+    setField('fPump', parsed.pump);
+    setField('fSlump', parsed.slump);
+    setField('fTemp', parsed.temp);
+    updateAutoFields();
+
+    const filledCount = Object.values(parsed).filter(v => String(v || '').trim() !== '').length;
+    st.textContent = filledCount > 0 ? `Auto-Filled (${filledCount} fields) ✓` : 'No text found — check photo';
+    st.className = filledCount > 0 ? 'badge badge-pass' : 'badge badge-fail';
+    toast(filledCount > 0 ? `Auto-filled ${filledCount} fields! Please verify.` : 'Could not read fields clearly');
+  } catch (err) {
+    const msg = (err && err.message) ? err.message.slice(0, 48) : 'Scan error';
+    st.textContent = `Error: ${msg}`;
+    st.className = 'badge badge-fail';
+    toast(`AI scan failed: ${msg}`);
   }
 }
 
@@ -944,6 +1005,15 @@ async function syncWithCloud() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(towers)
     });
+    // Sync CP Locks across devices
+    try {
+      const lRes = await fetch(`${base}/cpLocks.json`);
+      const remoteLocks = await lRes.json();
+      if (remoteLocks && typeof remoteLocks === 'object') {
+        cpLocks = remoteLocks;
+        saveConfig();
+      }
+    } catch {}
     // Pull remote records
     const res = await fetch(`${base}/records.json`);
     const remote = await res.json();
@@ -1017,6 +1087,40 @@ function downloadDataUrl(dataUrl, filename) {
   a.remove();
 }
 
+function getCpLockKey(towerId, cp) {
+  return `${towerId}_${cp}`;
+}
+
+function getCpLockInfo(towerId, cp) {
+  return cpLocks[getCpLockKey(towerId, cp)] || null;
+}
+
+function isCpLockedByOther(towerId, cp) {
+  const info = getCpLockInfo(towerId, cp);
+  return !!(info && info.locked && info.deviceId !== deviceId);
+}
+
+function isCpLockedByMe(towerId, cp) {
+  const info = getCpLockInfo(towerId, cp);
+  return !!(info && info.locked && info.deviceId === deviceId);
+}
+
+async function pushCpLockToCloud(key, info) {
+  if (!fbConfig || !fbConfig.databaseURL || !navigator.onLine) return;
+  const base = fbConfig.databaseURL.replace(/\/$/,'');
+  try {
+    if (info) {
+      await fetch(`${base}/cpLocks/${key}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(info)
+      });
+    } else {
+      await fetch(`${base}/cpLocks/${key}.json`, { method: 'DELETE' });
+    }
+  } catch {}
+}
+
 function renderCpBar() {
   const t = getActiveTower();
   const bar = document.getElementById('cpBar');
@@ -1030,11 +1134,17 @@ function renderCpBar() {
     const label = (t.cpLabels && t.cpLabels[i - 1]) ? t.cpLabels[i - 1] : `CP${i}`;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'cp-btn' + (currentCP === code ? ' active' : '') + (cpLocked && currentCP !== code ? ' locked-other' : '');
-    btn.textContent = label;
+    const lockedByOther = isCpLockedByOther(t.id, code);
+    const lockedByMe = isCpLockedByMe(t.id, code);
+    btn.className = 'cp-btn' + (currentCP === code ? ' active' : '') + ((cpLocked && currentCP !== code) || lockedByOther ? ' locked-other' : '');
+    btn.textContent = (lockedByOther ? '🔒 ' : (lockedByMe ? '🔐 ' : '')) + label;
     btn.onclick = () => {
       if (cpLocked && currentCP !== code) {
-        toast(`Locked to ${currentCP}. Tap "Unlock" to switch.`);
+        toast(`Locked to ${currentCP}. Tap Lock button with QC Password to unlock.`);
+        return;
+      }
+      if (lockedByOther) {
+        toast(`${code} is locked on another device! Cannot access.`);
         return;
       }
       currentCP = code;
@@ -1059,7 +1169,8 @@ function refreshUI(updateStorage = true) {
   const t = getActiveTower();
   document.getElementById('hdrTitle').textContent = `The HORIZON • ${t.name}`;
   document.getElementById('hdrSub').textContent = `${Number(t.plannedQty).toLocaleString()} m³ • ${t.pumpCount} Pumps • ${t.grade} • Role: ${currentRole}`;
-  document.getElementById('saveBtn').disabled = !canAdd();
+  const otherLockedNow = isCpLockedByOther(t.id, currentCP);
+  document.getElementById('saveBtn').disabled = !canAdd() || otherLockedNow;
   document.getElementById('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
 
   const lockBtn = document.getElementById('cpLockBtn');
@@ -1084,9 +1195,11 @@ function refreshUI(updateStorage = true) {
   const rptNum = Math.floor(cpRecs.length / BATCH_SIZE) + 1;
   const inRpt = cpRecs.length % BATCH_SIZE;
 
-  document.getElementById('saveBtn').textContent = canAdd()
-    ? `Save • ${currentCP} Set #${rptNum} • Truck #${cpRecs.length + 1}`
-    : 'View Only Mode (Manager)';
+  document.getElementById('saveBtn').textContent = otherLockedNow
+    ? `🔒 ${currentCP} Locked on Another Device`
+    : (canAdd()
+      ? `Save • ${currentCP} Set #${rptNum} • Truck #${cpRecs.length + 1}`
+      : 'View Only Mode (Manager)');
   document.getElementById('summaryLine').textContent = `${t.name} (${currentCP}): ${cpRecs.length} Trucks • ${cpQty.toFixed(1)} m³ • Set ${rptNum} (${inRpt}/${BATCH_SIZE}) • Rej: ${cpRej}`;
 
   const allApp = towerRecs.filter(r => r.action === 'Approved');
@@ -1420,11 +1533,49 @@ document.addEventListener('DOMContentLoaded', async () => {
     toast(`Downloading ${lastSetPhotos.length} photo(s)...`);
   };
 
-  document.getElementById('cpLockBtn').onclick = () => {
-    cpLocked = !cpLocked;
-    saveConfig();
-    refreshUI();
-    toast(cpLocked ? `Locked to ${currentCP}` : 'Checkpoint unlocked');
+  document.getElementById('cpLockBtn').onclick = async () => {
+    const key = getCpLockKey(activeTowerId, currentCP);
+    const info = getCpLockInfo(activeTowerId, currentCP);
+    if (!cpLocked && !(info && info.locked)) {
+      const pw = prompt(`Set QC Engineer Password to LOCK ${currentCP} to this device:`);
+      if (!pw || !pw.trim()) {
+        toast('Password required to lock');
+        return;
+      }
+      const lockObj = { locked: true, password: pw.trim(), deviceId, lockedAt: Date.now() };
+      cpLocks[key] = lockObj;
+      cpLocked = true;
+      saveConfig();
+      await pushCpLockToCloud(key, lockObj);
+      refreshUI();
+      toast(`🔒 ${currentCP} locked to this device`);
+    } else if (info && info.locked && info.deviceId !== deviceId) {
+      const pw = prompt(`${currentCP} is locked on another device. Enter QC Engineer Password to force unlock:`);
+      if (pw === null) return;
+      if (pw.trim() !== info.password && pw.trim() !== adminPin) {
+        toast('❌ Wrong QC Password!');
+        return;
+      }
+      delete cpLocks[key];
+      cpLocked = false;
+      saveConfig();
+      await pushCpLockToCloud(key, null);
+      refreshUI();
+      toast(`🔓 ${currentCP} force unlocked`);
+    } else {
+      const pw = prompt(`Enter QC Engineer Password to UNLOCK ${currentCP}:`);
+      if (pw === null) return;
+      if (info && pw.trim() !== info.password && pw.trim() !== adminPin) {
+        toast('❌ Wrong QC Password!');
+        return;
+      }
+      delete cpLocks[key];
+      cpLocked = false;
+      saveConfig();
+      await pushCpLockToCloud(key, null);
+      refreshUI();
+      toast(`🔓 ${currentCP} unlocked`);
+    }
   };
 
   document.querySelectorAll('.tab').forEach(btn => {
@@ -1486,6 +1637,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('saveBtn').onclick = async () => {
     if (!canAdd()) return;
+    if (isCpLockedByOther(activeTowerId, currentCP)) {
+      toast(`${currentCP} is locked on another device!`);
+      return;
+    }
     const tempVal = parseFloat(document.getElementById('fTemp').value);
     const rec = {
       id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
