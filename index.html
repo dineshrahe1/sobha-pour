@@ -323,7 +323,7 @@
   </div>
   <div id="roleBanner" class="role-banner rb-owner">
     <span id="roleBannerText">👑 Owner / Admin • Full Rights (All Pages, Edit, Delete, Export, Share &amp; Passwords)</span>
-    <button id="roleUnlockBtn" class="role-unlock-link" type="button" style="display:none;">Owner Login</button>
+    <button id="roleUnlockBtn" class="role-unlock-link" type="button">Switch Role</button>
   </div>
   <div class="cp-row">
     <div id="cpBar" class="cp-bar"></div>
@@ -737,6 +737,35 @@
       <button class="modal-close" type="button" onclick="closeModal('editModal')">Close</button>
     </div>
     <div class="modal-body" id="editModalBody"></div>
+  </div>
+</div>
+
+<!-- LOGIN / ROLE SELECTOR GATE MODAL -->
+<div id="loginModal" class="modal-bg">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-head">
+      <h3>🔐 Select Access &amp; Enter Password</h3>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:10.5px;color:#475569;margin-bottom:8px;">
+        Choose your role below and enter the password given by the Owner:
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>1. Select Role</label>
+        <select id="loginRoleSelect">
+          <option value="Tech">👷 Lab Tech (Add/Edit/Del • No Export)</option>
+          <option value="QC">🛡️ QC Engineer (All + Export/Download)</option>
+          <option value="Manager">👁️ Manager (View Only All Pages)</option>
+          <option value="Owner">👑 Owner / Admin (Full Rights)</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>2. Enter Password</label>
+        <input id="loginPasswordInput" type="password" placeholder="Enter role password" autocomplete="off">
+      </div>
+      <button id="loginSubmitBtn" class="save-btn" type="button">Unlock &amp; Enter App</button>
+      <div id="loginError" style="font-size:10px;font-weight:700;color:#dc2626;text-align:center;margin-top:6px;display:none;"></div>
+    </div>
   </div>
 </div>
 
@@ -1262,7 +1291,7 @@ function refreshUI(updateStorage = true) {
   const rm = ROLE_META[currentRole] || ROLE_META.Tech;
   rb.className = 'role-banner ' + rm.cls;
   document.getElementById('roleBannerText').textContent = rm.text;
-  document.getElementById('roleUnlockBtn').style.display = isOwner() ? 'none' : 'inline-block';
+  document.getElementById('roleUnlockBtn').style.display = 'inline-block';
 
   // Admin & Towers visibility (Only Owner gets Admin/Share button)
   document.getElementById('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
@@ -1581,6 +1610,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   refreshUI();
   if (fbConfig && navigator.onLine) syncWithCloud();
 
+  // Always show Role + Password Login Gate on refresh unless a specific ?role= link was opened
+  const hasUrlRole = new URLSearchParams(window.location.search).has('role');
+  if (!hasUrlRole) {
+    document.getElementById('loginRoleSelect').value = currentRole || 'Tech';
+    document.getElementById('loginPasswordInput').value = '';
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('loginModal').classList.add('open');
+  }
+
+  document.getElementById('loginSubmitBtn').onclick = () => {
+    const chosen = document.getElementById('loginRoleSelect').value;
+    const pw = document.getElementById('loginPasswordInput').value.trim();
+    const expected = (rolePins && rolePins[chosen]) ? rolePins[chosen] : (chosen === 'Owner' ? '1234' : chosen === 'QC' ? '2222' : chosen === 'Tech' ? '3333' : '4444');
+    const errEl = document.getElementById('loginError');
+    if (pw !== expected && pw !== (rolePins.Owner || '1234')) {
+      errEl.textContent = '❌ Wrong password for ' + chosen + '. Check with Owner.';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+    currentRole = chosen;
+    saveConfig();
+    closeModal('loginModal');
+    refreshUI();
+    toast('✅ Logged in as ' + chosen);
+  };
+
+  document.getElementById('loginPasswordInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('loginSubmitBtn').click();
+  });
+
   document.getElementById('towerMenuBtn').onclick = openTowerModal;
   function openOwnerAdminModal() {
     document.getElementById('admRole').value = currentRole;
@@ -1600,16 +1660,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   document.getElementById('roleUnlockBtn').onclick = () => {
-    const pw = prompt('Enter Owner / Admin Password to unlock Admin & Share:');
-    if (pw === null) return;
-    if (pw.trim() === (rolePins.Owner || '1234')) {
-      currentRole = 'Owner';
-      saveConfig();
-      refreshUI();
-      toast('👑 Switched to Owner / Admin');
-    } else {
-      toast('❌ Wrong Owner Password');
-    }
+    document.getElementById('loginRoleSelect').value = currentRole || 'Tech';
+    document.getElementById('loginPasswordInput').value = '';
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('loginModal').classList.add('open');
   };
 
   document.getElementById('saveRoleBtn').onclick = () => {
