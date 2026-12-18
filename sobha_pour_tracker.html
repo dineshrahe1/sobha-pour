@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f2238">
+<title>Sobha Central – Concrete Pour Tracker</title>
+<style>
+  :root {
+    --navy: #0f2238;
+    --navy-light: #1a3352;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --blue: #2563eb;
+    --green: #10b981;
+    --green-bg: #ecfdf5;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 18px; }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 10px 0;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 2px 8px rgba(15,34,56,0.2);
+  }
+  .header-top {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .sc-badge {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: var(--navy); font-weight: 900; font-size: 13px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1; flex-shrink: 0;
+  }
+  .sc-badge span { font-size: 6px; font-weight: 800; letter-spacing: 0.4px; margin-top: 1px; }
+  .header-title { flex: 1; min-width: 0; }
+  .header-title h1 {
+    margin: 0; font-size: 14px; font-weight: 800; line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .header-title .sub {
+    font-size: 9px; color: #fbbf24; font-weight: 600; margin-top: 1px;
+  }
+  .header-pills { display: flex; gap: 4px; flex-shrink: 0; }
+  .pill {
+    font-size: 9px; font-weight: 700; padding: 3px 6px; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+  }
+  .pill-online { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+  .pill-offline { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+  .pill-q { background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* CP Toggle */
+  .cp-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: rgba(255,255,255,0.08); padding: 3px; border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .cp-btn {
+    border: none; background: transparent; color: #cbd5e1;
+    font-size: 10px; font-weight: 700; padding: 5px 4px; border-radius: 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  }
+  .cp-btn.active { background: var(--blue); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .tab {
+    border: none; background: transparent; color: #94a3b8;
+    font-size: 11px; font-weight: 700; padding: 7px 4px;
+    border-bottom: 2.5px solid transparent; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active { color: #fff; border-bottom-color: var(--amber); }
+
+  /* Main container */
+  .container { padding: 8px; max-width: 600px; margin: 0 auto; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border-radius: 10px; padding: 8px;
+    margin-bottom: 7px; border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .card-blue { border-left: 3px solid var(--blue); }
+  .card-amber { border-left: 3px solid var(--amber); }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 5px;
+  }
+  .card-title { font-size: 11.5px; font-weight: 800; color: var(--navy); margin: 0; }
+  .badge {
+    font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 99px;
+    background: #e0f2fe; color: #0369a1;
+  }
+  .badge-pass { background: #dcfce7; color: #166534; }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  .badge-fail { background: #fee2e2; color: #991b1b; }
+
+  /* Photo Capture 2-col */
+  .photo-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
+  .photo-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    border: 1px solid var(--border); border-radius: 8px; padding: 5px;
+    background: #f8fafc; min-width: 0; overflow: hidden;
+  }
+  .photo-controls { flex: 1; min-width: 0; }
+  .photo-label {
+    font-size: 9.5px; font-weight: 800; color: var(--navy);
+    margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .pbtn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--navy);
+    border-radius: 6px; padding: 5px 2px; font-size: 9.5px; font-weight: 700;
+    cursor: pointer; text-align: center; white-space: nowrap;
+  }
+  .pbtn:active { background: #e2e8f0; }
+  .thumb {
+    width: 44px; height: 44px; border-radius: 6px; border: 1px dashed #cbd5e1;
+    background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 7.5px; color: var(--muted); text-align: center; position: relative;
+    overflow: hidden; line-height: 1.1; cursor: pointer;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-tag {
+    position: absolute; top: 1px; right: 1px; background: rgba(15,34,56,0.85);
+    color: #fff; font-size: 6.5px; font-weight: 700; padding: 1px 3px; border-radius: 3px;
+  }
+  .thumb-tag.pending { background: #d97706; }
+  .thumb-tag.ok { background: #059669; }
+  .thumb-del {
+    position: absolute; bottom: 1px; left: 1px; width: 14px; height: 14px;
+    border-radius: 50%; background: #ef4444; color: #fff; border: none;
+    font-size: 9px; line-height: 1; padding: 0; cursor: pointer;
+  }
+
+  /* Forms 3-col */
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    gap: 5px;
+  }
+  .field { min-width: 0; max-width: 100%; overflow: hidden; }
+  .field label {
+    display: block; font-size: 8px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.2px; margin-bottom: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .field input, .field select {
+    width: 100%; max-width: 100%; min-width: 0; height: 30px;
+    padding: 0 6px; border: 1px solid #cbd5e1; border-radius: 6px;
+    font-size: 11.5px; font-weight: 600; color: var(--text);
+    background: #fff; -webkit-appearance: none; appearance: none;
+  }
+  .field input[type="time"] { font-size: 10.5px; padding: 0 3px; }
+  .field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
+
+  /* Audit strip */
+  .audit-bar {
+    margin-top: 5px; padding: 4px 6px; border-radius: 6px;
+    background: #f8fafc; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 9px; font-weight: 600;
+  }
+
+  /* Status Toggle */
+  .status-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 30px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #fff;
+    font-size: 9.5px; font-weight: 800; cursor: pointer; padding: 0;
+  }
+  .sbtn.ok.active { background: var(--green-bg); border-color: var(--green); color: #065f46; }
+  .sbtn.rej { color: #b91c1c; border-color: #fecaca; }
+  .sbtn.rej.active { background: var(--red-bg); border-color: var(--red); color: #991b1b; }
+
+  .remarks-input {
+    width: 100%; height: 27px; margin-top: 5px; padding: 0 8px;
+    border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px;
+  }
+
+  /* Save Button */
+  .save-btn {
+    width: 100%; border: none; border-radius: 9px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: var(--navy); font-size: 12.5px; font-weight: 900;
+    padding: 10px 8px; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(245,158,11,0.35);
+    margin-top: 2px;
+  }
+  .save-btn:active { transform: scale(0.99); }
+  .summary-line {
+    text-align: center; font-size: 9.5px; font-weight: 700; color: #334155;
+    margin-top: 5px;
+  }
+
+  /* Live Status */
+  .kpi-green {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff; border-radius: 10px; padding: 12px; margin-bottom: 7px;
+  }
+  .kpi-amber {
+    background: #fef08a; color: #422006; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px;
+  }
+  .kpi-blue {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px;
+  }
+  .kpi-big { font-size: 24px; font-weight: 900; line-height: 1.1; margin: 2px 0; }
+  .kpi-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .chip {
+    font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+    background: rgba(255,255,255,0.22);
+  }
+  .progress-track {
+    height: 16px; background: #e2e8f0; border-radius: 99px; overflow: hidden;
+    position: relative; margin-top: 5px;
+  }
+  .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.3s; }
+  .progress-label {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; font-weight: 800; color: var(--navy);
+  }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+  .abtn {
+    border: none; border-radius: 8px; padding: 9px 6px; font-size: 11px; font-weight: 800;
+    cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .abtn-wa { background: #16a34a; }
+  .abtn-blue { background: var(--blue); }
+  .abtn-navy { background: var(--navy); }
+  .abtn-slate { background: #475569; }
+
+  /* Pour Card Table */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
+  th {
+    background: #f1f5f9; color: var(--navy); font-weight: 800;
+    padding: 5px 4px; text-align: left; border-bottom: 1.5px solid #cbd5e1; white-space: nowrap;
+  }
+  td { padding: 5px 4px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  tr.rej-row { background: #fef2f2; color: #991b1b; }
+
+  /* Photo Gallery below Pour Card */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 6px;
+  }
+  .g-item {
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+    background: #fff; position: relative;
+  }
+  .g-item img { width: 100%; height: 82px; object-fit: cover; display: block; }
+  .g-badge {
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(15,34,56,0.85); color: #fff;
+    font-size: 7px; font-weight: 800; padding: 2px 4px; border-radius: 4px;
+  }
+  .g-cap { font-size: 8px; font-weight: 700; padding: 3px 4px; color: var(--navy); text-align: center; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    z-index: 100; align-items: center; justify-content: center; padding: 12px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 12px; width: 100%; max-width: 560px;
+    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    background: var(--navy); color: #fff; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 13px; font-weight: 800; }
+  .modal-close {
+    background: rgba(255,255,255,0.18); border: none; color: #fff;
+    border-radius: 6px; padding: 4px 8px; font-weight: 800; cursor: pointer;
+  }
+  .modal-body { padding: 10px 12px; overflow-y: auto; }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 99px;
+    font-size: 11px; font-weight: 700; z-index: 200; display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .toast.show { display: block; }
+
+  /* Print */
+  @media print {
+    .header, .no-print { display: none !important; }
+    .page { display: block !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header no-print">
+  <div class="header-top">
+    <div class="sc-badge">SC<span>SOBHA</span></div>
+    <div class="header-title">
+      <h1>Sobha Central</h1>
+      <div class="sub">15,000 m³ Raft • Form SCL/OP003/OF07</div>
+    </div>
+    <div class="header-pills">
+      <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
+      <button id="queueBtn" class="pill pill-q" type="button">Q: 0</button>
+    </div>
+  </div>
+  <div class="cp-bar">
+    <button id="cp1Btn" class="cp-btn active" type="button">CP1: Pumps 1,2,3,6</button>
+    <button id="cp2Btn" class="cp-btn" type="button">CP2: Pumps 4,5,7</button>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="entry" type="button">Site Entry (QC)</button>
+    <button class="tab" data-tab="status" type="button">Live Status</button>
+    <button class="tab" data-tab="report" type="button">Pour Card (15/Rpt)</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- SITE ENTRY TAB -->
+  <section id="tab-entry" class="page active">
+    <div class="card">
+      <div class="photo-grid">
+        <div class="photo-box">
+          <div class="photo-controls">
+            <div class="photo-label">Ticket Photo</div>
+            <div class="photo-btns">
+              <button class="pbtn" type="button" onclick="document.getElementById('ticketCam').click()">Take</button>
+              <button class="pbtn" type="button" onclick="document.getElementById('ticketImp').click()">Imp</button>
+            </div>
+          </div>
+          <div id="ticketThumb" class="thumb">No<br>Ticket</div>
+          <input id="ticketCam" type="file" accept="image/*" capture="environment" hidden>
+          <input id="ticketImp" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="photo-box">
+          <div class="photo-controls">
+            <div class="photo-label">Site Photo</div>
+            <div class="photo-btns">
+              <button class="pbtn" type="button" onclick="document.getElementById('testCam').click()">Take</button>
+              <button class="pbtn" type="button" onclick="document.getElementById('testImp').click()">Imp</button>
+            </div>
+          </div>
+          <div id="testThumb" class="thumb">No<br>Photo</div>
+          <input id="testCam" type="file" accept="image/*" capture="environment" hidden>
+          <input id="testImp" type="file" accept="image/*" multiple hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-head">
+        <h2 class="card-title">1. Plant Ticket Info</h2>
+        <span class="badge">Mix 2831 W2FL</span>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="fNote">Del. Note</label>
+          <input id="fNote" type="text" placeholder="3373719">
+        </div>
+        <div class="field">
+          <label for="fTruck">Truck No</label>
+          <input id="fTruck" type="text" placeholder="476">
+        </div>
+        <div class="field">
+          <label for="fGrade">Mix Grade</label>
+          <input id="fGrade" type="text" value="C56/70">
+        </div>
+        <div class="field">
+          <label for="fQty">Qty (m³)</label>
+          <input id="fQty" type="number" step="0.5" value="11.0">
+        </div>
+        <div class="field">
+          <label for="fBatch">Batch Time</label>
+          <input id="fBatch" type="time">
+        </div>
+        <div class="field">
+          <label for="fPlant">Plant Name</label>
+          <input id="fPlant" type="text" value="Al Quoz P3">
+        </div>
+      </div>
+      <div class="audit-bar">
+        <span id="auditText">Mix 2831 W2FL Audit: Matches C56/70 (550–750mm, ≤30°C)</span>
+        <span id="auditBadge" class="badge badge-pass">AUDIT PASS</span>
+      </div>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-head">
+        <h2 class="card-title">2. Onsite QC (5 Inputs)</h2>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="fIn">Truck In</label>
+          <input id="fIn" type="time">
+        </div>
+        <div class="field">
+          <label for="fSlump">Slump (mm)</label>
+          <input id="fSlump" type="number" placeholder="720">
+        </div>
+        <div class="field">
+          <label for="fTemp">Temp (°C)</label>
+          <input id="fTemp" type="number" step="0.1" placeholder="23.5">
+        </div>
+        <div class="field">
+          <label for="fStart">Pour Start</label>
+          <input id="fStart" type="time">
+        </div>
+        <div class="field">
+          <label for="fEnd">Pour End</label>
+          <input id="fEnd" type="time">
+        </div>
+        <div class="field">
+          <label for="fCubes">Cubes</label>
+          <input id="fCubes" type="number" placeholder="3">
+        </div>
+        <div class="field">
+          <label for="fCubeId">Cube ID</label>
+          <input id="fCubeId" type="text" placeholder="16-18">
+        </div>
+        <div class="field">
+          <label for="fPump">Pump No</label>
+          <input id="fPump" type="text" placeholder="P2">
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <div class="status-pair">
+            <button id="stOk" class="sbtn ok active" type="button">✓ OK</button>
+            <button id="stRej" class="sbtn rej" type="button">✗ Rej</button>
+          </div>
+        </div>
+      </div>
+      <input id="fRemarks" class="remarks-input" type="text" placeholder="Remarks / reject reason (optional)...">
+    </div>
+
+    <button id="saveBtn" class="save-btn" type="button">Save • Report #1 • Truck #1 (11.0 m³)</button>
+    <div id="summaryLine" class="summary-line">Cum: 0 Trucks • 0.0 m³ • R1 (0/15) • Rej: 0</div>
+  </section>
+
+  <!-- LIVE STATUS TAB -->
+  <section id="tab-status" class="page">
+    <div class="kpi-green">
+      <div style="font-size:10px;font-weight:700;opacity:0.9;">Completed • Accepted Concrete</div>
+      <div id="kpiDone" class="kpi-big">0.0 m³</div>
+      <div class="kpi-chips">
+        <span id="kpiPct" class="chip">0.0%</span>
+        <span id="kpiTrucks" class="chip">0 trucks</span>
+        <span id="kpiSlump" class="chip">Avg Slump: —</span>
+        <span id="kpiCp1" class="chip">CP1: 0.0 m³</span>
+        <span id="kpiCp2" class="chip">CP2: 0.0 m³</span>
+      </div>
+    </div>
+
+    <div class="kpi-amber">
+      <div style="font-size:9.5px;font-weight:800;">REMAINING TO 15,000 m³</div>
+      <div id="kpiRem" style="font-size:18px;font-weight:900;">15,000.0 m³ • ~1,364 trucks</div>
+    </div>
+
+    <div class="kpi-blue">
+      <div style="font-size:9.5px;font-weight:700;opacity:0.9;">MIX DESIGN & TARGET</div>
+      <div style="font-size:15px;font-weight:900;">C56/70 • Mix 2831 W2FL</div>
+      <div style="font-size:10px;opacity:0.9;margin-top:2px;">Flow: 550–750 mm • Temp: ≤30°C • W/C: ≤0.28</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span style="font-size:11px;font-weight:800;">Overall Progress</span>
+        <span id="kpiRej" style="font-size:10px;font-weight:800;color:#dc2626;">Rejected: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progFill" class="progress-fill"></div>
+        <div id="progText" class="progress-label">0.0 / 15,000 m³ poured • 0.0%</div>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <button id="openGraphBtn" class="abtn abtn-navy" type="button">📊 Graph View</button>
+      <button id="openTechBtn" class="abtn abtn-blue" type="button">📋 Tech Report</button>
+      <button id="shareWaBtn" class="abtn abtn-wa" type="button">Share WhatsApp</button>
+      <button id="backupJsonBtn" class="abtn abtn-slate" type="button">Backup JSON</button>
+    </div>
+    <div style="margin-top:6px;text-align:center;">
+      <button class="pbtn" type="button" onclick="document.getElementById('restoreJsonInput').click()" style="padding:5px 12px;">Restore JSON Backup</button>
+      <input id="restoreJsonInput" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <!-- POUR CARD TAB -->
+  <section id="tab-report" class="page">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Report – Pour Card (SCL/OP003/OF07)</h2>
+        <select id="reportSelect" style="height:26px;font-size:10px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;padding:0 4px;"></select>
+      </div>
+      <input id="searchInput" type="text" placeholder="Search Truck No, Del Note, or Plant..." style="width:100%;height:28px;border:1px solid #cbd5e1;border-radius:6px;padding:0 8px;font-size:10.5px;margin-bottom:6px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Del. Note</th><th>Truck</th><th>Grade</th><th>Qty</th><th>Slump</th><th>Temp</th><th>Cubes</th><th>Audit</th>
+            </tr>
+          </thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+      </div>
+      <div id="reportFooter" style="font-size:10px;font-weight:800;color:#b45309;margin-top:6px;">Total: 0 Trucks • 0.0 m³</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Concrete Test Photos (Ordered by Truck)</h2>
+        <span id="photoCountBadge" class="badge">0 Photos</span>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <div class="action-grid no-print">
+      <button id="exportPdfBtn" class="abtn abtn-navy" type="button">Export / Print PDF</button>
+      <button id="exportCsvBtn" class="abtn abtn-wa" type="button">Export CSV (Excel)</button>
+    </div>
+  </section>
+</main>
+
+<!-- GRAPH MODAL -->
+<div id="graphModal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📊 Pour Graphs (Offline)</h3>
+      <button class="modal-close" type="button" onclick="closeModal('graphModal')">Close</button>
+    </div>
+    <div class="modal-body" id="graphBody"></div>
+  </div>
+</div>
+
+<!-- TECH REPORT MODAL -->
+<div id="techModal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📋 Technical Report & Mix 2831 W2FL</h3>
+      <button class="modal-close" type="button" onclick="closeModal('techModal')">Close</button>
+    </div>
+    <div class="modal-body" id="techBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const TARGET_M3 = 15000;
+const BATCH_SIZE = 15;
+
+const MIX_DESIGN = {
+  code: '2831 W2FL',
+  grade: 'C56/70',
+  date: '14/10/2026',
+  rev: '0',
+  form: 'FP008-04 Rev 2',
+  projectNo: '10688',
+  consultant: 'PNC Architects LLC',
+  contractor: 'Sobha Constructions LLC',
+  flowMin: 550,
+  flowMax: 750,
+  tempMax: 30.0,
+  wcMax: 0.28,
+  cementMin: 490,
+  proportions: [
+    ['Cement (OPC)', 'UAE', '220 kg'],
+    ['GGBS', 'UAE', '245 kg'],
+    ['Microsilica', 'China', '25 kg'],
+    ['Free Water', 'DEWA', '137 kg'],
+    ['20 mm Agg', 'Limestone', '440 kg'],
+    ['10 mm Agg', 'Limestone', '420 kg'],
+    ['0–5 mm Agg', 'Limestone', '600 kg'],
+    ['Dune Sand', 'Al Ain', '380 kg']
+  ],
+  compliance: [
+    ['Min. Cement Content', '460 kg/m³', '490 kg/m³', '380 kg/m³', 'Comply'],
+    ['Cement Composition', 'OPC+GGBS+MS', 'OPC+50%GGBS+5%MS', 'OPC+36-65%GGBS', 'Comply'],
+    ['Max. W/C Ratio', '0.33', '0.28', '0.38', 'Comply'],
+    ['Air Content / Density', '≤2.0%', '2470 kg/m³', 'Yield 1.00', 'Comply']
+  ]
+};
+
+let currentCP = 'CP1';
+let currentStatus = 'Accepted';
+let currentTicketPhoto = null;
+let currentTestPhotos = [];
+let records = [];
+let db = null;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function openDB() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open('SobhaPourTrackerDB', 1);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('trucks')) {
+        d.createObjectStore('trucks', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function loadRecords() {
+  if (db) {
+    return new Promise((resolve) => {
+      const tx = db.transaction('trucks', 'readonly');
+      const req = tx.objectStore('trucks').getAll();
+      req.onsuccess = () => {
+        records = (req.result || []).sort((a, b) => a.timestamp - b.timestamp);
+        resolve(records);
+      };
+      req.onerror = () => resolve([]);
+    });
+  }
+  try {
+    records = JSON.parse(localStorage.getItem('sobha_pour_records') || '[]');
+  } catch { records = []; }
+  return records;
+}
+
+async function saveRecordDB(rec) {
+  if (db) {
+    await new Promise((resolve) => {
+      const tx = db.transaction('trucks', 'readwrite');
+      tx.objectStore('trucks').put(rec);
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    });
+  }
+  try {
+    const slim = records.map(r => ({ ...r, ticketPhoto: null, testPhotos: [] }));
+    localStorage.setItem('sobha_pour_records', JSON.stringify(slim));
+  } catch {}
+}
+
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        const c = document.createElement('canvas');
+        c.width = img.width * scale;
+        c.height = img.height * scale;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.68));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function runAudit() {
+  const grade = (document.getElementById('fGrade').value || '').trim().toUpperCase();
+  const slump = parseFloat(document.getElementById('fSlump').value);
+  const temp = parseFloat(document.getElementById('fTemp').value);
+  const issues = [];
+  let status = 'PASS';
+
+  if (grade && !grade.includes('56/70')) {
+    issues.push('Grade mismatch');
+    status = 'FAIL';
+  }
+  if (!isNaN(slump) && (slump < MIX_DESIGN.flowMin || slump > MIX_DESIGN.flowMax)) {
+    issues.push(`Flow ${slump}mm out of 550–750`);
+    status = 'FAIL';
+  }
+  if (!isNaN(temp) && temp > MIX_DESIGN.tempMax) {
+    issues.push(`Temp ${temp}°C > 30°C`);
+    status = 'FAIL';
+  }
+  if (isNaN(slump) && isNaN(temp) && status === 'PASS') {
+    status = 'PASS';
+  }
+
+  const badge = document.getElementById('auditBadge');
+  const txt = document.getElementById('auditText');
+  if (status === 'PASS') {
+    badge.className = 'badge badge-pass';
+    badge.textContent = 'AUDIT PASS';
+    txt.textContent = 'Mix 2831 W2FL Audit: Matches C56/70 (550–750mm, ≤30°C)';
+  } else {
+    badge.className = 'badge badge-fail';
+    badge.textContent = 'AUDIT FAIL';
+    txt.textContent = 'Audit Issue: ' + issues.join(', ');
+  }
+  return { status, note: issues.join(', ') || 'Matches 2831 W2FL' };
+}
+
+function updateThumbs() {
+  const tt = document.getElementById('ticketThumb');
+  if (currentTicketPhoto) {
+    const tag = navigator.onLine ? '<span class="thumb-tag ok">Saved</span>' : '<span class="thumb-tag pending">Pending AI</span>';
+    tt.innerHTML = `<img src="${currentTicketPhoto}">${tag}<button class="thumb-del" type="button" onclick="clearTicketPhoto(event)">×</button>`;
+  } else {
+    tt.innerHTML = 'No<br>Ticket';
+  }
+  const st = document.getElementById('testThumb');
+  if (currentTestPhotos.length > 0) {
+    st.innerHTML = `<img src="${currentTestPhotos[0]}"><span class="thumb-tag">${currentTestPhotos.length} photo${currentTestPhotos.length>1?'s':''}</span><button class="thumb-del" type="button" onclick="clearTestPhotos(event)">×</button>`;
+  } else {
+    st.innerHTML = 'No<br>Photo';
+  }
+}
+
+window.clearTicketPhoto = (e) => { e.stopPropagation(); currentTicketPhoto = null; updateThumbs(); };
+window.clearTestPhotos = (e) => { e.stopPropagation(); currentTestPhotos = []; updateThumbs(); };
+
+function updateNetworkUI() {
+  const pill = document.getElementById('netPill');
+  if (navigator.onLine) {
+    pill.className = 'pill pill-online';
+    pill.innerHTML = '<span class="dot"></span>Online';
+  } else {
+    pill.className = 'pill pill-offline';
+    pill.innerHTML = '<span class="dot"></span>Offline';
+  }
+  const pending = records.filter(r => r.ticketPendingAI).length;
+  document.getElementById('queueBtn').textContent = `Q: ${pending}`;
+}
+
+function refreshUI() {
+  const cpRecs = records.filter(r => r.cp === currentCP);
+  const cpAccepted = cpRecs.filter(r => r.status === 'Accepted');
+  const cpQty = cpAccepted.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const cpRej = cpRecs.filter(r => r.status === 'Rejected').length;
+  const rptNum = Math.floor(cpRecs.length / BATCH_SIZE) + 1;
+  const inRpt = cpRecs.length % BATCH_SIZE;
+  const nextTruckNum = cpRecs.length + 1;
+  const draftQty = parseFloat(document.getElementById('fQty').value) || 0;
+
+  document.getElementById('saveBtn').textContent = `Save • Report #${rptNum} • Truck #${nextTruckNum} (${(cpQty + draftQty).toFixed(1)} m³)`;
+  document.getElementById('summaryLine').textContent = `Cum: ${cpRecs.length} Trucks • ${cpQty.toFixed(1)} m³ • R${rptNum} (${inRpt}/${BATCH_SIZE}) • Rej: ${cpRej}`;
+
+  // Global KPIs
+  const allAcc = records.filter(r => r.status === 'Accepted');
+  const allQty = allAcc.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const cp1Qty = records.filter(r => r.cp === 'CP1' && r.status === 'Accepted').reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const cp2Qty = records.filter(r => r.cp === 'CP2' && r.status === 'Accepted').reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const allRej = records.filter(r => r.status === 'Rejected').length;
+  const pct = (allQty / TARGET_M3) * 100;
+  const slumps = allAcc.map(r => parseFloat(r.slump)).filter(n => !isNaN(n));
+  const avgSlump = slumps.length ? Math.round(slumps.reduce((a,b)=>a+b,0)/slumps.length) + ' mm' : '—';
+
+  document.getElementById('kpiDone').textContent = `${allQty.toFixed(1)} m³`;
+  document.getElementById('kpiPct').textContent = `${pct.toFixed(1)}%`;
+  document.getElementById('kpiTrucks').textContent = `${allAcc.length} trucks`;
+  document.getElementById('kpiSlump').textContent = `Avg Slump: ${avgSlump}`;
+  document.getElementById('kpiCp1').textContent = `CP1: ${cp1Qty.toFixed(1)} m³`;
+  document.getElementById('kpiCp2').textContent = `CP2: ${cp2Qty.toFixed(1)} m³`;
+  const rem = Math.max(0, TARGET_M3 - allQty);
+  document.getElementById('kpiRem').textContent = `${rem.toLocaleString()} m³ • ~${Math.ceil(rem/11)} trucks`;
+  document.getElementById('kpiRej').textContent = `Rejected: ${allRej}`;
+  document.getElementById('progFill').style.width = `${Math.min(100, pct)}%`;
+  document.getElementById('progText').textContent = `${allQty.toFixed(1)} / 15,000 m³ poured • ${pct.toFixed(1)}%`;
+
+  renderReportSelect(cpRecs);
+  updateNetworkUI();
+  runAudit();
+}
+
+function renderReportSelect(cpRecs) {
+  const sel = document.getElementById('reportSelect');
+  const totalReports = Math.max(1, Math.ceil(cpRecs.length / BATCH_SIZE));
+  const prev = sel.value || '1';
+  sel.innerHTML = '';
+  for (let i = 1; i <= totalReports; i++) {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = `Report #${i} (${currentCP})`;
+    sel.appendChild(opt);
+  }
+  sel.value = Number(prev) <= totalReports ? prev : String(totalReports);
+  renderReportTable(cpRecs, Number(sel.value));
+}
+
+function renderReportTable(cpRecs, rptIdx) {
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const start = (rptIdx - 1) * BATCH_SIZE;
+  let rows = cpRecs.slice(start, start + BATCH_SIZE);
+  if (q) {
+    rows = cpRecs.filter(r =>
+      (r.delNote || '').toLowerCase().includes(q) ||
+      (r.truckNo || '').toLowerCase().includes(q) ||
+      (r.plant || '').toLowerCase().includes(q)
+    );
+  }
+  const tbody = document.getElementById('reportBody');
+  tbody.innerHTML = '';
+  let totalQty = 0;
+  const photos = [];
+  rows.forEach((r, idx) => {
+    if (r.status === 'Accepted') totalQty += parseFloat(r.qty) || 0;
+    const tr = document.createElement('tr');
+    if (r.status === 'Rejected') tr.className = 'rej-row';
+    tr.innerHTML = `<td>${start+idx+1}</td><td>${r.delNote||'—'}</td><td>${r.truckNo||'—'}</td><td>${r.grade||'—'}</td><td>${r.qty||'0'}</td><td>${r.slump||'—'}</td><td>${r.temp||'—'}</td><td>${r.cubes||'—'}</td><td><span class="badge ${r.auditStatus==='FAIL'?'badge-fail':'badge-pass'}">${r.auditStatus||'PASS'}</span></td>`;
+    tbody.appendChild(tr);
+    (r.testPhotos || []).forEach((src, pi) => {
+      photos.push({ src, truck: r.truckNo || `#${start+idx+1}`, slump: r.slump, temp: r.temp, pi: pi+1 });
+    });
+  });
+  document.getElementById('reportFooter').textContent = `Total: ${rows.length} Trucks • ${totalQty.toFixed(1)} m³ Accepted`;
+  const gal = document.getElementById('galleryGrid');
+  document.getElementById('photoCountBadge').textContent = `${photos.length} Photo${photos.length===1?'':'s'}`;
+  gal.innerHTML = photos.map(p => `
+    <div class="g-item">
+      <img src="${p.src}">
+      <span class="g-badge">T#${p.truck}${p.slump?' | '+p.slump+'mm':''}${p.temp?' | '+p.temp+'°C':''}</span>
+      <div class="g-cap">Truck ${p.truck} – Photo ${p.pi}</div>
+    </div>
+  `).join('') || '<div style="grid-column:1/-1;font-size:10px;color:#64748b;text-align:center;padding:8px;">No test photos attached in this report yet.</div>';
+}
+
+window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+function openGraphModal() {
+  const all = records.filter(r => r.status === 'Accepted');
+  let cum = 0;
+  const pts = all.map((r, i) => { cum += parseFloat(r.qty) || 0; return { x: i+1, y: cum }; });
+  const maxY = Math.max(50, cum);
+  const w = 320, h = 150, pad = 26;
+  const poly = pts.map(p => {
+    const px = pad + (p.x / Math.max(1, pts.length)) * (w - pad*1.5);
+    const py = h - pad - (p.y / maxY) * (h - pad*1.5);
+    return `${px.toFixed(1)},${py.toFixed(1)}`;
+  }).join(' ');
+  const slumps = all.map(r => parseFloat(r.slump)).filter(n => !isNaN(n));
+  const avgS = slumps.length ? Math.round(slumps.reduce((a,b)=>a+b,0)/slumps.length) : 0;
+
+  document.getElementById('graphBody').innerHTML = `
+    <div style="font-size:11px;font-weight:800;margin-bottom:6px;color:#0f2238;">Cumulative Accepted Volume (m³)</div>
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+      <line x1="${pad}" y1="${h-pad}" x2="${w-10}" y2="${h-pad}" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="${pad}" y1="12" x2="${pad}" y2="${h-pad}" stroke="#94a3b8" stroke-width="1"/>
+      ${pts.length ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${poly}"/>` : `<text x="160" y="75" text-anchor="middle" font-size="11" fill="#64748b">Save trucks to plot graph</text>`}
+      <text x="${pad}" y="12" font-size="9" fill="#475569">${maxY.toFixed(0)} m³</text>
+      <text x="${w-12}" y="${h-8}" text-anchor="end" font-size="9" fill="#475569">${pts.length} trucks</text>
+    </svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+      <div style="background:#ecfdf5;padding:8px;border-radius:8px;font-size:10px;font-weight:700;color:#065f46;">Avg Slump: ${avgS || '—'} mm<br><span style="font-weight:600;">Spec: 550–750 mm</span></div>
+      <div style="background:#eff6ff;padding:8px;border-radius:8px;font-size:10px;font-weight:700;color:#1e40af;">Target: 15,000 m³<br><span style="font-weight:600;">Done: ${cum.toFixed(1)} m³</span></div>
+    </div>
+  `;
+  document.getElementById('graphModal').classList.add('open');
+}
+
+function openTechModal() {
+  const propsRows = MIX_DESIGN.proportions.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td><b>${p[2]}</b></td></tr>`).join('');
+  const compRows = MIX_DESIGN.compliance.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td><span class="badge badge-pass">${c[4]}</span></td></tr>`).join('');
+  document.getElementById('techBody').innerHTML = `
+    <div style="font-size:10.5px;margin-bottom:8px;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #e2e8f0;">
+      <b>Unimix Concrete Mix Design:</b> ${MIX_DESIGN.code} • <b>Grade:</b> ${MIX_DESIGN.grade}<br>
+      <b>Date:</b> ${MIX_DESIGN.date} (Rev ${MIX_DESIGN.rev}) • <b>Form:</b> ${MIX_DESIGN.form}<br>
+      <b>Project No:</b> ${MIX_DESIGN.projectNo} • <b>Consultant:</b> ${MIX_DESIGN.consultant}
+    </div>
+    <div style="font-size:11px;font-weight:800;margin:6px 0 4px;">DM Circular 225 Compliance</div>
+    <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Spec</th><th>Mix</th><th>DM 225</th><th>Status</th></tr></thead><tbody>${compRows}</tbody></table></div>
+    <div style="font-size:11px;font-weight:800;margin:10px 0 4px;">SSD Mix Proportions (per m³)</div>
+    <div class="table-wrap"><table><thead><tr><th>Material</th><th>Source</th><th>SSD Weight</th></tr></thead><tbody>${propsRows}</tbody></table></div>
+  `;
+  document.getElementById('techModal').classList.add('open');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const cpParam = (params.get('cp') || '').toUpperCase();
+  if (cpParam === 'CP2') currentCP = 'CP2';
+  document.getElementById('cp1Btn').classList.toggle('active', currentCP === 'CP1');
+  document.getElementById('cp2Btn').classList.toggle('active', currentCP === 'CP2');
+
+  await openDB();
+  await loadRecords();
+  refreshUI();
+
+  document.getElementById('cp1Btn').addEventListener('click', () => {
+    currentCP = 'CP1';
+    document.getElementById('cp1Btn').classList.add('active');
+    document.getElementById('cp2Btn').classList.remove('active');
+    refreshUI();
+  });
+  document.getElementById('cp2Btn').addEventListener('click', () => {
+    currentCP = 'CP2';
+    document.getElementById('cp2Btn').classList.add('active');
+    document.getElementById('cp1Btn').classList.remove('active');
+    refreshUI();
+  });
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      refreshUI();
+    });
+  });
+
+  document.getElementById('stOk').addEventListener('click', () => {
+    currentStatus = 'Accepted';
+    document.getElementById('stOk').classList.add('active');
+    document.getElementById('stRej').classList.remove('active');
+  });
+  document.getElementById('stRej').addEventListener('click', () => {
+    currentStatus = 'Rejected';
+    document.getElementById('stRej').classList.add('active');
+    document.getElementById('stOk').classList.remove('active');
+  });
+
+  ['fGrade','fSlump','fTemp','fQty'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => { runAudit(); refreshUI(); });
+  });
+
+  const handleTicket = async (e) => {
+    if (!e.target.files[0]) return;
+    currentTicketPhoto = await compressImage(e.target.files[0]);
+    updateThumbs();
+    toast(navigator.onLine ? 'Ticket photo attached' : 'Saved offline (Pending AI)');
+  };
+  document.getElementById('ticketCam').addEventListener('change', handleTicket);
+  document.getElementById('ticketImp').addEventListener('change', handleTicket);
+
+  const handleTest = async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const f of files) {
+      currentTestPhotos.push(await compressImage(f));
+    }
+    updateThumbs();
+    toast(`${files.length} site photo(s) attached`);
+  };
+  document.getElementById('testCam').addEventListener('change', handleTest);
+  document.getElementById('testImp').addEventListener('change', handleTest);
+
+  document.getElementById('saveBtn').addEventListener('click', async () => {
+    const audit = runAudit();
+    const rec = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      timestamp: Date.now(),
+      cp: currentCP,
+      delNote: document.getElementById('fNote').value.trim(),
+      truckNo: document.getElementById('fTruck').value.trim(),
+      grade: document.getElementById('fGrade').value.trim(),
+      qty: parseFloat(document.getElementById('fQty').value) || 0,
+      batchTime: document.getElementById('fBatch').value,
+      plant: document.getElementById('fPlant').value.trim(),
+      truckIn: document.getElementById('fIn').value,
+      slump: document.getElementById('fSlump').value,
+      temp: document.getElementById('fTemp').value,
+      pourStart: document.getElementById('fStart').value,
+      pourEnd: document.getElementById('fEnd').value,
+      cubes: document.getElementById('fCubes').value,
+      cubeId: document.getElementById('fCubeId').value.trim(),
+      pump: document.getElementById('fPump').value.trim(),
+      status: currentStatus,
+      remarks: document.getElementById('fRemarks').value.trim(),
+      auditStatus: audit.status,
+      auditNote: audit.note,
+      ticketPhoto: currentTicketPhoto,
+      ticketPendingAI: !!currentTicketPhoto && !navigator.onLine,
+      testPhotos: [...currentTestPhotos]
+    };
+    records.push(rec);
+    await saveRecordDB(rec);
+    currentTicketPhoto = null;
+    currentTestPhotos = [];
+    ['fNote','fTruck','fSlump','fTemp','fCubes','fCubeId','fRemarks'].forEach(id => document.getElementById(id).value = '');
+    currentStatus = 'Accepted';
+    document.getElementById('stOk').classList.add('active');
+    document.getElementById('stRej').classList.remove('active');
+    updateThumbs();
+    refreshUI();
+    toast(`Saved ${currentCP} Truck #${records.filter(r=>r.cp===currentCP).length}`);
+  });
+
+  document.getElementById('reportSelect').addEventListener('change', () => {
+    renderReportTable(records.filter(r => r.cp === currentCP), Number(document.getElementById('reportSelect').value));
+  });
+  document.getElementById('searchInput').addEventListener('input', () => {
+    renderReportTable(records.filter(r => r.cp === currentCP), Number(document.getElementById('reportSelect').value));
+  });
+
+  document.getElementById('openGraphBtn').addEventListener('click', openGraphModal);
+  document.getElementById('openTechBtn').addEventListener('click', openTechModal);
+
+  document.getElementById('shareWaBtn').addEventListener('click', () => {
+    const allQty = records.filter(r=>r.status==='Accepted').reduce((s,r)=>s+(parseFloat(r.qty)||0),0);
+    const txt = `Sobha Central Concrete Pour Update\nGrade: C56/70 (Mix 2831 W2FL)\nCompleted: ${allQty.toFixed(1)} / 15,000 m³ (${((allQty/TARGET_M3)*100).toFixed(1)}%)\nTrucks: ${records.length} | Rejected: ${records.filter(r=>r.status==='Rejected').length}`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const header = 'CP,DelNote,Truck,Grade,Qty,BatchTime,Plant,TruckIn,Slump,Temp,PourStart,PourEnd,Cubes,CubeID,Pump,Status,Remarks,Audit\n';
+    const body = records.map(r => [r.cp,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.plant,r.truckIn,r.slump,r.temp,r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.pump,r.status,`"${(r.remarks||'').replace(/"/g,'""')}"`,r.auditStatus].join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([header + body], { type: 'text/csv' }));
+    a.download = `sobha_pour_${currentCP}.csv`;
+    a.click();
+  });
+
+  document.getElementById('exportPdfBtn').addEventListener('click', () => window.print());
+
+  document.getElementById('backupJsonBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(records)], { type: 'application/json' }));
+    a.download = `sobha_pour_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  });
+
+  document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (Array.isArray(data)) {
+          records = data;
+          for (const r of records) await saveRecordDB(r);
+          refreshUI();
+          toast(`Restored ${records.length} records`);
+        }
+      } catch { toast('Invalid JSON file'); }
+    };
+    reader.readAsText(f);
+  });
+
+  window.addEventListener('online', updateNetworkUI);
+  window.addEventListener('offline', updateNetworkUI);
+});
+</script>
+</body>
+</html>
