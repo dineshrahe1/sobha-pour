@@ -40,7 +40,7 @@
     position: sticky; top: 0; z-index: 40;
     box-shadow: 0 2px 8px rgba(15,34,56,0.2);
   }
-  .header-top { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; flex-wrap: nowrap; }
+  .header-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: nowrap; }
   .sc-badge {
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, #fbbf24, #f59e0b);
@@ -51,18 +51,19 @@
   .sc-badge span { font-size: 6px; font-weight: 800; letter-spacing: 0.4px; margin-top: 1px; }
   .header-title { flex: 1; min-width: 0; }
   .header-title h1 {
-    margin: 0; font-size: 13px; font-weight: 800; line-height: 1.15;
+    margin: 0; font-size: 12.5px; font-weight: 800; line-height: 1.15;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .header-title .sub { font-size: 8.5px; color: #fbbf24; font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .header-pills { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+  .header-title .sub { font-size: 8.2px; color: #fbbf24; font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-pills { display: flex; gap: 3px; flex-shrink: 0; align-items: center; }
   .pill {
-    font-size: 9px; font-weight: 700; padding: 4px 7px; border-radius: 99px;
+    font-size: 8.5px; font-weight: 700; padding: 4px 6px; border-radius: 99px;
     display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; border: none; cursor: pointer;
   }
   .pill-online { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
   .pill-offline { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
   .pill-tower { background: rgba(59,130,246,0.25); color: #bfdbfe; border: 1px solid rgba(96,165,250,0.45); }
+  .pill-admin { background: rgba(168,85,247,0.25); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.45); }
   .pill-lock { background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
   .pill-lock.locked { background: #dc2626; color: #fff; border-color: #ef4444; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -90,7 +91,7 @@
   }
   .tab.active { color: #fff; border-bottom-color: var(--amber); }
 
-  .container { padding: 8px; max-width: 960px; margin: 0 auto; }
+  .container { padding: 8px; max-width: 980px; margin: 0 auto; }
   .page { display: none; }
   .page.active { display: block; }
 
@@ -102,15 +103,16 @@
   }
   .card-blue { border-left: 3px solid var(--blue); }
   .card-amber { border-left: 3px solid var(--amber); }
+  .card-purple { border-left: 3px solid #9333ea; }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
   .card-title { font-size: 11.5px; font-weight: 800; color: var(--navy); margin: 0; }
   .badge {
     font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
     background: #e0f2fe; color: #0369a1; border: none; display: inline-block;
   }
-  .badge-btn { cursor: pointer; }
   .badge-pass { background: #dcfce7; color: #166534; }
   .badge-fail { background: #fee2e2; color: #991b1b; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
 
   /* Photo Capture */
   .photo-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
@@ -124,11 +126,12 @@
   .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
   .pbtn {
     border: 1px solid #cbd5e1; background: #fff; color: var(--navy);
-    border-radius: 6px; padding: 5px 4px; font-size: 9.5px; font-weight: 700;
+    border-radius: 6px; padding: 5px 5px; font-size: 9.5px; font-weight: 700;
     cursor: pointer; text-align: center; white-space: nowrap;
   }
   .pbtn:active { background: #e2e8f0; }
   .pbtn-del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .pbtn-ai { background: #7e22ce; color: #fff; border: none; }
   .thumb {
     width: 44px; height: 44px; border-radius: 6px; border: 1px dashed #cbd5e1;
     background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
@@ -155,12 +158,13 @@
     text-transform: uppercase; letter-spacing: 0.2px; margin-bottom: 2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .field input, .field select {
+  .field input, .field select, .field textarea {
     width: 100%; max-width: 100%; min-width: 0; height: 30px;
     padding: 0 6px; border: 1px solid #cbd5e1; border-radius: 6px;
     font-size: 11.5px; font-weight: 600; color: var(--text);
     background: #fff; -webkit-appearance: none; appearance: none;
   }
+  .field textarea { height: 64px; padding: 6px; font-size: 10px; font-family: monospace; }
   .field input[readonly] { background: #f1f5f9; color: #334155; }
   .field input[type="time"] { font-size: 10.5px; padding: 0 3px; }
   .field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
@@ -182,6 +186,7 @@
     padding: 10px 8px; cursor: pointer;
     box-shadow: 0 2px 6px rgba(245,158,11,0.35); margin-top: 2px;
   }
+  .save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .summary-line { text-align: center; font-size: 9.5px; font-weight: 700; color: #334155; margin-top: 5px; }
 
   /* Live Status KPIs */
@@ -204,6 +209,7 @@
   .abtn-navy { background: var(--navy); }
   .abtn-slate { background: #475569; }
   .abtn-red { background: #dc2626; }
+  .abtn-purple { background: #7e22ce; }
 
   /* Official Field Record Table (SCL/OP003/OF07) */
   .fr-header-box {
@@ -239,12 +245,13 @@
   /* Photo Gallery */
   .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 6px; }
   .g-item { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #fff; position: relative; }
-  .g-item img { width: 100%; height: 82px; object-fit: cover; display: block; }
-  .g-badge {
-    position: absolute; top: 4px; right: 4px; background: rgba(15,34,56,0.85);
-    color: #fff; font-size: 7px; font-weight: 800; padding: 2px 4px; border-radius: 4px;
-  }
+  .g-item img { width: 100%; height: 86px; object-fit: cover; display: block; }
   .g-cap { font-size: 8px; font-weight: 700; padding: 3px 4px; color: var(--navy); text-align: center; }
+  .g-dl {
+    display: block; width: 100%; border: none; border-top: 1px solid var(--border);
+    background: #f8fafc; color: #1d4ed8; font-size: 8.5px; font-weight: 800;
+    padding: 4px; text-align: center; text-decoration: none; cursor: pointer;
+  }
 
   /* Modal */
   .modal-bg {
@@ -291,11 +298,12 @@
     <div class="sc-badge">SC<span>SOBHA</span></div>
     <div class="header-title">
       <h1 id="hdrTitle">The HORIZON • Tower 4 Raft</h1>
-      <div id="hdrSub" class="sub">15,003.24 m³ • 6 Pumps • C56/70 • SCL/OP003/OF07</div>
+      <div id="hdrSub" class="sub">15,003.24 m³ • 6 Pumps • C56/70 • Role: Owner</div>
     </div>
     <div class="header-pills">
       <button id="towerMenuBtn" class="pill pill-tower" type="button">🏢 Towers</button>
-      <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock CP</button>
+      <button id="adminMenuBtn" class="pill pill-admin" type="button">👑 Admin</button>
+      <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock</button>
       <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
     </div>
   </div>
@@ -312,7 +320,7 @@
 <main class="container">
   <!-- SITE ENTRY TAB -->
   <section id="tab-entry" class="page active">
-    <div class="card">
+    <div class="card card-purple">
       <div class="photo-grid">
         <div class="photo-box">
           <div class="photo-controls">
@@ -339,6 +347,10 @@
           <input id="testCam" type="file" accept="image/*" capture="environment" hidden>
           <input id="testImp" type="file" accept="image/*" multiple hidden>
         </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
+        <span id="ocrStatus" class="badge badge-purple">AI Auto-Fill: Ready</span>
+        <button id="aiScanBtn" class="pbtn pbtn-ai" type="button">✨ Auto-Fill From Ticket</button>
       </div>
     </div>
 
@@ -472,18 +484,16 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Storage Usage (Device Memory)</h2>
-        <span id="storageBadge" class="badge">Calculating...</span>
+        <h2 class="card-title">Cloud Sync &amp; Storage</h2>
+        <span id="syncBadge" class="badge">Local Mode</span>
       </div>
-      <div style="font-size:9.5px;color:#475569;">
-        Photos are auto-compressed to ~45–65 KB each (800px max width, JPEG 0.58) so an iPad stores thousands of trucks &amp; photos smoothly in Airplane Mode.
+      <div id="storageInfo" style="font-size:9.5px;color:#475569;">
+        Add your Firebase config in <b>👑 Admin</b> to sync CP1 &amp; CP2 iPads live to your phone. Photos auto-compress to ~45–65 KB.
       </div>
-    </div>
-
-    <div class="action-grid">
-      <button id="backupJsonBtn" class="abtn abtn-navy" type="button">Backup Tower JSON</button>
-      <button class="abtn abtn-slate" type="button" onclick="document.getElementById('restoreJsonInput').click()">Restore JSON</button>
-      <input id="restoreJsonInput" type="file" accept=".json,application/json" hidden>
+      <div class="action-grid" style="margin-top:6px;">
+        <button id="syncNowBtn" class="abtn abtn-purple" type="button">🔄 Sync Now</button>
+        <button id="backupJsonBtn" class="abtn abtn-navy" type="button">Backup Tower JSON</button>
+      </div>
     </div>
   </section>
 
@@ -495,7 +505,8 @@
           <select id="reportSelect" style="height:28px;font-size:10px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;padding:0 6px;"></select>
           <span id="setBadge" class="badge">15 Trucks / Set</span>
         </div>
-        <div style="display:flex;gap:4px;">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button id="dlSetPhotosBtn" class="pbtn" type="button" style="background:#2563eb;color:#fff;border:none;">Download Set Photos</button>
           <button id="exportPdfBtn" class="pbtn" type="button" style="background:#0f2238;color:#fff;border:none;">Print / PDF</button>
           <button id="exportCsvBtn" class="pbtn" type="button" style="background:#16a34a;color:#fff;border:none;">Export CSV</button>
           <button id="clearAllBtn" class="pbtn pbtn-del" type="button">Clear CP</button>
@@ -594,6 +605,73 @@
   </div>
 </div>
 
+<!-- ADMIN, ROLES, AI OCR & FIREBASE MODAL -->
+<div id="adminModal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>👑 Admin, Roles, AI Auto-Fill &amp; Cloud Sync</h3>
+      <button class="modal-close" type="button" onclick="closeModal('adminModal')">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="card card-purple">
+        <h2 class="card-title" style="margin-bottom:5px;">1. Role &amp; Access Control</h2>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Active Role on This Device</label>
+            <select id="admRole">
+              <option value="Owner">Owner / Admin (Full Edit + Settings)</option>
+              <option value="QC">QC Engineer (Add + Edit Records)</option>
+              <option value="Manager">Manager / Viewer (View Only)</option>
+              <option value="Tech">Lab Technician (Add Only)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Owner / Admin PIN</label>
+            <input id="admPin" type="password" placeholder="Default: 1234">
+          </div>
+        </div>
+        <button id="saveRoleBtn" class="abtn abtn-navy" type="button" style="width:100%;margin-top:6px;">Apply Role</button>
+      </div>
+
+      <div class="card card-blue">
+        <h2 class="card-title" style="margin-bottom:5px;">2. AI Auto-Fill (Gemini Vision API Key)</h2>
+        <div class="field">
+          <label>Gemini API Key (saved only on this device)</label>
+          <input id="admGeminiKey" type="password" placeholder="AIza...">
+        </div>
+        <div style="font-size:9px;color:#475569;margin-top:4px;">
+          When online, uploading an Oryx Mix batch sheet auto-fills Del. Note, Truck No, Grade, Qty, Batching Time, Slump &amp; Temp.
+        </div>
+        <button id="saveKeyBtn" class="abtn abtn-purple" type="button" style="width:100%;margin-top:6px;">Save Gemini API Key</button>
+      </div>
+
+      <div class="card card-amber">
+        <h2 class="card-title" style="margin-bottom:5px;">3. Firebase Cloud Sync (Live Mobile View)</h2>
+        <div class="field">
+          <label>Paste Firebase Web Config JSON (free tier)</label>
+          <textarea id="admFbConfig" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","databaseURL":"..."}'></textarea>
+        </div>
+        <div class="action-grid" style="margin-top:6px;">
+          <button id="saveFbBtn" class="abtn abtn-wa" type="button">Connect Firebase</button>
+          <button id="clearFbBtn" class="abtn abtn-red" type="button">Disconnect</button>
+        </div>
+        <div style="font-size:8.5px;color:#475569;margin-top:4px;">
+          Use Realtime Database URL (e.g. <code>https://your-app-default-rtdb.firebaseio.com</code>) for instant REST sync without extra SDK setup.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:5px;">4. Backup / Restore</h2>
+        <div class="action-grid">
+          <button class="abtn abtn-slate" type="button" onclick="document.getElementById('restoreJsonInput').click()">Restore JSON</button>
+          <button class="abtn abtn-navy" type="button" onclick="document.getElementById('backupJsonBtn').click()">Backup JSON</button>
+        </div>
+        <input id="restoreJsonInput" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- EDIT ROW MODAL -->
 <div id="editModal" class="modal-bg">
   <div class="modal" style="max-width:460px;">
@@ -649,9 +727,14 @@ let towers = [];
 let activeTowerId = 't4';
 let currentCP = 'CP1';
 let cpLocked = false;
+let currentRole = 'Owner';
+let adminPin = '1234';
+let geminiKey = '';
+let fbConfig = null;
 let currentAction = 'Approved';
 let currentTicketPhoto = null;
 let currentTestPhotos = [];
+let lastSetPhotos = [];
 let records = [];
 let sigs = {};
 let db = null;
@@ -660,12 +743,15 @@ function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2400);
+  setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function getActiveTower() {
   return towers.find(t => t.id === activeTowerId) || towers[0];
 }
+
+function canEdit() { return currentRole === 'Owner' || currentRole === 'QC'; }
+function canAdd() { return currentRole !== 'Manager'; }
 
 function loadConfig() {
   try {
@@ -677,6 +763,10 @@ function loadConfig() {
   cpLocked = localStorage.getItem('horizon_cp_locked') === '1';
   const savedCp = localStorage.getItem('horizon_active_cp');
   if (savedCp) currentCP = savedCp;
+  currentRole = localStorage.getItem('horizon_role') || 'Owner';
+  adminPin = localStorage.getItem('horizon_pin') || '1234';
+  geminiKey = localStorage.getItem('horizon_gemini_key') || '';
+  try { fbConfig = JSON.parse(localStorage.getItem('horizon_fb_config') || 'null'); } catch { fbConfig = null; }
   try { sigs = JSON.parse(localStorage.getItem('horizon_sigs') || '{}'); } catch { sigs = {}; }
 }
 
@@ -685,6 +775,11 @@ function saveConfig() {
   localStorage.setItem('horizon_active_tower', activeTowerId);
   localStorage.setItem('horizon_active_cp', currentCP);
   localStorage.setItem('horizon_cp_locked', cpLocked ? '1' : '0');
+  localStorage.setItem('horizon_role', currentRole);
+  localStorage.setItem('horizon_pin', adminPin);
+  localStorage.setItem('horizon_gemini_key', geminiKey);
+  if (fbConfig) localStorage.setItem('horizon_fb_config', JSON.stringify(fbConfig));
+  else localStorage.removeItem('horizon_fb_config');
   localStorage.setItem('horizon_sigs', JSON.stringify(sigs));
 }
 
@@ -726,6 +821,9 @@ async function saveRecordDB(rec) {
 
 async function deleteRecordDB(id) {
   records = records.filter(r => r.id !== id);
+  if (fbConfig && fbConfig.databaseURL && navigator.onLine) {
+    try { await fetch(`${fbConfig.databaseURL.replace(/\/$/,'')}/records/${id}.json`, { method: 'DELETE' }); } catch {}
+  }
   if (!db) return;
   return new Promise((resolve) => {
     const tx = db.transaction('trucks', 'readwrite');
@@ -754,6 +852,119 @@ function compressImage(file) {
     };
     reader.readAsDataURL(file);
   });
+}
+
+/* Gemini Vision Auto-Fill for Oryx Mix batch sheets */
+async function scanTicketWithAI() {
+  if (!currentTicketPhoto) { toast('Take or import a batch sheet photo first'); return; }
+  if (!navigator.onLine) { toast('Offline: AI auto-fill needs internet'); return; }
+  if (!geminiKey) {
+    document.getElementById('adminModal').classList.add('open');
+    toast('Enter your Gemini API Key in Admin settings');
+    return;
+  }
+  const st = document.getElementById('ocrStatus');
+  st.textContent = 'Scanning sheet...';
+  try {
+    const base64 = currentTicketPhoto.split(',')[1];
+    const prompt = `Extract concrete delivery note fields as strict JSON only (no markdown):
+{"delNote":"","truckNo":"","grade":"","qty":"","batchTime":"","pump":"","slump":"","temp":""}
+Use 24-hour HH:MM for batchTime (Loading Time). Numeric only for qty, slump, temp.`;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: prompt },
+            { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+          ]
+        }]
+      })
+    });
+    const data = await res.json();
+    const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g,'').trim();
+    const parsed = JSON.parse(raw);
+    if (parsed.delNote) document.getElementById('fNote').value = parsed.delNote;
+    if (parsed.truckNo) document.getElementById('fTruck').value = parsed.truckNo;
+    if (parsed.grade) document.getElementById('fGrade').value = parsed.grade;
+    if (parsed.qty) document.getElementById('fQty').value = parsed.qty;
+    if (parsed.batchTime) document.getElementById('fBatch').value = parsed.batchTime;
+    if (parsed.pump) document.getElementById('fPump').value = parsed.pump;
+    if (parsed.slump) document.getElementById('fSlump').value = parsed.slump;
+    if (parsed.temp) document.getElementById('fTemp').value = parsed.temp;
+    updateAutoFields();
+    st.textContent = 'Auto-Filled ✓ (Please verify)';
+    st.className = 'badge badge-pass';
+    toast('Ticket scanned & filled! Please verify.');
+  } catch (err) {
+    st.textContent = 'Scan failed — enter manually';
+    st.className = 'badge badge-fail';
+    toast('AI scan error — check API key or photo clarity');
+  }
+}
+
+/* Firebase Realtime Database REST Sync */
+async function pushRecordToCloud(rec) {
+  if (!fbConfig || !fbConfig.databaseURL || !navigator.onLine) return;
+  const base = fbConfig.databaseURL.replace(/\/$/,'');
+  try {
+    await fetch(`${base}/records/${rec.id}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(rec)
+    });
+  } catch {}
+}
+
+async function syncWithCloud() {
+  if (!fbConfig || !fbConfig.databaseURL) {
+    document.getElementById('syncBadge').textContent = 'Local Mode';
+    return;
+  }
+  if (!navigator.onLine) {
+    document.getElementById('syncBadge').textContent = 'Offline Queue';
+    return;
+  }
+  const base = fbConfig.databaseURL.replace(/\/$/,'');
+  const sb = document.getElementById('syncBadge');
+  sb.textContent = 'Syncing...';
+  try {
+    // Push local records
+    for (const r of records) {
+      await fetch(`${base}/records/${r.id}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(r)
+      });
+    }
+    // Push towers config
+    await fetch(`${base}/towers.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(towers)
+    });
+    // Pull remote records
+    const res = await fetch(`${base}/records.json`);
+    const remote = await res.json();
+    if (remote && typeof remote === 'object') {
+      let added = 0;
+      for (const key of Object.keys(remote)) {
+        const rec = remote[key];
+        if (!rec || !rec.id) continue;
+        const idx = records.findIndex(x => x.id === rec.id);
+        if (idx === -1) { records.push(rec); await saveRecordDB(rec); added++; }
+      }
+      records.sort((a, b) => a.timestamp - b.timestamp);
+      if (added) toast(`Synced ${added} new truck(s) from cloud`);
+    }
+    sb.textContent = 'Synced ✓';
+    sb.className = 'badge badge-pass';
+    refreshUI(false);
+  } catch {
+    sb.textContent = 'Sync Error';
+    sb.className = 'badge badge-fail';
+  }
 }
 
 function calcLapseInfo(tA, tB) {
@@ -797,6 +1008,15 @@ window.clearTicketPhoto = (e) => { e.stopPropagation(); currentTicketPhoto = nul
 window.clearTestPhotos = (e) => { e.stopPropagation(); currentTestPhotos = []; updateThumbs(); };
 window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
+function downloadDataUrl(dataUrl, filename) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
 function renderCpBar() {
   const t = getActiveTower();
   const bar = document.getElementById('cpBar');
@@ -814,7 +1034,7 @@ function renderCpBar() {
     btn.textContent = label;
     btn.onclick = () => {
       if (cpLocked && currentCP !== code) {
-        toast(`Locked to ${currentCP}. Tap "Unlock CP" to switch.`);
+        toast(`Locked to ${currentCP}. Tap "Unlock" to switch.`);
         return;
       }
       currentCP = code;
@@ -826,35 +1046,24 @@ function renderCpBar() {
   if (!validCps.includes(currentCP)) currentCP = 'CP1';
 }
 
-function getSigKey(rptIdx) {
-  return `${activeTowerId}_${currentCP}_R${rptIdx}`;
-}
+function getSigKey(rptIdx) { return `${activeTowerId}_${currentCP}_R${rptIdx}`; }
 
 function loadSigsForSet(rptIdx) {
-  const k = getSigKey(rptIdx);
-  const s = sigs[k] || { tech: '', qc: '', pm: '' };
+  const s = sigs[getSigKey(rptIdx)] || { tech: '', qc: '', pm: '' };
   document.getElementById('sigTech').value = s.tech || '';
   document.getElementById('sigQc').value = s.qc || '';
   document.getElementById('sigPm').value = s.pm || '';
 }
 
-function updateStorageEstimate() {
-  if (navigator.storage && navigator.storage.estimate) {
-    navigator.storage.estimate().then(est => {
-      const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
-      document.getElementById('storageBadge').textContent = `${usedMB} MB used (${records.length} trucks)`;
-    });
-  } else {
-    document.getElementById('storageBadge').textContent = `${records.length} trucks saved`;
-  }
-}
-
-function refreshUI() {
+function refreshUI(updateStorage = true) {
   const t = getActiveTower();
   document.getElementById('hdrTitle').textContent = `The HORIZON • ${t.name}`;
-  document.getElementById('hdrSub').textContent = `${Number(t.plannedQty).toLocaleString()} m³ • ${t.pumpCount} Pumps • ${t.grade}`;
+  document.getElementById('hdrSub').textContent = `${Number(t.plannedQty).toLocaleString()} m³ • ${t.pumpCount} Pumps • ${t.grade} • Role: ${currentRole}`;
+  document.getElementById('saveBtn').disabled = !canAdd();
+  document.getElementById('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
+
   const lockBtn = document.getElementById('cpLockBtn');
-  lockBtn.textContent = cpLocked ? `🔒 ${currentCP} Locked` : '🔓 Lock CP';
+  lockBtn.textContent = cpLocked ? `🔒 ${currentCP}` : '🔓 Lock';
   lockBtn.classList.toggle('locked', cpLocked);
 
   renderCpBar();
@@ -875,10 +1084,11 @@ function refreshUI() {
   const rptNum = Math.floor(cpRecs.length / BATCH_SIZE) + 1;
   const inRpt = cpRecs.length % BATCH_SIZE;
 
-  document.getElementById('saveBtn').textContent = `Save • ${currentCP} Set #${rptNum} • Truck #${cpRecs.length + 1}`;
+  document.getElementById('saveBtn').textContent = canAdd()
+    ? `Save • ${currentCP} Set #${rptNum} • Truck #${cpRecs.length + 1}`
+    : 'View Only Mode (Manager)';
   document.getElementById('summaryLine').textContent = `${t.name} (${currentCP}): ${cpRecs.length} Trucks • ${cpQty.toFixed(1)} m³ • Set ${rptNum} (${inRpt}/${BATCH_SIZE}) • Rej: ${cpRej}`;
 
-  // Tower KPIs
   const allApp = towerRecs.filter(r => r.action === 'Approved');
   const allQty = allApp.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
   const allRej = towerRecs.filter(r => r.action === 'Rejected').length;
@@ -904,7 +1114,12 @@ function refreshUI() {
   document.getElementById('kpiChips').innerHTML = chips;
 
   renderReportSelect(cpRecs);
-  updateStorageEstimate();
+  if (updateStorage && navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(est => {
+      const mb = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+      document.getElementById('storageInfo').textContent = `${mb} MB used (${records.length} trucks). Photos auto-compress to ~45–65 KB. ${fbConfig ? 'Cloud Sync configured.' : 'Local mode only.'}`;
+    });
+  }
   updateNetworkUI();
   updateAutoFields();
 }
@@ -925,6 +1140,7 @@ function renderReportSelect(cpRecs) {
 }
 
 function renderReportTable(cpRecs, rptIdx) {
+  const t = getActiveTower();
   const start = (rptIdx - 1) * BATCH_SIZE;
   const rows = cpRecs.slice(start, start + BATCH_SIZE);
   document.getElementById('frSet').textContent = `Set #${rptIdx} (Trucks ${start + 1}–${start + BATCH_SIZE})`;
@@ -934,7 +1150,7 @@ function renderReportTable(cpRecs, rptIdx) {
   tbody.innerHTML = '';
   let runningCum = cpRecs.slice(0, start).reduce((s, r) => s + (r.action === 'Approved' ? (parseFloat(r.qty) || 0) : 0), 0);
   let setQty = 0;
-  const photos = [];
+  lastSetPhotos = [];
 
   rows.forEach((r, idx) => {
     const q = parseFloat(r.qty) || 0;
@@ -963,28 +1179,34 @@ function renderReportTable(cpRecs, rptIdx) {
       <td><b>${r.action || 'Approved'}</b></td>
       <td>${r.remarks || ''}</td>
       <td class="no-print">
-        <button class="pbtn" type="button" onclick="openEditRecord('${r.id}')" style="padding:2px 5px;font-size:8px;">Edit</button>
+        ${canEdit() ? `<button class="pbtn" type="button" onclick="openEditRecord('${r.id}')" style="padding:2px 5px;font-size:8px;">Edit</button>` : '—'}
       </td>
     `;
     tbody.appendChild(tr);
 
-    if (r.ticketPhoto) photos.push({ src: r.ticketPhoto, label: `T#${r.truckNo || (start+idx+1)} Batch Sheet` });
+    const safeTower = t.name.replace(/[^a-zA-Z0-9]+/g,'_');
+    const safeTruck = (r.truckNo || (start + idx + 1)).toString().replace(/[^a-zA-Z0-9]+/g,'');
+    if (r.ticketPhoto) {
+      lastSetPhotos.push({ src: r.ticketPhoto, label: `T#${safeTruck} Batch Sheet`, filename: `${safeTower}_${currentCP}_Set${rptIdx}_T${safeTruck}_BatchSheet.jpg` });
+    }
     (r.testPhotos || []).forEach((src, pi) => {
-      photos.push({ src, label: `T#${r.truckNo || (start+idx+1)} Sample ${pi+1}` });
+      lastSetPhotos.push({ src, label: `T#${safeTruck} Sample ${pi+1}`, filename: `${safeTower}_${currentCP}_Set${rptIdx}_T${safeTruck}_Sample${pi+1}.jpg` });
     });
   });
 
   document.getElementById('reportFooter').textContent = `Set Total: ${rows.length} Trucks • ${setQty.toFixed(1)} m³ Approved`;
-  document.getElementById('photoCountBadge').textContent = `${photos.length} Photo${photos.length === 1 ? '' : 's'}`;
-  document.getElementById('galleryGrid').innerHTML = photos.map(p => `
+  document.getElementById('photoCountBadge').textContent = `${lastSetPhotos.length} Photo${lastSetPhotos.length === 1 ? '' : 's'}`;
+  document.getElementById('galleryGrid').innerHTML = lastSetPhotos.map(p => `
     <div class="g-item">
       <img src="${p.src}">
       <div class="g-cap">${p.label}</div>
+      <a class="g-dl" href="${p.src}" download="${p.filename}">⬇ Download JPG</a>
     </div>
   `).join('') || '<div style="grid-column:1/-1;font-size:10px;color:#64748b;text-align:center;padding:8px;">No photos attached for this set yet.</div>';
 }
 
 window.openEditRecord = (id) => {
+  if (!canEdit()) { toast('View/Add role cannot edit records'); return; }
   const r = records.find(x => x.id === id);
   if (!r) return;
   document.getElementById('editModalTitle').textContent = `Edit Truck (${r.cp})`;
@@ -1030,6 +1252,7 @@ window.openEditRecord = (id) => {
     r.action = document.getElementById('edAction').value;
     r.remarks = document.getElementById('edRemarks').value.trim();
     await saveRecordDB(r);
+    await pushRecordToCloud(r);
     closeModal('editModal');
     refreshUI();
     toast('Record updated');
@@ -1053,14 +1276,14 @@ function openTowerModal() {
       </div>
       <div style="display:flex;gap:4px;">
         <button class="pbtn" type="button" onclick="selectTower('${t.id}')">Open</button>
-        <button class="pbtn" type="button" onclick="editTowerForm('${t.id}')">Edit</button>
+        ${currentRole === 'Owner' ? `<button class="pbtn" type="button" onclick="editTowerForm('${t.id}')">Edit</button>` : ''}
       </div>
     </div>
   `).join('');
 
   document.getElementById('towerModalBody').innerHTML = `
     <div style="margin-bottom:10px;">${listHtml}</div>
-    <button class="abtn abtn-navy" type="button" style="width:100%;" onclick="editTowerForm('')">+ Add New Tower / Pour</button>
+    ${currentRole === 'Owner' ? `<button class="abtn abtn-navy" type="button" style="width:100%;" onclick="editTowerForm('')">+ Add New Tower / Pour</button>` : ''}
     <div id="towerFormWrap" style="margin-top:10px;"></div>
   `;
   document.getElementById('towerModal').classList.add('open');
@@ -1140,8 +1363,63 @@ document.addEventListener('DOMContentLoaded', async () => {
   await openDB();
   await loadRecords();
   refreshUI();
+  if (fbConfig && navigator.onLine) syncWithCloud();
 
   document.getElementById('towerMenuBtn').onclick = openTowerModal;
+  document.getElementById('adminMenuBtn').onclick = () => {
+    document.getElementById('admRole').value = currentRole;
+    document.getElementById('admPin').value = '';
+    document.getElementById('admGeminiKey').value = geminiKey;
+    document.getElementById('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
+    document.getElementById('adminModal').classList.add('open');
+  };
+  document.getElementById('saveRoleBtn').onclick = () => {
+    const newRole = document.getElementById('admRole').value;
+    const pinInput = document.getElementById('admPin').value.trim();
+    if (newRole === 'Owner' && currentRole !== 'Owner' && pinInput !== adminPin) {
+      toast('Wrong Owner PIN (default 1234)');
+      return;
+    }
+    if (pinInput && currentRole === 'Owner') adminPin = pinInput;
+    currentRole = newRole;
+    saveConfig();
+    closeModal('adminModal');
+    refreshUI();
+    toast(`Role set to ${currentRole}`);
+  };
+  document.getElementById('saveKeyBtn').onclick = () => {
+    geminiKey = document.getElementById('admGeminiKey').value.trim();
+    saveConfig();
+    toast(geminiKey ? 'Gemini API Key saved' : 'Gemini API Key cleared');
+  };
+  document.getElementById('saveFbBtn').onclick = () => {
+    try {
+      const cfg = JSON.parse(document.getElementById('admFbConfig').value.trim());
+      if (!cfg.databaseURL) throw new Error('Missing databaseURL');
+      fbConfig = cfg;
+      saveConfig();
+      toast('Firebase connected! Syncing...');
+      syncWithCloud();
+    } catch { toast('Invalid JSON or missing databaseURL'); }
+  };
+  document.getElementById('clearFbBtn').onclick = () => {
+    fbConfig = null;
+    saveConfig();
+    document.getElementById('syncBadge').textContent = 'Local Mode';
+    toast('Disconnected from Firebase');
+  };
+
+  document.getElementById('aiScanBtn').onclick = scanTicketWithAI;
+  document.getElementById('syncNowBtn').onclick = syncWithCloud;
+
+  document.getElementById('dlSetPhotosBtn').onclick = () => {
+    if (!lastSetPhotos.length) { toast('No photos in this set'); return; }
+    lastSetPhotos.forEach((p, idx) => {
+      setTimeout(() => downloadDataUrl(p.src, p.filename), idx * 300);
+    });
+    toast(`Downloading ${lastSetPhotos.length} photo(s)...`);
+  };
+
   document.getElementById('cpLockBtn').onclick = () => {
     cpLocked = !cpLocked;
     saveConfig();
@@ -1179,6 +1457,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     currentTicketPhoto = await compressImage(e.target.files[0]);
     updateThumbs();
     toast('Batch sheet saved (compressed)');
+    if (geminiKey && navigator.onLine) scanTicketWithAI();
   };
   document.getElementById('ticketCam').addEventListener('change', handleTicket);
   document.getElementById('ticketImp').addEventListener('change', handleTicket);
@@ -1206,6 +1485,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('saveBtn').onclick = async () => {
+    if (!canAdd()) return;
     const tempVal = parseFloat(document.getElementById('fTemp').value);
     const rec = {
       id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -1234,6 +1514,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     records.push(rec);
     await saveRecordDB(rec);
+    await pushRecordToCloud(rec);
     currentTicketPhoto = null;
     currentTestPhotos = [];
     ['fNote','fTruck','fGrade','fQty','fBatch','fPump','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => {
@@ -1253,6 +1534,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   document.getElementById('clearAllBtn').onclick = async () => {
+    if (!canEdit()) return;
     if (!confirm(`Clear all records for ${getActiveTower().name} (${currentCP})?`)) return;
     const toDel = records.filter(r => r.towerId === activeTowerId && r.cp === currentCP);
     for (const r of toDel) await deleteRecordDB(r.id);
@@ -1308,7 +1590,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     reader.readAsText(f);
   };
 
-  window.addEventListener('online', updateNetworkUI);
+  window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(); });
   window.addEventListener('offline', updateNetworkUI);
 });
 </script>
