@@ -6,15 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2238">
-<title>The HORIZON – T04 Concrete Pour Tracker</title>
+<title>The HORIZON – Concrete Pour Tracker</title>
 <style>
   :root {
     --navy: #0f2238;
     --navy-light: #1a3352;
     --amber: #f59e0b;
     --blue: #2563eb;
-    --teal: #0d9488;
-    --orange: #f97316;
     --green: #10b981;
     --green-bg: #ecfdf5;
     --red: #ef4444;
@@ -42,7 +40,7 @@
     position: sticky; top: 0; z-index: 40;
     box-shadow: 0 2px 8px rgba(15,34,56,0.2);
   }
-  .header-top { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+  .header-top { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; flex-wrap: nowrap; }
   .sc-badge {
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, #fbbf24, #f59e0b);
@@ -53,26 +51,27 @@
   .sc-badge span { font-size: 6px; font-weight: 800; letter-spacing: 0.4px; margin-top: 1px; }
   .header-title { flex: 1; min-width: 0; }
   .header-title h1 {
-    margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.15;
+    margin: 0; font-size: 13px; font-weight: 800; line-height: 1.15;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .header-title .sub { font-size: 8.5px; color: #fbbf24; font-weight: 600; margin-top: 1px; }
+  .header-title .sub { font-size: 8.5px; color: #fbbf24; font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .header-pills { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
   .pill {
-    font-size: 9px; font-weight: 700; padding: 3px 6px; border-radius: 99px;
-    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; border: none;
+    font-size: 9px; font-weight: 700; padding: 4px 7px; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; border: none; cursor: pointer;
   }
   .pill-online { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
   .pill-offline { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
-  .pill-q { background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
-  .pill-admin { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); cursor: pointer; }
-  .pill-admin.unlocked { background: #10b981; color: #fff; border-color: #10b981; }
+  .pill-tower { background: rgba(59,130,246,0.25); color: #bfdbfe; border: 1px solid rgba(96,165,250,0.45); }
+  .pill-lock { background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+  .pill-lock.locked { background: #dc2626; color: #fff; border-color: #ef4444; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-  /* CP Toggle */
+  /* Tower + CP Bar */
+  .cp-row { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; }
   .cp-bar {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-    background: rgba(255,255,255,0.08); padding: 3px; border-radius: 8px; margin-bottom: 6px;
+    flex: 1; display: grid; gap: 4px;
+    background: rgba(255,255,255,0.08); padding: 3px; border-radius: 8px;
   }
   .cp-btn {
     border: none; background: transparent; color: #cbd5e1;
@@ -80,6 +79,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
   }
   .cp-btn.active { background: var(--blue); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  .cp-btn.locked-other { opacity: 0.4; }
 
   /* Tabs */
   .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; }
@@ -90,7 +90,7 @@
   }
   .tab.active { color: #fff; border-bottom-color: var(--amber); }
 
-  .container { padding: 8px; max-width: 760px; margin: 0 auto; }
+  .container { padding: 8px; max-width: 960px; margin: 0 auto; }
   .page { display: none; }
   .page.active { display: block; }
 
@@ -106,13 +106,13 @@
   .card-title { font-size: 11.5px; font-weight: 800; color: var(--navy); margin: 0; }
   .badge {
     font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
-    background: #e0f2fe; color: #0369a1; border: none;
+    background: #e0f2fe; color: #0369a1; border: none; display: inline-block;
   }
   .badge-btn { cursor: pointer; }
   .badge-pass { background: #dcfce7; color: #166534; }
   .badge-fail { background: #fee2e2; color: #991b1b; }
 
-  /* Photo Capture 2-col */
+  /* Photo Capture */
   .photo-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
   .photo-box {
     display: flex; align-items: center; justify-content: space-between; gap: 5px;
@@ -140,15 +140,13 @@
     position: absolute; top: 1px; right: 1px; background: rgba(15,34,56,0.85);
     color: #fff; font-size: 6.5px; font-weight: 700; padding: 1px 3px; border-radius: 3px;
   }
-  .thumb-tag.pending { background: #d97706; }
-  .thumb-tag.ok { background: #059669; }
   .thumb-del {
     position: absolute; bottom: 1px; left: 1px; width: 14px; height: 14px;
     border-radius: 50%; background: #ef4444; color: #fff; border: none;
     font-size: 9px; line-height: 1; padding: 0; cursor: pointer;
   }
 
-  /* Forms 3-col */
+  /* Forms */
   .form-grid-3 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: 5px; }
   .form-grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
   .field { min-width: 0; max-width: 100%; overflow: hidden; }
@@ -163,16 +161,9 @@
     font-size: 11.5px; font-weight: 600; color: var(--text);
     background: #fff; -webkit-appearance: none; appearance: none;
   }
+  .field input[readonly] { background: #f1f5f9; color: #334155; }
   .field input[type="time"] { font-size: 10.5px; padding: 0 3px; }
   .field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
-
-  /* Audit strip */
-  .audit-bar {
-    margin-top: 6px; padding: 6px 8px; border-radius: 8px;
-    background: #f8fafc; border: 1px solid #cbd5e1;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    font-size: 9.5px; font-weight: 700; cursor: pointer;
-  }
 
   /* Status Toggle */
   .status-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 30px; }
@@ -184,12 +175,6 @@
   .sbtn.rej { color: #b91c1c; border-color: #fecaca; }
   .sbtn.rej.active { background: var(--red-bg); border-color: var(--red); color: #991b1b; }
 
-  .remarks-input {
-    width: 100%; height: 28px; margin-top: 5px; padding: 0 8px;
-    border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px;
-  }
-
-  /* Save Button */
   .save-btn {
     width: 100%; border: none; border-radius: 9px;
     background: linear-gradient(135deg, #fbbf24, #f59e0b);
@@ -197,38 +182,18 @@
     padding: 10px 8px; cursor: pointer;
     box-shadow: 0 2px 6px rgba(245,158,11,0.35); margin-top: 2px;
   }
-  .save-btn:active { transform: scale(0.99); }
   .summary-line { text-align: center; font-size: 9.5px; font-weight: 700; color: #334155; margin-top: 5px; }
 
-  /* Live Status */
-  .kpi-green {
-    background: linear-gradient(135deg, #059669, #10b981);
-    color: #fff; border-radius: 10px; padding: 12px; margin-bottom: 7px;
-  }
-  .kpi-amber {
-    background: #fef08a; color: #422006; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px;
-  }
-  .kpi-blue {
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
-    color: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px;
-  }
+  /* Live Status KPIs */
+  .kpi-green { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-radius: 10px; padding: 12px; margin-bottom: 7px; }
+  .kpi-amber { background: #fef08a; color: #422006; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; }
+  .kpi-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; }
   .kpi-big { font-size: 24px; font-weight: 900; line-height: 1.1; margin: 2px 0; }
   .kpi-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .chip { font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,0.22); }
-  .progress-track {
-    height: 18px; border-radius: 99px; overflow: hidden;
-    position: relative; margin-top: 5px;
-    background: repeating-radial-gradient(circle at 20% 30%, #cbd5e1 0 1px, #e2e8f0 1px 6px);
-  }
-  .progress-fill {
-    height: 100%; width: 0%; transition: width 0.3s;
-    background: repeating-radial-gradient(circle at 30% 40%, #64748b 0 1.5px, #94a3b8 1.5px 6px);
-  }
-  .progress-label {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 9.5px; font-weight: 900; color: #0f172a;
-    text-shadow: 0 0 4px rgba(255,255,255,0.95);
-  }
+  .progress-track { height: 18px; border-radius: 99px; overflow: hidden; position: relative; margin-top: 5px; background: #e2e8f0; }
+  .progress-fill { height: 100%; width: 0%; transition: width 0.3s; background: #10b981; }
+  .progress-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 900; color: #0f172a; }
   .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
   .abtn {
     border: none; border-radius: 8px; padding: 9px 6px; font-size: 11px; font-weight: 800;
@@ -240,27 +205,44 @@
   .abtn-slate { background: #475569; }
   .abtn-red { background: #dc2626; }
 
-  /* Pour Card Table */
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 9px; }
-  th {
-    background: #f1f5f9; color: var(--navy); font-weight: 800;
-    padding: 5px 4px; text-align: left; border: 1px solid #cbd5e1; white-space: nowrap;
+  /* Official Field Record Table (SCL/OP003/OF07) */
+  .fr-header-box {
+    border: 1.5px solid #0f172a; border-radius: 6px; padding: 6px; margin-bottom: 6px; background: #fff;
   }
-  td { padding: 4px 4px; border: 1px solid #e2e8f0; white-space: nowrap; }
+  .fr-top-grid {
+    display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 6px; align-items: center;
+    border-bottom: 1px solid #0f172a; padding-bottom: 4px; margin-bottom: 4px; text-align: center;
+  }
+  .fr-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: 8.5px; line-height: 1.35;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.fr-table { width: 100%; border-collapse: collapse; font-size: 8.2px; }
+  table.fr-table th {
+    background: #f1f5f9; color: #0f172a; font-weight: 800;
+    padding: 4px 3px; text-align: center; border: 1px solid #0f172a;
+    line-height: 1.15; white-space: normal; min-width: 38px;
+  }
+  table.fr-table td {
+    padding: 3px 3px; border: 1px solid #475569; text-align: center; white-space: nowrap;
+  }
   tr.rej-row { background: #fef2f2; color: #991b1b; }
+  td.lapse-over { background: #fee2e2; color: #991b1b; font-weight: 900; }
 
   .sig-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; font-size: 8.5px; }
-  .sig-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; background: #f8fafc; }
+  .sig-box { border: 1px solid #0f172a; border-radius: 4px; padding: 5px; background: #f8fafc; }
+  .sig-box input {
+    width: 100%; border: none; border-bottom: 1px dashed #64748b;
+    background: transparent; font-size: 9px; font-weight: 700; color: #0f172a; padding: 2px 0;
+  }
 
-  /* Photo Gallery below Pour Card */
+  /* Photo Gallery */
   .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 6px; }
   .g-item { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #fff; position: relative; }
   .g-item img { width: 100%; height: 82px; object-fit: cover; display: block; }
   .g-badge {
-    position: absolute; top: 4px; right: 4px;
-    background: rgba(15,34,56,0.85); color: #fff;
-    font-size: 7px; font-weight: 800; padding: 2px 4px; border-radius: 4px;
+    position: absolute; top: 4px; right: 4px; background: rgba(15,34,56,0.85);
+    color: #fff; font-size: 7px; font-weight: 800; padding: 2px 4px; border-radius: 4px;
   }
   .g-cap { font-size: 8px; font-weight: 700; padding: 3px 4px; color: var(--navy); text-align: center; }
 
@@ -285,25 +267,6 @@
   }
   .modal-body { padding: 10px 12px; overflow-y: auto; }
 
-  /* Graph Report Banner Styling */
-  .gr-banner {
-    background: #1d4e78; color: #fff; padding: 10px 12px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
-  }
-  .gr-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.3px; }
-  .gr-sub { font-size: 8.5px; opacity: 0.9; margin-top: 2px; }
-  .gr-pct { font-size: 20px; font-weight: 900; color: #fde047; line-height: 1; text-align: right; }
-  .gr-kpis {
-    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; margin-bottom: 8px;
-  }
-  @media (min-width: 560px) { .gr-kpis { grid-template-columns: repeat(6, minmax(0,1fr)); } }
-  .gr-kpi { border-radius: 7px; padding: 6px 7px; color: #fff; }
-  .gr-kpi .lbl { font-size: 7px; font-weight: 800; opacity: 0.92; text-transform: uppercase; }
-  .gr-kpi .val { font-size: 13px; font-weight: 900; margin-top: 2px; }
-  .gr-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 8.5px; font-weight: 700; color: #334155; margin-top: 6px; }
-  .lg-item { display: inline-flex; align-items: center; gap: 4px; }
-  .lg-swatch { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
-
   .toast {
     position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 99px;
@@ -316,7 +279,8 @@
     .header, .no-print { display: none !important; }
     .page { display: block !important; }
     body { background: #fff; }
-    .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    .fr-header-box { border: 1px solid #000; }
   }
 </style>
 </head>
@@ -326,23 +290,22 @@
   <div class="header-top">
     <div class="sc-badge">SC<span>SOBHA</span></div>
     <div class="header-title">
-      <h1>The HORIZON • T04 Raft</h1>
-      <div class="sub">15,003.24 m³ • 6 Pumps (240 m³/h) • SCL/OP003/OF07</div>
+      <h1 id="hdrTitle">The HORIZON • Tower 4 Raft</h1>
+      <div id="hdrSub" class="sub">15,003.24 m³ • 6 Pumps • C56/70 • SCL/OP003/OF07</div>
     </div>
     <div class="header-pills">
-      <button id="adminBtn" class="pill pill-admin" type="button">🔒 Admin</button>
+      <button id="towerMenuBtn" class="pill pill-tower" type="button">🏢 Towers</button>
+      <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock CP</button>
       <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
-      <button id="queueBtn" class="pill pill-q" type="button">Q: 0</button>
     </div>
   </div>
-  <div class="cp-bar">
-    <button id="cp1Btn" class="cp-btn active" type="button">CP1: Pumps 1–5</button>
-    <button id="cp2Btn" class="cp-btn" type="button">CP2: Pump 6</button>
+  <div class="cp-row">
+    <div id="cpBar" class="cp-bar"></div>
   </div>
   <nav class="tabs">
     <button class="tab active" data-tab="entry" type="button">Site Entry (QC)</button>
     <button class="tab" data-tab="status" type="button">Live Status</button>
-    <button class="tab" data-tab="report" type="button">Pour Card (15/Rpt)</button>
+    <button class="tab" data-tab="report" type="button">Pour Card (15/Set)</button>
   </nav>
 </header>
 
@@ -353,7 +316,7 @@
       <div class="photo-grid">
         <div class="photo-box">
           <div class="photo-controls">
-            <div class="photo-label">Batch / Ticket Photo</div>
+            <div class="photo-label">Batch Sheet Photo</div>
             <div class="photo-btns">
               <button class="pbtn" type="button" onclick="document.getElementById('ticketCam').click()">Take</button>
               <button class="pbtn" type="button" onclick="document.getElementById('ticketImp').click()">Imp</button>
@@ -366,7 +329,7 @@
 
         <div class="photo-box">
           <div class="photo-controls">
-            <div class="photo-label">Site Test Photos</div>
+            <div class="photo-label">Sample Test Photo</div>
             <div class="photo-btns">
               <button class="pbtn" type="button" onclick="document.getElementById('testCam').click()">Take</button>
               <button class="pbtn" type="button" onclick="document.getElementById('testImp').click()">Imp</button>
@@ -382,7 +345,7 @@
     <div class="card card-blue">
       <div class="card-head">
         <h2 class="card-title">1. Plant Ticket Info</h2>
-        <button id="openDesignMixBtn" class="badge badge-btn" type="button">⚙ + Design Mix (<span id="activeMixCode">2831 W2FL</span>)</button>
+        <span id="activeCpBadge" class="badge">CP1 (Pumps 1–5)</span>
       </div>
       <div class="form-grid-3">
         <div class="field">
@@ -394,32 +357,28 @@
           <input id="fTruck" type="text" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fGrade">Mix Grade</label>
+          <label for="fGrade">Grade (N/mm²)</label>
           <input id="fGrade" type="text" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fQty">Qty (m³)</label>
+          <label for="fQty">Quantity (m³)</label>
           <input id="fQty" type="number" step="0.5" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fBatch">Batch Time (A)</label>
+          <label for="fBatch">Batching Time (A)</label>
           <input id="fBatch" type="time">
         </div>
         <div class="field">
-          <label for="fPlant">Plant Name</label>
-          <input id="fPlant" type="text" autocomplete="off">
+          <label for="fPump">Pump No</label>
+          <input id="fPump" type="text" autocomplete="off">
         </div>
-      </div>
-
-      <div id="auditBar" class="audit-bar">
-        <span id="auditText">Upload ticket photo or enter values to compare Design Mix</span>
-        <span id="auditBadge" class="badge">WAITING</span>
       </div>
     </div>
 
     <div class="card card-amber">
       <div class="card-head">
-        <h2 class="card-title">2. Onsite QC</h2>
+        <h2 class="card-title">2. Onsite QC Checks</h2>
+        <span id="lapsePreview" class="badge">Lapse (B-A): —</span>
       </div>
       <div class="form-grid-3">
         <div class="field">
@@ -427,28 +386,24 @@
           <input id="fIn" type="time">
         </div>
         <div class="field">
-          <label for="fSlump">Slump (mm)</label>
+          <label for="fSlump">Slump (mm) at Site</label>
           <input id="fSlump" type="number" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fTemp">Temp (°C)</label>
+          <label for="fTemp">Temp (°C) at Site</label>
           <input id="fTemp" type="number" step="0.1" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fStart">Pour Start</label>
+          <label for="fTempCtrl">Temp Control (Auto)</label>
+          <input id="fTempCtrl" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="fStart">Pour Start Time</label>
           <input id="fStart" type="time">
         </div>
         <div class="field">
-          <label for="fEnd">Pour End (B)</label>
+          <label for="fEnd">Pour End Time (B)</label>
           <input id="fEnd" type="time">
-        </div>
-        <div class="field">
-          <label for="fTempCtrl">Temp Control</label>
-          <select id="fTempCtrl">
-            <option value=""></option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
         </div>
         <div class="field">
           <label for="fCubes">No of Cubes</label>
@@ -459,53 +414,49 @@
           <input id="fCubeId" type="text" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fPump">Pump No</label>
-          <input id="fPump" type="text" autocomplete="off">
+          <label for="fBatchCheck">Batch Check</label>
+          <select id="fBatchCheck">
+            <option value="OK">OK</option>
+            <option value="Not OK">Not OK</option>
+          </select>
         </div>
       </div>
       <div class="form-grid-2" style="margin-top:5px;">
         <div class="field">
-          <label>Status</label>
+          <label>Concrete Action</label>
           <div class="status-pair">
-            <button id="stOk" class="sbtn ok active" type="button">✓ OK</button>
-            <button id="stRej" class="sbtn rej" type="button">✗ Rej</button>
+            <button id="stOk" class="sbtn ok active" type="button">Approved</button>
+            <button id="stRej" class="sbtn rej" type="button">Rejected</button>
           </div>
         </div>
         <div class="field">
           <label for="fRemarks">Remarks</label>
-          <input id="fRemarks" type="text" placeholder="Optional">
+          <input id="fRemarks" type="text" autocomplete="off">
         </div>
       </div>
     </div>
 
-    <button id="saveBtn" class="save-btn" type="button">Save • Report #1 • Truck #1 (0.0 m³)</button>
-    <div id="summaryLine" class="summary-line">Cum: 0 Trucks • 0.0 m³ • R1 (0/15) • Rej: 0</div>
+    <button id="saveBtn" class="save-btn" type="button">Save • Set #1 • Truck #1</button>
+    <div id="summaryLine" class="summary-line">Cum: 0 Trucks • 0.0 m³ • Set 1 (0/15) • Rej: 0</div>
   </section>
 
   <!-- LIVE STATUS TAB -->
   <section id="tab-status" class="page">
     <div class="kpi-green">
-      <div style="font-size:10px;font-weight:700;opacity:0.9;">Completed • Accepted Concrete</div>
+      <div style="font-size:10px;font-weight:700;opacity:0.9;">Completed • Approved Concrete</div>
       <div id="kpiDone" class="kpi-big">0.0 m³</div>
-      <div class="kpi-chips">
-        <span id="kpiPct" class="chip">0.0%</span>
-        <span id="kpiTrucks" class="chip">0 trucks</span>
-        <span id="kpiSlump" class="chip">Avg Slump: —</span>
-        <span id="kpiCp1" class="chip">CP1 (P1–5): 0.0 m³</span>
-        <span id="kpiCp2" class="chip">CP2 (P6): 0.0 m³</span>
-      </div>
+      <div id="kpiChips" class="kpi-chips"></div>
     </div>
 
     <div class="kpi-amber">
-      <div style="font-size:9.5px;font-weight:800;">REMAINING TO 15,003.24 m³</div>
-      <div id="kpiRem" style="font-size:18px;font-weight:900;">15,003.24 m³ • ~1,364 trucks</div>
+      <div id="kpiRemLbl" style="font-size:9.5px;font-weight:800;">REMAINING TO 15,003.24 m³</div>
+      <div id="kpiRem" style="font-size:18px;font-weight:900;">15,003.24 m³</div>
     </div>
 
     <div class="kpi-blue">
-      <div style="font-size:9.5px;font-weight:700;opacity:0.9;">PLANNED SCHEDULE • T04 RAFT</div>
-      <div style="font-size:12.5px;font-weight:900;margin-top:2px;">Start: Sat 19 Dec 2026, 03:00 AM</div>
-      <div style="font-size:12.5px;font-weight:900;">End: Mon 21 Dec 2026, 06:00 PM (63 Hrs)</div>
-      <div style="font-size:9.5px;opacity:0.9;margin-top:2px;">6 Pumps × 40 cum/hr = 240 cum/hr • Plot 59112905</div>
+      <div style="font-size:9.5px;font-weight:700;opacity:0.9;">PLANNED POUR DETAILS</div>
+      <div id="kpiPlanLine1" style="font-size:12px;font-weight:900;margin-top:2px;">Start: 2026-12-19 03:00 → End: 2026-12-21 18:00</div>
+      <div id="kpiPlanLine2" style="font-size:10px;opacity:0.92;margin-top:2px;">6 Pumps • 2 Check Points • Grade C56/70</div>
     </div>
 
     <div class="card">
@@ -515,18 +466,23 @@
       </div>
       <div class="progress-track">
         <div id="progFill" class="progress-fill"></div>
-        <div id="progText" class="progress-label">0.0 / 15,003.24 m³ poured • 0.0%</div>
+        <div id="progText" class="progress-label">0.0 m³ • 0.0%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Storage Usage (Device Memory)</h2>
+        <span id="storageBadge" class="badge">Calculating...</span>
+      </div>
+      <div style="font-size:9.5px;color:#475569;">
+        Photos are auto-compressed to ~45–65 KB each (800px max width, JPEG 0.58) so an iPad stores thousands of trucks &amp; photos smoothly in Airplane Mode.
       </div>
     </div>
 
     <div class="action-grid">
-      <button id="openGraphBtn" class="abtn abtn-navy" type="button">📊 Graph View</button>
-      <button id="openTechBtn" class="abtn abtn-blue" type="button">📋 Tech Report</button>
-      <button id="shareWaImgBtn" class="abtn abtn-wa" type="button">Share WhatsApp Image</button>
-      <button id="backupJsonBtn" class="abtn abtn-slate" type="button">Backup JSON</button>
-    </div>
-    <div style="margin-top:6px;text-align:center;">
-      <button class="pbtn" type="button" onclick="document.getElementById('restoreJsonInput').click()" style="padding:5px 12px;">Restore JSON Backup</button>
+      <button id="backupJsonBtn" class="abtn abtn-navy" type="button">Backup Tower JSON</button>
+      <button class="abtn abtn-slate" type="button" onclick="document.getElementById('restoreJsonInput').click()">Restore JSON</button>
       <input id="restoreJsonInput" type="file" accept=".json,application/json" hidden>
     </div>
   </section>
@@ -534,186 +490,170 @@
   <!-- POUR CARD TAB (OFFICIAL SCL/OP003/OF07) -->
   <section id="tab-report" class="page">
     <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">SOBHA CONSTRUCTIONS LLC. – FIELD RECORD OF CONCRETE</h2>
-          <div style="font-size:8.5px;color:#475569;font-weight:700;">
-            Form: SCL/OP003/OF07 • Rev. 01 • Project: The HORIZON (Plot 59112905, Jabal Ali First)
-          </div>
+      <div class="no-print" style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;">
+        <div style="display:flex;gap:4px;align-items:center;">
+          <select id="reportSelect" style="height:28px;font-size:10px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;padding:0 6px;"></select>
+          <span id="setBadge" class="badge">15 Trucks / Set</span>
         </div>
-        <div style="display:flex;gap:4px;align-items:center;" class="no-print">
-          <select id="reportSelect" style="height:26px;font-size:10px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;padding:0 4px;"></select>
-          <button id="clearAllBtn" class="pbtn pbtn-del" type="button" style="height:26px;padding:0 8px;">Clear All</button>
+        <div style="display:flex;gap:4px;">
+          <button id="exportPdfBtn" class="pbtn" type="button" style="background:#0f2238;color:#fff;border:none;">Print / PDF</button>
+          <button id="exportCsvBtn" class="pbtn" type="button" style="background:#16a34a;color:#fff;border:none;">Export CSV</button>
+          <button id="clearAllBtn" class="pbtn pbtn-del" type="button">Clear CP</button>
         </div>
       </div>
 
-      <input id="searchInput" class="no-print" type="text" placeholder="Search Del. Note, Truck No, or Plant..." style="width:100%;height:28px;border:1px solid #cbd5e1;border-radius:6px;padding:0 8px;font-size:10.5px;margin-bottom:6px;">
+      <div class="fr-header-box">
+        <div class="fr-top-grid">
+          <div style="font-weight:900;font-size:13px;letter-spacing:1px;">SOBHA<br><span style="font-size:7px;font-weight:700;">CONSTRUCTIONS</span></div>
+          <div>
+            <div style="font-weight:900;font-size:11px;">SOBHA CONSTRUCTIONS LLC.</div>
+            <div style="font-weight:700;font-size:9px;">QUALITY MANAGEMENT SYSTEM</div>
+            <div style="font-weight:900;font-size:10px;">FIELD RECORD OF CONCRETE</div>
+          </div>
+          <div style="font-size:8px;text-align:right;font-weight:700;">
+            SCL/OP003/OF07<br>Rev. 01<br><span id="frDate"></span>
+          </div>
+        </div>
+        <div class="fr-meta-grid">
+          <div><b>Project:</b> The HORIZON (Plot 59112905, Jabal Ali First)</div>
+          <div><b>Tower / Pour:</b> <span id="frTower">Tower 4 Raft</span></div>
+          <div><b>Client:</b> Sobha Realty</div>
+          <div><b>Check Point:</b> <span id="frCp">CP1 (Pumps 1–5)</span></div>
+          <div><b>Consultant:</b> PNC Architects LLC</div>
+          <div><b>Grade of Concrete:</b> <span id="frGrade">C56/70</span></div>
+          <div><b>Contractor:</b> Sobha Constructions LLC</div>
+          <div><b>Location / Area:</b> <span id="frSet">Set #1 (Trucks 1–15)</span></div>
+        </div>
+      </div>
 
       <div class="table-wrap">
-        <table>
+        <table class="fr-table">
           <thead>
             <tr>
               <th>S.N</th>
-              <th>Delivery Note No.</th>
-              <th>Truck No</th>
-              <th>Grade</th>
-              <th>Qty (m³)</th>
-              <th>Cum Qty</th>
-              <th>Batch (A)</th>
-              <th>Truck In</th>
-              <th>Slump (mm)</th>
-              <th>Temp (°C)</th>
-              <th>Temp Ctrl</th>
-              <th>Start</th>
-              <th>End (B)</th>
-              <th>Lapse (B-A)</th>
-              <th>Cubes</th>
-              <th>Cube ID</th>
+              <th>Delivery<br>Note No.</th>
+              <th>Truck<br>No</th>
+              <th>Grade<br>(N/mm²)</th>
+              <th>Qty<br>(m³)</th>
+              <th>Cum Qty<br>(m³)</th>
+              <th>Batch Time<br>(HH:MM) A</th>
+              <th>Truck In<br>(HH:MM)</th>
+              <th>Slump (mm)<br>at Site</th>
+              <th>Temp (°C)<br>at Site</th>
+              <th>Temp Ctrl<br>(Yes / No)</th>
+              <th>Pour Start<br>(HH:MM)</th>
+              <th>Pour End<br>(HH:MM) B</th>
+              <th>Lapse<br>(B-A)</th>
+              <th>No of<br>Cubes</th>
+              <th>Cube<br>ID No</th>
+              <th>Batch Check<br>(OK/Not OK)</th>
+              <th>Concrete<br>Action</th>
               <th>Remarks</th>
-              <th>Audit</th>
-              <th class="no-print">Action</th>
+              <th class="no-print">Edit</th>
             </tr>
           </thead>
           <tbody id="reportBody"></tbody>
         </table>
       </div>
-      <div id="reportFooter" style="font-size:10px;font-weight:800;color:#b45309;margin-top:6px;">Total: 0 Trucks • 0.0 m³</div>
+      <div id="reportFooter" style="font-size:9.5px;font-weight:800;color:#0f2238;margin-top:5px;">Total: 0 Trucks • 0.0 m³ Approved</div>
 
       <div class="sig-grid">
-        <div class="sig-box"><b>Prepared By:</b><br>Lab Technician</div>
-        <div class="sig-box"><b>Checked By:</b><br>QA/QC Engineer</div>
-        <div class="sig-box"><b>Approved By:</b><br>Project Manager</div>
+        <div class="sig-box">
+          <b>Prepared By (Lab Technician)</b>
+          <input id="sigTech" type="text" placeholder="Enter Technician Name">
+        </div>
+        <div class="sig-box">
+          <b>Checked By (QA/QC Engineer)</b>
+          <input id="sigQc" type="text" placeholder="Enter QA/QC Engineer Name">
+        </div>
+        <div class="sig-box">
+          <b>Approved By (Project Manager)</b>
+          <input id="sigPm" type="text" placeholder="Enter PM Name">
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Concrete Test Photos (Ordered by Truck)</h2>
+        <h2 class="card-title">Attached Batch Sheets &amp; Sample Photos (<span id="galCpLabel">CP1</span>)</h2>
         <span id="photoCountBadge" class="badge">0 Photos</span>
       </div>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
-
-    <div class="action-grid no-print">
-      <button id="exportPdfBtn" class="abtn abtn-navy" type="button">Export / Print PDF</button>
-      <button id="exportCsvBtn" class="abtn abtn-wa" type="button">Export CSV (Excel)</button>
-    </div>
   </section>
 </main>
 
-<!-- WHATSAPP IMAGE PREVIEW MODAL -->
-<div id="waModal" class="modal-bg">
+<!-- TOWER & CHECKPOINT MANAGER MODAL -->
+<div id="towerModal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🏢 Towers &amp; Pour Plan Menu</h3>
+      <button class="modal-close" type="button" onclick="closeModal('towerModal')">Close</button>
+    </div>
+    <div class="modal-body" id="towerModalBody"></div>
+  </div>
+</div>
+
+<!-- EDIT ROW MODAL -->
+<div id="editModal" class="modal-bg">
   <div class="modal" style="max-width:460px;">
     <div class="modal-head">
-      <h3>WhatsApp Status Image</h3>
-      <button class="modal-close" type="button" onclick="closeModal('waModal')">Close</button>
+      <h3 id="editModalTitle">Edit Truck Record</h3>
+      <button class="modal-close" type="button" onclick="closeModal('editModal')">Close</button>
     </div>
-    <div class="modal-body" style="text-align:center;">
-      <canvas id="waCanvas" width="760" height="820" style="width:100%;max-width:380px;border-radius:10px;border:1px solid #e2e8f0;"></canvas>
-      <div class="action-grid" style="margin-top:8px;">
-        <button id="waShareNativeBtn" class="abtn abtn-wa" type="button">Send to WhatsApp</button>
-        <button id="waDownloadBtn" class="abtn abtn-navy" type="button">Save Image</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- GRAPH REPORT MODAL -->
-<div id="graphModal" class="modal-bg">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>📊 T04 Raft Pour – Progress Graph Report</h3>
-      <button class="modal-close" type="button" onclick="closeModal('graphModal')">Close</button>
-    </div>
-    <div class="modal-body" id="graphBody"></div>
-  </div>
-</div>
-
-<!-- TECH REPORT MODAL -->
-<div id="techModal" class="modal-bg">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>📋 Technical Report & Design Mix</h3>
-      <button class="modal-close" type="button" onclick="closeModal('techModal')">Close</button>
-    </div>
-    <div class="modal-body" id="techBody"></div>
-  </div>
-</div>
-
-<!-- BATCH VS DESIGN MIX COMPARISON MODAL -->
-<div id="auditModal" class="modal-bg">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>Batch Sheet vs Design Mix Comparison</h3>
-      <button class="modal-close" type="button" onclick="closeModal('auditModal')">Close</button>
-    </div>
-    <div class="modal-body" id="auditModalBody"></div>
-  </div>
-</div>
-
-<!-- DESIGN MIX EDITOR MODAL -->
-<div id="mixModal" class="modal-bg">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>⚙ Design Mix Setup</h3>
-      <button class="modal-close" type="button" onclick="closeModal('mixModal')">Close</button>
-    </div>
-    <div class="modal-body" id="mixModalBody"></div>
-  </div>
-</div>
-
-<!-- RECORD EDIT / ADMIN MODAL -->
-<div id="adminModal" class="modal-bg">
-  <div class="modal" style="max-width:440px;">
-    <div class="modal-head">
-      <h3 id="adminModalTitle">Edit Record</h3>
-      <button class="modal-close" type="button" onclick="closeModal('adminModal')">Close</button>
-    </div>
-    <div class="modal-body" id="adminModalBody"></div>
+    <div class="modal-body" id="editModalBody"></div>
   </div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-const PROJECT_NAME = 'The HORIZON';
-const PLOT_INFO = 'Jabal Ali First Dubai, 59112905';
-const TARGET_M3 = 15003.24;
 const BATCH_SIZE = 15;
-const PLANNED_HOURS = 63;
-const PLANNED_PUMPS = 6;
-const PLANNED_RATE_M3H = 240; // 6 pumps x 40 cum/hr
-const PLAN_START_STR = 'Dec 19, 2026 (Sat) 03:00 AM';
-const PLAN_END_STR = 'Dec 21, 2026 (Mon) 06:00 PM';
+const DEFAULT_TOWERS = [
+  {
+    id: 't4',
+    name: 'Tower 4 Raft',
+    grade: 'C56/70',
+    plannedQty: 15003.24,
+    pumpCount: 6,
+    cpCount: 2,
+    cpLabels: ['CP1: Pumps 1–5', 'CP2: Pump 6'],
+    planStart: '2026-12-19T03:00',
+    planEnd: '2026-12-21T18:00'
+  },
+  {
+    id: 't1',
+    name: 'Tower 1 Raft',
+    grade: 'C56/70',
+    plannedQty: 12000,
+    pumpCount: 6,
+    cpCount: 3,
+    cpLabels: ['CP1: Pumps 1–2', 'CP2: Pumps 3–4', 'CP3: Pumps 5–6'],
+    planStart: '2026-12-26T03:00',
+    planEnd: '2026-12-28T18:00'
+  },
+  {
+    id: 't2',
+    name: 'Tower 2 Raft',
+    grade: 'C56/70',
+    plannedQty: 12000,
+    pumpCount: 6,
+    cpCount: 2,
+    cpLabels: ['CP1: Pumps 1–3', 'CP2: Pumps 4–6'],
+    planStart: '2027-01-02T03:00',
+    planEnd: '2027-01-04T18:00'
+  }
+];
 
-const DEFAULT_MIX = {
-  code: '2831 W2FL',
-  grade: 'C56/70',
-  projectNo: '59112905',
-  consultant: 'PNC Architects LLC',
-  contractor: 'Sobha Constructions LLC',
-  flowMin: 550,
-  flowMax: 750,
-  tempMax: 30.0,
-  wcMax: 0.28,
-  cement: 220,
-  ggbs: 245,
-  microsilica: 25,
-  water: 137,
-  agg20: 440,
-  agg10: 420,
-  agg05: 600,
-  duneSand: 380
-};
-
-let mixDesign = { ...DEFAULT_MIX };
-let adminPass = localStorage.getItem('sobha_admin_pass') || 'admin123';
-let isAdmin = false;
+let towers = [];
+let activeTowerId = 't4';
 let currentCP = 'CP1';
-let currentStatus = 'Accepted';
+let cpLocked = false;
+let currentAction = 'Approved';
 let currentTicketPhoto = null;
 let currentTestPhotos = [];
 let records = [];
+let sigs = {};
 let db = null;
 
 function toast(msg) {
@@ -723,28 +663,35 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-function calcLapse(tA, tB) {
-  if (!tA || !tB) return '—';
-  const [ah, am] = tA.split(':').map(Number);
-  const [bh, bm] = tB.split(':').map(Number);
-  if (isNaN(ah) || isNaN(bh)) return '—';
-  let diff = (bh * 60 + bm) - (ah * 60 + am);
-  if (diff < 0) diff += 1440;
-  return `${String(Math.floor(diff / 60)).padStart(2,'0')}:${String(diff % 60).padStart(2,'0')}`;
+function getActiveTower() {
+  return towers.find(t => t.id === activeTowerId) || towers[0];
 }
 
-function loadMix() {
+function loadConfig() {
   try {
-    const saved = JSON.parse(localStorage.getItem('sobha_mix_design') || 'null');
-    if (saved && saved.code) mixDesign = { ...DEFAULT_MIX, ...saved };
-  } catch {}
-  document.getElementById('activeMixCode').textContent = mixDesign.code;
+    const savedT = JSON.parse(localStorage.getItem('horizon_towers') || 'null');
+    towers = Array.isArray(savedT) && savedT.length ? savedT : JSON.parse(JSON.stringify(DEFAULT_TOWERS));
+  } catch { towers = JSON.parse(JSON.stringify(DEFAULT_TOWERS)); }
+  activeTowerId = localStorage.getItem('horizon_active_tower') || towers[0].id;
+  if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
+  cpLocked = localStorage.getItem('horizon_cp_locked') === '1';
+  const savedCp = localStorage.getItem('horizon_active_cp');
+  if (savedCp) currentCP = savedCp;
+  try { sigs = JSON.parse(localStorage.getItem('horizon_sigs') || '{}'); } catch { sigs = {}; }
+}
+
+function saveConfig() {
+  localStorage.setItem('horizon_towers', JSON.stringify(towers));
+  localStorage.setItem('horizon_active_tower', activeTowerId);
+  localStorage.setItem('horizon_active_cp', currentCP);
+  localStorage.setItem('horizon_cp_locked', cpLocked ? '1' : '0');
+  localStorage.setItem('horizon_sigs', JSON.stringify(sigs));
 }
 
 function openDB() {
   return new Promise((resolve) => {
     if (!window.indexedDB) return resolve(null);
-    const req = indexedDB.open('SobhaPourTrackerDB', 1);
+    const req = indexedDB.open('HorizonPourDB_v2', 1);
     req.onupgradeneeded = (e) => {
       const d = e.target.result;
       if (!d.objectStoreNames.contains('trucks')) d.createObjectStore('trucks', { keyPath: 'id' });
@@ -755,78 +702,53 @@ function openDB() {
 }
 
 async function loadRecords() {
-  if (db) {
-    return new Promise((resolve) => {
-      const tx = db.transaction('trucks', 'readonly');
-      const req = tx.objectStore('trucks').getAll();
-      req.onsuccess = () => {
-        records = (req.result || []).sort((a, b) => a.timestamp - b.timestamp);
-        resolve(records);
-      };
-      req.onerror = () => resolve([]);
-    });
-  }
-  try { records = JSON.parse(localStorage.getItem('sobha_pour_records') || '[]'); } catch { records = []; }
-  return records;
+  if (!db) return;
+  return new Promise((resolve) => {
+    const tx = db.transaction('trucks', 'readonly');
+    const req = tx.objectStore('trucks').getAll();
+    req.onsuccess = () => {
+      records = (req.result || []).sort((a, b) => a.timestamp - b.timestamp);
+      resolve();
+    };
+    req.onerror = () => resolve();
+  });
 }
 
 async function saveRecordDB(rec) {
-  if (db) {
-    await new Promise((resolve) => {
-      const tx = db.transaction('trucks', 'readwrite');
-      tx.objectStore('trucks').put(rec);
-      tx.oncomplete = resolve;
-      tx.onerror = resolve;
-    });
-  }
-  try {
-    const slim = records.map(r => ({ ...r, ticketPhoto: null, testPhotos: [] }));
-    localStorage.setItem('sobha_pour_records', JSON.stringify(slim));
-  } catch {}
+  if (!db) return;
+  return new Promise((resolve) => {
+    const tx = db.transaction('trucks', 'readwrite');
+    tx.objectStore('trucks').put(rec);
+    tx.oncomplete = resolve;
+    tx.onerror = resolve;
+  });
 }
 
 async function deleteRecordDB(id) {
   records = records.filter(r => r.id !== id);
-  if (db) {
-    await new Promise((resolve) => {
-      const tx = db.transaction('trucks', 'readwrite');
-      tx.objectStore('trucks').delete(id);
-      tx.oncomplete = resolve;
-      tx.onerror = resolve;
-    });
-  }
-  try {
-    const slim = records.map(r => ({ ...r, ticketPhoto: null, testPhotos: [] }));
-    localStorage.setItem('sobha_pour_records', JSON.stringify(slim));
-  } catch {}
+  if (!db) return;
+  return new Promise((resolve) => {
+    const tx = db.transaction('trucks', 'readwrite');
+    tx.objectStore('trucks').delete(id);
+    tx.oncomplete = resolve;
+    tx.onerror = resolve;
+  });
 }
 
-async function clearAllRecordsDB() {
-  records = [];
-  if (db) {
-    await new Promise((resolve) => {
-      const tx = db.transaction('trucks', 'readwrite');
-      tx.objectStore('trucks').clear();
-      tx.oncomplete = resolve;
-      tx.onerror = resolve;
-    });
-  }
-  localStorage.removeItem('sobha_pour_records');
-}
-
+/* Lightweight photo compression (~45-65KB per image) */
 function compressImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const maxW = 900;
+        const maxW = 800;
         const scale = Math.min(1, maxW / img.width);
         const c = document.createElement('canvas');
-        c.width = img.width * scale;
-        c.height = img.height * scale;
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL('image/jpeg', 0.68));
+        resolve(c.toDataURL('image/jpeg', 0.58));
       };
       img.src = e.target.result;
     };
@@ -834,351 +756,241 @@ function compressImage(file) {
   });
 }
 
-function computeAuditDetails(gradeVal, slumpVal, tempVal) {
-  const grade = (gradeVal || '').trim().toUpperCase();
-  const targetGrade = (mixDesign.grade || 'C56/70').trim().toUpperCase();
-  const slump = parseFloat(slumpVal);
-  const temp = parseFloat(tempVal);
-  const hasAny = !!grade || !isNaN(slump) || !isNaN(temp);
-  const totalCement = Number(mixDesign.cement) + Number(mixDesign.ggbs) + Number(mixDesign.microsilica);
-
-  const checks = [
-    {
-      param: 'Mix Grade',
-      target: mixDesign.grade,
-      actual: grade || '—',
-      basis: 'Must match approved design grade',
-      ok: !grade || grade.includes(targetGrade.replace('C', ''))
-    },
-    {
-      param: 'Flow / Slump',
-      target: `${mixDesign.flowMin}–${mixDesign.flowMax} mm`,
-      actual: !isNaN(slump) ? `${slump} mm` : '—',
-      basis: `Permitted range ${mixDesign.flowMin} to ${mixDesign.flowMax} mm`,
-      ok: isNaN(slump) || (slump >= mixDesign.flowMin && slump <= mixDesign.flowMax)
-    },
-    {
-      param: 'Concrete Temp',
-      target: `≤ ${mixDesign.tempMax} °C`,
-      actual: !isNaN(temp) ? `${temp} °C` : '—',
-      basis: `Max fresh concrete temp ${mixDesign.tempMax} °C`,
-      ok: isNaN(temp) || temp <= mixDesign.tempMax
-    },
-    {
-      param: 'Total Binder (Design)',
-      target: `${totalCement} kg/m³`,
-      actual: `OPC ${mixDesign.cement} + GGBS ${mixDesign.ggbs} + MS ${mixDesign.microsilica}`,
-      basis: 'DM Circular 225 min. 460 kg/m³',
-      ok: totalCement >= 460
-    },
-    {
-      param: 'Max W/C Ratio',
-      target: `≤ ${mixDesign.wcMax}`,
-      actual: (mixDesign.water / Math.max(1, totalCement)).toFixed(2),
-      basis: `Must be ≤ ${mixDesign.wcMax}`,
-      ok: (mixDesign.water / Math.max(1, totalCement)) <= (Number(mixDesign.wcMax) + 0.02)
-    }
-  ];
-
-  const allOk = checks.every(c => c.ok);
+function calcLapseInfo(tA, tB) {
+  if (!tA || !tB) return { text: '—', mins: 0, over: false };
+  const [ah, am] = tA.split(':').map(Number);
+  const [bh, bm] = tB.split(':').map(Number);
+  if (isNaN(ah) || isNaN(bh)) return { text: '—', mins: 0, over: false };
+  let diff = (bh * 60 + bm) - (ah * 60 + am);
+  if (diff < 0) diff += 1440;
   return {
-    hasAny,
-    status: !hasAny ? 'PENDING' : (allOk ? 'PASS' : 'FAIL'),
-    checks,
-    note: !hasAny ? 'Enter values or scan ticket' : (checks.filter(c => !c.ok).map(c => `${c.param}: ${c.actual}`).join(', ') || `Matches Mix ${mixDesign.code}`)
+    text: `${String(Math.floor(diff / 60)).padStart(2,'0')}:${String(diff % 60).padStart(2,'0')}`,
+    mins: diff,
+    over: diff > 120
   };
 }
 
-function runAudit() {
-  const res = computeAuditDetails(
-    document.getElementById('fGrade').value,
-    document.getElementById('fSlump').value,
-    document.getElementById('fTemp').value
-  );
-  const badge = document.getElementById('auditBadge');
-  const txt = document.getElementById('auditText');
-  if (res.status === 'PENDING') {
-    badge.className = 'badge';
-    badge.textContent = 'WAITING';
-    txt.textContent = 'Upload ticket photo or enter values to compare Design Mix';
-  } else if (res.status === 'PASS') {
-    badge.className = 'badge badge-pass';
-    badge.textContent = 'AUDIT PASS ▸';
-    txt.textContent = `Mix ${mixDesign.code}: OK • Tap to view comparison basis`;
-  } else {
-    badge.className = 'badge badge-fail';
-    badge.textContent = 'AUDIT FAIL ▸';
-    txt.textContent = `${res.note} • Tap to see why`;
-  }
-  return res;
-}
+function updateAutoFields() {
+  const tempVal = parseFloat(document.getElementById('fTemp').value);
+  const ctrl = document.getElementById('fTempCtrl');
+  if (isNaN(tempVal)) ctrl.value = '';
+  else if (tempVal < 30) ctrl.value = 'Yes';
+  else ctrl.value = 'No';
 
-function openAuditComparisonModal(recOverride) {
-  const g = recOverride ? recOverride.grade : document.getElementById('fGrade').value;
-  const s = recOverride ? recOverride.slump : document.getElementById('fSlump').value;
-  const t = recOverride ? recOverride.temp : document.getElementById('fTemp').value;
-  const res = computeAuditDetails(g, s, t);
-  const rows = res.checks.map(c => `
-    <tr>
-      <td><b>${c.param}</b></td>
-      <td>${c.target}</td>
-      <td>${c.actual}</td>
-      <td style="white-space:normal;">${c.basis}</td>
-      <td><span class="badge ${c.ok ? 'badge-pass' : 'badge-fail'}">${c.ok ? 'OK' : 'NOT OK'}</span></td>
-    </tr>
-  `).join('');
-  document.getElementById('auditModalBody').innerHTML = `
-    <div style="padding:8px;border-radius:8px;margin-bottom:8px;background:${res.status==='FAIL'?'#fef2f2':'#ecfdf5'};border:1px solid ${res.status==='FAIL'?'#fca5a5':'#86efac'};font-size:11px;font-weight:800;color:${res.status==='FAIL'?'#991b1b':'#166534'};">
-      ${res.status === 'PENDING' ? 'Awaiting ticket values to compare against Mix ' + mixDesign.code : (res.status === 'PASS' ? '✓ OK (Compliant with Mix ' + mixDesign.code + ')' : '✗ NOT OK – ' + res.note)}
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Design Mix</th><th>Batch / Entry</th><th>Comparison Basis</th><th>Result</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    <div style="margin-top:8px;text-align:right;">
-      <button class="pbtn" type="button" onclick="closeModal('auditModal');openDesignMixModal();" style="padding:6px 10px;">⚙ Edit Design Mix</button>
-    </div>
-  `;
-  document.getElementById('auditModal').classList.add('open');
-}
-
-function openDesignMixModal() {
-  document.getElementById('mixModalBody').innerHTML = `
-    <div class="form-grid-2">
-      <div class="field"><label>Mix Code</label><input id="mxCode" value="${mixDesign.code}"></div>
-      <div class="field"><label>Grade</label><input id="mxGrade" value="${mixDesign.grade}"></div>
-      <div class="field"><label>Flow Min (mm)</label><input id="mxFmin" type="number" value="${mixDesign.flowMin}"></div>
-      <div class="field"><label>Flow Max (mm)</label><input id="mxFmax" type="number" value="${mixDesign.flowMax}"></div>
-      <div class="field"><label>Temp Max (°C)</label><input id="mxTmax" type="number" step="0.1" value="${mixDesign.tempMax}"></div>
-      <div class="field"><label>Max W/C Ratio</label><input id="mxWc" type="number" step="0.01" value="${mixDesign.wcMax}"></div>
-      <div class="field"><label>OPC Cement (kg/m³)</label><input id="mxCem" type="number" value="${mixDesign.cement}"></div>
-      <div class="field"><label>GGBS (kg/m³)</label><input id="mxGgbs" type="number" value="${mixDesign.ggbs}"></div>
-      <div class="field"><label>Microsilica (kg/m³)</label><input id="mxMs" type="number" value="${mixDesign.microsilica}"></div>
-      <div class="field"><label>Free Water (kg/m³)</label><input id="mxWat" type="number" value="${mixDesign.water}"></div>
-      <div class="field"><label>20mm Agg (kg/m³)</label><input id="mxA20" type="number" value="${mixDesign.agg20}"></div>
-      <div class="field"><label>10mm Agg (kg/m³)</label><input id="mxA10" type="number" value="${mixDesign.agg10}"></div>
-      <div class="field"><label>0-5mm Agg (kg/m³)</label><input id="mxA05" type="number" value="${mixDesign.agg05}"></div>
-      <div class="field"><label>Dune Sand (kg/m³)</label><input id="mxSand" type="number" value="${mixDesign.duneSand}"></div>
-    </div>
-    <button id="saveMixBtn" class="save-btn" type="button" style="margin-top:10px;">Save Design Mix</button>
-  `;
-  document.getElementById('saveMixBtn').addEventListener('click', () => {
-    mixDesign = {
-      ...mixDesign,
-      code: document.getElementById('mxCode').value.trim() || DEFAULT_MIX.code,
-      grade: document.getElementById('mxGrade').value.trim() || DEFAULT_MIX.grade,
-      flowMin: Number(document.getElementById('mxFmin').value) || 550,
-      flowMax: Number(document.getElementById('mxFmax').value) || 750,
-      tempMax: Number(document.getElementById('mxTmax').value) || 30,
-      wcMax: Number(document.getElementById('mxWc').value) || 0.28,
-      cement: Number(document.getElementById('mxCem').value) || 220,
-      ggbs: Number(document.getElementById('mxGgbs').value) || 245,
-      microsilica: Number(document.getElementById('mxMs').value) || 25,
-      water: Number(document.getElementById('mxWat').value) || 137,
-      agg20: Number(document.getElementById('mxA20').value) || 440,
-      agg10: Number(document.getElementById('mxA10').value) || 420,
-      agg05: Number(document.getElementById('mxA05').value) || 600,
-      duneSand: Number(document.getElementById('mxSand').value) || 380
-    };
-    localStorage.setItem('sobha_mix_design', JSON.stringify(mixDesign));
-    loadMix();
-    runAudit();
-    closeModal('mixModal');
-    toast('Design Mix updated');
-  });
-  document.getElementById('mixModal').classList.add('open');
+  const lapse = calcLapseInfo(document.getElementById('fBatch').value, document.getElementById('fEnd').value);
+  const lp = document.getElementById('lapsePreview');
+  lp.textContent = `Lapse (B-A): ${lapse.text}`;
+  lp.className = 'badge' + (lapse.over ? ' badge-fail' : (lapse.text !== '—' ? ' badge-pass' : ''));
 }
 
 function updateThumbs() {
   const tt = document.getElementById('ticketThumb');
-  if (currentTicketPhoto) {
-    const tag = navigator.onLine ? '<span class="thumb-tag ok">Saved</span>' : '<span class="thumb-tag pending">Pending AI</span>';
-    tt.innerHTML = `<img src="${currentTicketPhoto}">${tag}<button class="thumb-del" type="button" onclick="clearTicketPhoto(event)">×</button>`;
-  } else {
-    tt.innerHTML = 'No<br>Ticket';
-  }
+  tt.innerHTML = currentTicketPhoto
+    ? `<img src="${currentTicketPhoto}"><span class="thumb-tag">OK</span><button class="thumb-del" type="button" onclick="clearTicketPhoto(event)">×</button>`
+    : 'No<br>Ticket';
   const st = document.getElementById('testThumb');
-  if (currentTestPhotos.length > 0) {
-    st.innerHTML = `<img src="${currentTestPhotos[0]}"><span class="thumb-tag">${currentTestPhotos.length} photo${currentTestPhotos.length>1?'s':''}</span><button class="thumb-del" type="button" onclick="clearTestPhotos(event)">×</button>`;
-  } else {
-    st.innerHTML = 'No<br>Photo';
-  }
+  st.innerHTML = currentTestPhotos.length
+    ? `<img src="${currentTestPhotos[0]}"><span class="thumb-tag">${currentTestPhotos.length}</span><button class="thumb-del" type="button" onclick="clearTestPhotos(event)">×</button>`
+    : 'No<br>Photo';
 }
-
 window.clearTicketPhoto = (e) => { e.stopPropagation(); currentTicketPhoto = null; updateThumbs(); };
 window.clearTestPhotos = (e) => { e.stopPropagation(); currentTestPhotos = []; updateThumbs(); };
 window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-function updateNetworkUI() {
-  const pill = document.getElementById('netPill');
-  if (navigator.onLine) {
-    pill.className = 'pill pill-online';
-    pill.innerHTML = '<span class="dot"></span>Online';
-  } else {
-    pill.className = 'pill pill-offline';
-    pill.innerHTML = '<span class="dot"></span>Offline';
+function renderCpBar() {
+  const t = getActiveTower();
+  const bar = document.getElementById('cpBar');
+  const count = Math.max(1, Number(t.cpCount) || 2);
+  bar.style.gridTemplateColumns = `repeat(${count}, minmax(0,1fr))`;
+  const validCps = [];
+  bar.innerHTML = '';
+  for (let i = 1; i <= count; i++) {
+    const code = 'CP' + i;
+    validCps.push(code);
+    const label = (t.cpLabels && t.cpLabels[i - 1]) ? t.cpLabels[i - 1] : `CP${i}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cp-btn' + (currentCP === code ? ' active' : '') + (cpLocked && currentCP !== code ? ' locked-other' : '');
+    btn.textContent = label;
+    btn.onclick = () => {
+      if (cpLocked && currentCP !== code) {
+        toast(`Locked to ${currentCP}. Tap "Unlock CP" to switch.`);
+        return;
+      }
+      currentCP = code;
+      saveConfig();
+      refreshUI();
+    };
+    bar.appendChild(btn);
   }
-  const pending = records.filter(r => r.ticketPendingAI).length;
-  document.getElementById('queueBtn').textContent = `Q: ${pending}`;
+  if (!validCps.includes(currentCP)) currentCP = 'CP1';
 }
 
-function getStats() {
-  const allAcc = records.filter(r => r.status === 'Accepted');
-  const allQty = allAcc.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
-  const cp1Qty = records.filter(r => r.cp === 'CP1' && r.status === 'Accepted').reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
-  const cp2Qty = records.filter(r => r.cp === 'CP2' && r.status === 'Accepted').reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
-  const allRej = records.filter(r => r.status === 'Rejected').length;
-  const pct = (allQty / TARGET_M3) * 100;
-  const rem = Math.max(0, TARGET_M3 - allQty);
-  const slumps = allAcc.map(r => parseFloat(r.slump)).filter(n => !isNaN(n));
-  const avgSlump = slumps.length ? Math.round(slumps.reduce((a,b)=>a+b,0)/slumps.length) + ' mm' : '—';
-  let elapsedH = 0;
-  if (allAcc.length >= 2) {
-    elapsedH = Math.max(0.1, (allAcc[allAcc.length - 1].timestamp - allAcc[0].timestamp) / 3600000);
+function getSigKey(rptIdx) {
+  return `${activeTowerId}_${currentCP}_R${rptIdx}`;
+}
+
+function loadSigsForSet(rptIdx) {
+  const k = getSigKey(rptIdx);
+  const s = sigs[k] || { tech: '', qc: '', pm: '' };
+  document.getElementById('sigTech').value = s.tech || '';
+  document.getElementById('sigQc').value = s.qc || '';
+  document.getElementById('sigPm').value = s.pm || '';
+}
+
+function updateStorageEstimate() {
+  if (navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(est => {
+      const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+      document.getElementById('storageBadge').textContent = `${usedMB} MB used (${records.length} trucks)`;
+    });
+  } else {
+    document.getElementById('storageBadge').textContent = `${records.length} trucks saved`;
   }
-  const rate = allQty > 0 && elapsedH > 0 ? Math.min(600, Math.round(allQty / elapsedH)) : PLANNED_RATE_M3H;
-  const h = Math.floor(elapsedH);
-  const m = Math.round((elapsedH - h) * 60);
-  return { allAcc, allQty, cp1Qty, cp2Qty, allRej, pct, rem, avgSlump, rate, doneStr: `${h} h ${String(m).padStart(2,'0')} min`, trucksLeft: Math.ceil(rem / 11) };
 }
 
 function refreshUI() {
-  const cpRecs = records.filter(r => r.cp === currentCP);
-  const cpAccepted = cpRecs.filter(r => r.status === 'Accepted');
-  const cpQty = cpAccepted.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
-  const cpRej = cpRecs.filter(r => r.status === 'Rejected').length;
+  const t = getActiveTower();
+  document.getElementById('hdrTitle').textContent = `The HORIZON • ${t.name}`;
+  document.getElementById('hdrSub').textContent = `${Number(t.plannedQty).toLocaleString()} m³ • ${t.pumpCount} Pumps • ${t.grade}`;
+  const lockBtn = document.getElementById('cpLockBtn');
+  lockBtn.textContent = cpLocked ? `🔒 ${currentCP} Locked` : '🔓 Lock CP';
+  lockBtn.classList.toggle('locked', cpLocked);
+
+  renderCpBar();
+  const cpIdx = Math.max(0, Number(currentCP.replace('CP','')) - 1);
+  const cpLabel = (t.cpLabels && t.cpLabels[cpIdx]) ? t.cpLabels[cpIdx] : currentCP;
+  document.getElementById('activeCpBadge').textContent = cpLabel;
+  document.getElementById('frTower').textContent = t.name;
+  document.getElementById('frCp').textContent = cpLabel;
+  document.getElementById('frGrade').textContent = t.grade;
+  document.getElementById('frDate').textContent = new Date().toLocaleDateString('en-GB');
+  document.getElementById('galCpLabel').textContent = currentCP;
+
+  const towerRecs = records.filter(r => r.towerId === t.id);
+  const cpRecs = towerRecs.filter(r => r.cp === currentCP);
+  const cpApp = cpRecs.filter(r => r.action === 'Approved');
+  const cpQty = cpApp.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const cpRej = cpRecs.filter(r => r.action === 'Rejected').length;
   const rptNum = Math.floor(cpRecs.length / BATCH_SIZE) + 1;
   const inRpt = cpRecs.length % BATCH_SIZE;
-  const nextTruckNum = cpRecs.length + 1;
-  const draftQty = parseFloat(document.getElementById('fQty').value) || 0;
 
-  document.getElementById('saveBtn').textContent = `Save • Report #${rptNum} • Truck #${nextTruckNum} (${(cpQty + draftQty).toFixed(1)} m³)`;
-  document.getElementById('summaryLine').textContent = `Cum: ${cpRecs.length} Trucks • ${cpQty.toFixed(1)} m³ • R${rptNum} (${inRpt}/${BATCH_SIZE}) • Rej: ${cpRej}`;
+  document.getElementById('saveBtn').textContent = `Save • ${currentCP} Set #${rptNum} • Truck #${cpRecs.length + 1}`;
+  document.getElementById('summaryLine').textContent = `${t.name} (${currentCP}): ${cpRecs.length} Trucks • ${cpQty.toFixed(1)} m³ • Set ${rptNum} (${inRpt}/${BATCH_SIZE}) • Rej: ${cpRej}`;
 
-  const st = getStats();
-  document.getElementById('kpiDone').textContent = `${st.allQty.toFixed(1)} m³`;
-  document.getElementById('kpiPct').textContent = `${st.pct.toFixed(1)}%`;
-  document.getElementById('kpiTrucks').textContent = `${st.allAcc.length} trucks`;
-  document.getElementById('kpiSlump').textContent = `Avg Slump: ${st.avgSlump}`;
-  document.getElementById('kpiCp1').textContent = `CP1 (P1–5): ${st.cp1Qty.toFixed(1)} m³`;
-  document.getElementById('kpiCp2').textContent = `CP2 (P6): ${st.cp2Qty.toFixed(1)} m³`;
-  document.getElementById('kpiRem').textContent = `${st.rem.toLocaleString(undefined,{maximumFractionDigits:2})} m³ • ~${st.trucksLeft} trucks`;
-  document.getElementById('kpiRej').textContent = `Rejected: ${st.allRej}`;
-  document.getElementById('progFill').style.width = `${Math.min(100, st.pct)}%`;
-  document.getElementById('progText').textContent = `${st.allQty.toFixed(1)} / 15,003.24 m³ poured • ${st.pct.toFixed(1)}%`;
+  // Tower KPIs
+  const allApp = towerRecs.filter(r => r.action === 'Approved');
+  const allQty = allApp.reduce((s, r) => s + (parseFloat(r.qty) || 0), 0);
+  const allRej = towerRecs.filter(r => r.action === 'Rejected').length;
+  const target = Number(t.plannedQty) || 1;
+  const pct = (allQty / target) * 100;
+  const rem = Math.max(0, target - allQty);
 
-  document.getElementById('adminBtn').textContent = isAdmin ? '🔓 Admin ON' : '🔒 Admin';
-  document.getElementById('adminBtn').classList.toggle('unlocked', isAdmin);
+  document.getElementById('kpiDone').textContent = `${allQty.toFixed(1)} m³`;
+  document.getElementById('kpiRemLbl').textContent = `REMAINING TO ${target.toLocaleString()} m³`;
+  document.getElementById('kpiRem').textContent = `${rem.toLocaleString(undefined,{maximumFractionDigits:2})} m³ • ~${Math.ceil(rem/11)} trucks`;
+  document.getElementById('kpiRej').textContent = `Rejected: ${allRej}`;
+  document.getElementById('progFill').style.width = `${Math.min(100, pct)}%`;
+  document.getElementById('progText').textContent = `${allQty.toFixed(1)} / ${target.toLocaleString()} m³ • ${pct.toFixed(1)}%`;
+  document.getElementById('kpiPlanLine1').textContent = `Start: ${(t.planStart||'').replace('T',' ')} → End: ${(t.planEnd||'').replace('T',' ')}`;
+  document.getElementById('kpiPlanLine2').textContent = `${t.pumpCount} Pumps • ${t.cpCount} Check Points • Grade ${t.grade}`;
+
+  let chips = `<span class="chip">${pct.toFixed(1)}%</span><span class="chip">${allApp.length} trucks</span>`;
+  for (let i = 1; i <= t.cpCount; i++) {
+    const code = 'CP' + i;
+    const q = towerRecs.filter(r => r.cp === code && r.action === 'Approved').reduce((s, r) => s + (parseFloat(r.qty)||0), 0);
+    chips += `<span class="chip">${code}: ${q.toFixed(1)} m³</span>`;
+  }
+  document.getElementById('kpiChips').innerHTML = chips;
 
   renderReportSelect(cpRecs);
+  updateStorageEstimate();
   updateNetworkUI();
-  runAudit();
+  updateAutoFields();
 }
 
 function renderReportSelect(cpRecs) {
   const sel = document.getElementById('reportSelect');
-  const totalReports = Math.max(1, Math.ceil(cpRecs.length / BATCH_SIZE));
+  const totalSets = Math.max(1, Math.ceil(cpRecs.length / BATCH_SIZE));
   const prev = sel.value || '1';
   sel.innerHTML = '';
-  for (let i = 1; i <= totalReports; i++) {
+  for (let i = 1; i <= totalSets; i++) {
     const opt = document.createElement('option');
     opt.value = String(i);
-    opt.textContent = `Report #${i} (${currentCP})`;
+    opt.textContent = `${currentCP} • Set #${i}`;
     sel.appendChild(opt);
   }
-  sel.value = Number(prev) <= totalReports ? prev : String(totalReports);
+  sel.value = Number(prev) <= totalSets ? prev : String(totalSets);
   renderReportTable(cpRecs, Number(sel.value));
 }
 
 function renderReportTable(cpRecs, rptIdx) {
-  const q = (document.getElementById('searchInput').value || '').toLowerCase();
   const start = (rptIdx - 1) * BATCH_SIZE;
-  let rows = cpRecs.slice(start, start + BATCH_SIZE);
-  if (q) {
-    rows = cpRecs.filter(r =>
-      (r.delNote || '').toLowerCase().includes(q) ||
-      (r.truckNo || '').toLowerCase().includes(q) ||
-      (r.plant || '').toLowerCase().includes(q)
-    );
-  }
+  const rows = cpRecs.slice(start, start + BATCH_SIZE);
+  document.getElementById('frSet').textContent = `Set #${rptIdx} (Trucks ${start + 1}–${start + BATCH_SIZE})`;
+  loadSigsForSet(rptIdx);
+
   const tbody = document.getElementById('reportBody');
   tbody.innerHTML = '';
-  let totalQty = 0;
-  let runningCum = cpRecs.slice(0, start).reduce((s, r) => s + (r.status === 'Accepted' ? (parseFloat(r.qty) || 0) : 0), 0);
+  let runningCum = cpRecs.slice(0, start).reduce((s, r) => s + (r.action === 'Approved' ? (parseFloat(r.qty) || 0) : 0), 0);
+  let setQty = 0;
   const photos = [];
 
   rows.forEach((r, idx) => {
-    const qVal = parseFloat(r.qty) || 0;
-    if (r.status === 'Accepted') {
-      totalQty += qVal;
-      runningCum += qVal;
-    }
+    const q = parseFloat(r.qty) || 0;
+    if (r.action === 'Approved') { runningCum += q; setQty += q; }
+    const lapse = calcLapseInfo(r.batchTime, r.pourEnd);
     const tr = document.createElement('tr');
-    if (r.status === 'Rejected') tr.className = 'rej-row';
-    const lapse = calcLapse(r.batchTime, r.pourEnd);
+    if (r.action === 'Rejected') tr.className = 'rej-row';
     tr.innerHTML = `
-      <td>${start+idx+1}</td>
-      <td>${r.delNote||'—'}</td>
-      <td>${r.truckNo||'—'}</td>
-      <td>${r.grade||'—'}</td>
-      <td>${r.qty||'0'}</td>
+      <td>${start + idx + 1}</td>
+      <td>${r.delNote || '—'}</td>
+      <td>${r.truckNo || '—'}</td>
+      <td>${r.grade || '—'}</td>
+      <td>${r.qty || '0'}</td>
       <td>${runningCum.toFixed(1)}</td>
-      <td>${r.batchTime||'—'}</td>
-      <td>${r.truckIn||'—'}</td>
-      <td>${r.slump||'—'}</td>
-      <td>${r.temp||'—'}</td>
-      <td>${r.tempCtrl||'—'}</td>
-      <td>${r.pourStart||'—'}</td>
-      <td>${r.pourEnd||'—'}</td>
-      <td>${lapse}</td>
-      <td>${r.cubes||'—'}</td>
-      <td>${r.cubeId||'—'}</td>
-      <td>${r.remarks||'—'}</td>
-      <td><button class="badge badge-btn ${r.auditStatus==='FAIL'?'badge-fail':(r.auditStatus==='PASS'?'badge-pass':'')}" type="button" onclick="viewRowAudit('${r.id}')">${r.auditStatus||'—'}</button></td>
+      <td>${r.batchTime || '—'}</td>
+      <td>${r.truckIn || '—'}</td>
+      <td>${r.slump || '—'}</td>
+      <td>${r.temp || '—'}</td>
+      <td><b>${r.tempCtrl || '—'}</b></td>
+      <td>${r.pourStart || '—'}</td>
+      <td>${r.pourEnd || '—'}</td>
+      <td class="${lapse.over ? 'lapse-over' : ''}">${lapse.text}</td>
+      <td>${r.cubes || '—'}</td>
+      <td>${r.cubeId || '—'}</td>
+      <td>${r.batchCheck || 'OK'}</td>
+      <td><b>${r.action || 'Approved'}</b></td>
+      <td>${r.remarks || ''}</td>
       <td class="no-print">
-        <button class="pbtn" type="button" onclick="openEditRecord('${r.id}')" style="padding:2px 6px;font-size:8.5px;">Edit</button>
-        <button class="pbtn pbtn-del" type="button" onclick="quickDeleteRecord('${r.id}')" style="padding:2px 6px;font-size:8.5px;">Del</button>
+        <button class="pbtn" type="button" onclick="openEditRecord('${r.id}')" style="padding:2px 5px;font-size:8px;">Edit</button>
       </td>
     `;
     tbody.appendChild(tr);
+
+    if (r.ticketPhoto) photos.push({ src: r.ticketPhoto, label: `T#${r.truckNo || (start+idx+1)} Batch Sheet` });
     (r.testPhotos || []).forEach((src, pi) => {
-      photos.push({ src, truck: r.truckNo || `#${start+idx+1}`, slump: r.slump, temp: r.temp, pi: pi+1 });
+      photos.push({ src, label: `T#${r.truckNo || (start+idx+1)} Sample ${pi+1}` });
     });
   });
 
-  document.getElementById('reportFooter').textContent = `Total: ${rows.length} Trucks • ${totalQty.toFixed(1)} m³ Accepted`;
-  const gal = document.getElementById('galleryGrid');
-  document.getElementById('photoCountBadge').textContent = `${photos.length} Photo${photos.length===1?'':'s'}`;
-  gal.innerHTML = photos.map(p => `
+  document.getElementById('reportFooter').textContent = `Set Total: ${rows.length} Trucks • ${setQty.toFixed(1)} m³ Approved`;
+  document.getElementById('photoCountBadge').textContent = `${photos.length} Photo${photos.length === 1 ? '' : 's'}`;
+  document.getElementById('galleryGrid').innerHTML = photos.map(p => `
     <div class="g-item">
       <img src="${p.src}">
-      <span class="g-badge">T#${p.truck}${p.slump?' | '+p.slump+'mm':''}${p.temp?' | '+p.temp+'°C':''}</span>
-      <div class="g-cap">Truck ${p.truck} – Photo ${p.pi}</div>
+      <div class="g-cap">${p.label}</div>
     </div>
-  `).join('') || '<div style="grid-column:1/-1;font-size:10px;color:#64748b;text-align:center;padding:8px;">No test photos attached in this report yet.</div>';
+  `).join('') || '<div style="grid-column:1/-1;font-size:10px;color:#64748b;text-align:center;padding:8px;">No photos attached for this set yet.</div>';
 }
-
-window.viewRowAudit = (id) => {
-  const rec = records.find(r => r.id === id);
-  if (rec) openAuditComparisonModal(rec);
-};
-
-window.quickDeleteRecord = async (id) => {
-  if (!confirm('Delete this saved truck record?')) return;
-  await deleteRecordDB(id);
-  refreshUI();
-  toast('Record deleted');
-};
 
 window.openEditRecord = (id) => {
   const r = records.find(x => x.id === id);
   if (!r) return;
-  document.getElementById('adminModalTitle').textContent = `Edit Truck Record (${r.cp})`;
-  document.getElementById('adminModalBody').innerHTML = `
+  document.getElementById('editModalTitle').textContent = `Edit Truck (${r.cp})`;
+  document.getElementById('editModalBody').innerHTML = `
     <div class="form-grid-2">
-      <div class="field"><label>Del. Note</label><input id="edNote" value="${r.delNote||''}"></div>
+      <div class="field"><label>Del. Note No.</label><input id="edNote" value="${r.delNote||''}"></div>
       <div class="field"><label>Truck No</label><input id="edTruck" value="${r.truckNo||''}"></div>
       <div class="field"><label>Grade</label><input id="edGrade" value="${r.grade||''}"></div>
       <div class="field"><label>Qty (m³)</label><input id="edQty" type="number" step="0.5" value="${r.qty||''}"></div>
@@ -1188,18 +1000,18 @@ window.openEditRecord = (id) => {
       <div class="field"><label>Temp (°C)</label><input id="edTemp" type="number" step="0.1" value="${r.temp||''}"></div>
       <div class="field"><label>Pour Start</label><input id="edStart" type="time" value="${r.pourStart||''}"></div>
       <div class="field"><label>Pour End (B)</label><input id="edEnd" type="time" value="${r.pourEnd||''}"></div>
-      <div class="field"><label>Cubes</label><input id="edCubes" type="number" value="${r.cubes||''}"></div>
+      <div class="field"><label>No of Cubes</label><input id="edCubes" type="number" value="${r.cubes||''}"></div>
       <div class="field"><label>Cube ID</label><input id="edCubeId" value="${r.cubeId||''}"></div>
-      <div class="field"><label>Temp Control</label><select id="edTempCtrl"><option value="">—</option><option ${r.tempCtrl==='Yes'?'selected':''}>Yes</option><option ${r.tempCtrl==='No'?'selected':''}>No</option></select></div>
-      <div class="field"><label>Status</label><select id="edStatus"><option ${r.status==='Accepted'?'selected':''}>Accepted</option><option ${r.status==='Rejected'?'selected':''}>Rejected</option></select></div>
+      <div class="field"><label>Batch Check</label><select id="edBatchCheck"><option ${r.batchCheck==='OK'?'selected':''}>OK</option><option ${r.batchCheck==='Not OK'?'selected':''}>Not OK</option></select></div>
+      <div class="field"><label>Concrete Action</label><select id="edAction"><option ${r.action==='Approved'?'selected':''}>Approved</option><option ${r.action==='Rejected'?'selected':''}>Rejected</option></select></div>
     </div>
-    <input id="edRemarks" class="remarks-input" value="${r.remarks||''}" placeholder="Remarks">
+    <div class="field" style="margin-top:6px;"><label>Remarks</label><input id="edRemarks" value="${r.remarks||''}"></div>
     <div class="action-grid" style="margin-top:8px;">
       <button id="edSaveBtn" class="abtn abtn-wa" type="button">Save Changes</button>
       <button id="edDelBtn" class="abtn abtn-red" type="button">Delete Row</button>
     </div>
   `;
-  document.getElementById('edSaveBtn').addEventListener('click', async () => {
+  document.getElementById('edSaveBtn').onclick = async () => {
     r.delNote = document.getElementById('edNote').value.trim();
     r.truckNo = document.getElementById('edTruck').value.trim();
     r.grade = document.getElementById('edGrade').value.trim();
@@ -1208,316 +1020,165 @@ window.openEditRecord = (id) => {
     r.truckIn = document.getElementById('edIn').value;
     r.slump = document.getElementById('edSlump').value;
     r.temp = document.getElementById('edTemp').value;
+    const tv = parseFloat(r.temp);
+    r.tempCtrl = isNaN(tv) ? '' : (tv < 30 ? 'Yes' : 'No');
     r.pourStart = document.getElementById('edStart').value;
     r.pourEnd = document.getElementById('edEnd').value;
     r.cubes = document.getElementById('edCubes').value;
     r.cubeId = document.getElementById('edCubeId').value.trim();
-    r.tempCtrl = document.getElementById('edTempCtrl').value;
-    r.status = document.getElementById('edStatus').value;
+    r.batchCheck = document.getElementById('edBatchCheck').value;
+    r.action = document.getElementById('edAction').value;
     r.remarks = document.getElementById('edRemarks').value.trim();
-    const aud = computeAuditDetails(r.grade, r.slump, r.temp);
-    r.auditStatus = aud.status;
-    r.auditNote = aud.note;
     await saveRecordDB(r);
-    closeModal('adminModal');
+    closeModal('editModal');
     refreshUI();
     toast('Record updated');
-  });
-  document.getElementById('edDelBtn').addEventListener('click', async () => {
+  };
+  document.getElementById('edDelBtn').onclick = async () => {
+    if (!confirm('Delete this truck record?')) return;
     await deleteRecordDB(r.id);
-    closeModal('adminModal');
+    closeModal('editModal');
     refreshUI();
-    toast('Record deleted');
-  });
-  document.getElementById('adminModal').classList.add('open');
+    toast('Deleted');
+  };
+  document.getElementById('editModal').classList.add('open');
 };
 
-function openAdminModal() {
-  document.getElementById('adminModalTitle').textContent = '🔒 Admin Access';
-  if (isAdmin) {
-    document.getElementById('adminModalBody').innerHTML = `
-      <div style="font-size:11px;font-weight:700;color:#065f46;margin-bottom:8px;">✓ Admin Unlocked</div>
-      <div class="field" style="margin-bottom:8px;"><label>Change Admin Password</label><input id="newAdminPass" type="text" placeholder="New password"></div>
-      <div class="action-grid">
-        <button id="savePassBtn" class="abtn abtn-blue" type="button">Update Password</button>
-        <button id="logoutAdminBtn" class="abtn abtn-slate" type="button">Lock Admin</button>
+function openTowerModal() {
+  const listHtml = towers.map(t => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px;border:1px solid ${t.id===activeTowerId?'#2563eb':'#e2e8f0'};border-radius:8px;margin-bottom:5px;background:${t.id===activeTowerId?'#eff6ff':'#fff'};">
+      <div>
+        <div style="font-size:11.5px;font-weight:800;">${t.name} ${t.id===activeTowerId?'(Active)':''}</div>
+        <div style="font-size:9px;color:#475569;">${t.plannedQty} m³ • ${t.grade} • ${t.cpCount} CP • ${t.pumpCount} Pumps</div>
       </div>
-    `;
-    document.getElementById('savePassBtn').addEventListener('click', () => {
-      const p = document.getElementById('newAdminPass').value.trim();
-      if (p) { adminPass = p; localStorage.setItem('sobha_admin_pass', p); toast('Password updated'); }
-    });
-    document.getElementById('logoutAdminBtn').addEventListener('click', () => {
-      isAdmin = false; closeModal('adminModal'); refreshUI(); toast('Admin locked');
-    });
+      <div style="display:flex;gap:4px;">
+        <button class="pbtn" type="button" onclick="selectTower('${t.id}')">Open</button>
+        <button class="pbtn" type="button" onclick="editTowerForm('${t.id}')">Edit</button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('towerModalBody').innerHTML = `
+    <div style="margin-bottom:10px;">${listHtml}</div>
+    <button class="abtn abtn-navy" type="button" style="width:100%;" onclick="editTowerForm('')">+ Add New Tower / Pour</button>
+    <div id="towerFormWrap" style="margin-top:10px;"></div>
+  `;
+  document.getElementById('towerModal').classList.add('open');
+}
+
+window.selectTower = (id) => {
+  activeTowerId = id;
+  currentCP = 'CP1';
+  cpLocked = false;
+  saveConfig();
+  closeModal('towerModal');
+  refreshUI();
+  toast(`Switched to ${getActiveTower().name}`);
+};
+
+window.editTowerForm = (id) => {
+  const isNew = !id;
+  const t = isNew ? {
+    id: 't_' + Date.now(), name: '', grade: 'C56/70', plannedQty: 0, pumpCount: 6, cpCount: 2,
+    cpLabels: ['CP1: Pumps 1–5', 'CP2: Pump 6'], planStart: '', planEnd: ''
+  } : towers.find(x => x.id === id);
+
+  document.getElementById('towerFormWrap').innerHTML = `
+    <div style="border-top:1px solid #cbd5e1;padding-top:8px;">
+      <div style="font-size:11px;font-weight:800;margin-bottom:6px;">${isNew ? 'New Tower / Pour Setup' : 'Edit ' + t.name}</div>
+      <div class="form-grid-2">
+        <div class="field"><label>Tower / Pour Name</label><input id="twName" value="${t.name}"></div>
+        <div class="field"><label>Concrete Grade</label><input id="twGrade" value="${t.grade}"></div>
+        <div class="field"><label>Planned Qty (m³)</label><input id="twQty" type="number" step="0.01" value="${t.plannedQty}"></div>
+        <div class="field"><label>Pump Count</label><input id="twPumps" type="number" value="${t.pumpCount}"></div>
+        <div class="field"><label>Check Point Count</label><input id="twCps" type="number" min="1" max="6" value="${t.cpCount}"></div>
+        <div class="field"><label>CP Labels (comma separated)</label><input id="twLabels" value="${(t.cpLabels||[]).join(', ')}"></div>
+        <div class="field"><label>Planned Start</label><input id="twStart" type="datetime-local" value="${t.planStart||''}"></div>
+        <div class="field"><label>Planned Completion</label><input id="twEnd" type="datetime-local" value="${t.planEnd||''}"></div>
+      </div>
+      <button id="twSaveBtn" class="save-btn" type="button" style="margin-top:8px;">Save Tower Plan</button>
+    </div>
+  `;
+  document.getElementById('twSaveBtn').onclick = () => {
+    const obj = {
+      id: t.id,
+      name: document.getElementById('twName').value.trim() || 'New Tower',
+      grade: document.getElementById('twGrade').value.trim() || 'C56/70',
+      plannedQty: parseFloat(document.getElementById('twQty').value) || 0,
+      pumpCount: parseInt(document.getElementById('twPumps').value) || 6,
+      cpCount: Math.max(1, Math.min(6, parseInt(document.getElementById('twCps').value) || 2)),
+      cpLabels: document.getElementById('twLabels').value.split(',').map(s => s.trim()).filter(Boolean),
+      planStart: document.getElementById('twStart').value,
+      planEnd: document.getElementById('twEnd').value
+    };
+    if (isNew) towers.push(obj);
+    else {
+      const idx = towers.findIndex(x => x.id === t.id);
+      if (idx >= 0) towers[idx] = obj;
+    }
+    activeTowerId = obj.id;
+    saveConfig();
+    closeModal('towerModal');
+    refreshUI();
+    toast(`Saved ${obj.name}`);
+  };
+};
+
+function updateNetworkUI() {
+  const pill = document.getElementById('netPill');
+  if (navigator.onLine) {
+    pill.className = 'pill pill-online';
+    pill.innerHTML = '<span class="dot"></span>Online';
   } else {
-    document.getElementById('adminModalBody').innerHTML = `
-      <div style="font-size:10.5px;color:#475569;margin-bottom:6px;">Default password: <b>admin123</b></div>
-      <div class="field"><label>Password</label><input id="adminPassInput" type="password" placeholder="Enter password"></div>
-      <button id="adminLoginBtn" class="save-btn" type="button" style="margin-top:8px;">Unlock Admin</button>
-    `;
-    document.getElementById('adminLoginBtn').addEventListener('click', () => {
-      if (document.getElementById('adminPassInput').value === adminPass) {
-        isAdmin = true; closeModal('adminModal'); refreshUI(); toast('Admin unlocked');
-      } else {
-        toast('Wrong password');
-      }
-    });
+    pill.className = 'pill pill-offline';
+    pill.innerHTML = '<span class="dot"></span>Airplane';
   }
-  document.getElementById('adminModal').classList.add('open');
-}
-
-function drawRoundedRect(ctx, x, y, w, h, r, fill) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-}
-
-function openWhatsAppImageModal() {
-  const st = getStats();
-  const canvas = document.getElementById('waCanvas');
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 40px -apple-system, sans-serif';
-  ctx.fillText('The HORIZON • T04 Raft Pour', 40, 68);
-
-  ctx.fillStyle = '#475569';
-  ctx.font = '21px -apple-system, sans-serif';
-  ctx.fillText(`${mixDesign.grade} • Mix ${mixDesign.code} • 15,003.24 cum • 6 Pumps`, 40, 102);
-  ctx.fillText('CP1 = Pumps 1 to 5  •  CP2 = Pump 6', 40, 134);
-  const nowStr = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'numeric', minute:'2-digit', hour12:true });
-  ctx.fillStyle = '#64748b';
-  ctx.font = '19px -apple-system, sans-serif';
-  ctx.fillText(`Updated: ${nowStr}`, 40, 168);
-
-  drawRoundedRect(ctx, 40, 198, W - 80, 230, 22, '#059669');
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
-  ctx.font = '22px -apple-system, sans-serif';
-  ctx.fillText('Completed • Accepted Concrete', 72, 242);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 64px -apple-system, sans-serif';
-  ctx.fillText(`${st.allQty.toFixed(1)} cum`, 72, 315);
-
-  const pills = [st.doneStr, `${st.pct.toFixed(1)}%`, `${st.allAcc.length} trucks`, `Plan 240 cum/h`];
-  let px = 72;
-  ctx.font = 'bold 20px -apple-system, sans-serif';
-  pills.forEach(p => {
-    const pw = ctx.measureText(p).width + 32;
-    drawRoundedRect(ctx, px, 348, pw, 42, 21, 'rgba(255,255,255,0.22)');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(p, px + 16, 376);
-    px += pw + 12;
-  });
-
-  drawRoundedRect(ctx, 40, 452, W - 80, 120, 22, '#fde047');
-  ctx.fillStyle = '#713f12';
-  ctx.font = '22px -apple-system, sans-serif';
-  ctx.fillText('Remaining', 72, 495);
-  ctx.fillStyle = '#1e293b';
-  ctx.font = 'bold 38px -apple-system, sans-serif';
-  ctx.fillText(`${st.rem.toLocaleString(undefined,{maximumFractionDigits:2})} cum • ~${st.trucksLeft} trucks`, 72, 545);
-
-  drawRoundedRect(ctx, 40, 594, W - 80, 125, 22, '#1d4ed8');
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
-  ctx.font = '22px -apple-system, sans-serif';
-  ctx.fillText('Planned End (63 Hrs Duration)', 72, 636);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 34px -apple-system, sans-serif';
-  ctx.fillText(PLAN_END_STR, 72, 686);
-
-  drawRoundedRect(ctx, 40, 742, W - 80, 46, 23, '#cbd5e1');
-  const fillW = Math.max(46, ((W - 80) * Math.min(100, st.pct)) / 100);
-  drawRoundedRect(ctx, 40, 742, fillW, 46, 23, '#64748b');
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 23px -apple-system, sans-serif';
-  const lbl = `${st.allQty.toFixed(1)} / 15,003.24 cum poured • ${st.pct.toFixed(1)}%`;
-  const lw = ctx.measureText(lbl).width;
-  ctx.fillText(lbl, (W - lw) / 2, 773);
-
-  document.getElementById('waModal').classList.add('open');
-}
-
-function openGraphModal() {
-  const st = getStats();
-  const w = 640, h = 290, padL = 54, padR = 18, padT = 18, padB = 38;
-  const plotW = w - padL - padR;
-  const plotH = h - padT - padB;
-  const totalH = PLANNED_HOURS; // 63 hrs
-
-  let cum = 0;
-  const actualPts = [{ x: padL, y: h - padB }];
-  st.allAcc.forEach((r, i) => {
-    cum += parseFloat(r.qty) || 0;
-    const hr = Math.min(totalH, ((i + 1) / Math.max(1, st.allAcc.length)) * Math.max(1, (cum / TARGET_M3) * totalH));
-    actualPts.push({
-      x: padL + (hr / totalH) * plotW,
-      y: h - padB - (Math.min(TARGET_M3, cum) / TARGET_M3) * plotH
-    });
-  });
-  const lastA = actualPts[actualPts.length - 1];
-  const polyStr = actualPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const areaStr = `${polyStr} ${lastA.x.toFixed(1)},${h-padB} ${padL},${h-padB}`;
-
-  let grid = '';
-  for (let i = 0; i <= 6; i++) {
-    const gy = h - padB - (i / 6) * plotH;
-    const val = Math.round((i / 6) * TARGET_M3);
-    grid += `<line x1="${padL}" y1="${gy}" x2="${w-padR}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>`;
-    grid += `<text x="${padL-6}" y="${gy+3}" text-anchor="end" font-size="9" fill="#475569">${val.toLocaleString()}</text>`;
-  }
-
-  document.getElementById('graphBody').innerHTML = `
-    <div class="gr-banner">
-      <div>
-        <div class="gr-title">T04 RAFT POUR | PROGRESS REPORT</div>
-        <div class="gr-sub">${PROJECT_NAME} | ${mixDesign.grade} | 15,003.24 cum | CP1: Pumps 1–5 | CP2: Pump 6 | 63 Hrs</div>
-      </div>
-      <div>
-        <div class="gr-pct">${st.pct.toFixed(1)}%</div>
-        <div style="font-size:8px;opacity:0.9;text-align:right;">poured</div>
-      </div>
-    </div>
-    <div class="gr-kpis">
-      <div class="gr-kpi" style="background:#059669;"><div class="lbl">Completed</div><div class="val">${st.allQty.toFixed(0)} cum</div></div>
-      <div class="gr-kpi" style="background:#0d9488;"><div class="lbl">Duration</div><div class="val">63 Hrs</div></div>
-      <div class="gr-kpi" style="background:#2563eb;"><div class="lbl">Trucks Poured</div><div class="val">${st.allAcc.length}</div></div>
-      <div class="gr-kpi" style="background:#eab308;color:#1e293b;"><div class="lbl">Remaining</div><div class="val">${st.rem.toFixed(0)} cum</div></div>
-      <div class="gr-kpi" style="background:#f97316;"><div class="lbl">Trucks Left</div><div class="val">${st.trucksLeft}</div></div>
-      <div class="gr-kpi" style="background:#1d4ed8;"><div class="lbl">Plan End</div><div class="val" style="font-size:10px;">Mon 6:00 PM</div></div>
-    </div>
-    <div class="progress-track" style="margin-bottom:8px;">
-      <div class="progress-fill" style="width:${Math.min(100, st.pct)}%;"></div>
-      <div class="progress-label">${st.allQty.toFixed(1)} / 15,003.24 cum poured • ${st.pct.toFixed(1)}%</div>
-    </div>
-    <svg viewBox="0 0 ${w} ${h}" style="width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:8px;">
-      <defs>
-        <pattern id="concPat" width="8" height="8" patternUnits="userSpaceOnUse">
-          <rect width="8" height="8" fill="#64748b" fill-opacity="0.35"/>
-          <circle cx="2" cy="3" r="0.9" fill="#334155"/><circle cx="6" cy="6" r="1.1" fill="#475569"/>
-        </pattern>
-      </defs>
-      ${grid}
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h-padB}" stroke="#64748b"/>
-      <line x1="${padL}" y1="${h-padB}" x2="${w-padR}" y2="${h-padB}" stroke="#64748b"/>
-      <line x1="${padL}" y1="${h-padB}" x2="${w-padR}" y2="${padT}" stroke="#eab308" stroke-width="2.5"/>
-      ${actualPts.length > 1 ? `<polygon points="${areaStr}" fill="url(#concPat)"/><polyline fill="none" stroke="#10b981" stroke-width="3" points="${polyStr}"/>` : ''}
-      <text x="${w/2}" y="${h-10}" text-anchor="middle" font-size="9.5" fill="#475569">Pour Timeline: Sat 19 Dec 03:00 AM → Mon 21 Dec 06:00 PM (63 hrs)</text>
-    </svg>
-    <div class="gr-legend">
-      <span class="lg-item"><span class="lg-swatch" style="background:#eab308;"></span>Plan (6 pumps × 40 = 240 cum/h)</span>
-      <span class="lg-item"><span class="lg-swatch" style="background:#10b981;"></span>Actual achieved</span>
-      <span class="lg-item"><span class="lg-swatch" style="background:#64748b;opacity:0.5;"></span>Concrete poured</span>
-    </div>
-  `;
-  document.getElementById('graphModal').classList.add('open');
-}
-
-function openTechModal() {
-  const totalBinder = Number(mixDesign.cement) + Number(mixDesign.ggbs) + Number(mixDesign.microsilica);
-  document.getElementById('techBody').innerHTML = `
-    <div style="font-size:10.5px;margin-bottom:8px;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #e2e8f0;">
-      <b>Project:</b> ${PROJECT_NAME} • <b>Plot:</b> ${PLOT_INFO}<br>
-      <b>Pour Plan:</b> ${PLAN_START_STR} → ${PLAN_END_STR} (63 Hrs)<br>
-      <b>Pumps:</b> ${PLANNED_PUMPS} Pumps (240 cum/hr) • <b>Target Qty:</b> ${TARGET_M3} m³<br>
-      <b>Mix Design:</b> ${mixDesign.code} • <b>Grade:</b> ${mixDesign.grade}
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Material</th><th>SSD Weight (kg/m³)</th></tr></thead>
-        <tbody>
-          <tr><td>Cement (OPC)</td><td><b>${mixDesign.cement} kg</b></td></tr>
-          <tr><td>GGBS</td><td><b>${mixDesign.ggbs} kg</b></td></tr>
-          <tr><td>Microsilica</td><td><b>${mixDesign.microsilica} kg</b></td></tr>
-          <tr><td>Total Binder</td><td><b>${totalBinder} kg</b></td></tr>
-          <tr><td>Free Water</td><td><b>${mixDesign.water} kg</b></td></tr>
-          <tr><td>20 mm Agg</td><td><b>${mixDesign.agg20} kg</b></td></tr>
-          <tr><td>10 mm Agg</td><td><b>${mixDesign.agg10} kg</b></td></tr>
-          <tr><td>0–5 mm Agg</td><td><b>${mixDesign.agg05} kg</b></td></tr>
-          <tr><td>Dune Sand</td><td><b>${mixDesign.duneSand} kg</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-  document.getElementById('techModal').classList.add('open');
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  loadMix();
-  const params = new URLSearchParams(window.location.search);
-  if ((params.get('cp') || '').toUpperCase() === 'CP2') currentCP = 'CP2';
-  document.getElementById('cp1Btn').classList.toggle('active', currentCP === 'CP1');
-  document.getElementById('cp2Btn').classList.toggle('active', currentCP === 'CP2');
-
+  loadConfig();
   await openDB();
   await loadRecords();
   refreshUI();
 
-  document.getElementById('adminBtn').addEventListener('click', openAdminModal);
-  document.getElementById('openDesignMixBtn').addEventListener('click', openDesignMixModal);
-  document.getElementById('auditBar').addEventListener('click', () => openAuditComparisonModal(null));
-
-  document.getElementById('clearAllBtn').addEventListener('click', async () => {
-    if (!confirm('Delete ALL saved records? This cannot be undone.')) return;
-    await clearAllRecordsDB();
+  document.getElementById('towerMenuBtn').onclick = openTowerModal;
+  document.getElementById('cpLockBtn').onclick = () => {
+    cpLocked = !cpLocked;
+    saveConfig();
     refreshUI();
-    toast('All records cleared');
-  });
-
-  document.getElementById('cp1Btn').addEventListener('click', () => {
-    currentCP = 'CP1';
-    document.getElementById('cp1Btn').classList.add('active');
-    document.getElementById('cp2Btn').classList.remove('active');
-    refreshUI();
-  });
-  document.getElementById('cp2Btn').addEventListener('click', () => {
-    currentCP = 'CP2';
-    document.getElementById('cp2Btn').classList.add('active');
-    document.getElementById('cp1Btn').classList.remove('active');
-    refreshUI();
-  });
+    toast(cpLocked ? `Locked to ${currentCP}` : 'Checkpoint unlocked');
+  };
 
   document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.onclick = () => {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       refreshUI();
-    });
+    };
   });
 
-  document.getElementById('stOk').addEventListener('click', () => {
-    currentStatus = 'Accepted';
+  document.getElementById('stOk').onclick = () => {
+    currentAction = 'Approved';
     document.getElementById('stOk').classList.add('active');
     document.getElementById('stRej').classList.remove('active');
-  });
-  document.getElementById('stRej').addEventListener('click', () => {
-    currentStatus = 'Rejected';
+  };
+  document.getElementById('stRej').onclick = () => {
+    currentAction = 'Rejected';
     document.getElementById('stRej').classList.add('active');
     document.getElementById('stOk').classList.remove('active');
-  });
+  };
 
-  ['fGrade','fSlump','fTemp','fQty'].forEach(id => {
-    document.getElementById(id).addEventListener('input', () => { runAudit(); refreshUI(); });
+  ['fTemp','fBatch','fEnd'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateAutoFields);
   });
 
   const handleTicket = async (e) => {
     if (!e.target.files[0]) return;
     currentTicketPhoto = await compressImage(e.target.files[0]);
     updateThumbs();
-    runAudit();
-    toast('Ticket saved — enter/confirm scanned values & tap Audit to compare');
-    openAuditComparisonModal(null);
+    toast('Batch sheet saved (compressed)');
   };
   document.getElementById('ticketCam').addEventListener('change', handleTicket);
   document.getElementById('ticketImp').addEventListener('change', handleTicket);
@@ -1526,127 +1187,126 @@ document.addEventListener('DOMContentLoaded', async () => {
     const files = Array.from(e.target.files || []);
     for (const f of files) currentTestPhotos.push(await compressImage(f));
     updateThumbs();
-    toast(`${files.length} site photo(s) attached`);
+    toast(`${files.length} sample photo(s) saved`);
   };
   document.getElementById('testCam').addEventListener('change', handleTest);
   document.getElementById('testImp').addEventListener('change', handleTest);
 
-  document.getElementById('saveBtn').addEventListener('click', async () => {
-    const audit = runAudit();
+  ['sigTech','sigQc','sigPm'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      const rptIdx = Number(document.getElementById('reportSelect').value || 1);
+      const k = getSigKey(rptIdx);
+      sigs[k] = {
+        tech: document.getElementById('sigTech').value,
+        qc: document.getElementById('sigQc').value,
+        pm: document.getElementById('sigPm').value
+      };
+      saveConfig();
+    });
+  });
+
+  document.getElementById('saveBtn').onclick = async () => {
+    const tempVal = parseFloat(document.getElementById('fTemp').value);
     const rec = {
       id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
       timestamp: Date.now(),
+      towerId: activeTowerId,
       cp: currentCP,
       delNote: document.getElementById('fNote').value.trim(),
       truckNo: document.getElementById('fTruck').value.trim(),
       grade: document.getElementById('fGrade').value.trim(),
       qty: parseFloat(document.getElementById('fQty').value) || 0,
       batchTime: document.getElementById('fBatch').value,
-      plant: document.getElementById('fPlant').value.trim(),
+      pump: document.getElementById('fPump').value.trim(),
       truckIn: document.getElementById('fIn').value,
       slump: document.getElementById('fSlump').value,
       temp: document.getElementById('fTemp').value,
-      tempCtrl: document.getElementById('fTempCtrl').value,
+      tempCtrl: isNaN(tempVal) ? '' : (tempVal < 30 ? 'Yes' : 'No'),
       pourStart: document.getElementById('fStart').value,
       pourEnd: document.getElementById('fEnd').value,
       cubes: document.getElementById('fCubes').value,
       cubeId: document.getElementById('fCubeId').value.trim(),
-      pump: document.getElementById('fPump').value.trim(),
-      status: currentStatus,
+      batchCheck: document.getElementById('fBatchCheck').value,
+      action: currentAction,
       remarks: document.getElementById('fRemarks').value.trim(),
-      auditStatus: audit.status,
-      auditNote: audit.note,
       ticketPhoto: currentTicketPhoto,
-      ticketPendingAI: !!currentTicketPhoto && !navigator.onLine,
       testPhotos: [...currentTestPhotos]
     };
     records.push(rec);
     await saveRecordDB(rec);
     currentTicketPhoto = null;
     currentTestPhotos = [];
-    ['fNote','fTruck','fGrade','fQty','fBatch','fPlant','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fPump','fRemarks'].forEach(id => {
+    ['fNote','fTruck','fGrade','fQty','fBatch','fPump','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => {
       document.getElementById(id).value = '';
     });
-    currentStatus = 'Accepted';
+    document.getElementById('fBatchCheck').value = 'OK';
+    currentAction = 'Approved';
     document.getElementById('stOk').classList.add('active');
     document.getElementById('stRej').classList.remove('active');
     updateThumbs();
     refreshUI();
-    toast(`Saved ${currentCP} Truck #${records.filter(r=>r.cp===currentCP).length}`);
-  });
+    toast(`Saved to ${currentCP}`);
+  };
 
-  document.getElementById('reportSelect').addEventListener('change', () => {
-    renderReportTable(records.filter(r => r.cp === currentCP), Number(document.getElementById('reportSelect').value));
-  });
-  document.getElementById('searchInput').addEventListener('input', () => {
-    renderReportTable(records.filter(r => r.cp === currentCP), Number(document.getElementById('reportSelect').value));
-  });
+  document.getElementById('reportSelect').onchange = () => {
+    renderReportTable(records.filter(r => r.towerId === activeTowerId && r.cp === currentCP), Number(document.getElementById('reportSelect').value));
+  };
 
-  document.getElementById('openGraphBtn').addEventListener('click', openGraphModal);
-  document.getElementById('openTechBtn').addEventListener('click', openTechModal);
-  document.getElementById('shareWaImgBtn').addEventListener('click', openWhatsAppImageModal);
+  document.getElementById('clearAllBtn').onclick = async () => {
+    if (!confirm(`Clear all records for ${getActiveTower().name} (${currentCP})?`)) return;
+    const toDel = records.filter(r => r.towerId === activeTowerId && r.cp === currentCP);
+    for (const r of toDel) await deleteRecordDB(r.id);
+    refreshUI();
+    toast(`Cleared ${currentCP}`);
+  };
 
-  document.getElementById('waDownloadBtn').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.href = document.getElementById('waCanvas').toDataURL('image/png');
-    a.download = `horizon_t04_pour_${new Date().toISOString().slice(0,10)}.png`;
-    a.click();
-  });
+  document.getElementById('exportPdfBtn').onclick = () => window.print();
 
-  document.getElementById('waShareNativeBtn').addEventListener('click', async () => {
-    const canvas = document.getElementById('waCanvas');
-    canvas.toBlob(async (blob) => {
-      const file = new File([blob], 'horizon_t04_pour.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'The HORIZON – T04 Raft Pour Update' }); return; } catch {}
-      }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'horizon_t04_pour.png';
-      a.click();
-      toast('Image saved — attach in WhatsApp');
-    }, 'image/png');
-  });
-
-  document.getElementById('exportCsvBtn').addEventListener('click', () => {
-    const header = 'SN,CP,DelNote,Truck,Grade,Qty,CumQty,BatchTime,TruckIn,Slump,Temp,TempCtrl,PourStart,PourEnd,Lapse,Cubes,CubeID,Pump,Status,Remarks,Audit\n';
+  document.getElementById('exportCsvBtn').onclick = () => {
+    const t = getActiveTower();
+    const cpRecs = records.filter(r => r.towerId === t.id && r.cp === currentCP);
+    const header = 'SN,DeliveryNote,TruckNo,Grade,Qty,CumQty,BatchTime(A),TruckIn,SlumpAtSite,TempAtSite,TempCtrl,PourStart,PourEnd(B),Lapse(B-A),NoOfCubes,CubeID,BatchCheck,ConcreteAction,Remarks\n';
     let cum = 0;
-    const body = records.map((r, i) => {
-      if (r.status === 'Accepted') cum += parseFloat(r.qty) || 0;
-      return [i+1,r.cp,r.delNote,r.truckNo,r.grade,r.qty,cum.toFixed(1),r.batchTime,r.truckIn,r.slump,r.temp,r.tempCtrl,r.pourStart,r.pourEnd,calcLapse(r.batchTime,r.pourEnd),r.cubes,r.cubeId,r.pump,r.status,`"${(r.remarks||'').replace(/"/g,'""')}"`,r.auditStatus].join(',');
+    const body = cpRecs.map((r, i) => {
+      if (r.action === 'Approved') cum += parseFloat(r.qty) || 0;
+      const lapse = calcLapseInfo(r.batchTime, r.pourEnd).text;
+      return [i+1,r.delNote,r.truckNo,r.grade,r.qty,cum.toFixed(1),r.batchTime,r.truckIn,r.slump,r.temp,r.tempCtrl,r.pourStart,r.pourEnd,lapse,r.cubes,r.cubeId,r.batchCheck,r.action,`"${(r.remarks||'').replace(/"/g,'""')}"`].join(',');
     }).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([header + body], { type: 'text/csv' }));
-    a.download = `horizon_t04_pour_${currentCP}.csv`;
+    a.download = `${t.name.replace(/\s+/g,'_')}_${currentCP}_FieldRecord.csv`;
     a.click();
-  });
+  };
 
-  document.getElementById('exportPdfBtn').addEventListener('click', () => window.print());
-
-  document.getElementById('backupJsonBtn').addEventListener('click', () => {
+  document.getElementById('backupJsonBtn').onclick = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(records)], { type: 'application/json' }));
-    a.download = `horizon_t04_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ towers, records, sigs })], { type: 'application/json' }));
+    a.download = `horizon_pour_backup_${new Date().toISOString().slice(0,10)}.json`;
     a.click();
-  });
+  };
 
-  document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
+  document.getElementById('restoreJsonInput').onchange = (e) => {
     const f = e.target.files[0];
     if (!f) return;
     const reader = new FileReader();
     reader.onload = async () => {
       try {
         const data = JSON.parse(reader.result);
-        if (Array.isArray(data)) {
-          records = data;
-          for (const r of records) await saveRecordDB(r);
-          refreshUI();
-          toast(`Restored ${records.length} records`);
+        if (Array.isArray(data.towers)) towers = data.towers;
+        if (data.sigs) sigs = data.sigs;
+        if (Array.isArray(data.records)) {
+          for (const r of data.records) {
+            if (!records.some(x => x.id === r.id)) records.push(r);
+            await saveRecordDB(r);
+          }
         }
-      } catch { toast('Invalid JSON file'); }
+        saveConfig();
+        refreshUI();
+        toast('Backup restored');
+      } catch { toast('Invalid JSON'); }
     };
     reader.readAsText(f);
-  });
+  };
 
   window.addEventListener('online', updateNetworkUI);
   window.addEventListener('offline', updateNetworkUI);
