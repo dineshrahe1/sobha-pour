@@ -68,6 +68,20 @@
   .pill-lock.locked { background: #dc2626; color: #fff; border-color: #ef4444; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
+  .role-banner {
+    font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; line-height: 1.25;
+  }
+  .role-banner.rb-owner { background: rgba(168,85,247,0.28); color: #f3e8ff; border: 1px solid rgba(192,132,252,0.5); }
+  .role-banner.rb-qc { background: rgba(37,99,235,0.3); color: #dbeafe; border: 1px solid rgba(96,165,250,0.5); }
+  .role-banner.rb-tech { background: rgba(16,185,129,0.28); color: #d1fae5; border: 1px solid rgba(52,211,153,0.5); }
+  .role-banner.rb-manager { background: rgba(245,158,11,0.28); color: #fef3c7; border: 1px solid rgba(251,191,36,0.5); }
+  .role-unlock-link {
+    background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 4px;
+    padding: 2px 6px; font-size: 8px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+
   /* Tower + CP Bar */
   .cp-row { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; }
   .cp-bar {
@@ -306,6 +320,10 @@
       <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock</button>
       <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
     </div>
+  </div>
+  <div id="roleBanner" class="role-banner rb-owner">
+    <span id="roleBannerText">👑 Owner / Admin • Full Rights (All Pages, Edit, Delete, Export, Share &amp; Passwords)</span>
+    <button id="roleUnlockBtn" class="role-unlock-link" type="button" style="display:none;">Owner Login</button>
   </div>
   <div class="cp-row">
     <div id="cpBar" class="cp-bar"></div>
@@ -614,23 +632,62 @@
     </div>
     <div class="modal-body">
       <div class="card card-purple">
-        <h2 class="card-title" style="margin-bottom:5px;">1. Role &amp; Access Control</h2>
+        <h2 class="card-title" style="margin-bottom:5px;">1. Role Passwords &amp; Access (Owner Only)</h2>
         <div class="form-grid-2">
           <div class="field">
             <label>Active Role on This Device</label>
             <select id="admRole">
-              <option value="Owner">Owner / Admin (Full Edit + Settings)</option>
-              <option value="QC">QC Engineer (Add + Edit Records)</option>
-              <option value="Manager">Manager / Viewer (View Only)</option>
-              <option value="Tech">Lab Technician (Add Only)</option>
+              <option value="Owner">Owner / Admin (Full Rights)</option>
+              <option value="QC">QC Engineer (Full + Export/Download)</option>
+              <option value="Tech">Lab Tech (Add/Edit/Del • No Export)</option>
+              <option value="Manager">Manager (View Only All Pages)</option>
             </select>
           </div>
           <div class="field">
-            <label>Owner / Admin PIN</label>
-            <input id="admPin" type="password" placeholder="Default: 1234">
+            <label>Recovery Code (For Reset)</label>
+            <input id="admRecoveryCode" type="text" placeholder="Default: SOBHA2026">
+          </div>
+          <div class="field">
+            <label>Owner / Admin Password</label>
+            <input id="pinOwner" type="password" placeholder="Default: 1234">
+          </div>
+          <div class="field">
+            <label>QC Engineer Password</label>
+            <input id="pinQC" type="password" placeholder="e.g. qc123">
+          </div>
+          <div class="field">
+            <label>Lab Tech Password</label>
+            <input id="pinTech" type="password" placeholder="e.g. tech123">
+          </div>
+          <div class="field">
+            <label>Manager Password</label>
+            <input id="pinManager" type="password" placeholder="e.g. mgr123">
           </div>
         </div>
-        <button id="saveRoleBtn" class="abtn abtn-navy" type="button" style="width:100%;margin-top:6px;">Apply Role</button>
+        <div class="action-grid" style="margin-top:6px;">
+          <button id="saveRoleBtn" class="abtn abtn-navy" type="button">Save Passwords &amp; Apply</button>
+          <button id="resetPinBtn" class="abtn abtn-red" type="button">Reset Password</button>
+        </div>
+      </div>
+
+      <div class="card card-blue">
+        <h2 class="card-title" style="margin-bottom:5px;">Share App Link (Owner Only)</h2>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Send Category</label>
+            <select id="shareRoleSelect">
+              <option value="Tech">Lab Tech (Add/Edit/Del • No Export)</option>
+              <option value="QC">QC Engineer (All + Export/Download)</option>
+              <option value="Manager">Manager (View Only All Pages)</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button id="shareRoleBtn" class="abtn abtn-wa" type="button" style="width:100%;height:30px;">Copy / Share Link</button>
+          </div>
+        </div>
+        <div style="font-size:8.5px;color:#475569;margin-top:4px;">
+          Other users will see their role &amp; access limit banner at the top and will NOT see the Admin/Share button.
+        </div>
       </div>
 
       <div class="card card-blue">
@@ -729,6 +786,8 @@ let currentCP = 'CP1';
 let cpLocked = false;
 let currentRole = 'Owner';
 let adminPin = '1234';
+let rolePins = { Owner: '1234', QC: '2222', Tech: '3333', Manager: '4444' };
+let recoveryCode = 'SOBHA2026';
 let deviceId = '';
 let cpLocks = {};
 let geminiKey = '';
@@ -752,8 +811,18 @@ function getActiveTower() {
   return towers.find(t => t.id === activeTowerId) || towers[0];
 }
 
-function canEdit() { return currentRole === 'Owner' || currentRole === 'QC'; }
+function isOwner() { return currentRole === 'Owner'; }
 function canAdd() { return currentRole !== 'Manager'; }
+function canEdit() { return currentRole === 'Owner' || currentRole === 'QC' || currentRole === 'Tech'; }
+function canDelete() { return currentRole === 'Owner' || currentRole === 'QC' || currentRole === 'Tech'; }
+function canExport() { return currentRole === 'Owner' || currentRole === 'QC'; }
+
+const ROLE_META = {
+  Owner:   { cls: 'rb-owner',   text: '👑 Owner / Admin • Full Rights (All Pages, Edit, Delete, Export, Share & Passwords)' },
+  QC:      { cls: 'rb-qc',      text: '🛡️ QC Engineer • Site Entry, Live Status, Pour Card (Edit/Delete) + Export/Download' },
+  Tech:    { cls: 'rb-tech',    text: '👷 Lab Tech • Site Entry, Live Status, Pour Card (Edit/Delete) • No Export/Download' },
+  Manager: { cls: 'rb-manager', text: '👁️ Manager • View Only All Pages (No Edit / Delete / Export)' }
+};
 
 function loadConfig() {
   try {
@@ -771,8 +840,22 @@ function loadConfig() {
   try { cpLocks = JSON.parse(localStorage.getItem('horizon_cp_locks') || '{}'); } catch { cpLocks = {}; }
   const savedCp = localStorage.getItem('horizon_active_cp');
   if (savedCp) currentCP = savedCp;
+  try {
+    const rp = JSON.parse(localStorage.getItem('horizon_role_pins') || 'null');
+    if (rp && typeof rp === 'object') rolePins = { ...rolePins, ...rp };
+  } catch {}
+  recoveryCode = localStorage.getItem('horizon_recovery_code') || 'SOBHA2026';
   currentRole = localStorage.getItem('horizon_role') || 'Owner';
-  adminPin = localStorage.getItem('horizon_pin') || '1234';
+  adminPin = rolePins.Owner || localStorage.getItem('horizon_pin') || '1234';
+  const urlRole = new URLSearchParams(window.location.search).get('role');
+  if (urlRole) {
+    const norm = urlRole.toLowerCase();
+    if (norm === 'tech') currentRole = 'Tech';
+    else if (norm === 'qc') currentRole = 'QC';
+    else if (norm === 'manager') currentRole = 'Manager';
+    else if (norm === 'owner') currentRole = 'Owner';
+    localStorage.setItem('horizon_role', currentRole);
+  }
   geminiKey = localStorage.getItem('horizon_gemini_key') || '';
   try { fbConfig = JSON.parse(localStorage.getItem('horizon_fb_config') || 'null'); } catch { fbConfig = null; }
   try { sigs = JSON.parse(localStorage.getItem('horizon_sigs') || '{}'); } catch { sigs = {}; }
@@ -784,8 +867,11 @@ function saveConfig() {
   localStorage.setItem('horizon_active_cp', currentCP);
   localStorage.setItem('horizon_cp_locked', cpLocked ? '1' : '0');
   localStorage.setItem('horizon_cp_locks', JSON.stringify(cpLocks));
+  adminPin = rolePins.Owner || adminPin || '1234';
   localStorage.setItem('horizon_role', currentRole);
   localStorage.setItem('horizon_pin', adminPin);
+  localStorage.setItem('horizon_role_pins', JSON.stringify(rolePins));
+  localStorage.setItem('horizon_recovery_code', recoveryCode);
   localStorage.setItem('horizon_gemini_key', geminiKey);
   if (fbConfig) localStorage.setItem('horizon_fb_config', JSON.stringify(fbConfig));
   else localStorage.removeItem('horizon_fb_config');
@@ -1171,7 +1257,24 @@ function refreshUI(updateStorage = true) {
   document.getElementById('hdrSub').textContent = `${Number(t.plannedQty).toLocaleString()} m³ • ${t.pumpCount} Pumps • ${t.grade} • Role: ${currentRole}`;
   const otherLockedNow = isCpLockedByOther(t.id, currentCP);
   document.getElementById('saveBtn').disabled = !canAdd() || otherLockedNow;
-  document.getElementById('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
+  // Role Banner
+  const rb = document.getElementById('roleBanner');
+  const rm = ROLE_META[currentRole] || ROLE_META.Tech;
+  rb.className = 'role-banner ' + rm.cls;
+  document.getElementById('roleBannerText').textContent = rm.text;
+  document.getElementById('roleUnlockBtn').style.display = isOwner() ? 'none' : 'inline-block';
+
+  // Admin & Towers visibility (Only Owner gets Admin/Share button)
+  document.getElementById('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
+  document.getElementById('towerMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
+
+  // Clear CP & Export/Download visibility
+  document.getElementById('clearAllBtn').style.display = canDelete() ? 'inline-block' : 'none';
+  document.getElementById('dlSetPhotosBtn').style.display = canExport() ? 'inline-block' : 'none';
+  document.getElementById('exportPdfBtn').style.display = canExport() ? 'inline-block' : 'none';
+  document.getElementById('exportCsvBtn').style.display = canExport() ? 'inline-block' : 'none';
+  const bkpBtn = document.getElementById('backupJsonBtn');
+  if (bkpBtn) bkpBtn.style.display = canExport() ? 'inline-flex' : 'none';
 
   const lockBtn = document.getElementById('cpLockBtn');
   lockBtn.textContent = cpLocked ? `🔒 ${currentCP}` : '🔓 Lock';
@@ -1313,7 +1416,7 @@ function renderReportTable(cpRecs, rptIdx) {
     <div class="g-item">
       <img src="${p.src}">
       <div class="g-cap">${p.label}</div>
-      <a class="g-dl" href="${p.src}" download="${p.filename}">⬇ Download JPG</a>
+      ${canExport() ? `<a class="g-dl" href="${p.src}" download="${p.filename}">⬇ Download JPG</a>` : ''}
     </div>
   `).join('') || '<div style="grid-column:1/-1;font-size:10px;color:#64748b;text-align:center;padding:8px;">No photos attached for this set yet.</div>';
 }
@@ -1479,26 +1582,89 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (fbConfig && navigator.onLine) syncWithCloud();
 
   document.getElementById('towerMenuBtn').onclick = openTowerModal;
-  document.getElementById('adminMenuBtn').onclick = () => {
+  function openOwnerAdminModal() {
     document.getElementById('admRole').value = currentRole;
-    document.getElementById('admPin').value = '';
+    document.getElementById('admRecoveryCode').value = recoveryCode;
+    document.getElementById('pinOwner').value = rolePins.Owner || '';
+    document.getElementById('pinQC').value = rolePins.QC || '';
+    document.getElementById('pinTech').value = rolePins.Tech || '';
+    document.getElementById('pinManager').value = rolePins.Manager || '';
     document.getElementById('admGeminiKey').value = geminiKey;
     document.getElementById('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
     document.getElementById('adminModal').classList.add('open');
+  }
+
+  document.getElementById('adminMenuBtn').onclick = () => {
+    if (!isOwner()) { toast('Owner only!'); return; }
+    openOwnerAdminModal();
   };
-  document.getElementById('saveRoleBtn').onclick = () => {
-    const newRole = document.getElementById('admRole').value;
-    const pinInput = document.getElementById('admPin').value.trim();
-    if (newRole === 'Owner' && currentRole !== 'Owner' && pinInput !== adminPin) {
-      toast('Wrong Owner PIN (default 1234)');
-      return;
+
+  document.getElementById('roleUnlockBtn').onclick = () => {
+    const pw = prompt('Enter Owner / Admin Password to unlock Admin & Share:');
+    if (pw === null) return;
+    if (pw.trim() === (rolePins.Owner || '1234')) {
+      currentRole = 'Owner';
+      saveConfig();
+      refreshUI();
+      toast('👑 Switched to Owner / Admin');
+    } else {
+      toast('❌ Wrong Owner Password');
     }
-    if (pinInput && currentRole === 'Owner') adminPin = pinInput;
-    currentRole = newRole;
+  };
+
+  document.getElementById('saveRoleBtn').onclick = () => {
+    if (!isOwner()) { toast('Only Owner can change passwords'); return; }
+    const po = document.getElementById('pinOwner').value.trim();
+    const pq = document.getElementById('pinQC').value.trim();
+    const pt = document.getElementById('pinTech').value.trim();
+    const pm = document.getElementById('pinManager').value.trim();
+    const rc = document.getElementById('admRecoveryCode').value.trim();
+    if (po) rolePins.Owner = po;
+    if (pq) rolePins.QC = pq;
+    if (pt) rolePins.Tech = pt;
+    if (pm) rolePins.Manager = pm;
+    if (rc) recoveryCode = rc;
+    currentRole = document.getElementById('admRole').value;
     saveConfig();
     closeModal('adminModal');
     refreshUI();
-    toast(`Role set to ${currentRole}`);
+    toast(`Saved! Active Role: ${currentRole}`);
+  };
+
+  document.getElementById('resetPinBtn').onclick = () => {
+    const rc = prompt('Enter Recovery Code to reset ALL passwords to default:');
+    if (rc === null) return;
+    if (rc.trim() !== recoveryCode) {
+      toast('❌ Wrong Recovery Code!');
+      return;
+    }
+    rolePins = { Owner: '1234', QC: '2222', Tech: '3333', Manager: '4444' };
+    adminPin = '1234';
+    currentRole = 'Owner';
+    saveConfig();
+    openOwnerAdminModal();
+    refreshUI();
+    toast('✅ Reset! Owner:1234 QC:2222 Tech:3333 Mgr:4444');
+  };
+
+  document.getElementById('shareRoleBtn').onclick = async () => {
+    if (!isOwner()) { toast('Only Owner can share links'); return; }
+    const r = document.getElementById('shareRoleSelect').value;
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = `${baseUrl}?role=${r.toLowerCase()}`;
+    const label = r === 'Tech' ? 'Lab Tech' : (r === 'QC' ? 'QC Engineer' : 'Manager');
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `Horizon Pour Tracker (${label})`, text: `Access link (${label}):`, url: shareUrl });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast(`📋 Copied ${label} link!`);
+    } catch {
+      prompt(`Copy ${label} link:`, shareUrl);
+    }
   };
   document.getElementById('saveKeyBtn').onclick = () => {
     geminiKey = document.getElementById('admGeminiKey').value.trim();
