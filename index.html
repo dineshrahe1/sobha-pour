@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2238">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%230f2238%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2256%22%20width%3D%22400%22%20height%3D%22400%22%20rx%3D%2276%22%20fill%3D%22%23f59e0b%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22295%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%22190%22%20font-weight%3D%22900%22%20fill%3D%22%230f2238%22%3ESC%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22385%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22800%22%20fill%3D%22%230f2238%22%3EPOUR%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%230f2238%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2256%22%20width%3D%22400%22%20height%3D%22400%22%20rx%3D%2276%22%20fill%3D%22%23f59e0b%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22295%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%22190%22%20font-weight%3D%22900%22%20fill%3D%22%230f2238%22%3ESC%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22385%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2254%22%20font-weight%3D%22800%22%20fill%3D%22%230f2238%22%3EPOUR%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Sobha%20Pour%20Tracker%22%2C%22short_name%22%3A%22SC%20Pour%22%2C%22start_url%22%3A%22./%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f2238%22%2C%22theme_color%22%3A%22%230f2238%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522110%2522%2520fill%253D%2522%25230f2238%2522/%253E%253Crect%2520x%253D%252256%2522%2520y%253D%252256%2522%2520width%253D%2522400%2522%2520height%253D%2522400%2522%2520rx%253D%252276%2522%2520fill%253D%2522%2523f59e0b%2522/%253E%253Ctext%2520x%253D%2522256%2522%2520y%253D%2522295%2522%2520text-anchor%253D%2522middle%2522%2520font-family%253D%2522Arial%252Csans-serif%2522%2520font-size%253D%2522190%2522%2520font-weight%253D%2522900%2522%2520fill%253D%2522%25230f2238%2522%253ESC%253C/text%253E%253Ctext%2520x%253D%2522256%2522%2520y%253D%2522385%2522%2520text-anchor%253D%2522middle%2522%2520font-family%253D%2522Arial%252Csans-serif%2522%2520font-size%253D%252254%2522%2520font-weight%253D%2522800%2522%2520fill%253D%2522%25230f2238%2522%253EPOUR%253C/text%253E%253C/svg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+
 <title>The HORIZON – Concrete Pour Tracker</title>
 <style>
   :root {
@@ -874,7 +878,7 @@ function loadConfig() {
     if (rp && typeof rp === 'object') rolePins = { ...rolePins, ...rp };
   } catch {}
   recoveryCode = localStorage.getItem('horizon_recovery_code') || 'SOBHA2026';
-  currentRole = localStorage.getItem('horizon_role') || 'Owner';
+  currentRole = localStorage.getItem('horizon_role') || 'Tech';
   adminPin = rolePins.Owner || localStorage.getItem('horizon_pin') || '1234';
   const urlRole = new URLSearchParams(window.location.search).get('role');
   if (urlRole) {
@@ -1621,13 +1625,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   refreshUI();
   if (fbConfig && navigator.onLine) syncWithCloud();
 
-  // Always show Role + Password Login Gate on refresh unless a specific ?role= link was opened
-  const hasUrlRole = new URLSearchParams(window.location.search).has('role');
-  if (!hasUrlRole) {
-    document.getElementById('loginRoleSelect').value = currentRole || 'Tech';
-    document.getElementById('loginPasswordInput').value = '';
-    document.getElementById('loginError').style.display = 'none';
-    document.getElementById('loginModal').classList.add('open');
+  // Direct-access mode: open straight into the app (use Switch Role if needed)
+  if (!new URLSearchParams(window.location.search).has('role') && !localStorage.getItem('horizon_role')) {
+    currentRole = 'Tech';
+    saveConfig();
+    refreshUI();
   }
 
   document.getElementById('loginSubmitBtn').onclick = () => {
