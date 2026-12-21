@@ -21,7 +21,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: #fff; padding-bottom: 48px; }
 
-  /* Header */
   .header { padding: 12px 14px; background: #0b1120; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .brand-wrap { display: flex; align-items: center; gap: 10px; }
   .logo-box { width: 34px; height: 34px; border-radius: 8px; background: #1f2937; border: 1px solid #eab308; color: #fde047; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
@@ -31,42 +30,42 @@
   .pill { font-size: 11px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 700; }
   .pill.admin { background: #3b2f10; border-color: #eab308; color: #fde047; }
   .pill.online { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
+  .pill.offline { background: #451a03; border-color: #f59e0b; color: #fcd34d; }
 
-  /* Role Bar */
   .role-bar { background: linear-gradient(90deg, #4c1d95, #3730a3); padding: 7px 14px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .role-bar span { font-weight: 600; color: #ede9fe; }
   .role-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
-  /* CP Bar */
-  .cp-bar { display: flex; gap: 8px; padding: 10px 14px 6px; max-width: 1100px; margin: 0 auto; }
-  .cp-btn { flex: 1; padding: 9px 10px; border-radius: 999px; border: none; font-size: 12px; font-weight: 800; background: #334155; color: #e2e8f0; cursor: pointer; }
+  .home-ctx-bar { max-width: 1100px; margin: 8px auto 0; padding: 8px 12px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; }
+  .home-ctx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .ctx-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .ctx-grid-3 { grid-template-columns: 1fr; } }
+
+  .cp-bar { display: flex; gap: 8px; padding: 10px 14px 6px; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+  .cp-btn { flex: 1; min-width: 140px; padding: 9px 10px; border-radius: 999px; border: none; font-size: 12px; font-weight: 800; background: #334155; color: #e2e8f0; cursor: pointer; }
   .cp-btn.active { background: var(--blue); color: #fff; }
 
-  /* Tabs */
   .tabs { display: flex; border-bottom: 2px solid #334155; background: #0f172a; padding: 0 10px; max-width: 1100px; margin: 0 auto; }
   .tab { flex: 1; text-align: center; padding: 11px 6px; font-size: 13px; font-weight: 800; color: #94a3b8; border-bottom: 3px solid transparent; cursor: pointer; }
   .tab.active { color: #facc15; border-bottom-color: #facc15; }
 
-  /* Main Container */
   .container { padding: 12px; max-width: 1100px; margin: 0 auto; }
-  .card { background: var(--panel); color: var(--text); border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+  .card { background: var(--panel); color: var(--text); border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); overflow: hidden; }
   .card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
   .card-title { font-size: 14px; font-weight: 800; }
 
-  /* Badges */
   .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700; background: #dbeafe; color: #1d4ed8; }
   .badge.ok { background: #dcfce7; color: #15803d; }
   .badge.err { background: #fee2e2; color: #b91c1c; }
   .badge.ai { background: #f3e8ff; color: #6d28d9; }
   .badge.warn { background: #fef3c7; color: #b45309; }
 
-  /* Photos & Retake */
   .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 600px) { .photo-row { grid-template-columns: 1fr; } }
   .photo-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 8px; text-align: center; background: #fff; }
   .photo-actions { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
-  .photo-box img { max-width: 100%; max-height: 92px; border-radius: 6px; margin-top: 6px; object-fit: cover; }
+  .photo-box img { max-width: 100%; max-height: 110px; border-radius: 6px; margin-top: 6px; object-fit: contain; }
 
-  /* Buttons */
   .btn-sm { padding: 5px 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; }
   .btn-retake { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
   .btn-upload { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
@@ -78,31 +77,20 @@
   .btn-dark { background: #0f172a; }
   .btn-wa { background: #16a34a; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-  /* Forms */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
-  .grid { align-items: end; }
-  .grid-4 { align-items: end; }
-  .card { overflow: hidden; }
-  label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; align-items: end; }
   @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
-  label { display: block; font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 3px; }
+  label { display: block; font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
   .readonly { background: #f1f5f9; font-weight: 700; color: #0f172a; }
 
-  /* Design Mix Editor Box */
   .mix-param-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; margin-top: 8px; }
-  .mix-param-box input { padding: 7px 8px; font-size: 12px; }
-
-  /* Action toggles */
   .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .action-btn { padding: 10px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 13px; cursor: pointer; color: #334155; }
   .action-btn.approved.active { border-color: var(--green); background: #dcfce7; color: #15803d; }
   .action-btn.rejected.active { border-color: var(--red); background: #fee2e2; color: #b91c1c; }
 
-  /* Live Status Compact One-Screen Dashboard */
   .live-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-bottom: 10px; }
   @media (max-width: 680px) { .live-top-grid { grid-template-columns: 1fr; } }
   .stat-green { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
@@ -113,93 +101,60 @@
   .chip { background: rgba(255,255,255,0.22); padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
 
   .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .rate-box { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; }
-  .rate-box:hover { transform: translateY(-1px); border-color: var(--blue); }
+  .rate-box { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; }
   .rate-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
   .rate-val { font-size: 19px; font-weight: 900; margin-top: 2px; color: #0f172a; }
   .rate-val.actual { color: #059669; }
 
   .prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 3px 4px; border-radius: 6px; }
-  .prog-row:hover { background: #f1f5f9; }
-  .prog-label { width: 34px; }
+  .prog-label { width: 44px; }
   .prog-track { flex: 1; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-  .prog-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.3s ease; }
+  .prog-fill { height: 100%; background: var(--blue); border-radius: 999px; }
   .prog-fill.all { background: var(--green); }
-  .prog-text { width: 96px; text-align: right; font-size: 11px; color: #334155; }
-
+  .prog-text { width: 100px; text-align: right; font-size: 11px; color: #334155; }
   .live-foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 680px) { .live-foot-grid { grid-template-columns: 1fr; } }
 
-  /* Landscape Soft-Copy Preview & PDF Layout */
   .preview-stage { width: 100%; overflow-x: auto; padding-bottom: 4px; }
   .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 6px; width: 100%; min-width: 980px; }
   .pdf-grid { display: grid; grid-template-columns: 22px 1fr; border: 1.5px solid #000; width: 100%; }
-  .pdf-side-title {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    text-align: center;
-    font-size: 8.5px;
-    font-weight: 800;
-    border-right: 1.5px solid #000;
-    padding: 4px 2px;
-    background: #f1f5f9;
-  }
+  .pdf-side-title { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 8.5px; font-weight: 800; border-right: 1.5px solid #000; padding: 4px 2px; background: #f1f5f9; }
   .pdf-main-col { min-width: 0; width: 100%; }
-  .pdf-top-strip { display: grid; grid-template-columns: 1fr 140px; border-bottom: 1.5px solid #000; font-size: 8.5px; width: 100%; }
+  .pdf-top-strip { display: grid; grid-template-columns: 1fr 140px; border-bottom: 1.5px solid #000; font-size: 8.5px; }
   .pdf-meta-table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
   .pdf-meta-table td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
-  .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.8px; display: flex; flex-direction: column; justify-content: space-between; }
-  .pdf-banner { text-align: center; font-weight: 900; font-size: 10.5px; padding: 3px; border-bottom: 1.5px solid #000; letter-spacing: 0.4px; }
+  .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.8px; }
+  .pdf-banner { text-align: center; font-weight: 900; font-size: 10.5px; padding: 3px; border-bottom: 1.5px solid #000; }
   .pdf-cp-row { display: flex; justify-content: space-between; padding: 3px 6px; font-size: 8.5px; font-weight: 800; border-bottom: 1px solid #000; }
   table.card-table { width: 100%; border-collapse: collapse; font-size: 7.4px; color: #000; table-layout: fixed; }
   table.card-table th, table.card-table td { border: 1px solid #000; padding: 4px 2px; text-align: center; word-wrap: break-word; overflow: hidden; }
-  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 6.9px; line-height: 1.15; }
+  table.card-table th { background: #e2e8f0; font-weight: 800; font-size: 6.9px; }
   .row-actions { display: flex; gap: 2px; justify-content: center; }
-  .act-mini { padding: 2px 4px; font-size: 7.2px; border-radius: 3px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 700; }
+  .act-mini { padding: 2px 5px; font-size: 7.5px; border-radius: 3px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 700; }
   .act-mini.edit { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
   .act-mini.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-  .sig-table { width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 4px; table-layout: fixed; }
-  .sig-table th, .sig-table td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
-  .sig-table th { background: #f1f5f9; }
-  .sig-table input { border: none; padding: 1px 2px; font-size: 8px; background: transparent; width: 100%; }
+
+  .photo-appendix { margin-top: 10px; border-top: 1.5px solid #000; padding-top: 8px; }
+  .appendix-item { border: 1px solid #64748b; border-radius: 6px; padding: 8px; margin-bottom: 8px; background: #f8fafc; page-break-inside: avoid; }
+  .appendix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .appendix-grid img { width: 100%; max-height: 220px; object-fit: contain; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; }
+
+  .cp-editor-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; margin-bottom: 8px; background: #f8fafc; }
+  .chip-tag { display: inline-flex; align-items: center; gap: 4px; background: #e2e8f0; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; margin: 2px; }
 
   .hidden { display: none !important; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 12px; }
-  .modal { background: var(--panel); color: var(--text); border-radius: 14px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 14px; }
+  .modal { background: var(--panel); color: var(--text); border-radius: 14px; width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; padding: 14px; }
   .admin-sec { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid #334155; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 100; border: 1px solid #334155; }
 
   @page { size: A4 landscape; margin: 4mm; }
   @media print {
-    html, body {
-      width: 100% !important;
-      height: auto !important;
-      background: #fff !important;
-      color: #000 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .header, .role-bar, .cp-bar, .tabs, .no-print, .modal-bg, .toast { display: none !important; }
-    .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
-    .preview-stage { overflow: visible !important; width: 100% !important; padding: 0 !important; }
-    .sobha-sheet {
-      border: 1.5px solid #000 !important;
-      padding: 3mm !important;
-      margin: 0 !important;
-      width: 288mm !important;
-      min-width: 288mm !important;
-      max-width: 288mm !important;
-      transform: none !important;
-      position: static !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-    }
-    .pdf-grid { width: 100% !important; }
-    table.card-table { width: 100% !important; font-size: 6.2px !important; }
-    table.card-table th { font-size: 5.9px !important; padding: 2px 1px !important; }
-    table.card-table td { padding: 2.5px 1px !important; }
+    html, body { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .header, .role-bar, .home-ctx-bar, .cp-bar, .tabs, .no-print, .modal-bg, .toast { display: none !important; }
+    .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
+    .preview-stage { overflow: visible !important; }
+    .sobha-sheet { width: 288mm !important; min-width: 288mm !important; border: 1.5px solid #000 !important; }
   }
 </style>
 </head>
@@ -207,14 +162,15 @@
 
 <div class="header">
   <div class="brand-wrap">
-    <div class="logo-box" style="padding:0;overflow:hidden;background:#000;"><img src="data:image/jpeg;base64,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" alt="Sobha Logo" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+    <div class="logo-box">S</div>
     <div class="brand">
       <h1>Sobha Central</h1>
-      <p>Tower 4 Raft • 15,003.24 m³ • 8 Pumps • C56/70</p>
+      <p id="headerSubtitle">Tower 4 Raft • 15,003.24 m³ • C56/70</p>
     </div>
   </div>
   <div class="hdr-btns">
-    <button class="pill admin" onclick="openAdmin()">👑 Admin</button>
+    <button class="pill admin" onclick="openManageModal('all')">⚙️ Towers / CP / Pumps</button>
+    <button class="pill" onclick="openAdmin()">👑 Admin</button>
     <span class="pill online" id="netBadge">● Online</span>
   </div>
 </div>
@@ -224,15 +180,23 @@
   <button class="role-btn" onclick="openAdmin()">Switch Role</button>
 </div>
 
-<div style="display:flex;gap:8px;padding:8px 14px 0;max-width:1100px;margin:0 auto;align-items:center;">
-  <span style="font-size:11px;font-weight:800;color:#cbd5e1;white-space:nowrap;">TOWER:</span>
-  <select id="activeTowerSelect" onchange="setActiveTower(this.value)" style="flex:1;padding:6px 10px;font-size:12px;font-weight:700;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
-  <button type="button" class="btn-sm" style="background:#334155;color:#fff;border-color:#475569;" onclick="openAdmin()">+ Edit</button>
+<!-- HOME PAGE TOP: 3 COLUMNS (Tower, Level, Location) + Shared Add/Edit Access -->
+<div class="home-ctx-bar">
+  <div class="home-ctx-top">
+    <span style="font-size:11px;font-weight:800;color:#fde047;">ACTIVE POUR LOCATION (SHARED ACCESS)</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="btn-sm btn-upload" onclick="openManageModal('location')">+ Edit Tower/Level/Loc</button>
+      <button type="button" class="btn-sm btn-retake" onclick="openManageModal('cp')">+ Edit CP/Pumps</button>
+    </div>
+  </div>
+  <div class="ctx-grid-3">
+    <div><label style="color:#cbd5e1;">Tower</label><select id="activeTowerSelect" onchange="saveHomeContext()"></select></div>
+    <div><label style="color:#cbd5e1;">Level</label><select id="activeLevelSelect" onchange="saveHomeContext()"></select></div>
+    <div><label style="color:#cbd5e1;">Location</label><select id="activeLocationSelect" onchange="saveHomeContext()"></select></div>
+  </div>
 </div>
-<div class="cp-bar">
-  <button class="cp-btn active" id="cp1Btn" onclick="setCP('CP1')">CP1: Pump No. 1 to 6</button>
-  <button class="cp-btn" id="cp2Btn" onclick="setCP('CP2')">CP2: Pump No. 7 & 8</button>
-</div>
+
+<div class="cp-bar" id="cpBar"></div>
 
 <div class="tabs">
   <div class="tab active" id="tabEntry" onclick="switchTab('entry')">Site Entry (QC)</div>
@@ -246,7 +210,7 @@
     <div class="card">
       <div class="photo-row">
         <div class="photo-box">
-          <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Batch Sheet Photo</div>
+          <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Batch Sheet Photo (Fast Scan)</div>
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="ticketCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTicketPhoto(event)"></label>
             <label class="btn-sm">Imp <input id="ticketImpInput" type="file" accept="image/*" class="hidden" onchange="handleTicketPhoto(event)"></label>
@@ -256,7 +220,7 @@
           <div id="ticketPreview"></div>
         </div>
         <div class="photo-box">
-          <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Sample Test Photo</div>
+          <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Truck / Sample Test Photo</div>
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="sampleCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSamplePhoto(event)"></label>
             <label class="btn-sm">Imp <input id="sampleImpInput" type="file" accept="image/*" class="hidden" onchange="handleSamplePhoto(event)"></label>
@@ -267,13 +231,12 @@
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="badge ai" id="aiStatus">AI Auto-Fill: Ready</span>
+        <span class="badge ai" id="aiStatus">AI Auto-Fill: Ready (Fast Compress)</span>
         <button class="btn btn-purple" style="width:auto;padding:9px 14px;" onclick="scanTicketWithAI()">✨ Auto-Fill From Ticket</button>
       </div>
       <div id="aiErrorBox" style="margin-top:8px;font-size:11px;color:#b91c1c;background:#fee2e2;padding:6px 8px;border-radius:6px;display:none;"></div>
     </div>
 
-    <!-- Approved Design Mix with Auto-Extract + Editable Parameters Box -->
     <div class="card">
       <div class="card-hdr" style="margin-bottom:4px;">
         <div>
@@ -281,58 +244,32 @@
           <div style="font-size:11px;color:#1d4ed8;font-weight:700;margin-top:2px;" id="mixSummaryLine">C56/70 • Slump 120–220 mm • Max 32°C</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <label class="btn-sm btn-upload">➕ Add Design Mix (Image/PDF) <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleDesignMixUpload(event)"></label>
+          <label class="btn-sm btn-upload">➕ Add Design Mix <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleDesignMixUpload(event)"></label>
           <span class="badge" id="mixLimitBadge">Default limits</span>
-          <button type="button" class="btn-sm btn-upload" onclick="openMixDetailsModal()">Mix Details</button>
           <button type="button" class="btn-sm" id="toggleMixBtn" onclick="toggleDesignMixBody()">Hide ▲</button>
         </div>
       </div>
       <div id="designMixBody">
-      <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
-
-      <!-- Editable Design Mix Parameters Box: Left Soft Copy List (with Tick Option) + Right Empty Box for New Parameter -->
-      <div class="mix-param-box">
-        <div style="font-size:10px;font-weight:800;color:#1e3a8a;margin-bottom:6px;text-transform:uppercase;">Design Mix Soft Copy List (Tick Active Mix) • Edit or Add New Parameter</div>
-        <div>
-          <label style="margin-bottom:4px;">Saved Design Mixes (Tick ✓ to check Batch Sheet)</label>
-          <div id="designMixListBox" style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;max-height:150px;overflow-y:auto;font-size:11px;"></div>
-        </div>
-        <div class="grid-4" style="margin-top:8px;">
-          <div>
-            <label>Grade</label>
-            <input id="mixGrade" value="C56/70" oninput="saveMixParams(); autoCalcChecks();">
-          </div>
-          <div>
-            <label>Min Slump (mm)</label>
-            <input id="mixMinSlump" type="number" value="120" oninput="saveMixParams(); autoCalcChecks();">
-          </div>
-          <div>
-            <label>Max Slump (mm)</label>
-            <input id="mixMaxSlump" type="number" value="220" oninput="saveMixParams(); autoCalcChecks();">
-          </div>
-          <div>
-            <label>Max Temp (°C)</label>
-            <input id="mixMaxTemp" type="number" step="0.1" value="32" oninput="saveMixParams(); autoCalcChecks();">
+        <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;"></div>
+        <div class="mix-param-box">
+          <div class="grid-4">
+            <div><label>Grade</label><input id="mixGrade" value="C56/70" oninput="saveMixParams(); autoCalcChecks();"></div>
+            <div><label>Min Slump (mm)</label><input id="mixMinSlump" type="number" value="120" oninput="saveMixParams(); autoCalcChecks();"></div>
+            <div><label>Max Slump (mm)</label><input id="mixMaxSlump" type="number" value="220" oninput="saveMixParams(); autoCalcChecks();"></div>
+            <div><label>Max Temp (°C)</label><input id="mixMaxTemp" type="number" step="0.1" value="32" oninput="saveMixParams(); autoCalcChecks();"></div>
           </div>
         </div>
-      </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-hdr">
         <span class="card-title">1. Plant Ticket Info</span>
-        <span class="badge" id="activeCpBadge">CP1: Pump No. 1 to 6</span>
+        <span class="badge" id="activeCpBadge">CP1</span>
       </div>
       <div class="grid" style="margin-bottom:8px;">
-        <div>
-          <label>Plant Name</label>
-          <input id="plantName" placeholder="Unimix - Jebel Ali">
-        </div>
-        <div>
-          <label>Plant No.</label>
-          <input id="plantNo" placeholder="e.g. Plant 6">
-        </div>
+        <div><label>Plant Name</label><input id="plantName" placeholder="Unimix - Jebel Ali"></div>
+        <div><label>Plant No.</label><input id="plantNo" placeholder="e.g. Plant 6"></div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Del. Note No.</label><input id="delNote" placeholder="DN No"></div>
@@ -341,8 +278,8 @@
       </div>
       <div class="grid-3">
         <div><label>Quantity (m³)</label><input id="qty" type="number" step="0.1" placeholder="10.0"></div>
-        <div><label>Batch Time (A)</label><input id="batchTime" placeholder="HH:MM" oninput="autoCalcChecks()"></div>
-        <div><label>Pump No</label><input id="pumpNo" placeholder="1"></div>
+        <div><label>Batch Time (A)</label><input id="batchTime" placeholder="HH:MM"></div>
+        <div><label>Pump No</label><select id="pumpNo"></select></div>
       </div>
     </div>
 
@@ -356,8 +293,8 @@
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Truck In Time</label><input id="truckInTime" placeholder="HH:MM"></div>
-        <div><label>Slump @site</label><input id="slump" type="number" placeholder="" oninput="autoCalcChecks()"></div>
-        <div><label>Temp @site</label><input id="temp" type="number" step="0.1" placeholder="" oninput="autoCalcChecks()"></div>
+        <div><label>Slump @site</label><input id="slump" type="number" oninput="autoCalcChecks()"></div>
+        <div><label>Temp @site</label><input id="temp" type="number" step="0.1" oninput="autoCalcChecks()"></div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Temp Ctrl</label><input id="tempCtrl" class="readonly" readonly value="—"></div>
@@ -366,88 +303,54 @@
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Pour End (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
-        <div><label>No of Cubes</label><input id="cubes" type="number" placeholder=""></div>
-        <div><label>Cube ID No</label><input id="cubeId" placeholder=""></div>
+        <div><label>No of Cubes</label><input id="cubes" type="number"></div>
+        <div><label>Cube ID No</label><input id="cubeId"></div>
       </div>
-      <div>
-        <label>Remarks</label>
-        <input id="remarks" placeholder="Optional">
-      </div>
+      <div><label>Photo Annotation / Remarks</label><input id="remarks" placeholder="e.g. Checked OK, Slump normal"></div>
       <div class="action-row">
         <button class="action-btn approved active" id="actApproved" onclick="setAction('Approved')">✓ Approved</button>
         <button class="action-btn rejected" id="actRejected" onclick="setAction('Rejected')">✕ Rejected</button>
       </div>
       <div style="margin-top:10px;display:flex;gap:8px;">
-        <button class="btn btn-green" onclick="saveRecord()">Save Record & Sync</button>
+        <button class="btn btn-green" onclick="saveRecord()">Save Record (Offline Safe)</button>
         <button class="btn btn-dark" style="width:auto;padding:0 14px;" onclick="clearForm()">Clear</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= LIVE STATUS TAB (ONE-SCREEN COMPACT) ================= -->
+  <!-- ================= LIVE STATUS TAB ================= -->
   <div id="viewLive" class="hidden">
     <div class="live-top-grid">
       <div class="card stat-green" style="margin-bottom:0;">
         <div style="font-size:11px;font-weight:700;">Completed • Approved Concrete</div>
         <div class="big-num" id="statTotal">0.0 m³</div>
-        <div class="chip-row" id="statChips">
-          <span class="chip">0.0%</span>
-          <span class="chip">0 trucks</span>
-          <span class="chip">CP1: 0.0 m³</span>
-          <span class="chip">CP2: 0.0 m³</span>
-        </div>
+        <div class="chip-row" id="statChips"></div>
       </div>
       <div class="card stat-amber" style="margin-bottom:0;">
         <div style="font-size:11px;font-weight:800;">REMAINING TO 15,003.24 m³</div>
         <div class="big-num" id="statRem">15,003.24 m³</div>
-        <div style="font-size:11px;font-weight:700;margin-top:4px;" id="statRemTrucks">~1364 trucks • Rejected: 0</div>
+        <div style="font-size:11px;font-weight:700;margin-top:4px;" id="statRemTrucks"></div>
       </div>
     </div>
 
-    <div class="card stat-blue" style="margin-top:10px;">
+    <div class="card stat-blue">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
         <span style="font-size:11px;font-weight:800;">PLANNED POUR: 2026-12-19 03:00 → 2026-12-21 18:00</span>
-        <span style="font-size:11px;font-weight:700;">8 Pumps • 2 CPs • C56/70</span>
+        <span style="font-size:11px;font-weight:700;" id="liveCpSummary"></span>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:10px;">
+    <div class="card">
       <div class="card-hdr" style="margin-bottom:6px;">
-        <span class="card-title">Pouring Rate (m³/hr) & Tracking Graph (Tap to Inspect)</span>
+        <span class="card-title">Pouring Rate (m³/hr) & Checkpoint Progress</span>
         <span class="badge" id="rateBadge">Waiting</span>
       </div>
       <div class="rate-grid">
-        <div class="rate-box" onclick="inspectRate('planned')">
-          <div class="rate-lbl">Planned Rate</div>
-          <div class="rate-val">238.1 m³/hr</div>
-        </div>
-        <div class="rate-box" onclick="inspectRate('actual')">
-          <div class="rate-lbl">Actual Rate</div>
-          <div class="rate-val actual" id="actualRate">0.0 m³/hr</div>
-        </div>
+        <div class="rate-box"><div class="rate-lbl">Planned Rate</div><div class="rate-val">238.1 m³/hr</div></div>
+        <div class="rate-box"><div class="rate-lbl">Actual Rate</div><div class="rate-val actual" id="actualRate">0.0 m³/hr</div></div>
       </div>
-
-      <div class="prog-row" onclick="inspectCP('CP1')">
-        <span class="prog-label">CP1</span>
-        <div class="prog-track"><div class="prog-fill" id="barCP1" style="width:0%"></div></div>
-        <span class="prog-text" id="txtCP1">0 m³ (0%)</span>
-      </div>
-      <div class="prog-row" onclick="inspectCP('CP2')">
-        <span class="prog-label">CP2</span>
-        <div class="prog-track"><div class="prog-fill" id="barCP2" style="width:0%"></div></div>
-        <span class="prog-text" id="txtCP2">0 m³ (0%)</span>
-      </div>
-      <div class="prog-row" style="margin-bottom:8px;" onclick="inspectCP('ALL')">
-        <span class="prog-label">ALL</span>
-        <div class="prog-track"><div class="prog-fill all" id="barALL" style="width:0%"></div></div>
-        <span class="prog-text" id="txtALL">0 m³ (0.0%)</span>
-      </div>
-
-      <div id="graphActionDetail" style="font-size:11px;background:#eef2ff;color:#1e3a8a;padding:7px 10px;border-radius:8px;margin-bottom:8px;font-weight:700;">
-        Tap Planned Rate, Actual Rate, CP1, CP2, or ALL to view pump/rate breakdown.
-      </div>
-
-      <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Send Live Status on WhatsApp</button>
+      <div id="cpProgressList"></div>
+      <button class="btn btn-wa" style="margin-top:8px;" onclick="shareWhatsApp()">📲 Send Live Status on WhatsApp</button>
     </div>
 
     <div class="live-foot-grid">
@@ -457,7 +360,7 @@
           <span style="font-size:11px;font-weight:800;color:#dc2626;" id="rejCount">Rejected: 0</span>
         </div>
         <div class="prog-track" style="height:12px;margin-bottom:5px;"><div class="prog-fill all" id="barOverall" style="width:0%"></div></div>
-        <div style="text-align:center;font-size:11px;font-weight:800;color:#334155;" id="overallTxt">0.0 / 15,003.24 m³ • 0.0%</div>
+        <div style="text-align:center;font-size:11px;font-weight:800;color:#334155;" id="overallTxt"></div>
       </div>
 
       <div class="card" style="margin-bottom:0;">
@@ -465,7 +368,7 @@
           <span class="card-title">Cloud Sync</span>
           <span class="badge" id="syncBadge">Local Mode</span>
         </div>
-        <div style="font-size:11px;color:#475569;margin-bottom:6px;" id="syncInfo">0 records stored locally.</div>
+        <div style="font-size:11px;color:#475569;margin-bottom:6px;" id="syncInfo"></div>
         <div style="display:flex;gap:6px;">
           <button class="btn btn-blue" style="padding:7px;font-size:12px;" onclick="syncNow()">Sync</button>
           <button class="btn btn-dark" style="padding:7px;font-size:12px;" onclick="backupJSON()">JSON</button>
@@ -474,7 +377,7 @@
     </div>
   </div>
 
-  <!-- ================= POUR CARD TAB (SOFT COPY PREVIEW + EDIT/DELETE + MIX CHECK COLUMN) ================= -->
+  <!-- ================= POUR CARD TAB ================= -->
   <div id="viewCard" class="hidden">
     <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:6px;align-items:center;">
@@ -483,9 +386,8 @@
         <button class="btn-sm" onclick="changeSet(1)">Next Set ▶</button>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <span class="badge ok">Soft Copy Preview (Landscape)</span>
-        <button class="btn-sm btn-upload" onclick="exportCSV()">Export Excel (CSV)</button>
-        <button class="btn-sm btn-retake" onclick="exportLandscapePDF()">Export PDF (Landscape)</button>
+        <button class="btn-sm btn-upload" onclick="exportCSV()">Export CSV</button>
+        <button class="btn-sm btn-retake" onclick="exportLandscapePDF()">Export PDF (Report + Photos)</button>
       </div>
     </div>
 
@@ -498,81 +400,101 @@
               <table class="pdf-meta-table">
                 <tr><td><b>Project:</b> Sobha Central</td><td><b>Client:</b> Sobha Realty</td></tr>
                 <tr><td><b>Consultant:</b> PNC Architects</td><td><b>Contractor:</b> Sobha Constructions LLC</td></tr>
-                <tr><td><b>Grade of Concrete:</b> <span id="sheetGrade">C56/70</span></td><td><b>Location / Area:</b> T-4 Raft</td></tr>
+                <tr><td><b>Grade:</b> <span id="sheetGrade">C56/70</span></td><td><b>Area:</b> <span id="sheetArea">Tower 4 Raft / Raft / Zone A</span></td></tr>
               </table>
-              <div class="pdf-doc-box">
-                <div style="display:flex;align-items:center;justify-content:center;gap:4px;"><img src="data:image/jpeg;base64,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" alt="Sobha" style="width:20px;height:20px;border-radius:3px;object-fit:cover;"><div style="font-weight:900;font-size:8.5px;text-align:left;line-height:1.05;">SOBHA<br><span style="font-size:6px;">CONSTRUCTIONS</span></div></div>
-                <div>SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate">21/12/2026</span></div>
-              </div>
+              <div class="pdf-doc-box">SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate"></span></div>
             </div>
-
-            <div class="pdf-banner">SOBHA CONSTRUCTIONS LLC. — QUALITY MANAGEMENT SYSTEM — FIELD RECORD OF CONCRETE</div>
+            <div class="pdf-banner">SOBHA CONSTRUCTIONS LLC. — FIELD RECORD OF CONCRETE</div>
             <div class="pdf-cp-row">
-              <span id="sheetCP">Check Point - 01 (Pump No. 1 to 6)</span>
-              <span id="sheetSet">Set #1 (Trucks 1–15) • Page 1/1</span>
+              <span id="sheetCP">Check Point - CP1</span>
+              <span id="sheetSet">Set #1 (Trucks 1–15)</span>
             </div>
-
             <table class="card-table">
               <thead>
                 <tr>
-                  <th style="width:2.8%;">S/N</th>
-                  <th style="width:13.5%;">Plant Name /<br>Plant No.</th>
-                  <th style="width:6.5%;">Del.<br>Note No</th>
-                  <th style="width:6%;">Truck<br>No</th>
-                  <th style="width:5%;">Grade</th>
-                  <th style="width:4.2%;">Qty<br>(m³)</th>
-                  <th style="width:4.5%;">Cum<br>Qty</th>
-                  <th style="width:5%;">Batch<br>Time (A)</th>
-                  <th style="width:5%;">Truck<br>In</th>
-                  <th style="width:4.5%;">Slump<br>@site</th>
-                  <th style="width:4.5%;">Temp<br>@site</th>
-                  <th style="width:4.3%;">Temp<br>Ctrl</th>
-                  <th style="width:5%;">Mix<br>Check</th>
-                  <th style="width:5%;">Pour<br>Start</th>
-                  <th style="width:5%;">Pour<br>End (B)</th>
-                  <th style="width:4%;">Cubes</th>
-                  <th style="width:5%;">Cube<br>ID</th>
-                  <th style="width:5.2%;">Action</th>
-                  <th style="width:6.8%;">Remarks</th>
-                  <th class="no-print" style="width:6.2%;">Edit/Del</th>
+                  <th style="width:3.5%;">S/N</th>
+                  <th style="width:14%;">Plant / No.</th>
+                  <th style="width:7%;">DN No</th>
+                  <th style="width:6.5%;">Truck</th>
+                  <th style="width:5.5%;">Grade</th>
+                  <th style="width:5%;">m³</th>
+                  <th style="width:5.5%;">Cum</th>
+                  <th style="width:5.5%;">Batch</th>
+                  <th style="width:5.5%;">In</th>
+                  <th style="width:5%;">Slump</th>
+                  <th style="width:5%;">Temp</th>
+                  <th style="width:5%;">Ctrl</th>
+                  <th style="width:5.5%;">Mix</th>
+                  <th style="width:5.5%;">Start</th>
+                  <th style="width:5.5%;">End</th>
+                  <th style="width:4.5%;">Cubes</th>
+                  <th style="width:6%;">Action</th>
+                  <th style="width:8%;">Remarks</th>
+                  <th class="no-print" style="width:6.5%;">Edit/Del</th>
                 </tr>
               </thead>
               <tbody id="recordsBody"></tbody>
             </table>
 
-            <table class="sig-table">
-              <tr>
-                <th style="width:14%;">Role</th>
-                <th style="width:24%;">Name</th>
-                <th style="width:18%;">Position</th>
-                <th style="width:26%;">Signature</th>
-                <th style="width:18%;">Date</th>
-              </tr>
-              <tr>
-                <td><b>Prepared By:</b></td>
-                <td><input placeholder="Enter Name"></td>
-                <td>Lab Technician</td>
-                <td><input placeholder="Sign"></td>
-                <td><input placeholder="DD/MM/YY"></td>
-              </tr>
-              <tr>
-                <td><b>Checked By:</b></td>
-                <td><input placeholder="Enter Name"></td>
-                <td>QA/QC Engineer</td>
-                <td><input placeholder="Sign"></td>
-                <td><input placeholder="DD/MM/YY"></td>
-              </tr>
-              <tr>
-                <td><b>Approved By:</b></td>
-                <td><input placeholder="Enter Name"></td>
-                <td>Project Manager</td>
-                <td><input placeholder="Sign"></td>
-                <td><input placeholder="DD/MM/YY"></td>
-              </tr>
-            </table>
+            <!-- PHOTO APPENDIX BELOW FIELD REPORT (INCLUDED IN PDF) -->
+            <div class="photo-appendix">
+              <div style="font-size:10px;font-weight:900;margin-bottom:6px;">ATTACHED BATCH SHEETS & TRUCK PHOTOS (WITH ANNOTATIONS)</div>
+              <div id="photoAppendix"></div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MANAGE TOWERS, LEVELS, LOCATIONS, CHECKPOINTS & PUMPS MODAL ================= -->
+<div class="modal-bg hidden" id="manageModal">
+  <div class="modal">
+    <div class="card-hdr">
+      <span class="card-title">⚙️ Manage Towers, Levels, Locations, Checkpoints & Pumps</span>
+      <button type="button" class="btn-sm" onclick="closeManageModal()">Close</button>
+    </div>
+
+    <div class="admin-sec">
+      <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">1. Tower / Level / Location (3 Columns)</div>
+      <div class="grid-3">
+        <div>
+          <label>Towers</label>
+          <div style="display:flex;gap:4px;margin-bottom:4px;">
+            <input id="newTowerInput" placeholder="Tower 5" style="padding:5px;font-size:11px;">
+            <button type="button" class="btn-sm btn-upload" onclick="addMeta('towers','newTowerInput')">+</button>
+          </div>
+          <div id="manageTowersList"></div>
+        </div>
+        <div>
+          <label>Levels</label>
+          <div style="display:flex;gap:4px;margin-bottom:4px;">
+            <input id="newLevelInput" placeholder="L02" style="padding:5px;font-size:11px;">
+            <button type="button" class="btn-sm btn-upload" onclick="addMeta('levels','newLevelInput')">+</button>
+          </div>
+          <div id="manageLevelsList"></div>
+        </div>
+        <div>
+          <label>Locations</label>
+          <div style="display:flex;gap:4px;margin-bottom:4px;">
+            <input id="newLocationInput" placeholder="Zone C" style="padding:5px;font-size:11px;">
+            <button type="button" class="btn-sm btn-upload" onclick="addMeta('locations','newLocationInput')">+</button>
+          </div>
+          <div id="manageLocationsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-sec">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+        <div style="font-size:11px;font-weight:800;color:#1e3a8a;">2. Checkpoints & Pumps (Clear Grouping)</div>
+        <div style="display:flex;gap:4px;">
+          <input id="newCpInput" placeholder="e.g. CP3" style="width:90px;padding:5px;font-size:11px;">
+          <button type="button" class="btn-sm btn-upload" onclick="addCheckpoint()">+ Add CP</button>
+        </div>
+      </div>
+      <div id="cpEditorList"></div>
     </div>
   </div>
 </div>
@@ -586,8 +508,8 @@
     </div>
     <input type="hidden" id="editIndex">
     <div class="grid" style="margin-bottom:8px;">
-      <div><label>Plant Name</label><input id="editPlantName" placeholder="Unimix - Jebel Ali"></div>
-      <div><label>Plant No.</label><input id="editPlantNo" placeholder="Plant 6"></div>
+      <div><label>Plant Name</label><input id="editPlantName"></div>
+      <div><label>Plant No.</label><input id="editPlantNo"></div>
     </div>
     <div class="grid-3" style="margin-bottom:8px;">
       <div><label>Del. Note No.</label><input id="editDelNote"></div>
@@ -596,29 +518,21 @@
     </div>
     <div class="grid-3" style="margin-bottom:8px;">
       <div><label>Qty (m³)</label><input id="editQty" type="number" step="0.1"></div>
-      <div><label>Batch Time (A)</label><input id="editBatchTime"></div>
+      <div><label>Batch Time</label><input id="editBatchTime"></div>
       <div><label>Truck In</label><input id="editTruckIn"></div>
     </div>
     <div class="grid-3" style="margin-bottom:8px;">
-      <div><label>Slump (mm)</label><input id="editSlump" type="number"></div>
-      <div><label>Temp (°C)</label><input id="editTemp" type="number" step="0.1"></div>
+      <div><label>Slump</label><input id="editSlump" type="number"></div>
+      <div><label>Temp</label><input id="editTemp" type="number" step="0.1"></div>
       <div><label>Action</label>
-        <select id="editAction">
-          <option value="Approved">Approved</option>
-          <option value="Rejected">Rejected</option>
-        </select>
+        <select id="editAction"><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
       </div>
     </div>
-    <div class="grid-3" style="margin-bottom:8px;">
-      <div><label>Pour Start</label><input id="editPourStart"></div>
-      <div><label>Pour End (B)</label><input id="editPourEnd"></div>
+    <div class="grid" style="margin-bottom:10px;">
+      <div><label>Remarks / Annotation</label><input id="editRemarks"></div>
       <div><label>Cubes</label><input id="editCubes" type="number"></div>
     </div>
-    <div class="grid" style="margin-bottom:10px;">
-      <div><label>Cube ID</label><input id="editCubeId"></div>
-      <div><label>Remarks</label><input id="editRemarks"></div>
-    </div>
-    <button type="button" class="btn btn-green" onclick="saveEditedRecord()">Update Record & Sync</button>
+    <button type="button" class="btn btn-green" onclick="saveEditedRecord()">Update Record</button>
   </div>
 </div>
 
@@ -629,137 +543,47 @@
       <span class="card-title">👑 Admin, Roles, AI Key & Cloud Sync</span>
       <button class="btn-sm" onclick="closeAdmin()">Close</button>
     </div>
-
     <div class="admin-sec">
-      <label>1. Role View / Share App Link</label>
-      <div class="grid" style="margin-bottom:6px;">
-        <select id="roleSelect" onchange="applyRole(this.value)">
-          <option value="Admin">Owner / Admin (Full Rights)</option>
-          <option value="QC">QC Engineer (Edit & View)</option>
-          <option value="Lab">Lab Tech (Add / Edit)</option>
-          <option value="Manager">Manager (Live View Only)</option>
-        </select>
-        <button class="btn btn-green" onclick="copyShareLink()">Copy / Share Link</button>
-      </div>
+      <label>1. Role View</label>
+      <select id="roleSelect" onchange="applyRole(this.value)">
+        <option value="Admin">Owner / Admin (Full Rights)</option>
+        <option value="QC">QC Engineer (Edit & View)</option>
+        <option value="Lab">Lab Tech (Add / Edit)</option>
+        <option value="Manager">Manager (Live View Only)</option>
+      </select>
     </div>
-
     <div class="admin-sec">
-      <label>2. AI Auto-Fill (Gemini Vision API Key)</label>
+      <label>2. Gemini Vision API Key (Fast Scan)</label>
       <input id="apiKeyInput" type="password" placeholder="AIza...">
       <button class="btn btn-purple" style="margin-top:6px;" onclick="saveApiKey()">Save Gemini API Key</button>
     </div>
-
     <div class="admin-sec">
-      <label>3. Firebase Cloud Sync (Live Mobile View)</label>
-      <textarea id="firebaseInput" rows="3" placeholder='{"databaseURL":"https://sobha-pour-default-rtdb.europe-west1.firebasedatabase.app"}'></textarea>
+      <label>3. Firebase Cloud Sync</label>
+      <textarea id="firebaseInput" rows="2" placeholder='{"databaseURL":"https://..."}'></textarea>
       <div style="display:flex;gap:8px;margin-top:6px;">
-        <button class="btn btn-green" onclick="connectFirebase()">Connect Firebase</button>
+        <button class="btn btn-green" onclick="connectFirebase()">Connect</button>
         <button class="btn btn-red" onclick="disconnectFirebase()">Disconnect</button>
       </div>
     </div>
-
-    <div class="admin-sec">
-      <label>4. Manage Towers & Pumps (Add / Edit)</label>
-      <div style="margin-bottom:8px;">
-        <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Towers</div>
-        <div id="towerListBox" style="margin-bottom:6px;"></div>
-        <div style="display:flex;gap:6px;">
-          <input id="newTowerInput" placeholder="e.g. Tower 5 Raft" style="padding:6px 8px;font-size:12px;">
-          <button type="button" class="btn-sm btn-upload" onclick="addTower()">+ Add Tower</button>
-        </div>
-      </div>
-      <div>
-        <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Pumps (Edit Label / CP)</div>
-        <div id="pumpListBox" style="margin-bottom:6px;max-height:130px;overflow-y:auto;"></div>
-        <div style="display:flex;gap:6px;">
-          <input id="newPumpName" placeholder="Pump No (e.g. Pump 9)" style="padding:6px 8px;font-size:12px;">
-          <select id="newPumpCP" style="width:auto;padding:6px 8px;font-size:12px;">
-            <option value="CP1">CP1</option>
-            <option value="CP2">CP2</option>
-          </select>
-          <button type="button" class="btn-sm btn-upload" onclick="addPump()">+ Add Pump</button>
-        </div>
-      </div>
-    </div>
-
     <div class="admin-sec" style="margin-bottom:0;">
-      <label>5. Backup / Restore JSON</label>
+      <label>4. Backup / Restore JSON</label>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-dark" onclick="backupJSON()">Backup JSON</button>
-        <label class="btn btn-blue" style="text-align:center;line-height:1.2;">
-          Restore JSON <input type="file" accept=".json" class="hidden" onchange="restoreJSON(event)">
-        </label>
+        <label class="btn btn-blue" style="text-align:center;line-height:1.2;">Restore JSON <input type="file" accept=".json" class="hidden" onchange="restoreJSON(event)"></label>
       </div>
     </div>
   </div>
 </div>
 
-
 <!-- ================= PHOTO VIEW MODAL ================= -->
 <div class="modal-bg hidden" id="photoViewModal">
-  <div class="modal" style="max-width:640px;">
+  <div class="modal">
     <div class="card-hdr">
       <span class="card-title" id="photoViewTitle">Photo Preview</span>
       <button type="button" class="btn-sm" onclick="closePhotoViewModal()">Close</button>
     </div>
     <div style="background:#000;border-radius:8px;padding:6px;text-align:center;">
-      <img id="photoViewImg" src="" style="max-width:100%;max-height:68vh;object-fit:contain;border-radius:4px;">
-    </div>
-  </div>
-</div>
-
-<!-- ================= DOC CAM / MANUAL CROP MODAL ================= -->
-<div class="modal-bg hidden" id="docCamModal">
-  <div class="modal" style="max-width:560px;">
-    <div class="card-hdr">
-      <span class="card-title" id="docCamTitle">Doc Cam Scan & Crop</span>
-      <button type="button" class="btn-sm" onclick="closeDocCamModal()">Cancel</button>
-    </div>
-    <div style="font-size:11px;color:#475569;margin-bottom:8px;">
-      Align the batch sheet inside the frame or adjust crop margins below, then apply scan.
-    </div>
-    <div style="position:relative;background:#0b1120;border:2px solid #2563eb;border-radius:10px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
-      <img id="docCamSourceImg" src="" style="max-width:100%;max-height:300px;display:none;">
-      <div id="docCamFrame" style="position:absolute;inset:8%;border:2px dashed #facc15;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,0.35);"></div>
-      <div id="docCamPlaceholder" style="color:#94a3b8;font-size:12px;padding:20px;text-align:center;">Take or Import a photo to scan inside the frame.</div>
-    </div>
-    <div class="grid" style="margin-bottom:8px;">
-      <div>
-        <label>Crop Inset (%)</label>
-        <input id="cropInsetRange" type="range" min="0" max="25" value="8" oninput="updateCropFrame()">
-      </div>
-      <div style="display:flex;gap:6px;align-items:end;">
-        <label class="btn-sm" style="flex:1;padding:8px;">Take Photo <input type="file" accept="image/*" capture="environment" class="hidden" onchange="loadDocCamFile(event)"></label>
-        <label class="btn-sm" style="flex:1;padding:8px;">Import <input type="file" accept="image/*" class="hidden" onchange="loadDocCamFile(event)"></label>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button type="button" class="btn-sm btn-upload" style="flex:1;padding:9px;" onclick="applyDocCamCrop(false)">Apply Crop</button>
-      <button type="button" class="btn btn-green" style="flex:1;padding:9px;" onclick="applyDocCamCrop(true)">Doc Cam Enhance + Apply</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= DESIGN MIX DETAILS MODAL ================= -->
-<div class="modal-bg hidden" id="mixDetailsModal">
-  <div class="modal" style="max-width:680px;">
-    <div class="card-hdr">
-      <span class="card-title">Design Mix Details (Check Every Batch Sheet)</span>
-      <button type="button" class="btn-sm" onclick="closeMixDetailsModal()">Close</button>
-    </div>
-    <div style="font-size:11px;color:#475569;margin-bottom:8px;">
-      Values in <b>Design Mix Value</b> auto-fill when you upload a Design Mix image/PDF. Use <b>Manual Value</b> for site requirements.
-    </div>
-    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 28px;gap:4px;font-size:10px;font-weight:800;color:#1e3a8a;text-transform:uppercase;padding:0 6px 4px;">
-      <div>Item</div>
-      <div>Design Mix Value</div>
-      <div>Manual Value</div>
-      <div></div>
-    </div>
-    <div id="mixConstituentsList" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;max-height:320px;overflow-y:auto;margin-bottom:8px;"></div>
-    <div style="display:flex;gap:8px;">
-      <button type="button" class="btn-sm btn-upload" style="flex:1;padding:8px;" onclick="addMixConstituentRow()">+ Add Row</button>
-      <button type="button" class="btn btn-green" style="flex:1;padding:8px;" onclick="closeMixDetailsModal();toast('Mix details saved ✓');">Done</button>
+      <img id="photoViewImg" src="" style="max-width:100%;max-height:68vh;object-fit:contain;">
     </div>
   </div>
 </div>
@@ -769,16 +593,27 @@
 <script>
 const TARGET_VOL = 15003.24;
 const PLANNED_RATE = 238.1;
-const CP1_TARGET = 11252.43;
-const CP2_TARGET = 3750.81;
 
-let currentCP = 'CP1';
+let meta = JSON.parse(localStorage.getItem('sobha_meta_v2') || 'null') || {
+  towers: ['Tower 4 Raft', 'Tower 3 Verticals'],
+  levels: ['Raft', 'B1', 'Ground'],
+  locations: ['Zone A', 'Zone B', 'Core'],
+  activeTower: 'Tower 4 Raft',
+  activeLevel: 'Raft',
+  activeLocation: 'Zone A',
+  checkpoints: [
+    { id: 'CP1', pumps: ['1', '2', '3', '4', '5', '6'] },
+    { id: 'CP2', pumps: ['7', '8'] }
+  ]
+};
+
+let currentCP = meta.checkpoints[0]?.id || 'CP1';
 let currentAction = 'Approved';
 let currentSet = 1;
 let ticketBase64 = '';
 let sampleBase64 = '';
 let records = JSON.parse(localStorage.getItem('sobha_pour_records') || '[]');
-let fbUrl = localStorage.getItem('sobha_fb_url') || 'https://sobha-pour-default-rtdb.europe-west1.firebasedatabase.app';
+let fbUrl = localStorage.getItem('sobha_fb_url') || '';
 
 document.getElementById('firebaseInput').value = fbUrl ? JSON.stringify({ databaseURL: fbUrl }) : '';
 document.getElementById('apiKeyInput').value = localStorage.getItem('sobha_gemini_key') || '';
@@ -788,7 +623,156 @@ function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.remove('hidden');
-  setTimeout(() => el.classList.add('hidden'), 2600);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function saveMeta() { localStorage.setItem('sobha_meta_v2', JSON.stringify(meta)); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function updateNetBadge() {
+  const b = document.getElementById('netBadge');
+  if (navigator.onLine) { b.textContent = '● Online'; b.className = 'pill online'; }
+  else { b.textContent = '● Offline (Local)'; b.className = 'pill offline'; }
+}
+window.addEventListener('online', updateNetBadge);
+window.addEventListener('offline', updateNetBadge);
+
+function renderHomeContext() {
+  fillSelect('activeTowerSelect', meta.towers, meta.activeTower);
+  fillSelect('activeLevelSelect', meta.levels, meta.activeLevel);
+  fillSelect('activeLocationSelect', meta.locations, meta.activeLocation);
+  document.getElementById('sheetArea').textContent = `${meta.activeTower} / ${meta.activeLevel} / ${meta.activeLocation}`;
+  document.getElementById('headerSubtitle').textContent = `${meta.activeTower} • ${meta.activeLevel} • 15,003.24 m³`;
+}
+
+function fillSelect(id, arr, val) {
+  const el = document.getElementById(id);
+  el.innerHTML = arr.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  el.value = arr.includes(val) ? val : (arr[0] || '');
+}
+
+function saveHomeContext() {
+  meta.activeTower = document.getElementById('activeTowerSelect').value;
+  meta.activeLevel = document.getElementById('activeLevelSelect').value;
+  meta.activeLocation = document.getElementById('activeLocationSelect').value;
+  saveMeta();
+  renderHomeContext();
+}
+
+function renderCPBarAndPumps() {
+  if (!meta.checkpoints.some(c => c.id === currentCP)) currentCP = meta.checkpoints[0]?.id || 'CP1';
+  const bar = document.getElementById('cpBar');
+  bar.innerHTML = meta.checkpoints.map(cp => `
+    <button type="button" class="cp-btn ${cp.id === currentCP ? 'active' : ''}" onclick="setCP('${esc(cp.id)}')">
+      ${esc(cp.id)}: Pumps ${esc(cp.pumps.join(', ') || 'None')}
+    </button>
+  `).join('');
+
+  const cur = meta.checkpoints.find(c => c.id === currentCP) || { pumps: [] };
+  const pumpSel = document.getElementById('pumpNo');
+  pumpSel.innerHTML = (cur.pumps.length ? cur.pumps : ['—']).map(p => `<option value="${esc(p)}">Pump ${esc(p)}</option>`).join('');
+  document.getElementById('activeCpBadge').textContent = `${currentCP} (${cur.pumps.length} pumps)`;
+  document.getElementById('sheetCP').textContent = `Check Point - ${currentCP} (Pumps: ${cur.pumps.join(', ') || 'None'})`;
+}
+
+function setCP(cp) { currentCP = cp; currentSet = 1; renderCPBarAndPumps(); render(); }
+function switchTab(tab) {
+  ['entry','live','card'].forEach(t => {
+    document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', tab !== t);
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', tab === t);
+  });
+  render();
+}
+function setAction(act) {
+  currentAction = act;
+  document.getElementById('actApproved').classList.toggle('active', act === 'Approved');
+  document.getElementById('actRejected').classList.toggle('active', act === 'Rejected');
+}
+function changeSet(delta) {
+  const cpRecs = records.filter(r => r.cp === currentCP);
+  const maxSet = Math.max(1, Math.ceil(cpRecs.length / 15));
+  currentSet = Math.min(maxSet, Math.max(1, currentSet + delta));
+  render();
+}
+
+function openManageModal() { renderManageModal(); document.getElementById('manageModal').classList.remove('hidden'); }
+function closeManageModal() { document.getElementById('manageModal').classList.add('hidden'); }
+function openAdmin() { document.getElementById('adminModal').classList.remove('hidden'); }
+function closeAdmin() { document.getElementById('adminModal').classList.add('hidden'); }
+
+function renderManageModal() {
+  ['towers','levels','locations'].forEach(key => {
+    const id = 'manage' + key[0].toUpperCase() + key.slice(1) + 'List';
+    document.getElementById(id).innerHTML = meta[key].map((v, i) => `
+      <span class="chip-tag">${esc(v)} <button type="button" class="act-mini del" onclick="delMeta('${key}',${i})">×</button></span>
+    `).join('');
+  });
+
+  document.getElementById('cpEditorList').innerHTML = meta.checkpoints.map((cp, ci) => `
+    <div class="cp-editor-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+        <input value="${esc(cp.id)}" onchange="renameCP(${ci},this.value)" style="max-width:120px;padding:4px 6px;font-size:12px;font-weight:800;">
+        <button type="button" class="act-mini del" onclick="delCP(${ci})">Delete CP</button>
+      </div>
+      <div style="margin-bottom:6px;">
+        ${cp.pumps.map((p, pi) => `<span class="chip-tag">Pump ${esc(p)} <button type="button" class="act-mini del" onclick="delPump(${ci},${pi})">×</button></span>`).join('') || '<span style="font-size:11px;color:#64748b;">No pumps</span>'}
+      </div>
+      <div style="display:flex;gap:4px;">
+        <input id="pumpAdd_${ci}" placeholder="Pump no (e.g. 9)" style="max-width:150px;padding:5px;font-size:11px;">
+        <button type="button" class="btn-sm btn-upload" onclick="addPumpToCP(${ci})">+ Add Pump</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addMeta(key, inputId) {
+  const inp = document.getElementById(inputId);
+  const v = inp.value.trim();
+  if (!v || meta[key].includes(v)) return;
+  meta[key].push(v);
+  inp.value = '';
+  saveMeta(); renderHomeContext(); renderManageModal();
+}
+function delMeta(key, idx) {
+  if (meta[key].length <= 1) return toast('Keep at least 1 item');
+  meta[key].splice(idx, 1);
+  saveMeta(); renderHomeContext(); renderManageModal();
+}
+function addCheckpoint() {
+  const inp = document.getElementById('newCpInput');
+  const id = inp.value.trim().toUpperCase();
+  if (!id || meta.checkpoints.some(c => c.id === id)) return;
+  meta.checkpoints.push({ id, pumps: [] });
+  currentCP = id;
+  inp.value = '';
+  saveMeta(); renderCPBarAndPumps(); renderManageModal();
+}
+function renameCP(ci, val) {
+  const id = val.trim().toUpperCase();
+  if (!id) return;
+  const old = meta.checkpoints[ci].id;
+  meta.checkpoints[ci].id = id;
+  if (currentCP === old) currentCP = id;
+  saveMeta(); renderCPBarAndPumps();
+}
+function delCP(ci) {
+  if (meta.checkpoints.length <= 1) return toast('Keep at least 1 checkpoint');
+  meta.checkpoints.splice(ci, 1);
+  currentCP = meta.checkpoints[0].id;
+  saveMeta(); renderCPBarAndPumps(); renderManageModal();
+}
+function addPumpToCP(ci) {
+  const inp = document.getElementById('pumpAdd_' + ci);
+  const p = inp.value.trim();
+  if (!p) return;
+  if (!meta.checkpoints[ci].pumps.includes(p)) meta.checkpoints[ci].pumps.push(p);
+  inp.value = '';
+  saveMeta(); renderCPBarAndPumps(); renderManageModal();
+}
+function delPump(ci, pi) {
+  meta.checkpoints[ci].pumps.splice(pi, 1);
+  saveMeta(); renderCPBarAndPumps(); renderManageModal();
 }
 
 function getMixParams() {
@@ -799,785 +783,150 @@ function getMixParams() {
     maxTemp: parseFloat(document.getElementById('mixMaxTemp').value) || 99
   };
 }
-
 function saveMixParams() {
   const p = getMixParams();
   localStorage.setItem('sobha_mix_params', JSON.stringify(p));
   document.getElementById('mixSummaryLine').textContent = `${p.grade} • Slump ${p.minSlump}–${p.maxSlump} mm • Max ${p.maxTemp}°C`;
   document.getElementById('sheetGrade').textContent = p.grade;
 }
-
 function loadMixParams() {
   try {
-    const saved = JSON.parse(localStorage.getItem('sobha_mix_params') || 'null');
-    if (saved) {
-      document.getElementById('mixGrade').value = saved.grade || 'C56/70';
-      document.getElementById('mixMinSlump').value = saved.minSlump ?? 120;
-      document.getElementById('mixMaxSlump').value = saved.maxSlump ?? 220;
-      document.getElementById('mixMaxTemp').value = saved.maxTemp ?? 32;
+    const s = JSON.parse(localStorage.getItem('sobha_mix_params') || 'null');
+    if (s) {
+      document.getElementById('mixGrade').value = s.grade || 'C56/70';
+      document.getElementById('mixMinSlump').value = s.minSlump ?? 120;
+      document.getElementById('mixMaxSlump').value = s.maxSlump ?? 220;
+      document.getElementById('mixMaxTemp').value = s.maxTemp ?? 32;
     }
   } catch {}
   saveMixParams();
 }
-
 function evaluateMixCheck(grade, slumpVal, tempVal) {
   const p = getMixParams();
-  const hasAny = (grade && grade.trim() !== '') || !isNaN(slumpVal) || !isNaN(tempVal);
-  if (!hasAny) return '—';
+  if (!grade && isNaN(slumpVal) && isNaN(tempVal)) return '—';
   let ok = true;
-  if (grade && grade.trim() !== '') {
-    const normTicket = grade.replace(/\s+/g,'').toUpperCase();
-    const normMix = p.grade.replace(/\s+/g,'').toUpperCase();
-    if (normTicket !== normMix && !normTicket.includes(normMix)) ok = false;
-  }
-  if (!isNaN(slumpVal)) {
-    if (slumpVal < p.minSlump || slumpVal > p.maxSlump) ok = false;
-  }
-  if (!isNaN(tempVal)) {
-    if (tempVal > p.maxTemp) ok = false;
-  }
+  if (grade && !grade.replace(/\s+/g,'').toUpperCase().includes(p.grade.replace(/\s+/g,'').toUpperCase())) ok = false;
+  if (!isNaN(slumpVal) && (slumpVal < p.minSlump || slumpVal > p.maxSlump)) ok = false;
+  if (!isNaN(tempVal) && tempVal > p.maxTemp) ok = false;
   return ok ? 'OK' : 'NOT OK';
 }
-
-function setCP(cp) {
-  currentCP = cp;
-  currentSet = 1;
-  document.getElementById('cp1Btn').classList.toggle('active', cp === 'CP1');
-  document.getElementById('cp2Btn').classList.toggle('active', cp === 'CP2');
-  document.getElementById('activeCpBadge').textContent = cp === 'CP1' ? 'CP1: Pump No. 1 to 6' : 'CP2: Pump No. 7 & 8';
-  document.getElementById('sheetCP').textContent = cp === 'CP1' ? 'Check Point - 01 (Pump No. 1 to 6)' : 'Check Point - 02 (Pump No. 7 & 8)';
-  render();
-}
-
-function switchTab(tab) {
-  ['entry','live','card'].forEach(t => {
-    document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', tab !== t);
-    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', tab === t);
-  });
-  render();
-}
-
-function setAction(act) {
-  currentAction = act;
-  document.getElementById('actApproved').classList.toggle('active', act === 'Approved');
-  document.getElementById('actRejected').classList.toggle('active', act === 'Rejected');
-}
-
-function changeSet(delta) {
-  const cpRecs = records.filter(r => r.cp === currentCP);
-  const maxSet = Math.max(1, Math.ceil(cpRecs.length / 15));
-  currentSet = Math.min(maxSet, Math.max(1, currentSet + delta));
-  render();
-}
-
-function openAdmin() { document.getElementById('adminModal').classList.remove('hidden'); }
-function closeAdmin() { document.getElementById('adminModal').classList.add('hidden'); }
-
-function applyRole(role) {
-  const labels = {
-    Admin: '👑 Owner / Admin • Full Rights (All Pages, Edit, Delete, Export & Share)',
-    QC: '🔍 QC Engineer • Inspect, Edit & Sync',
-    Lab: '🧪 Lab Tech • Add Tickets & QC Tests',
-    Manager: '📊 Manager • Live Status View Only'
-  };
-  document.getElementById('roleLabel').textContent = labels[role] || labels.Admin;
-  toast(`Role switched: ${role}`);
-}
-
-function copyShareLink() {
-  const role = document.getElementById('roleSelect').value;
-  const url = `${window.location.origin}${window.location.pathname}?role=${role}`;
-  navigator.clipboard?.writeText(url).catch(() => {});
-  toast(`Copied ${role} link`);
-}
-
-function saveApiKey() {
-  const k = document.getElementById('apiKeyInput').value.trim();
-  localStorage.setItem('sobha_gemini_key', k);
-  toast('Gemini API Key saved');
-}
-
-function connectFirebase() {
-  try {
-    const obj = JSON.parse(document.getElementById('firebaseInput').value.trim());
-    if (!obj.databaseURL) throw new Error('Missing databaseURL');
-    fbUrl = obj.databaseURL.replace(/\/$/, '');
-    localStorage.setItem('sobha_fb_url', fbUrl);
-    toast('Firebase connected! Syncing...');
-    syncNow();
-  } catch (e) {
-    toast('Invalid JSON format');
-  }
-}
-
-function disconnectFirebase() {
-  fbUrl = '';
-  localStorage.removeItem('sobha_fb_url');
-  updateSyncBadge(false);
-  toast('Firebase disconnected');
-}
-
-function updateSyncBadge(ok, errText) {
-  const b = document.getElementById('syncBadge');
-  if (ok) { b.textContent = 'Synced ✓'; b.className = 'badge ok'; }
-  else if (errText) { b.textContent = errText; b.className = 'badge err'; }
-  else { b.textContent = 'Local Mode'; b.className = 'badge'; }
-}
-
-async function handleDesignMixUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    const dataUrl = ev.target.result;
-    const mixObj = { name: file.name, type: file.type || 'application/octet-stream' };
-    localStorage.setItem('sobha_design_mix_file', JSON.stringify(mixObj));
-    renderDesignMix();
-    toast(`Loaded: ${file.name}`);
-
-    const apiKey = (localStorage.getItem('sobha_gemini_key') || '').trim();
-    if (!apiKey) {
-      toast('Tip: Save Gemini API Key in Admin to auto-read mix');
-      return;
-    }
-
-    const mimeMatch = dataUrl.match(/^data:([^;]+);base64,/);
-    const mimeType = mimeMatch ? mimeMatch[1] : (file.type || 'image/jpeg');
-    const base64Data = dataUrl.replace(/^data:[^;]+;base64,/, '');
-
-    document.getElementById('mixLimitBadge').textContent = 'Reading Mix...';
-    document.getElementById('mixLimitBadge').className = 'badge ai';
-
-    const prompt = `Extract concrete design mix limits AND constituent quantities from this approved mix submittal image/PDF.
-Return ONLY valid JSON:
-{
-  "grade": "e.g. C56/70",
-  "minSlump": "minimum slump in mm (number only)",
-  "maxSlump": "maximum slump in mm (number only)",
-  "maxTemp": "maximum temperature in C (number only)",
-  "constituents": [
-    {"name": "Cement", "value": "e.g. 220 kg/m3"},
-    {"name": "Sand (Fine Agg.)", "value": ""},
-    {"name": "Aggregates (Coarse)", "value": ""},
-    {"name": "GGBS", "value": ""},
-    {"name": "Water", "value": ""},
-    {"name": "Admixture", "value": ""}
-  ]
-}`;
-
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0 }
-        })
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
-      let text = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      text = text.replace(/```json|```/g, '').trim();
-      const data = JSON.parse(text);
-      if (data.grade) document.getElementById('mixGrade').value = String(data.grade).trim();
-      if (data.minSlump) document.getElementById('mixMinSlump').value = String(data.minSlump).trim();
-      if (data.maxSlump) document.getElementById('mixMaxSlump').value = String(data.maxSlump).trim();
-      if (data.maxTemp) document.getElementById('mixMaxTemp').value = String(data.maxTemp).trim();
-      if (Array.isArray(data.constituents) && data.constituents.length > 0) {
-        data.constituents.forEach(c => {
-          if (!c || !c.name) return;
-          const idx = mixConstituents.findIndex(m => m.name.toLowerCase().includes(c.name.toLowerCase().split(' ')[0]));
-          if (idx >= 0) mixConstituents[idx].value = String(c.value || '').trim();
-          else mixConstituents.push({ name: String(c.name).trim(), value: String(c.value || '').trim(), manualValue: '' });
-        });
-        saveMixConstituents();
-      }
-      saveMixParams();
-      savedMixes.push({
-        name: file.name,
-        grade: document.getElementById('mixGrade').value.trim(),
-        minSlump: document.getElementById('mixMinSlump').value.trim(),
-        maxSlump: document.getElementById('mixMaxSlump').value.trim(),
-        maxTemp: document.getElementById('mixMaxTemp').value.trim(),
-        active: true
-      });
-      localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
-      renderSavedMixesList();
-      autoCalcChecks();
-      document.getElementById('mixLimitBadge').textContent = 'Auto-Extracted ✓';
-      document.getElementById('mixLimitBadge').className = 'badge ok';
-      toast('Design mix parameters auto-filled ✓');
-    } catch (err) {
-      document.getElementById('mixLimitBadge').textContent = 'Edit Manually';
-      document.getElementById('mixLimitBadge').className = 'badge warn';
-      toast('Uploaded! You can edit limits in the box below.');
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-function clearDesignMix() {
-  localStorage.removeItem('sobha_design_mix_file');
-  document.getElementById('designMixInput').value = '';
-  renderDesignMix();
-  toast('Design mix cleared');
-}
-
-
-function toggleDesignMixBody() {
-  const body = document.getElementById('designMixBody');
-  const btn = document.getElementById('toggleMixBtn');
-  const hidden = body.classList.toggle('hidden');
-  btn.textContent = hidden ? 'Show ▼' : 'Hide ▲';
-}
-
-
-function exportLandscapePDF() {
-  document.body.classList.remove('force-landscape-rotate');
-  switchTab('card');
-  setTimeout(() => window.print(), 120);
-}
-
-let savedMixes = JSON.parse(localStorage.getItem('sobha_saved_mixes') || '[]');
-let customParams = JSON.parse(localStorage.getItem('sobha_custom_params') || '[]');
-
-function addCustomMixParam() {
-  const name = document.getElementById('newParamName').value.trim();
-  const val = document.getElementById('newParamValue').value.trim();
-  if (!name || !val) { toast('Enter both Parameter name and Limit'); return; }
-  customParams.push({ name, val });
-  localStorage.setItem('sobha_custom_params', JSON.stringify(customParams));
-  document.getElementById('newParamName').value = '';
-  document.getElementById('newParamValue').value = '';
-  renderCustomParams();
-  toast(`Added: ${name} (${val})`);
-}
-
-function removeCustomParam(idx) {
-  customParams.splice(idx, 1);
-  localStorage.setItem('sobha_custom_params', JSON.stringify(customParams));
-  renderCustomParams();
-}
-
-function renderCustomParams() {
-  const box = document.getElementById('customParamsDisplay');
-  if (!box) return;
-  box.innerHTML = customParams.map((p, i) => `
-    <span class="badge ai" style="font-size:10px;display:inline-flex;align-items:center;gap:4px;">
-      ${p.name}: ${p.val}
-      <b style="cursor:pointer;color:#b91c1c;" onclick="removeCustomParam(${i})">×</b>
-    </span>
-  `).join('');
-}
-
-function toggleMixActive(idx) {
-  savedMixes = savedMixes.map((m, i) => ({ ...m, active: i === idx ? !m.active : m.active }));
-  localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
-  const activeMix = savedMixes[idx];
-  if (activeMix && activeMix.active) {
-    document.getElementById('mixGrade').value = activeMix.grade || 'C56/70';
-    document.getElementById('mixMinSlump').value = activeMix.minSlump ?? 120;
-    document.getElementById('mixMaxSlump').value = activeMix.maxSlump ?? 220;
-    document.getElementById('mixMaxTemp').value = activeMix.maxTemp ?? 32;
-    saveMixParams();
-    autoCalcChecks();
-    toast(`Active mix: ${activeMix.grade}`);
-  }
-  renderSavedMixesList();
-}
-
-function deleteSavedMix(idx) {
-  savedMixes.splice(idx, 1);
-  localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
-  renderSavedMixesList();
-}
-
-function renderSavedMixesList() {
-  const box = document.getElementById('designMixListBox');
-  if (!box) return;
-  if (savedMixes.length === 0) {
-    box.innerHTML = '<div style="color:#64748b;padding:4px;">No extra mixes saved yet. Upload PDF/Image to auto-add here.</div>';
-    return;
-  }
-  box.innerHTML = savedMixes.map((m, i) => `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px;border-bottom:1px solid #e2e8f0;">
-      <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;text-transform:none;font-size:11px;color:#0f172a;font-weight:700;">
-        <input type="checkbox" ${m.active ? 'checked' : ''} onchange="toggleMixActive(${i})" style="width:auto;margin:0;">
-        <span>${m.grade} (${m.minSlump}-${m.maxSlump}mm, ≤${m.maxTemp}°C)</span>
-      </label>
-      <button type="button" class="act-mini del" onclick="deleteSavedMix(${i})">×</button>
-    </div>
-  `).join('');
-}
-
-
-let docCamTarget = 'ticket';
-let mixConstituents = JSON.parse(localStorage.getItem('sobha_mix_constituents') || 'null') || [
-  { name: 'Cement', value: '', manualValue: '' },
-  { name: 'Sand (Fine Agg.)', value: '', manualValue: '' },
-  { name: 'Aggregates (Coarse)', value: '', manualValue: '' },
-  { name: 'GGBS', value: '', manualValue: '' },
-  { name: 'Water', value: '', manualValue: '' },
-  { name: 'Admixture', value: '', manualValue: '' }
-];
-
-let towers = JSON.parse(localStorage.getItem('sobha_towers') || 'null') || ['Tower 4 Raft'];
-let activeTower = localStorage.getItem('sobha_active_tower') || towers[0];
-let pumps = JSON.parse(localStorage.getItem('sobha_pumps') || 'null') || [
-  { name: '1', cp: 'CP1' }, { name: '2', cp: 'CP1' }, { name: '3', cp: 'CP1' },
-  { name: '4', cp: 'CP1' }, { name: '5', cp: 'CP1' }, { name: '6', cp: 'CP1' },
-  { name: '7', cp: 'CP2' }, { name: '8', cp: 'CP2' }
-];
-
-function renderTowersAndPumps() {
-  const sel = document.getElementById('activeTowerSelect');
-  if (sel) {
-    sel.innerHTML = towers.map(t => `<option value="${t.replace(/"/g,'&quot;')}" ${t===activeTower?'selected':''}>${t}</option>`).join('');
-  }
-  const tBox = document.getElementById('towerListBox');
-  if (tBox) {
-    tBox.innerHTML = towers.map((t, i) => `
-      <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;">
-        <input value="${t.replace(/"/g,'&quot;')}" oninput="towers[${i}]=this.value;localStorage.setItem('sobha_towers',JSON.stringify(towers));renderTowerSelectOnly();" style="padding:5px 7px;font-size:11px;flex:1;">
-        <button type="button" class="act-mini del" onclick="removeTower(${i})">×</button>
-      </div>
-    `).join('');
-  }
-  const pBox = document.getElementById('pumpListBox');
-  if (pBox) {
-    pBox.innerHTML = pumps.map((p, i) => `
-      <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;">
-        <input value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="pumps[${i}].name=this.value;savePumps();" style="padding:5px 7px;font-size:11px;flex:1;">
-        <select onchange="pumps[${i}].cp=this.value;savePumps();" style="width:auto;padding:4px 6px;font-size:11px;">
-          <option value="CP1" ${p.cp==='CP1'?'selected':''}>CP1</option>
-          <option value="CP2" ${p.cp==='CP2'?'selected':''}>CP2</option>
-        </select>
-        <button type="button" class="act-mini del" onclick="removePump(${i})">×</button>
-      </div>
-    `).join('');
-  }
-  updateCPButtonLabels();
-}
-
-function renderTowerSelectOnly() {
-  const sel = document.getElementById('activeTowerSelect');
-  if (sel) sel.innerHTML = towers.map(t => `<option value="${t.replace(/"/g,'&quot;')}" ${t===activeTower?'selected':''}>${t}</option>`).join('');
-}
-
-function setActiveTower(t) {
-  activeTower = t;
-  localStorage.setItem('sobha_active_tower', t);
-  toast(`Tower: ${t}`);
-}
-
-function addTower() {
-  const v = document.getElementById('newTowerInput').value.trim();
-  if (!v) return;
-  towers.push(v);
-  localStorage.setItem('sobha_towers', JSON.stringify(towers));
-  document.getElementById('newTowerInput').value = '';
-  renderTowersAndPumps();
-  toast(`Added ${v}`);
-}
-
-function removeTower(idx) {
-  if (towers.length <= 1) { toast('Keep at least 1 tower'); return; }
-  towers.splice(idx, 1);
-  if (!towers.includes(activeTower)) activeTower = towers[0];
-  localStorage.setItem('sobha_towers', JSON.stringify(towers));
-  renderTowersAndPumps();
-}
-
-function savePumps() {
-  localStorage.setItem('sobha_pumps', JSON.stringify(pumps));
-  updateCPButtonLabels();
-}
-
-function addPump() {
-  const name = document.getElementById('newPumpName').value.trim();
-  const cp = document.getElementById('newPumpCP').value;
-  if (!name) return;
-  pumps.push({ name, cp });
-  document.getElementById('newPumpName').value = '';
-  savePumps();
-  renderTowersAndPumps();
-  toast(`Added Pump ${name} (${cp})`);
-}
-
-function removePump(idx) {
-  pumps.splice(idx, 1);
-  savePumps();
-  renderTowersAndPumps();
-}
-
-function updateCPButtonLabels() {
-  const cp1 = pumps.filter(p => p.cp === 'CP1').map(p => p.name).join(', ') || 'None';
-  const cp2 = pumps.filter(p => p.cp === 'CP2').map(p => p.name).join(', ') || 'None';
-  const b1 = document.getElementById('cp1Btn');
-  const b2 = document.getElementById('cp2Btn');
-  if (b1) b1.textContent = `CP1: Pump ${cp1}`;
-  if (b2) b2.textContent = `CP2: Pump ${cp2}`;
-}
-
-function viewPhotoModal(which) {
-  const src = which === 'ticket' ? ticketBase64 : sampleBase64;
-  if (!src) { toast('No photo available to view'); return; }
-  document.getElementById('photoViewTitle').textContent = which === 'ticket' ? 'Batch Sheet Photo' : 'Sample Test Photo';
-  document.getElementById('photoViewImg').src = src;
-  document.getElementById('photoViewModal').classList.remove('hidden');
-}
-function closePhotoViewModal() { document.getElementById('photoViewModal').classList.add('hidden'); }
-
-function openDocCamModal(which) {
-  docCamTarget = which;
-  const src = which === 'ticket' ? ticketBase64 : sampleBase64;
-  document.getElementById('docCamTitle').textContent = which === 'ticket' ? 'Batch Sheet Doc Cam Scan & Crop' : 'Sample Test Doc Cam Scan & Crop';
-  const img = document.getElementById('docCamSourceImg');
-  const ph = document.getElementById('docCamPlaceholder');
-  if (src) {
-    img.src = src;
-    img.style.display = 'block';
-    ph.style.display = 'none';
-  } else {
-    img.style.display = 'none';
-    ph.style.display = 'block';
-  }
-  document.getElementById('cropInsetRange').value = 8;
-  updateCropFrame();
-  document.getElementById('docCamModal').classList.remove('hidden');
-}
-function closeDocCamModal() { document.getElementById('docCamModal').classList.add('hidden'); }
-
-function updateCropFrame() {
-  const inset = parseInt(document.getElementById('cropInsetRange').value || '8', 10);
-  const frame = document.getElementById('docCamFrame');
-  if (frame) frame.style.inset = inset + '%';
-}
-
-function loadDocCamFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = document.getElementById('docCamSourceImg');
-    img.src = ev.target.result;
-    img.style.display = 'block';
-    document.getElementById('docCamPlaceholder').style.display = 'none';
-  };
-  reader.readAsDataURL(file);
-}
-
-function applyDocCamCrop(enhance) {
-  const img = document.getElementById('docCamSourceImg');
-  if (!img.src || img.style.display === 'none') { toast('Select or take a photo first'); return; }
-  const insetPct = (parseInt(document.getElementById('cropInsetRange').value || '0', 10)) / 100;
-  const srcImg = new Image();
-  srcImg.onload = () => {
-    const sx = Math.round(srcImg.width * insetPct);
-    const sy = Math.round(srcImg.height * insetPct);
-    const sw = Math.max(10, srcImg.width - sx * 2);
-    const sh = Math.max(10, srcImg.height - sy * 2);
-    const c = document.createElement('canvas');
-    c.width = sw; c.height = sh;
-    const ctx = c.getContext('2d');
-    if (enhance) ctx.filter = 'contrast(1.35) brightness(1.08)';
-    ctx.drawImage(srcImg, sx, sy, sw, sh, 0, 0, sw, sh);
-    const out = c.toDataURL('image/jpeg', 0.92);
-    if (docCamTarget === 'ticket') {
-      ticketBase64 = out;
-      document.getElementById('ticketPreview').innerHTML = `<img src="${out}">`;
-    } else {
-      sampleBase64 = out;
-      document.getElementById('samplePreview').innerHTML = `<img src="${out}">`;
-    }
-    closeDocCamModal();
-    toast(enhance ? 'Doc Cam scanned & applied ✓' : 'Cropped & applied ✓');
-  };
-  srcImg.src = img.src;
-}
-
-function openMixDetailsModal() {
-  renderMixConstituents();
-  document.getElementById('mixDetailsModal').classList.remove('hidden');
-}
-function closeMixDetailsModal() { document.getElementById('mixDetailsModal').classList.add('hidden'); }
-
-function renderMixConstituents() {
-  const box = document.getElementById('mixConstituentsList');
-  if (!box) return;
-  box.innerHTML = mixConstituents.map((item, i) => `
-    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 28px;gap:4px;margin-bottom:5px;align-items:center;">
-      <input value="${(item.name || '').replace(/"/g,'&quot;')}" placeholder="Item" oninput="mixConstituents[${i}].name=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;">
-      <input value="${(item.value || '').replace(/"/g,'&quot;')}" placeholder="Auto / Mix" oninput="mixConstituents[${i}].value=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;background:#f8fafc;">
-      <input value="${(item.manualValue || '').replace(/"/g,'&quot;')}" placeholder="Site req." oninput="mixConstituents[${i}].manualValue=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;">
-      <button type="button" class="act-mini del" onclick="removeMixConstituent(${i})" title="Remove">×</button>
-    </div>
-  `).join('');
-}
-
-function addMixConstituentRow() {
-  mixConstituents.push({ name: '', value: '', manualValue: '' });
-  saveMixConstituents();
-  renderMixConstituents();
-}
-
-function removeMixConstituent(idx) {
-  mixConstituents.splice(idx, 1);
-  saveMixConstituents();
-  renderMixConstituents();
-}
-
-function saveQuickMixValue() {
-  const name = document.getElementById('quickMixName').value.trim();
-  const value = document.getElementById('quickMixValue').value.trim();
-  if (!name) { toast('Enter material name'); return; }
-  mixConstituents.push({ name, value });
-  document.getElementById('quickMixName').value = '';
-  document.getElementById('quickMixValue').value = '';
-  saveMixConstituents();
-  renderMixConstituents();
-  toast('Added to Design Mix list ✓');
-}
-
-function saveMixConstituents() {
-  localStorage.setItem('sobha_mix_constituents', JSON.stringify(mixConstituents));
-}
-
-function renderDesignMix() {
-  const box = document.getElementById('designMixStatus');
-  const badge = document.getElementById('mixLimitBadge');
-  const raw = localStorage.getItem('sobha_design_mix_file');
-  if (!raw) {
-    badge.textContent = 'Default limits';
-    badge.className = 'badge';
-    box.innerHTML = '<span>No mix file uploaded yet (PDF / JPG / PNG).</span>';
-    return;
-  }
-  try {
-    const obj = JSON.parse(raw);
-    badge.textContent = 'Mix Uploaded ✓';
-    badge.className = 'badge ok';
-    box.innerHTML = `<span><b>Uploaded:</b> ${obj.name}</span><button type="button" class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="clearDesignMix()">Remove</button>`;
-  } catch {
-    box.innerHTML = '';
-  }
-}
-
 function autoCalcChecks() {
   const p = getMixParams();
   const temp = parseFloat(document.getElementById('temp').value);
   const slump = parseFloat(document.getElementById('slump').value);
   const grade = document.getElementById('grade').value.trim();
-
   const ctrl = isNaN(temp) ? '—' : (temp <= p.maxTemp ? 'Yes' : 'No');
   document.getElementById('tempCtrl').value = ctrl;
   document.getElementById('tempCtrlBadge').textContent = `Temp Ctrl: ${ctrl}`;
-  document.getElementById('tempCtrlBadge').className = ctrl === 'Yes' ? 'badge ok' : (ctrl === 'No' ? 'badge err' : 'badge');
-
   const mc = evaluateMixCheck(grade, slump, temp);
   document.getElementById('mixCheck').value = mc;
   document.getElementById('mixCheckBadge').textContent = `Mix Check: ${mc}`;
-  document.getElementById('mixCheckBadge').className = mc === 'OK' ? 'badge ok' : (mc === 'NOT OK' ? 'badge err' : 'badge');
 }
 
-
-function autoCropDocument(dataUrl, callback) {
-  const img = new Image();
-  img.onload = () => {
-    const maxDim = 1800;
-    let w = img.width, h = img.height;
-    if (w > maxDim || h > maxDim) {
-      const scale = maxDim / Math.max(w, h);
-      w = Math.round(w * scale);
-      h = Math.round(h * scale);
-    }
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0, w, h);
-
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const d = imgData.data;
-    let minX = w, minY = h, maxX = 0, maxY = 0;
-    const step = 4;
-    for (let y = 0; y < h; y += step) {
-      for (let x = 0; x < w; x += step) {
-        const i = (y * w + x) * 4;
-        const r = d[i], g = d[i+1], b = d[i+2];
-        const lum = 0.299*r + 0.587*g + 0.114*b;
-        const maxC = Math.max(r,g,b), minC = Math.min(r,g,b);
-        const sat = maxC - minC;
-        // Detect bright, low-saturation paper area
-        if (lum > 155 && sat < 45) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-        }
-      }
-    }
-    // Crop if a valid document region was found
-    if (maxX > minX + w * 0.25 && maxY > minY + h * 0.25) {
-      const pad = 8;
-      minX = Math.max(0, minX - pad);
-      minY = Math.max(0, minY - pad);
-      maxX = Math.min(w, maxX + pad);
-      maxY = Math.min(h, maxY + pad);
-      const cw = maxX - minX, ch = maxY - minY;
-      const out = document.createElement('canvas');
-      out.width = cw; out.height = ch;
-      out.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
-      callback(out.toDataURL('image/jpeg', 0.92));
-    } else {
-      callback(c.toDataURL('image/jpeg', 0.92));
-    }
-  };
-  img.src = dataUrl;
+function toggleDesignMixBody() {
+  const hidden = document.getElementById('designMixBody').classList.toggle('hidden');
+  document.getElementById('toggleMixBtn').textContent = hidden ? 'Show ▼' : 'Hide ▲';
 }
-
-function handleTicketPhoto(e) {
+function handleDesignMixUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    autoCropDocument(ev.target.result, cropped => {
-      ticketBase64 = cropped;
-      document.getElementById('ticketPreview').innerHTML = `<img src="${ticketBase64}">`;
-      document.getElementById('aiStatus').textContent = 'Auto-Cropped & Ready ✓';
-      document.getElementById('aiStatus').className = 'badge ok';
-      toast('Page auto-cropped (HD)');
-    });
-  };
-  reader.readAsDataURL(file);
+  localStorage.setItem('sobha_design_mix_file', JSON.stringify({ name: file.name }));
+  document.getElementById('mixLimitBadge').textContent = 'Mix Uploaded ✓';
+  document.getElementById('mixLimitBadge').className = 'badge ok';
+  document.getElementById('designMixStatus').textContent = `Uploaded: ${file.name}`;
+  toast(`Loaded ${file.name}`);
 }
 
-function retakeTicketPhoto() {
-  ticketBase64 = '';
-  document.getElementById('ticketCamInput').value = '';
-  document.getElementById('ticketImpInput').value = '';
-  document.getElementById('ticketPreview').innerHTML = '';
-  document.getElementById('aiErrorBox').style.display = 'none';
-  document.getElementById('aiStatus').textContent = 'AI Auto-Fill: Ready';
-  document.getElementById('aiStatus').className = 'badge ai';
-  document.getElementById('ticketCamInput').click();
+function compressPhoto(file, maxWidth = 1024, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
-function handleSamplePhoto(e) {
+async function handleTicketPhoto(e) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    sampleBase64 = ev.target.result;
-    document.getElementById('samplePreview').innerHTML = `<img src="${sampleBase64}">`;
-  };
-  reader.readAsDataURL(file);
+  ticketBase64 = await compressPhoto(file, 1024, 0.72);
+  document.getElementById('ticketPreview').innerHTML = `<img src="${ticketBase64}">`;
+  document.getElementById('aiStatus').textContent = 'Compressed & Ready ✓';
+  document.getElementById('aiStatus').className = 'badge ok';
 }
-
-function retakeSamplePhoto() {
-  sampleBase64 = '';
-  document.getElementById('sampleCamInput').value = '';
-  document.getElementById('sampleImpInput').value = '';
-  document.getElementById('samplePreview').innerHTML = '';
-  document.getElementById('sampleCamInput').click();
+function retakeTicketPhoto() { ticketBase64 = ''; document.getElementById('ticketPreview').innerHTML = ''; document.getElementById('ticketCamInput').click(); }
+async function handleSamplePhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  sampleBase64 = await compressPhoto(file, 1024, 0.72);
+  document.getElementById('samplePreview').innerHTML = `<img src="${sampleBase64}">`;
 }
+function retakeSamplePhoto() { sampleBase64 = ''; document.getElementById('samplePreview').innerHTML = ''; document.getElementById('sampleCamInput').click(); }
+function viewPhotoModal(which) {
+  const src = which === 'ticket' ? ticketBase64 : sampleBase64;
+  if (!src) return toast('No photo to view');
+  document.getElementById('photoViewTitle').textContent = which === 'ticket' ? 'Batch Sheet Photo' : 'Truck / Sample Photo';
+  document.getElementById('photoViewImg').src = src;
+  document.getElementById('photoViewModal').classList.remove('hidden');
+}
+function closePhotoViewModal() { document.getElementById('photoViewModal').classList.add('hidden'); }
 
 async function scanTicketWithAI() {
   const apiKey = (localStorage.getItem('sobha_gemini_key') || '').trim();
   const status = document.getElementById('aiStatus');
   const errBox = document.getElementById('aiErrorBox');
   errBox.style.display = 'none';
+  if (!apiKey) return toast('Save Gemini API Key in Admin first');
+  if (!ticketBase64) return toast('Take or import a Batch Sheet photo first');
+  if (!navigator.onLine) return toast('Offline: photo saved; scan when online');
 
-  if (!apiKey) {
-    status.textContent = 'Missing API Key';
-    status.className = 'badge err';
-    toast('Open Admin and save Gemini API Key');
-    return;
-  }
-  if (!ticketBase64) {
-    toast('Take or import a Batch Sheet photo first');
-    return;
-  }
-
-  status.textContent = 'Scanning with Gemini AI...';
+  status.textContent = 'Fast scanning...';
   status.className = 'badge ai';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
 
-  const mimeMatch = ticketBase64.match(/^data:(image\/[a-zA-Z+]+);base64,/);
-  const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-  const base64Data = ticketBase64.replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
-
-  const prompt = `Extract data from this UAE ready-mix concrete batch ticket / delivery note photo.
-For Unimix tickets (e.g. header "Universal Concrete Products Ltd. Co (Unimix) L.L.C." and field "Plant Name / No: Jebel Ali Plant 6 RA-20"), format:
-- plantName as "Unimix - <Location>" (e.g. "Unimix - Jebel Ali")
-- plantNo as "Plant <number>" (e.g. "Plant 6")
-Return ONLY valid JSON with these exact keys (use "" if not visible):
-{
-  "plantName": "Supplier - Location (e.g. Unimix - Jebel Ali)",
-  "plantNo": "Plant number (e.g. Plant 6)",
-  "delNote": "Delivery note / ticket number",
-  "truckNo": "Truck / transit mixer number",
-  "grade": "Concrete grade (e.g. C56/70, C40/50)",
-  "qty": "Quantity in m3 (number only)",
-  "batchTime": "Batching time in HH:MM (24h)",
-  "slump": "Slump in mm (number only)",
-  "temp": "Temperature in C (number only)"
-}`;
-  const filledConst = mixConstituents.filter(m => m.name && (m.value || m.manualValue));
-  if (filledConst.length > 0) {
-    const cText = filledConst.map(m => `${m.name}: Mix=${m.value || '-'}, Manual=${m.manualValue || '-'}`).join(', ');
-    prompt += `\nAlso check this batch sheet against approved design mix constituents: ${cText}.`;
+  try {
+    const base64Data = ticketBase64.split(',')[1];
+    const prompt = 'Extract JSON only: {"plantName":"","plantNo":"","delNote":"","truckNo":"","grade":"","qty":"","batchTime":"","slump":"","temp":""}';
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64Data } }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+      })
+    });
+    clearTimeout(timer);
+    const json = await res.json();
+    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    const data = JSON.parse(json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+    let filled = 0;
+    ['plantName','plantNo','delNote','truckNo','grade','qty','batchTime','slump','temp'].forEach(k => {
+      if (data[k]) { document.getElementById(k).value = String(data[k]).trim(); filled++; }
+    });
+    autoCalcChecks();
+    status.textContent = `Auto-Filled (${filled} fields) ✓`;
+    status.className = 'badge ok';
+  } catch (e) {
+    clearTimeout(timer);
+    status.textContent = e.name === 'AbortError' ? 'Timed out (15s)' : 'Scan failed';
+    status.className = 'badge err';
+    errBox.textContent = e.message;
+    errBox.style.display = 'block';
   }
-  if (customParams.length > 0) {
-    const pText = customParams.map(p => `${p.name} (limit: ${p.val})`).join(', ');
-    prompt += `\nAlso verify these custom mix parameters if printed on the ticket: ${pText}.`;
-  }
-
-  const models = ['gemini-3.5-flash-lite'];
-  let lastErr = '';
-
-  for (const model of models) {
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: prompt },
-              { inline_data: { mime_type: mimeType, data: base64Data } }
-            ]
-          }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0 }
-        })
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
-      let text = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      text = text.replace(/```json|```/g, '').trim();
-      const data = JSON.parse(text);
-
-      let filled = 0;
-      const map = { plantName:'plantName', plantNo:'plantNo', delNote:'delNote', truckNo:'truckNo', grade:'grade', qty:'qty', batchTime:'batchTime', slump:'slump', temp:'temp' };
-      for (const k in map) {
-        if (data[k] !== undefined && data[k] !== null && String(data[k]).trim() !== '') {
-          document.getElementById(map[k]).value = String(data[k]).trim();
-          filled++;
-        }
-      }
-      autoCalcChecks();
-      status.textContent = `AI Auto-Filled (${filled} fields) ✓`;
-      status.className = 'badge ok';
-      toast(`Gemini scanned ${filled} fields`);
-      return;
-    } catch (e) {
-      lastErr = `${model}: ${e.message}`;
-    }
-  }
-
-  status.textContent = 'AI Scan Failed';
-  status.className = 'badge err';
-  errBox.textContent = 'Gemini Error: ' + lastErr;
-  errBox.style.display = 'block';
-  toast('AI Scan failed — check error box');
 }
 
 function saveRecord() {
@@ -1585,17 +934,20 @@ function saveRecord() {
   const grade = document.getElementById('grade').value.trim();
   const slumpVal = parseFloat(document.getElementById('slump').value);
   const tempVal = parseFloat(document.getElementById('temp').value);
-  const rec = {
+  records.push({
     id: Date.now(),
+    tower: meta.activeTower,
+    level: meta.activeLevel,
+    location: meta.activeLocation,
     cp: currentCP,
+    pumpNo: document.getElementById('pumpNo').value,
     plantName: document.getElementById('plantName').value.trim(),
     plantNo: document.getElementById('plantNo').value.trim(),
     delNote: document.getElementById('delNote').value.trim(),
     truckNo: document.getElementById('truckNo').value.trim(),
-    grade: grade,
+    grade,
     qty: parseFloat(document.getElementById('qty').value) || 0,
     batchTime: document.getElementById('batchTime').value.trim(),
-    pumpNo: document.getElementById('pumpNo').value.trim(),
     truckInTime: document.getElementById('truckInTime').value.trim(),
     slump: document.getElementById('slump').value.trim(),
     temp: document.getElementById('temp').value.trim(),
@@ -1604,41 +956,30 @@ function saveRecord() {
     pourStart: document.getElementById('pourStart').value.trim(),
     pourEnd: document.getElementById('pourEnd').value.trim(),
     cubes: document.getElementById('cubes').value.trim(),
-    cubeId: document.getElementById('cubeId').value.trim(),
     remarks: document.getElementById('remarks').value.trim(),
-    action: currentAction
-  };
-  records.push(rec);
+    action: currentAction,
+    ticketPhoto: ticketBase64,
+    samplePhoto: sampleBase64
+  });
   localStorage.setItem('sobha_pour_records', JSON.stringify(records));
   clearForm();
   render();
-  toast('Record saved');
-  if (fbUrl) pushFirebase();
+  toast('Saved locally ✓');
+  if (fbUrl && navigator.onLine) pushFirebase();
 }
 
 function clearForm() {
-  ['plantName','plantNo','delNote','truckNo','grade','qty','batchTime','pumpNo','truckInTime','slump','temp','pourStart','pourEnd','cubes','cubeId','remarks'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-  document.getElementById('tempCtrl').value = '—';
-  document.getElementById('mixCheck').value = '—';
-  document.getElementById('tempCtrlBadge').textContent = 'Temp Ctrl: —';
-  document.getElementById('tempCtrlBadge').className = 'badge';
-  document.getElementById('mixCheckBadge').textContent = 'Mix Check: —';
-  document.getElementById('mixCheckBadge').className = 'badge';
-  ticketBase64 = '';
-  sampleBase64 = '';
+  ['plantName','plantNo','delNote','truckNo','grade','qty','batchTime','truckInTime','slump','temp','pourStart','pourEnd','cubes','remarks'].forEach(id => document.getElementById(id).value = '');
+  ticketBase64 = ''; sampleBase64 = '';
   document.getElementById('ticketPreview').innerHTML = '';
   document.getElementById('samplePreview').innerHTML = '';
-  document.getElementById('aiStatus').textContent = 'AI Auto-Fill: Ready';
-  document.getElementById('aiStatus').className = 'badge ai';
-  document.getElementById('aiErrorBox').style.display = 'none';
+  autoCalcChecks();
 }
 
-function openEditByIndex(globalIdx) {
-  const r = records[globalIdx];
-  if (!r) { toast('Record not found'); return; }
-  document.getElementById('editIndex').value = String(globalIdx);
+function openEditByIndex(idx) {
+  const r = records[idx];
+  if (!r) return;
+  document.getElementById('editIndex').value = idx;
   document.getElementById('editPlantName').value = r.plantName || '';
   document.getElementById('editPlantNo').value = r.plantNo || '';
   document.getElementById('editDelNote').value = r.delNote || '';
@@ -1650,301 +991,187 @@ function openEditByIndex(globalIdx) {
   document.getElementById('editSlump').value = r.slump || '';
   document.getElementById('editTemp').value = r.temp || '';
   document.getElementById('editAction').value = r.action || 'Approved';
-  document.getElementById('editPourStart').value = r.pourStart || '';
-  document.getElementById('editPourEnd').value = r.pourEnd || '';
-  document.getElementById('editCubes').value = r.cubes || '';
-  document.getElementById('editCubeId').value = r.cubeId || '';
   document.getElementById('editRemarks').value = r.remarks || '';
+  document.getElementById('editCubes').value = r.cubes || '';
   document.getElementById('editModal').classList.remove('hidden');
 }
-
 function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
-
 function saveEditedRecord() {
   const idx = parseInt(document.getElementById('editIndex').value, 10);
-  if (isNaN(idx) || !records[idx]) return;
-  const p = getMixParams();
-  const grade = document.getElementById('editGrade').value.trim();
-  const slumpVal = parseFloat(document.getElementById('editSlump').value);
-  const tempVal = parseFloat(document.getElementById('editTemp').value);
+  if (!records[idx]) return;
   records[idx] = {
     ...records[idx],
     plantName: document.getElementById('editPlantName').value.trim(),
     plantNo: document.getElementById('editPlantNo').value.trim(),
     delNote: document.getElementById('editDelNote').value.trim(),
     truckNo: document.getElementById('editTruckNo').value.trim(),
-    grade: grade,
+    grade: document.getElementById('editGrade').value.trim(),
     qty: parseFloat(document.getElementById('editQty').value) || 0,
     batchTime: document.getElementById('editBatchTime').value.trim(),
     truckInTime: document.getElementById('editTruckIn').value.trim(),
     slump: document.getElementById('editSlump').value.trim(),
     temp: document.getElementById('editTemp').value.trim(),
-    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= p.maxTemp ? 'Yes' : 'No'),
-    mixCheck: evaluateMixCheck(grade, slumpVal, tempVal),
     action: document.getElementById('editAction').value,
-    pourStart: document.getElementById('editPourStart').value.trim(),
-    pourEnd: document.getElementById('editPourEnd').value.trim(),
-    cubes: document.getElementById('editCubes').value.trim(),
-    cubeId: document.getElementById('editCubeId').value.trim(),
-    remarks: document.getElementById('editRemarks').value.trim()
+    remarks: document.getElementById('editRemarks').value.trim(),
+    cubes: document.getElementById('editCubes').value.trim()
   };
   localStorage.setItem('sobha_pour_records', JSON.stringify(records));
-  closeEditModal();
-  render();
-  toast('Record updated ✓');
-  if (fbUrl) pushFirebase();
+  closeEditModal(); render(); toast('Updated ✓');
 }
-
-function deleteByIndex(globalIdx) {
-  if (isNaN(globalIdx) || !records[globalIdx]) return;
-  records.splice(globalIdx, 1);
+function deleteByIndex(idx) {
+  records.splice(idx, 1);
   localStorage.setItem('sobha_pour_records', JSON.stringify(records));
-  render();
-  toast('Record deleted');
-  if (fbUrl) pushFirebase();
-}
-
-function inspectRate(type) {
-  const el = document.getElementById('graphActionDetail');
-  const approved = records.filter(r => r.action === 'Approved');
-  const total = approved.reduce((s, r) => s + (Number(r.qty) || 0), 0);
-  if (type === 'planned') {
-    el.textContent = `Planned Rate: 238.1 m³/hr across 8 pumps (Target: 15,003.24 m³).`;
-  } else {
-    if (approved.length >= 2) {
-      const times = approved.map(r => r.id).filter(Boolean).sort((a,b) => a - b);
-      const hrs = times.length >= 2 ? Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000) : 1;
-      el.textContent = `Actual Rate: ${(total / hrs).toFixed(1)} m³/hr over ${hrs.toFixed(2)} hrs (${approved.length} approved trucks).`;
-    } else {
-      el.textContent = `Actual Rate: Need at least 2 approved trucks to compute live m³/hr.`;
-    }
-  }
-}
-
-function inspectCP(cp) {
-  const el = document.getElementById('graphActionDetail');
-  const list = cp === 'ALL' ? records : records.filter(r => r.cp === cp);
-  const okList = list.filter(r => r.action === 'Approved');
-  const rejList = list.filter(r => r.action === 'Rejected');
-  const vol = okList.reduce((s, r) => s + (Number(r.qty) || 0), 0);
-  el.innerHTML = `${cp}: ${vol.toFixed(1)} m³ approved (${okList.length} trucks, ${rejList.length} rejected) — <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="${cp !== 'ALL' ? `setCP('${cp}');switchTab('card');` : `switchTab('card');`}">Open Pour Card</button>`;
-}
-
-async function pushFirebase() {
-  if (!fbUrl) return;
-  try {
-    const res = await fetch(`${fbUrl}/sobha_central_records.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(records)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    updateSyncBadge(true);
-  } catch (e) {
-    updateSyncBadge(false, 'Sync Error');
-  }
-}
-
-async function syncNow() {
-  if (!fbUrl) { updateSyncBadge(false); toast('Connect Firebase in Admin'); return; }
-  try {
-    const res = await fetch(`${fbUrl}/sobha_central_records.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      records = data;
-      localStorage.setItem('sobha_pour_records', JSON.stringify(records));
-    } else if (records.length > 0) {
-      await pushFirebase();
-    }
-    updateSyncBadge(true);
-    render();
-    toast('Synced ✓');
-  } catch (e) {
-    updateSyncBadge(false, 'Sync Error');
-    toast('Sync failed');
-  }
+  render(); toast('Deleted');
 }
 
 function render() {
-  let total = 0, cp1 = 0, cp2 = 0, approvedCount = 0, rejectedCount = 0;
+  let total = 0, approved = 0, rejected = 0;
+  const byCp = {};
+  meta.checkpoints.forEach(c => byCp[c.id] = 0);
   records.forEach(r => {
     if (r.action === 'Approved') {
       const q = Number(r.qty) || 0;
-      total += q;
-      if (r.cp === 'CP1') cp1 += q; else cp2 += q;
-      approvedCount++;
-    } else if (r.action === 'Rejected') {
-      rejectedCount++;
-    }
+      total += q; approved++;
+      byCp[r.cp] = (byCp[r.cp] || 0) + q;
+    } else rejected++;
   });
-
   const pct = (total / TARGET_VOL) * 100;
-  const cp1Pct = (cp1 / CP1_TARGET) * 100;
-  const cp2Pct = (cp2 / CP2_TARGET) * 100;
   const rem = Math.max(0, TARGET_VOL - total);
 
   document.getElementById('statTotal').textContent = `${total.toFixed(1)} m³`;
   document.getElementById('statChips').innerHTML = `
     <span class="chip">${pct.toFixed(1)}%</span>
-    <span class="chip">${approvedCount} trucks</span>
-    <span class="chip">CP1: ${cp1.toFixed(1)} m³</span>
-    <span class="chip">CP2: ${cp2.toFixed(1)} m³</span>
+    <span class="chip">${approved} trucks</span>
+    ${Object.entries(byCp).map(([k,v]) => `<span class="chip">${esc(k)}: ${v.toFixed(1)} m³</span>`).join('')}
   `;
   document.getElementById('statRem').textContent = `${rem.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} m³`;
-  document.getElementById('statRemTrucks').textContent = `~${Math.ceil(rem / 11)} trucks • Rejected: ${rejectedCount}`;
+  document.getElementById('statRemTrucks').textContent = `~${Math.ceil(rem / 11)} trucks • Rejected: ${rejected}`;
+  document.getElementById('liveCpSummary').textContent = `${meta.checkpoints.length} CPs • ${meta.checkpoints.reduce((s,c)=>s+c.pumps.length,0)} Pumps`;
 
-  document.getElementById('barCP1').style.width = `${Math.min(100, cp1Pct)}%`;
-  document.getElementById('txtCP1').textContent = `${cp1.toFixed(0)} m³ (${cp1Pct.toFixed(0)}%)`;
-  document.getElementById('barCP2').style.width = `${Math.min(100, cp2Pct)}%`;
-  document.getElementById('txtCP2').textContent = `${cp2.toFixed(0)} m³ (${cp2Pct.toFixed(0)}%)`;
-  document.getElementById('barALL').style.width = `${Math.min(100, pct)}%`;
-  document.getElementById('txtALL').textContent = `${total.toFixed(0)} m³ (${pct.toFixed(1)}%)`;
+  document.getElementById('cpProgressList').innerHTML = Object.entries(byCp).map(([cp, vol]) => {
+    const p = Math.min(100, (vol / (TARGET_VOL / Math.max(1, meta.checkpoints.length))) * 100);
+    return `<div class="prog-row"><span class="prog-label">${esc(cp)}</span><div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div><span class="prog-text">${vol.toFixed(0)} m³</span></div>`;
+  }).join('');
 
   document.getElementById('barOverall').style.width = `${Math.min(100, pct)}%`;
   document.getElementById('overallTxt').textContent = `${total.toFixed(1)} / 15,003.24 m³ • ${pct.toFixed(1)}%`;
-  document.getElementById('rejCount').textContent = `Rejected: ${rejectedCount}`;
+  document.getElementById('rejCount').textContent = `Rejected: ${rejected}`;
   document.getElementById('syncInfo').textContent = `${records.length} records stored locally.`;
 
-  if (approvedCount >= 2) {
-    const times = records.filter(r => r.action === 'Approved').map(r => r.id).filter(Boolean).sort((a,b) => a - b);
-    const hrs = times.length >= 2 ? Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000) : 1;
-    const rate = total / hrs;
-    document.getElementById('actualRate').textContent = `${rate.toFixed(1)} m³/hr`;
-    document.getElementById('rateBadge').textContent = rate >= PLANNED_RATE ? 'On Track' : 'Behind Plan';
-    document.getElementById('rateBadge').className = rate >= PLANNED_RATE ? 'badge ok' : 'badge warn';
-  } else {
-    document.getElementById('actualRate').textContent = '0.0 m³/hr';
-    document.getElementById('rateBadge').textContent = approvedCount === 1 ? 'Started' : 'Waiting';
-    document.getElementById('rateBadge').className = 'badge';
-  }
-
-  const cpEntries = records
-    .map((r, globalIdx) => ({ r, globalIdx }))
-    .filter(item => item.r.cp === currentCP);
-
+  const cpEntries = records.map((r, gIdx) => ({ r, gIdx })).filter(item => item.r.cp === currentCP);
   const startIdx = (currentSet - 1) * 15;
   const pageEntries = cpEntries.slice(startIdx, startIdx + 15);
-  const endTruck = startIdx + 15;
-  document.getElementById('setLabel').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck})`;
-  document.getElementById('sheetSet').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck}) • Page 1/1`;
+  document.getElementById('setLabel').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${startIdx + 15})`;
+  document.getElementById('sheetSet').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${startIdx + 15})`;
 
   let cum = 0;
   cpEntries.slice(0, startIdx).forEach(item => { if (item.r.action === 'Approved') cum += Number(item.r.qty) || 0; });
 
-  const body = document.getElementById('recordsBody');
-  const rows = [];
-  for (let i = 0; i < 15; i++) {
+  document.getElementById('recordsBody').innerHTML = Array.from({ length: 15 }, (_, i) => {
     const item = pageEntries[i];
-    if (item) {
-      const r = item.r;
-      const gIdx = item.globalIdx;
-      const mc = r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp));
-      if (r.action === 'Approved') cum += Number(r.qty) || 0;
-      const mcColor = mc === 'OK' ? 'color:#15803d;font-weight:800;' : (mc === 'NOT OK' ? 'color:#b91c1c;font-weight:800;' : '');
-      rows.push(`
-        <tr>
-          <td>${startIdx + i + 1}</td>
-          <td>${[r.plantName, r.plantNo].filter(Boolean).join(' / ')}</td>
-          <td>${r.delNote || ''}</td>
-          <td>${r.truckNo || ''}</td>
-          <td>${r.grade || ''}</td>
-          <td>${r.qty || ''}</td>
-          <td>${cum.toFixed(0)}</td>
-          <td>${r.batchTime || ''}</td>
-          <td>${r.truckInTime || ''}</td>
-          <td>${r.slump || ''}</td>
-          <td>${r.temp || ''}</td>
-          <td>${r.tempCtrl || ''}</td>
-          <td style="${mcColor}">${mc}</td>
-          <td>${r.pourStart || ''}</td>
-          <td>${r.pourEnd || ''}</td>
-          <td>${r.cubes || ''}</td>
-          <td>${r.cubeId || ''}</td>
-          <td>${r.action || ''}</td>
-          <td>${r.remarks || ''}</td>
-          <td class="no-print">
-            <div class="row-actions">
-              <button type="button" class="act-mini edit" onclick="openEditByIndex(${gIdx})">Edit</button>
-              <button type="button" class="act-mini del" onclick="deleteByIndex(${gIdx})">Del</button>
-            </div>
-          </td>
-        </tr>
-      `);
-    } else {
-      rows.push(`
-        <tr>
-          <td>${startIdx + i + 1}</td>
-          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-          <td class="no-print"></td>
-        </tr>
-      `);
-    }
-  }
-  body.innerHTML = rows.join('');
+    if (!item) return `<tr><td>${startIdx + i + 1}</td>${'<td></td>'.repeat(17)}<td class="no-print"></td></tr>`;
+    const { r, gIdx } = item;
+    if (r.action === 'Approved') cum += Number(r.qty) || 0;
+    return `<tr>
+      <td>${startIdx + i + 1}</td>
+      <td>${esc([r.plantName, r.plantNo].filter(Boolean).join(' / '))}</td>
+      <td>${esc(r.delNote)}</td><td>${esc(r.truckNo)}</td><td>${esc(r.grade)}</td>
+      <td>${esc(r.qty)}</td><td>${cum.toFixed(0)}</td><td>${esc(r.batchTime)}</td>
+      <td>${esc(r.truckInTime)}</td><td>${esc(r.slump)}</td><td>${esc(r.temp)}</td>
+      <td>${esc(r.tempCtrl)}</td><td>${esc(r.mixCheck)}</td><td>${esc(r.pourStart)}</td>
+      <td>${esc(r.pourEnd)}</td><td>${esc(r.cubes)}</td><td>${esc(r.action)}</td>
+      <td>${esc(r.remarks)}</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="act-mini edit" onclick="openEditByIndex(${gIdx})">Edit</button>
+        <button class="act-mini del" onclick="deleteByIndex(${gIdx})">Del</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  const photoRecs = cpEntries.filter(item => item.r.ticketPhoto || item.r.samplePhoto);
+  document.getElementById('photoAppendix').innerHTML = photoRecs.length ? photoRecs.map(({ r }, idx) => `
+    <div class="appendix-item">
+      <div style="font-size:10px;font-weight:800;">
+        #${idx + 1} • DN: ${esc(r.delNote || '-')} • Truck: ${esc(r.truckNo || '-')} • ${esc(r.cp)} / Pump ${esc(r.pumpNo || '-')} • ${esc(r.tower || '')}/${esc(r.level || '')}/${esc(r.location || '')}
+        ${r.remarks ? ` • Note: ${esc(r.remarks)}` : ''}
+      </div>
+      <div class="appendix-grid">
+        ${r.ticketPhoto ? `<div><div style="font-size:9px;font-weight:700;">Batch Sheet</div><img src="${r.ticketPhoto}"></div>` : ''}
+        ${r.samplePhoto ? `<div><div style="font-size:9px;font-weight:700;">Truck / Sample Photo</div><img src="${r.samplePhoto}"></div>` : ''}
+      </div>
+    </div>
+  `).join('') : '<div style="font-size:11px;color:#64748b;">No photos attached for this checkpoint set.</div>';
 }
 
+function exportLandscapePDF() { switchTab('card'); setTimeout(() => window.print(), 120); }
+function applyRole(role) {
+  const labels = {
+    Admin: '👑 Owner / Admin • Full Rights',
+    QC: '🔍 QC Engineer • Edit & View',
+    Lab: '🧪 Lab Tech • Add / Edit',
+    Manager: '📊 Manager • Live View Only'
+  };
+  document.getElementById('roleLabel').textContent = labels[role] || labels.Admin;
+}
+function saveApiKey() { localStorage.setItem('sobha_gemini_key', document.getElementById('apiKeyInput').value.trim()); toast('API Key saved'); }
+function connectFirebase() {
+  try {
+    const obj = JSON.parse(document.getElementById('firebaseInput').value.trim());
+    fbUrl = obj.databaseURL.replace(/\/$/, '');
+    localStorage.setItem('sobha_fb_url', fbUrl);
+    syncNow();
+  } catch { toast('Invalid Firebase JSON'); }
+}
+function disconnectFirebase() { fbUrl = ''; localStorage.removeItem('sobha_fb_url'); document.getElementById('syncBadge').textContent = 'Local Mode'; }
+async function pushFirebase() {
+  if (!fbUrl) return;
+  await fetch(`${fbUrl}/sobha_central_records.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(records) });
+  document.getElementById('syncBadge').textContent = 'Synced ✓';
+  document.getElementById('syncBadge').className = 'badge ok';
+}
+async function syncNow() {
+  if (!fbUrl || !navigator.onLine) return toast('Offline or Firebase not set');
+  await pushFirebase();
+  toast('Synced ✓');
+}
 function shareWhatsApp() {
-  let total = 0, cp1 = 0, cp2 = 0, trucks = 0, rej = 0;
-  records.forEach(r => {
-    if (r.action === 'Approved') {
-      const q = Number(r.qty) || 0;
-      total += q; trucks++;
-      if (r.cp === 'CP1') cp1 += q; else cp2 += q;
-    } else rej++;
-  });
-  const pct = ((total / TARGET_VOL) * 100).toFixed(1);
-  const rem = Math.max(0, TARGET_VOL - total).toFixed(2);
-  const msg = `*Sobha Central — Tower 4 Raft Live Status*\nCompleted: ${total.toFixed(1)} / 15,003.24 m³ (${pct}%)\nTrucks: ${trucks} (Rejected: ${rej})\nCP1: ${cp1.toFixed(1)} m³ | CP2: ${cp2.toFixed(1)} m³\nRemaining: ${rem} m³`;
+  const approved = records.filter(r => r.action === 'Approved');
+  const total = approved.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  const msg = `*Sobha Central Live Status*
+${meta.activeTower} / ${meta.activeLevel} / ${meta.activeLocation}
+Approved: ${total.toFixed(1)} m³ (${approved.length} trucks)`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
-
 function backupJSON() {
-  const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `sobha-pour-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
+  const blob = new Blob([JSON.stringify({ meta, records }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `sobha-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
 }
-
 function restoreJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const f = e.target.files[0]; if (!f) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
-      const data = JSON.parse(ev.target.result);
-      if (Array.isArray(data)) {
-        records = data;
-        localStorage.setItem('sobha_pour_records', JSON.stringify(records));
-        render();
-        if (fbUrl) pushFirebase();
-        toast('Backup restored');
-      }
-    } catch { toast('Invalid JSON file'); }
+      const d = JSON.parse(ev.target.result);
+      if (Array.isArray(d)) records = d;
+      else { if (d.meta) meta = d.meta; if (Array.isArray(d.records)) records = d.records; }
+      saveMeta(); localStorage.setItem('sobha_pour_records', JSON.stringify(records));
+      renderHomeContext(); renderCPBarAndPumps(); render(); toast('Restored ✓');
+    } catch { toast('Invalid JSON'); }
   };
-  reader.readAsText(file);
+  reader.readAsText(f);
 }
-
 function exportCSV() {
-  const cols = ['CP','Plant Name / Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
-  const rows = records.map(r => [r.cp,[r.plantName,r.plantNo].filter(Boolean).join(' / '),r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp)),r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
-    .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
-  const csv = [cols.join(','), ...rows].join('\n');
-  const blob = new Blob([csv], { type: 'text/csv' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `sobha-pour-card-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
+  const cols = ['Tower','Level','Location','CP','Pump','Plant','DN','Truck','Grade','Qty','Batch','Slump','Temp','Status','Remarks'];
+  const rows = records.map(r => [r.tower,r.level,r.location,r.cp,r.pumpNo,[r.plantName,r.plantNo].filter(Boolean).join('/'),r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.slump,r.temp,r.action,r.remarks].map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
+  const blob = new Blob([[cols.join(','), ...rows].join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `sobha-pour-${new Date().toISOString().slice(0,10)}.csv`; a.click();
 }
 
+updateNetBadge();
 loadMixParams();
-renderDesignMix();
-renderSavedMixesList();
-renderCustomParams();
-renderTowersAndPumps();
+renderHomeContext();
+renderCPBarAndPumps();
 render();
-if (fbUrl) syncNow();
 </script>
 </body>
 </html>
