@@ -174,34 +174,37 @@
   .abtn { border:none; border-radius:8px; padding:9px 6px; font-size:11px; font-weight:800; cursor:pointer; color:#fff; display:flex; align-items:center; justify-content:center; gap:4px; }
   .abtn-wa { background:#16a34a; } .abtn-blue { background:var(--blue); } .abtn-navy { background:var(--navy); }
   .abtn-slate { background:#475569; } .abtn-red { background:#dc2626; } .abtn-purple { background:#7e22ce; }
-  /* Live dark/gold status card */
-  .lc { background:#0b0b0c; color:#e5e5e5; border-radius:14px; padding:10px; margin-bottom:7px; border:1px solid #2a2a2a; }
-  .lc-head { display:flex; gap:8px; align-items:center; padding-bottom:8px; border-bottom:1.5px solid #c9a227; margin-bottom:8px; }
-  .lc-head img { width:46px; height:46px; border-radius:8px; object-fit:cover; }
-  .lc-k { font-size:8px; letter-spacing:2px; color:#d4af37; font-weight:800; }
-  .lc-t { font-size:13px; font-weight:800; letter-spacing:.5px; color:#fff; }
-  .lc-tw { font-size:15px; font-weight:900; color:#e8c547; letter-spacing:.5px; }
-  .lc-s { font-size:9px; color:#a3a3a3; }
-  .lc-date { margin-left:auto; text-align:right; font-size:9px; color:#a3a3a3; }
-  .lc-date b { color:#e8c547; font-size:10px; display:block; }
-  .lc-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
-  .lc-box { background:#151515; border:1px solid #2a2a2a; border-top:2px solid #c9a227; border-radius:9px; padding:7px 8px; }
-  .lc-box.click { cursor:pointer; }
-  .lc-lbl { font-size:7.5px; letter-spacing:1.4px; color:#9ca3af; font-weight:800; text-transform:uppercase; }
-  .lc-val { font-size:19px; font-weight:900; color:#fff; line-height:1.15; margin-top:2px; }
-  .lc-val.gold { color:#e8c547; }
-  .lc-val small { font-size:9px; color:#a3a3a3; font-weight:600; }
-  .lc-sub { font-size:8.5px; color:#a3a3a3; margin-top:1px; }
-  .lc-sec { background:#121212; border:1px solid #2a2a2a; border-radius:10px; padding:8px; margin-bottom:6px; }
-  .lc-sec-t { font-size:8.5px; letter-spacing:1.6px; color:#d4af37; font-weight:900; margin-bottom:5px; display:flex; justify-content:space-between; }
-  .lc-bar { position:relative; height:12px; border-radius:99px; background:#262626; margin-top:6px; overflow:visible; }
-  .lc-bar-f { height:100%; border-radius:99px; background:linear-gradient(90deg,#8a6d1a,#e8c547); }
-  .lc-bar-m { position:absolute; top:-3px; width:2.5px; height:18px; background:#fff; border-radius:2px; }
-  .lc-pill { text-align:center; padding:6px; border-radius:8px; font-size:11px; font-weight:900; letter-spacing:2px; margin-top:6px; border:1.5px solid #c9a227; color:#e8c547; background:#2a2208; }
-  .lc-pill.bad { border-color:#ef4444; color:#fca5a5; background:#2a0f0f; }
-  .lc-pill.done { border-color:#10b981; color:#6ee7b7; background:#062a1e; }
-  .lc-cp { display:flex; justify-content:space-between; align-items:center; background:#0b0b0c; border:1px solid #2a2a2a; border-radius:8px; padding:6px 8px; margin-top:4px; cursor:pointer; }
-  .lc-hint { font-size:8px; color:#d4af37; font-weight:700; }
+  /* Live status – white */
+  .lv { background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:7px; box-shadow:0 1px 4px rgba(15,23,42,.06); }
+  .lv-head { display:flex; gap:8px; align-items:flex-start; padding-bottom:8px; border-bottom:2px solid var(--navy); margin-bottom:8px; }
+  .lv-head img { width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+  .lv-k { font-size:9px; letter-spacing:1.5px; color:#64748b; font-weight:800; }
+  .lv-t { font-size:15px; font-weight:900; color:var(--navy); line-height:1.15; }
+  .lv-s { font-size:10px; color:#334155; font-weight:600; margin-top:1px; }
+  .lv-date { margin-left:auto; text-align:right; font-size:9.5px; color:#475569; font-weight:700; flex-shrink:0; }
+  .lv-live { display:inline-block; background:#dcfce7; color:#166534; padding:1px 6px; border-radius:99px; font-weight:900; margin:2px 0; }
+  .lv-pour { border:1px solid #e2e8f0; border-radius:10px; padding:6px; background:#f8fafc; margin-bottom:7px; }
+  .lv-pour-top { display:flex; justify-content:space-between; align-items:flex-end; padding:0 4px 2px; }
+  .lv-pct { font-size:30px; font-weight:900; color:var(--navy); line-height:1; }
+  .lv-pct small { font-size:11px; color:#64748b; font-weight:700; display:block; letter-spacing:1px; }
+  .lv-grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-bottom:7px; }
+  @media (max-width:430px) { .lv-grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .lv-tile { border:1px solid #e2e8f0; border-left:4px solid var(--navy); border-radius:8px; padding:6px 8px; background:#fff; min-width:0; }
+  .lv-lbl { font-size:8px; letter-spacing:1px; color:#64748b; font-weight:800; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lv-val { font-size:17px; font-weight:900; color:#0f172a; line-height:1.2; }
+  .lv-val small { font-size:9px; color:#64748b; font-weight:700; }
+  .lv-sub { font-size:8.5px; color:#64748b; font-weight:600; }
+  .lv-box { border:1px solid #e2e8f0; border-radius:10px; padding:8px; margin-bottom:7px; background:#fff; }
+  .lv-box-t { font-size:9.5px; font-weight:900; color:var(--navy); letter-spacing:.8px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; text-transform:uppercase; }
+  .lv-hint { font-size:8.5px; color:#2563eb; font-weight:800; letter-spacing:0; text-transform:none; }
+  .lv-bar2 { display:grid; grid-template-columns:62px 1fr 44px; gap:6px; align-items:center; font-size:9px; font-weight:800; color:#334155; margin-top:4px; }
+  .lv-track { height:10px; border-radius:99px; background:#e2e8f0; overflow:hidden; }
+  .lv-fill { height:100%; border-radius:99px; }
+  .lv-status { display:inline-block; padding:3px 10px; border-radius:99px; font-size:10px; font-weight:900; letter-spacing:1px; }
+  .st-ok { background:#dcfce7; color:#166534; } .st-bad { background:#fee2e2; color:#991b1b; } .st-wait { background:#e2e8f0; color:#334155; } .st-done { background:#dbeafe; color:#1e40af; }
+  .lv-cp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:6px 4px; border-top:1px solid #f1f5f9; cursor:pointer; }
+  .lv-cp:first-of-type { border-top:none; }
+  .lv-cp:active { background:#eff6ff; }
   .hour-info { font-size:9.5px; font-weight:700; color:#334155; text-align:center; margin-top:3px; min-height:13px; }
 
   /* ===== Field Record (report) ===== */
@@ -572,6 +575,7 @@
         <div class="sec-title">2. AI Auto-Fill (Gemini API Key)</div>
         <div class="field"><label>Gemini API Key (saved only on this device)</label><input id="admGeminiKey" type="password" placeholder="AIza..."></div>
         <div class="field" style="margin-top:5px;"><label>AI Model (optional – leave blank for automatic)</label><input id="admGeminiModel" type="text" placeholder="auto (gemini-3.8-flash …)"></div>
+        <label style="display:flex;gap:6px;align-items:center;font-size:10px;font-weight:700;margin-top:6px;"><input id="admShareAi" type="checkbox" style="width:18px;height:18px;"> Share AI key with team phones (via cloud sync)</label>
         <div class="mini-note">If Google retires a model, the app reads the suggested new model from the error and retries automatically.</div>
         <div class="action-grid">
           <button id="saveKeyBtn" class="abtn abtn-purple" type="button">Save AI Settings</button>
@@ -792,9 +796,17 @@ function loadConfig() {
   activeMixId = localStorage.getItem('horizon_active_mix') || mixes[0].id;
   if (!mixes.some(m => m.id === activeMixId)) activeMixId = mixes[0].id;
   mixOpen = localStorage.getItem('horizon_mix_open') !== '0';
+  cfgUpdatedAt = Number(localStorage.getItem('horizon_cfg_updated') || 0); shareAiKey = localStorage.getItem('horizon_share_ai') === '1';
+  cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
+  const dbParam = new URLSearchParams(location.search).get('db');
+  if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
-function saveConfig() {
+let cfgUpdatedAt = 0, shareAiKey = false, cfgSig = '';
+function saveConfig(fromCloud) {
   const L = localStorage;
+  const sig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
+  if (sig !== cfgSig) { if (cfgSig && !fromCloud) { cfgUpdatedAt = Date.now(); clearTimeout(saveConfig._t); saveConfig._t = setTimeout(() => { if (fbConfig && navigator.onLine) fetch(`${fbBase()}/config.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(configPayload()) }).catch(() => {}); }, 1500); } cfgSig = sig; }
+  L.setItem('horizon_cfg_updated', String(cfgUpdatedAt)); L.setItem('horizon_share_ai', shareAiKey ? '1' : '0');
   L.setItem('horizon_towers', JSON.stringify(towers));
   L.setItem('horizon_levels', JSON.stringify(levels));
   L.setItem('horizon_locations', JSON.stringify(locations));
@@ -839,7 +851,7 @@ function saveRecordDB(rec) {
 }
 async function deleteRecordDB(id) {
   records = records.filter(r => r.id !== id);
-  if (fbConfig && fbConfig.databaseURL && navigator.onLine) { try { await fetch(`${fbBase()}/records/${id}.json`, { method:'DELETE' }); } catch {} }
+  if (fbConfig && fbConfig.databaseURL && navigator.onLine) { try { await fetch(`${fbBase()}/records/${id}.json`, { method:'DELETE' }); await fetch(`${fbBase()}/photos/${id}.json`, { method:'DELETE' }); } catch {} }
   if (!db) { localStorage.setItem('horizon_records_fallback', JSON.stringify(records)); return; }
   return new Promise(resolve => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(id); tx.oncomplete = resolve; tx.onerror = resolve; });
 }
@@ -1171,23 +1183,63 @@ Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If th
 
 /* ---------- Firebase REST sync ---------- */
 const fbBase = () => (fbConfig?.databaseURL || '').replace(/\/$/, '');
-async function pushRecordToCloud(rec) { if (!fbConfig?.databaseURL || !navigator.onLine) return; try { await fetch(`${fbBase()}/records/${rec.id}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(rec) }); } catch {} }
-async function syncWithCloud() {
-  const sb = $('syncBadge');
-  if (!fbConfig?.databaseURL) { sb.textContent = '(Local)'; return toast('Cloud not set – Owner adds Firebase in Admin'); }
-  if (!navigator.onLine) { sb.textContent = '(Offline)'; return; }
-  sb.textContent = '(Syncing…)';
+/* Records go to /records (light, no photos) and photos to /photos/<id> so live sync stays fast.
+   Settings (towers, levels, locations, CP/pumps, design mixes) go to /config with a timestamp – newest wins. */
+const PHOTO_KEYS = ['ticketPhoto', 'testPhotos'];
+function lightRec(r) { const o = { ...r }; PHOTO_KEYS.forEach(k => delete o[k]); delete o._synced; o.hasPhotos = !!(r.ticketPhoto || (r.testPhotos || []).length); return o; }
+async function pushRecordToCloud(rec) {
+  if (!fbConfig?.databaseURL || !navigator.onLine) return;
   try {
-    for (const r of records) await pushRecordToCloud(r);
-    await fetch(`${fbBase()}/config.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ towers, levels, locations, mixes }) });
-    try { const l = await (await fetch(`${fbBase()}/cpLocks.json`)).json(); if (l && typeof l === 'object') { cpLocks = l; saveConfig(); } } catch {}
-    const remote = await (await fetch(`${fbBase()}/records.json`)).json();
-    let added = 0;
-    if (remote && typeof remote === 'object') for (const k of Object.keys(remote)) { const rec = remote[k]; if (rec?.id && !records.some(x => x.id === rec.id)) { records.push(rec); await saveRecordDB(rec); added++; } }
+    const put = (p, body) => fetch(`${fbBase()}/${p}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    const r1 = await put(`records/${rec.id}`, lightRec(rec));
+    if (rec.ticketPhoto || (rec.testPhotos || []).length) await put(`photos/${rec.id}`, { ticketPhoto: rec.ticketPhoto || null, testPhotos: rec.testPhotos || [] });
+    if (r1.ok && !rec._synced) { rec._synced = true; await saveRecordDB(rec); }
+  } catch {}
+}
+function configPayload() { const p = { towers, levels, locations, mixes, activeMixId, updatedAt: cfgUpdatedAt }; if (shareAiKey && geminiKey) { p.aiKey = geminiKey; p.aiModel = geminiModel; } return p; }
+let syncing = false;
+async function syncWithCloud(silent) {
+  const sb = $('syncBadge');
+  if (!fbConfig?.databaseURL) { sb.textContent = '(Local)'; if (!silent) toast('Cloud not set – Owner adds Firebase in Admin'); return; }
+  if (!navigator.onLine) { sb.textContent = '(Offline)'; return; }
+  if (syncing) return; syncing = true; sb.textContent = '(Syncing…)';
+  try {
+    const base = fbBase();
+    // 1) settings: newest wins
+    const rc = await (await fetch(`${base}/config.json`)).json().catch(() => null);
+    if (rc && rc.updatedAt && rc.updatedAt > cfgUpdatedAt && Array.isArray(rc.towers)) {
+      towers = rc.towers.map(migrateTower); if (Array.isArray(rc.levels)) levels = rc.levels; if (Array.isArray(rc.locations)) locations = rc.locations;
+      if (Array.isArray(rc.mixes) && rc.mixes.length) { mixes = rc.mixes; if (rc.activeMixId && mixes.some(m => m.id === rc.activeMixId)) activeMixId = rc.activeMixId; }
+      if (rc.aiKey && !geminiKey) { geminiKey = rc.aiKey; if (rc.aiModel) geminiModel = rc.aiModel; }
+      cfgUpdatedAt = rc.updatedAt; if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
+      saveConfig(true); renderMix();
+    } else if ((cfgUpdatedAt > 0 || isOwner()) && (!rc || !rc.updatedAt || rc.updatedAt < cfgUpdatedAt || (shareAiKey && geminiKey && !rc.aiKey))) {
+      if (!cfgUpdatedAt) { cfgUpdatedAt = 1; saveConfig(true); }
+      await fetch(`${base}/config.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(configPayload()) });
+    }
+    try { const l = await (await fetch(`${base}/cpLocks.json`)).json(); if (l && typeof l === 'object') { cpLocks = l; saveConfig(true); } } catch {}
+    // 2) push local records not yet in cloud
+    for (const r of records) if (!r._synced) await pushRecordToCloud(r);
+    // 3) pull: add new, update edited, remove deleted
+    const remote = await (await fetch(`${base}/records.json`)).json() || {};
+    let added = 0, changed = 0;
+    for (const k of Object.keys(remote)) {
+      const rr = remote[k]; if (!rr?.id) continue;
+      const loc = records.find(x => x.id === rr.id);
+      if (!loc) {
+        let ph = {}; if (rr.hasPhotos) { try { ph = await (await fetch(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
+        const rec = { ...rr, ticketPhoto: rr.ticketPhoto || ph.ticketPhoto || null, testPhotos: rr.testPhotos || ph.testPhotos || [], _synced: true };
+        records.push(rec); await saveRecordDB(rec); added++;
+      } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) {
+        Object.assign(loc, lightRec(rr), { _synced: true }); await saveRecordDB(loc); changed++;
+      }
+    }
+    for (const r of [...records]) if (r._synced && !remote[r.id]) { records = records.filter(x => x.id !== r.id); if (db) await new Promise(res => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(r.id); tx.oncomplete = res; tx.onerror = res; }); changed++; }
     records.sort((a, b) => a.timestamp - b.timestamp);
-    sb.textContent = '(Synced ✓)'; if (added) toast(`Synced ${added} new truck(s)`);
-    refreshUI();
+    sb.textContent = `(✓ ${fmtT(new Date())})`; if (added && !silent) toast(`Synced ${added} new truck(s)`);
+    if (added || changed || !silent) refreshUI(); else renderLive(getActiveTower());
   } catch { sb.textContent = '(Error)'; }
+  syncing = false;
 }
 
 /* ---------- CP lock (one device per CP) ---------- */
@@ -1296,40 +1348,70 @@ function computeStats(t) {
     avgLoad, truckLeft: Math.ceil(balance / Math.max(1, avgLoad)), status, points, cps, firstTs, lastTs, lastPlant,
     pct: target ? received / target * 100 : 0, timePct: totalH ? Math.min(100, elapsedH / totalH * 100) : 0 };
 }
+const HATCH_DEF = `<pattern id="concHatch" width="22" height="22" patternUnits="userSpaceOnUse">
+  <rect width="22" height="22" fill="#cbd5e1"/><circle cx="4" cy="5" r="1.1" fill="#475569"/><circle cx="15" cy="3" r=".8" fill="#475569"/><circle cx="11" cy="12" r="1" fill="#475569"/>
+  <circle cx="19" cy="16" r="1.1" fill="#475569"/><circle cx="6" cy="18" r=".8" fill="#475569"/>
+  <path d="M14 8 l3 5 h-6 z" fill="none" stroke="#475569" stroke-width=".9"/><path d="M2 11 l2.5 4 h-5 z" fill="none" stroke="#475569" stroke-width=".9"/><path d="M8 19.5 l2 3.5 h-4 z" fill="none" stroke="#475569" stroke-width=".8"/></pattern>`;
+function pourBlockSVG(S, W = 360, H = 150) {
+  const x = 34, y = 16, w = W - 80, h = H - 34, p = Math.max(0, Math.min(100, S.pct)), fh = p > 0 ? Math.max(2.5, h * p / 100) : 0, fy = y + h - fh;
+  const tp = S.totalH ? S.timePct : null;
+  let ticks = ''; [0, 25, 50, 75, 100].forEach(v => { const ty = y + h - h * v / 100; ticks += `<line x1="${x + w}" x2="${x + w + 5}" y1="${ty}" y2="${ty}" stroke="#334155"/><text x="${x + w + 8}" y="${ty + 3}" font-size="8" fill="#475569" font-weight="700">${v}%</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><defs>${HATCH_DEF}</defs>
+    <text x="${x}" y="11" font-size="8.5" font-weight="800" fill="#475569">TARGET ${n1(S.target)} m³</text>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+    ${fh ? `<rect x="${x + 1}" y="${fy}" width="${w - 2}" height="${fh - 1}" fill="url(#concHatch)"/><line x1="${x}" x2="${x + w}" y1="${fy}" y2="${fy}" stroke="#0f2238" stroke-width="2"/>` : ''}
+    ${tp !== null ? `<line x1="${x - 6}" x2="${x + w}" y1="${y + h - h * tp / 100}" y2="${y + h - h * tp / 100}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${x - 8}" y="${y + h - h * tp / 100 + 3}" font-size="7.5" text-anchor="end" fill="#b45309" font-weight="800">Plan</text>` : ''}
+    <text x="${x + w / 2}" y="${fh > 26 ? fy + fh / 2 + 6 : fy - 8}" font-size="15" font-weight="900" text-anchor="middle" fill="#0f2238" style="paint-order:stroke;stroke:#fff;stroke-width:4px;">${n1(S.received)} m³ poured</text>
+    ${ticks}<text x="${x - 8}" y="${y + h + 12}" font-size="7.5" fill="#64748b">Base</text>
+  </svg>`;
+}
+function statusCls(st) { return st === 'ON TRACK' ? 'st-ok' : st === 'BEHIND PLAN' ? 'st-bad' : st === 'COMPLETED' ? 'st-done' : 'st-wait'; }
 function renderLive(t) {
   const S = lastStats = computeStats(t); const m = activeMix();
-  const pill = S.status === 'COMPLETED' ? 'done' : S.status === 'BEHIND PLAN' ? 'bad' : '';
+  const tile = (lbl, val, unit, sub, col) => `<div class="lv-tile" style="border-left-color:${col}"><div class="lv-lbl">${lbl}</div><div class="lv-val">${val} <small>${unit || ''}</small></div><div class="lv-sub">${sub || '&nbsp;'}</div></div>`;
   $('liveCard').innerHTML = `
-    <div class="lc-head"><img src="${LOGO}">
-      <div><div class="lc-k">SOBHA CENTRAL</div><div class="lc-t">CONCRETE UPDATE</div><div class="lc-tw">${esc(t.name.toUpperCase())}</div>
-        <div class="lc-s">${esc(S.lastPlant || 'Ready-mix')} · ${esc(t.grade)}${m ? ' · ' + esc(m.name) : ''} · ${esc(ctx.level)} / ${esc(ctx.location)}</div></div>
-      <div class="lc-date"><b>${fmtD(new Date())}</b>● LIVE ${fmtT(new Date())}<br>Last entry ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
-    <div class="lc-grid">
-      <div class="lc-box"><div class="lc-lbl">Target Qty</div><div class="lc-val">${n1(S.target)} <small>m³</small></div></div>
-      <div class="lc-box"><div class="lc-lbl">Target Time</div><div class="lc-val">${S.end ? fmtT(new Date(S.end)) : '—'}</div><div class="lc-sub">${S.end ? fmtD(new Date(S.end)) : 'Set plan end in Setup'}</div></div>
-      <div class="lc-box"><div class="lc-lbl">Received</div><div class="lc-val gold">${n1(S.received)} <small>m³</small></div><div class="lc-sub">${S.trucks} trucks • Rej ${S.rejected} • Mix NOT OK ${S.notOk}</div></div>
-      <div class="lc-box"><div class="lc-lbl">Balance</div><div class="lc-val">${n1(S.balance)} <small>m³</small></div><div class="lc-sub">≈ ${S.truckLeft} trucks @ ${S.avgLoad.toFixed(1)} m³</div></div>
-    </div>
-    <div class="lc-sec">
-      <div class="lc-sec-t"><span>PROGRESS</span><span style="color:#fff;font-size:18px;letter-spacing:0;">${S.pct.toFixed(1)}%</span></div>
-      <div class="lc-sub">Start: ${S.start ? fmtDT(new Date(S.start)) : '—'} | Target: <b style="color:#e8c547">${S.end ? fmtDT(new Date(S.end)) : '—'}</b> | Time left: <b style="color:#e8c547">${S.timeLeftH !== null ? S.timeLeftH.toFixed(1) + ' h' : '—'}</b></div>
-      <div class="lc-bar"><div class="lc-bar-f" style="width:${Math.min(100, S.pct)}%"></div>${S.totalH ? `<div class="lc-bar-m" style="left:${S.timePct}%"></div>` : ''}</div>
-      <div class="lc-sub" style="margin-top:3px;">Gold = quantity received · White mark = time elapsed</div>
-    </div>
-    <div class="lc-sec" onclick="openChart()" style="cursor:pointer;">
-      <div class="lc-sec-t"><span>SPEED REQUIRED TO ACHIEVE TARGET</span><span class="lc-hint">📈 TAP FOR CHART</span></div>
-      <div class="lc-grid" style="margin-bottom:0;">
-        <div class="lc-box click"><div class="lc-lbl">Required Rate</div><div class="lc-val gold">${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'} <small>m³/h</small></div><div class="lc-sub">to finish by target time</div></div>
-        <div class="lc-box click"><div class="lc-lbl">Current Rate (60 min)</div><div class="lc-val">${S.rate60.toFixed(1)} <small>m³/h</small></div><div class="lc-sub">Avg ${S.avgRate.toFixed(1)} m³/h</div></div>
-        <div class="lc-box click"><div class="lc-lbl">Planned Rate</div><div class="lc-val">${S.plannedRate.toFixed(1)} <small>m³/h</small></div><div class="lc-sub">Plan by now ${n1(S.targetByNow)} m³</div></div>
-        <div class="lc-box click"><div class="lc-lbl">Expected Finish</div><div class="lc-val">${S.eta ? fmtT(new Date(S.eta)) : '—'}</div><div class="lc-sub">${S.eta ? fmtD(new Date(S.eta)) + ' • at current rate' : 'waiting for trucks'}</div></div>
+    <div class="lv">
+      <div class="lv-head"><img src="${LOGO}">
+        <div style="min-width:0;"><div class="lv-k">SOBHA CENTRAL • CONCRETE POUR STATUS</div><div class="lv-t">${esc(areaText(t.name, ctx.level, ctx.location))}</div>
+          <div class="lv-s">${esc(t.grade)}${m ? ' • ' + esc(m.name) : ''}${S.lastPlant ? ' • ' + esc(S.lastPlant) : ''}</div></div>
+        <div class="lv-date">${fmtD(new Date())}<br><span class="lv-live">● LIVE ${fmtT(new Date())}</span><br>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
+      <div class="lv-pour">
+        <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE COMPLETED</small>${S.pct.toFixed(1)}%</div><span class="lv-status ${statusCls(S.status)}">${S.status}</span></div>
+        ${pourBlockSVG(S)}
+        <div class="lv-sub" style="text-align:center;">Hatched = concrete poured • Orange dashed = where plan should be now</div>
       </div>
-      <div class="lc-sub" style="margin-top:5px;text-align:center;font-size:10px;font-weight:800;color:${S.ahead >= 0 ? '#6ee7b7' : '#fca5a5'};">${S.trucks && S.totalH ? `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead of' : 'behind'} plan` : ''}${S.etaAvg && S.trucks ? ` • At avg rate finish ${fmtDT(new Date(S.etaAvg))}` : ''}</div>
-      <div class="lc-pill ${pill}">${S.status}</div>
-    </div>
-    <div class="lc-sec">
-      <div class="lc-sec-t"><span>CHECKPOINT-WISE RECEIVED</span><span class="lc-hint">TAP → POUR CARD</span></div>
-      ${S.cps.map(c => `<div class="lc-cp" onclick="gotoCP('${esc(c.id)}')"><div><div class="lc-lbl">${esc(c.id)} • Pumps ${esc(c.pumps.join(', ') || '—')}</div><div class="lc-val gold" style="font-size:16px;">${n1(c.qty)} <small>m³</small></div></div><div style="text-align:right;" class="lc-sub">${c.n} trucks<br>${S.received ? (c.qty / S.received * 100).toFixed(0) : 0}%</div></div>`).join('')}
+      <div class="lv-grid4">
+        ${tile('Target', n1(S.target), 'm³', S.end ? 'by ' + fmtDT(new Date(S.end)) : 'set plan end', '#0f2238')}
+        ${tile('Received', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a')}
+        ${tile('Balance', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks @ ${S.avgLoad.toFixed(1)}`, '#f59e0b')}
+        ${tile('Quality', `${S.rejected}`, 'rej', `Mix NOT OK: ${S.notOk}`, S.rejected || S.notOk ? '#dc2626' : '#94a3b8')}
+      </div>
+      <div class="lv-box">
+        <div class="lv-box-t"><span>⏱ Time vs Concrete</span><span class="lv-sub">Start ${S.start ? fmtDT(new Date(S.start)) : '—'}</span></div>
+        <div class="lv-bar2"><span>Time used</span><div class="lv-track"><div class="lv-fill" style="width:${S.timePct}%;background:#f59e0b;"></div></div><span>${S.totalH ? S.timePct.toFixed(0) + '%' : '—'}</span></div>
+        <div class="lv-bar2"><span>Concrete</span><div class="lv-track"><div class="lv-fill" style="width:${Math.min(100, S.pct)}%;background:#0f2238;"></div></div><span>${S.pct.toFixed(0)}%</span></div>
+        <div class="lv-sub" style="margin-top:5px;">Target ${S.end ? fmtDT(new Date(S.end)) : '—'} • Time left <b>${S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) + ' h' : 'overdue') : '—'}</b>${S.trucks && S.totalH ? ` • <b style="color:${S.ahead >= 0 ? '#15803d' : '#b91c1c'}">${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead' : 'behind'}</b> (plan by now ${n1(S.targetByNow)})` : ''}</div>
+      </div>
+      <div class="lv-box" onclick="openChart()" style="cursor:pointer;">
+        <div class="lv-box-t"><span>⚡ Pour Rate (m³/h)</span><span class="lv-hint">📈 Tap for chart</span></div>
+        <div class="lv-grid4" style="margin-bottom:5px;">
+          ${tile('Current 60 min', S.rate60.toFixed(1), 'm³/h', 'last hour', '#2563eb')}
+          ${tile('Average', S.avgRate.toFixed(1), 'm³/h', 'since 1st truck', '#64748b')}
+          ${tile('Planned', S.plannedRate.toFixed(1), 'm³/h', S.totalH ? S.totalH.toFixed(0) + ' h plan' : '', '#0f2238')}
+          ${tile('Required', S.requiredRate !== null && S.timeLeftH > 0 ? S.requiredRate.toFixed(1) : '—', 'm³/h', 'to meet target', '#dc2626')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div><div class="lv-lbl">Forecast finish</div><div class="lv-val" style="font-size:15px;">${S.eta ? fmtDT(new Date(S.eta)) : '—'}</div><div class="lv-sub">${S.etaAvg && S.trucks ? 'At avg rate: ' + fmtDT(new Date(S.etaAvg)) : 'waiting for trucks'}</div></div>
+          <span class="lv-status ${statusCls(S.status)}">${S.status}</span>
+        </div>
+      </div>
+      <div class="lv-box" style="margin-bottom:0;">
+        <div class="lv-box-t"><span>📌 Check Point-wise</span><span class="lv-hint">Tap → Pour Card</span></div>
+        ${S.cps.map(c => { const p = S.received ? c.qty / S.received * 100 : 0; return `<div class="lv-cp" onclick="gotoCP('${esc(c.id)}')">
+          <div><b style="font-size:11px;color:#0f2238;">${esc(c.id)}</b> <span class="lv-sub">Pumps ${esc(c.pumps.join(', ') || '—')}</span>
+            <div class="lv-track" style="margin-top:3px;height:8px;"><div class="lv-fill" style="width:${p}%;background:#2563eb;"></div></div></div>
+          <div style="text-align:right;"><div class="lv-val" style="font-size:14px;">${n1(c.qty)} <small>m³</small></div><div class="lv-sub">${c.n} trucks • ${p.toFixed(0)}%</div></div></div>`; }).join('')}
+      </div>
     </div>`;
   if ($('chartModal').classList.contains('open')) renderChart();
 }
@@ -1380,60 +1462,56 @@ window.hourTap = i => { const h = hourData[i]; if (!h) return; const a = new Dat
   $('hourInfo').textContent = `${String(a.getHours()).padStart(2,'0')}:00–${String(b.getHours()).padStart(2,'0')}:00 → ${h.q.toFixed(1)} m³ • ${h.n} truck(s)`; };
 
 /* WhatsApp status as image (canvas) */
+function hatchPattern(g, sc = 2) {
+  const pc = document.createElement('canvas'); pc.width = pc.height = 22 * sc; const q = pc.getContext('2d'); q.scale(sc, sc);
+  q.fillStyle = '#cbd5e1'; q.fillRect(0, 0, 22, 22); q.fillStyle = '#475569';
+  [[4,5,1.1],[15,3,.8],[11,12,1],[19,16,1.1],[6,18,.8]].forEach(([x,y,r]) => { q.beginPath(); q.arc(x, y, r, 0, 7); q.fill(); });
+  q.strokeStyle = '#475569'; q.lineWidth = .9; [[14,8,3,5],[2,11,2.5,4],[8,19.5,2,3.5]].forEach(([x,y,hw,h]) => { q.beginPath(); q.moveTo(x, y); q.lineTo(x + hw, y + h); q.lineTo(x - hw, y + h); q.closePath(); q.stroke(); });
+  return g.createPattern(pc, 'repeat');
+}
 async function buildStatusImage() {
   const S = computeStats(getActiveTower()), t = S.t, m = activeMix();
-  const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = 2600; const g = c.getContext('2d');
-  const GOLD = '#d4af37', GOLD2 = '#e8c547', F = 'Helvetica, Arial, sans-serif';
-  const txt = (s, x, y, size, col, w = 700, align = 'left', sp = 0) => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; if ('letterSpacing' in g) g.letterSpacing = sp + 'px'; g.fillText(s, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; };
-  const box = (x, y, w, h, top = true) => { g.fillStyle = '#151515'; g.strokeStyle = '#2a2a2a'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill(); g.stroke(); if (top) { g.fillStyle = '#c9a227'; g.fillRect(x + 14, y, w - 28, 4); } };
-  g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, W, c.height);
-  try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(50, 46, 130, 130, 22); g.clip(); g.drawImage(li, 50, 46, 130, 130); g.restore(); } catch {}
-  txt('SOBHA CENTRAL', 210, 74, 26, GOLD, 800, 'left', 6); txt('CONCRETE UPDATE', 210, 118, 40, '#fff', 700, 'left', 2);
-  txt(t.name.toUpperCase(), 210, 166, 46, GOLD2, 900); txt(`${S.lastPlant || 'Ready-mix'} · ${t.grade}${m ? ' · ' + m.name : ''}`.slice(0, 60), 210, 204, 26, '#a3a3a3', 500);
-  txt(fmtD(new Date()), W - 50, 80, 30, GOLD2, 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 50, 120, 26, '#d4d4d4', 600, 'right');
-  txt(`Last entry ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 50, 156, 24, '#a3a3a3', 500, 'right');
-  txt(`${ctx.level} / ${ctx.location}`, W - 50, 192, 24, '#a3a3a3', 500, 'right');
-  g.fillStyle = '#c9a227'; g.fillRect(40, 232, W - 80, 4);
-  const bw = (W - 120) / 2; let y = 262;
-  const kv = (x, y, lbl, val, unit, col, sub) => { box(x, y, bw, 170); txt(lbl, x + 30, y + 50, 24, '#9ca3af', 800, 'left', 3); txt(val, x + 30, y + 118, 62, col, 900); if (unit) { g.font = `900 62px ${F}`; const w = g.measureText(val).width; txt(unit, x + 40 + w, y + 118, 28, '#a3a3a3', 600); } if (sub) txt(sub, x + 30, y + 152, 22, '#a3a3a3', 500); };
-  kv(40, y, 'TARGET QTY', n1(S.target), 'm³', '#fff'); kv(80 + bw, y, 'TARGET TIME', S.end ? fmtT(new Date(S.end)) : '—', '', '#fff', S.end ? fmtD(new Date(S.end)) : '');
-  y += 190; kv(40, y, 'RECEIVED', n1(S.received), 'm³', GOLD2, `${S.trucks} trucks • Rej ${S.rejected}`); kv(80 + bw, y, 'BALANCE', n1(S.balance), 'm³', '#fff', `≈ ${S.truckLeft} trucks`);
-  y += 200; box(40, y, W - 80, 250, false);
-  txt('PROGRESS', 70, y + 50, 26, GOLD, 900, 'left', 4); txt(`${S.pct.toFixed(1)}%`, 70, y + 130, 80, GOLD2, 900);
-  txt(`Start: ${S.start ? fmtDT(new Date(S.start)) : '—'}  |  Target: ${S.end ? fmtDT(new Date(S.end)) : '—'}`, W - 70, y + 72, 24, '#d4d4d4', 500, 'right');
-  txt(`Time left: ${S.timeLeftH !== null ? S.timeLeftH.toFixed(1) + ' h' : '—'}`, W - 70, y + 112, 26, GOLD2, 700, 'right');
-  g.fillStyle = '#262626'; g.beginPath(); g.roundRect(70, y + 165, W - 140, 30, 15); g.fill();
-  const gr = g.createLinearGradient(70, 0, W - 70, 0); gr.addColorStop(0, '#8a6d1a'); gr.addColorStop(1, '#e8c547'); g.fillStyle = gr;
-  g.beginPath(); g.roundRect(70, y + 165, Math.max(30, (W - 140) * Math.min(100, S.pct) / 100), 30, 15); g.fill();
-  if (S.totalH) { g.fillStyle = '#fff'; g.fillRect(70 + (W - 140) * S.timePct / 100 - 3, y + 156, 6, 48); }
-  txt('Gold bar = quantity received · White mark = time elapsed', 70, y + 232, 21, '#a3a3a3', 500);
-  y += 270; box(40, y, W - 80, 470, false); txt('SPEED REQUIRED TO ACHIEVE TARGET', 70, y + 50, 26, GOLD, 900, 'left', 4);
-  const sw = (W - 140 - 20) / 2; const sp = (x, yy, lbl, val, sub, col) => { box(x, yy, sw, 150, false); txt(lbl, x + 26, yy + 42, 22, '#9ca3af', 800, 'left', 3); txt(val, x + 26, yy + 102, 52, col, 900); txt(sub, x + 26, yy + 134, 21, '#a3a3a3', 500); };
-  sp(70, y + 75, 'REQUIRED RATE', S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—', 'm³/h to finish by target', GOLD2);
-  sp(90 + sw, y + 75, 'CURRENT RATE (60 MIN)', S.rate60.toFixed(1), `m³/h • avg ${S.avgRate.toFixed(1)}`, '#fff');
-  sp(70, y + 240, 'PLANNED RATE', S.plannedRate.toFixed(1), 'm³/h', '#fff');
-  sp(90 + sw, y + 240, 'EXPECTED FINISH', S.eta ? fmtT(new Date(S.eta)) : '—', S.eta ? fmtD(new Date(S.eta)) + ' at current rate' : 'waiting', '#fff');
-  const bad = S.status === 'BEHIND PLAN'; g.fillStyle = bad ? '#2a0f0f' : '#2a2208'; g.strokeStyle = bad ? '#ef4444' : '#c9a227'; g.lineWidth = 3;
-  g.beginPath(); g.roundRect(70, y + 405, W - 140, 50, 12); g.fill(); g.stroke(); txt(S.status, W / 2, y + 440, 28, bad ? '#fca5a5' : GOLD2, 900, 'center', 6);
-  y += 490; const ch = 70 + S.cps.length * 110; box(40, y, W - 80, ch, false); txt('CHECKPOINT-WISE RECEIVED', 70, y + 50, 26, GOLD, 900, 'left', 4);
-  S.cps.forEach((cp, i) => { const yy = y + 75 + i * 110; g.fillStyle = '#0b0b0c'; g.strokeStyle = '#2a2a2a'; g.beginPath(); g.roundRect(70, yy, W - 140, 95, 14); g.fill(); g.stroke();
-    txt(`${cp.id}  •  PUMPS ${cp.pumps.join(', ') || '—'}`, 96, yy + 34, 22, '#9ca3af', 800, 'left', 3); txt(`${n1(cp.qty)} m³`, 96, yy + 80, 40, GOLD2, 900); txt(`${cp.n} trucks`, W - 96, yy + 70, 26, '#a3a3a3', 600, 'right'); });
-  y += ch + 20; txt(`${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead of' : 'behind'} plan  •  Mix NOT OK: ${S.notOk}`, W / 2, y + 30, 26, S.ahead >= 0 ? '#6ee7b7' : '#fca5a5', 800, 'center');
-  y += 60; box(40, y, W - 80, 470, false); txt('CUMULATIVE RECEIVED vs PLAN', 70, y + 50, 26, GOLD, 900, 'left', 4);
-  { const L = 150, R = W - 80, T = y + 80, Bt = y + 400; const t0 = S.start || S.firstTs || S.now; const span = (S.end || S.now) - t0;
-    const t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6, (S.eta && S.eta - t0 < span * 1.6) ? S.eta : 0); const yMax = Math.max(S.target, S.received, 1) * 1.08;
-    const X = ts => L + (ts - t0) / (t1 - t0) * (R - L), Y = v => Bt - v / yMax * (Bt - T);
-    g.strokeStyle = '#2a2a2a'; g.lineWidth = 1.5; for (let i = 0; i <= 4; i++) { const v = yMax / 4 * i; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); txt(String(Math.round(v)), L - 12, Y(v) + 8, 20, '#a3a3a3', 500, 'right'); }
-    [t0, (t0 + t1) / 2, t1].forEach(ts => { txt(fmtD(new Date(ts)).replace(/^\w+ /, ''), X(ts), Bt + 30, 19, '#a3a3a3', 500, 'center'); txt(fmtT(new Date(ts)), X(ts), Bt + 54, 19, '#a3a3a3', 500, 'center'); });
-    if (S.end && S.start) { g.setLineDash([12, 9]); g.strokeStyle = '#e5e5e5'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(S.start), Y(0)); g.lineTo(X(S.end), Y(S.target)); g.stroke(); g.setLineDash([]);
-      txt(`TARGET ${n1(S.target)} m³`, R, T - 8, 21, '#e5e5e5', 700, 'right'); }
-    const pts = [{ ts: t0, cum: 0 }, ...S.points.filter(p => p.ts >= t0)];
-    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.ts), Y(p.cum)) : g.moveTo(X(p.ts), Y(p.cum)));
-    const lp = pts[pts.length - 1]; g.lineTo(X(lp.ts), Y(0)); g.lineTo(X(t0), Y(0)); g.closePath(); g.fillStyle = 'rgba(201,162,39,.22)'; g.fill();
-    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.ts), Y(p.cum)) : g.moveTo(X(p.ts), Y(p.cum))); g.strokeStyle = GOLD2; g.lineWidth = 5; g.stroke();
-    g.fillStyle = GOLD2; g.beginPath(); g.arc(X(lp.ts), Y(lp.cum), 10, 0, 7); g.fill(); }
-  y += 490;
-  const finalH = y + 10; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.fillStyle = '#0b0b0c'; og.fillRect(0, 0, W, finalH); og.drawImage(c, 0, 0);
+  const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = 3000; const g = c.getContext('2d');
+  const NAVY = '#0f2238', F = 'Helvetica, Arial, sans-serif';
+  const txt = (s, x, y, size, col, w = 700, align = 'left') => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; g.fillText(s, x, y); };
+  const rr = (x, y, w, h, r, fill, stroke, lw = 2) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height);
+  // header
+  g.fillStyle = NAVY; g.fillRect(0, 0, W, 210);
+  try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(44, 40, 130, 130, 22); g.clip(); g.drawImage(li, 44, 40, 130, 130); g.restore(); } catch {}
+  txt('SOBHA CENTRAL', 200, 88, 48, '#fff', 900); txt('CONCRETE POUR STATUS', 200, 132, 26, '#fbbf24', 800);
+
+  txt(fmtD(new Date()), W - 44, 86, 30, '#fff', 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 44, 128, 28, '#6ee7b7', 800, 'right');
+  txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 44, 168, 24, '#cbd5e1', 600, 'right');
+  let y = 262; txt(areaText(t.name, ctx.level, ctx.location).slice(0, 60), 44, y, 34, '#0f2238', 900); y += 44;
+  txt(`${t.grade}${m ? '  •  ' + m.name : ''}${S.lastPlant ? '  •  ' + S.lastPlant : ''}`.slice(0, 70), 44, y, 28, '#334155', 700); y += 40;
+  // pour block
+  rr(30, y, W - 60, 600, 20, '#f8fafc', '#e2e8f0');
+  txt('CONCRETE COMPLETED', 64, y + 54, 26, '#64748b', 800); txt(`${S.pct.toFixed(1)}%`, 64, y + 140, 92, NAVY, 900);
+  const stCol = { 'ON TRACK': ['#dcfce7', '#166534'], 'BEHIND PLAN': ['#fee2e2', '#991b1b'], 'COMPLETED': ['#dbeafe', '#1e40af'] }[S.status] || ['#e2e8f0', '#334155'];
+  g.font = `900 30px ${F}`; const sw = g.measureText(S.status).width + 60; rr(W - 64 - sw, y + 90, sw, 60, 30, stCol[0]); txt(S.status, W - 64 - sw / 2, y + 131, 30, stCol[1], 900, 'center');
+  const bx = 120, by = y + 190, bw = W - 300, bh = 360, p = Math.max(0, Math.min(100, S.pct)), fh = p > 0 ? Math.max(8, bh * p / 100) : 0;
+  g.fillStyle = '#fff'; g.fillRect(bx, by, bw, bh);
+  if (fh) { g.fillStyle = hatchPattern(g, 3); g.fillRect(bx, by + bh - fh, bw, fh); g.fillStyle = NAVY; g.fillRect(bx, by + bh - fh - 2, bw, 5); }
+  g.strokeStyle = NAVY; g.lineWidth = 6; g.strokeRect(bx, by, bw, bh);
+  [0, 25, 50, 75, 100].forEach(v => { const ty = by + bh - bh * v / 100; g.fillStyle = '#334155'; g.fillRect(bx + bw, ty - 1.5, 16, 3); txt(`${v}%`, bx + bw + 24, ty + 9, 24, '#475569', 700); });
+  if (S.totalH) { const ty = by + bh - bh * S.timePct / 100; g.setLineDash([16, 10]); g.strokeStyle = '#f59e0b'; g.lineWidth = 4; g.beginPath(); g.moveTo(bx - 20, ty); g.lineTo(bx + bw, ty); g.stroke(); g.setLineDash([]); txt('Plan', bx - 26, ty + 9, 22, '#b45309', 800, 'right'); }
+  const ly = fh > 90 ? by + bh - fh / 2 + 16 : by + bh - fh - 22; g.lineWidth = 10; g.strokeStyle = '#fff'; g.font = `900 44px ${F}`; g.textAlign = 'center'; g.strokeText(`${n1(S.received)} m³ poured`, bx + bw / 2, ly); txt(`${n1(S.received)} m³ poured`, bx + bw / 2, ly, 44, NAVY, 900, 'center');
+  y += 630;
+  // tiles
+  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { rr(x, yy, tw, 170, 16, '#fff', '#e2e8f0'); g.fillStyle = col; g.fillRect(x, yy + 10, 8, 150);
+    txt(lbl, x + 32, yy + 46, 24, '#64748b', 800); txt(val, x + 32, yy + 112, 58, '#0f172a', 900); g.font = `900 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, '#64748b', 700); txt(sub, x + 32, yy + 150, 22, '#64748b', 600); };
+  tile(30, y, 'TARGET', n1(S.target), 'm³', S.end ? 'by ' + fmtDT(new Date(S.end)) : '', NAVY); tile(60 + tw, y, 'RECEIVED', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a');
+  y += 190; tile(30, y, 'BALANCE', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`, '#f59e0b'); tile(60 + tw, y, 'TIME LEFT', S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) : '0') : '—', 'h', `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan`, S.ahead >= 0 ? '#16a34a' : '#dc2626');
+  y += 190; tile(30, y, 'CURRENT RATE (60 MIN)', S.rate60.toFixed(1), 'm³/h', `avg ${S.avgRate.toFixed(1)} m³/h`, '#2563eb'); tile(60 + tw, y, 'REQUIRED RATE', S.requiredRate !== null && S.timeLeftH > 0 ? S.requiredRate.toFixed(1) : '—', 'm³/h', `planned ${S.plannedRate.toFixed(1)} m³/h`, '#dc2626');
+  y += 190; rr(30, y, W - 60, 120, 16, '#eff6ff', '#bfdbfe'); txt('FORECAST FINISH', 64, y + 46, 24, '#1e40af', 800); txt(S.eta ? fmtDT(new Date(S.eta)) : '—', 64, y + 96, 44, NAVY, 900);
+  txt(`Rejected ${S.rejected}  •  Mix NOT OK ${S.notOk}`, W - 64, y + 80, 26, S.rejected || S.notOk ? '#b91c1c' : '#475569', 800, 'right');
+  y += 150; txt('CHECK POINT-WISE RECEIVED', 44, y, 26, NAVY, 900); y += 20;
+  S.cps.forEach(cp => { const pp = S.received ? cp.qty / S.received : 0; rr(30, y, W - 60, 110, 14, '#fff', '#e2e8f0');
+    txt(`${cp.id}  •  Pumps ${cp.pumps.join(', ') || '—'}`, 60, y + 42, 26, '#334155', 800); txt(`${n1(cp.qty)} m³`, W - 60, y + 46, 36, NAVY, 900, 'right');
+    rr(60, y + 64, W - 360, 18, 9, '#e2e8f0'); if (pp) rr(60, y + 64, Math.max(18, (W - 360) * pp), 18, 9, '#2563eb'); txt(`${cp.n} trucks • ${(pp * 100).toFixed(0)}%`, W - 60, y + 86, 22, '#64748b', 600, 'right'); y += 125; });
+  y += 10; txt(`Generated ${new Date().toLocaleString('en-GB')} • Sobha Central Pour Tracker`, W / 2, y + 20, 20, '#94a3b8', 500, 'center');
+  const finalH = y + 50; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.fillStyle = '#fff'; og.fillRect(0, 0, W, finalH); og.drawImage(c, 0, 0);
   return new Promise(res => out.toBlob(b => res(b), 'image/png'));
 }
 async function shareStatusImage() {
@@ -1551,7 +1629,7 @@ window.openEditRecord = id => {
       qty: num(v('edQty')) || 0, pump: v('edPump'), batchTime: v('edBatch'), truckIn: v('edIn'), slump: v('edSlump'), temp: v('edTemp'),
       pourStart: v('edStart'), pourEnd: v('edEnd'), cubes: v('edCubes'), cubeId: v('edCubeId'), action: v('edAction'), remarks: v('edRemarks'), mixOverride: v('edMix') });
     const [lv, lc] = $('edArea').value.split('|'); if (lv) { r.level = lv; r.location = lc; }
-    r.tempCtrl = tempCtrlOf(r.temp); const ev = evalMix(r); r.mixDetails = ev.details; r.mixCheck = r.mixOverride || ev.auto;
+    r.updatedAt = Date.now(); r.tempCtrl = tempCtrlOf(r.temp); const ev = evalMix(r); r.mixDetails = ev.details; r.mixCheck = r.mixOverride || ev.auto;
     await saveRecordDB(r); await pushRecordToCloud(r); closeModal('editModal'); refreshUI(); toast('Record updated ✓');
   };
   $('edDelBtn').onclick = async () => { closeModal('editModal'); await window.deleteRecord(r.id); };
@@ -1826,7 +1904,7 @@ function updateNetworkUI() { const p = $('netPill'); if (navigator.onLine) { p.c
 function openAdmin() {
   $('admRole').value = currentRole; $('admRecoveryCode').value = recoveryCode;
   $('pinOwner').value = rolePins.Owner || ''; $('pinQC').value = rolePins.QC || ''; $('pinTech').value = rolePins.Tech || ''; $('pinManager').value = rolePins.Manager || '';
-  $('admGeminiKey').value = geminiKey; $('admGeminiModel').value = geminiModel; $('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
+  $('admGeminiKey').value = geminiKey; $('admGeminiModel').value = geminiModel; $('admShareAi').checked = shareAiKey; $('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
   openModal('adminModal');
 }
 
@@ -1835,7 +1913,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadConfig();
   await openDB(); await loadRecords(); await migrateV11Records();
   renderMix(); renderCompare(); refreshUI(); updateThumbs();
-  if (fbConfig && navigator.onLine) syncWithCloud();
+  if (fbConfig && navigator.onLine) syncWithCloud(true);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   // context selects
@@ -1865,11 +1943,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('resetPinBtn').onclick = () => { const rc = prompt('Enter Recovery Code to reset ALL passwords:'); if (rc === null) return; if (rc.trim() !== recoveryCode) return toast('❌ Wrong code');
     rolePins = { Owner:'1234', QC:'2222', Tech:'3333', Manager:'4444' }; currentRole = 'Owner'; saveConfig(); openAdmin(); refreshUI(); toast('Reset: Owner 1234 • QC 2222 • Tech 3333 • Mgr 4444'); };
   $('shareRoleBtn').onclick = async () => {
-    const r = $('shareRoleSelect').value, url = `${location.origin}${location.pathname}?role=${r.toLowerCase()}`;
+    const r = $('shareRoleSelect').value, url = `${location.origin}${location.pathname}?role=${r.toLowerCase()}${fbConfig?.databaseURL ? '&db=' + encodeURIComponent(fbConfig.databaseURL.replace(/\/$/, '')) : ''}`;
+    if (!fbConfig?.databaseURL) toast('Tip: connect Firebase first so team phones see the same data');
     if (navigator.share) { try { await navigator.share({ title:'Sobha Central Pour Tracker', text:`Access link (${r})`, url }); return; } catch {} }
     try { await navigator.clipboard.writeText(url); toast('📋 Link copied'); } catch { prompt('Copy link:', url); }
   };
-  $('saveKeyBtn').onclick = () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); saveConfig(); toast(geminiKey ? 'AI settings saved' : 'AI key cleared'); };
+  $('saveKeyBtn').onclick = () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); shareAiKey = $('admShareAi').checked; saveConfig(); if (shareAiKey) syncWithCloud(true); toast(geminiKey ? 'AI settings saved' : 'AI key cleared'); };
   $('testKeyBtn').onclick = async () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); saveConfig(); busy(true, 'Testing AI…');
     try { const r = await callGemini([{ text:'Return JSON {"ok":true}' }], 20000); toast(r.ok ? `✅ AI working (${geminiModel})` : 'AI replied'); $('admGeminiModel').value = geminiModel; }
     catch (e) { toast('❌ ' + (e.message || 'AI error').slice(0, 120)); } busy(false); };
@@ -1885,7 +1964,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     rd.readAsText(f); };
 
   // live
-  $('syncNowBtn').onclick = syncWithCloud;
+  $('syncNowBtn').onclick = () => syncWithCloud(false);
   $('chartBtn').onclick = () => window.openChart();
   $('waImgBtn').onclick = shareStatusImage;
   $('waStatusBtn').onclick = () => {
@@ -1945,7 +2024,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (ticket && !ticket.final) await finalizeTicket();
     const ev = evalMix(currentFormRec()); const ov = $('fMixOverride').value;
     const rec = {
-      id: uid('r'), timestamp: Date.now(), towerId: activeTowerId, level: ctx.level, location: ctx.location, cp: currentCP, pump: $('fPump').value,
+      id: uid('r'), timestamp: Date.now(), updatedAt: Date.now(), towerId: activeTowerId, level: ctx.level, location: ctx.location, cp: currentCP, pump: $('fPump').value,
       plantName: $('fPlantName').value.trim(), plantNo: $('fPlantNo').value.trim(), delNote: $('fNote').value.trim(), truckNo: $('fTruck').value.trim(),
       grade: $('fGrade').value.trim(), qty: num($('fQty').value) || 0, batchTime: $('fBatch').value, truckIn: $('fIn').value,
       slump: $('fSlump').value, temp: $('fTemp').value, tempCtrl: tempCtrlOf($('fTemp').value), pourStart: $('fStart').value, pourEnd: $('fEnd').value,
@@ -1970,7 +2049,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('exportPdfBtn').onclick = exportPdf; $('exportXlsBtn').onclick = exportXls; $('exportCsvBtn').onclick = exportCsv;
   $('dlSetPhotosBtn').onclick = () => { if (!lastSetPhotos.length) return toast('No photos in this set'); lastSetPhotos.forEach((p, i) => setTimeout(() => { const a = document.createElement('a'); a.href = p.src; a.download = p.filename; document.body.appendChild(a); a.click(); a.remove(); }, i * 350)); toast(`Downloading ${lastSetPhotos.length} photo(s)…`); };
 
-  window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(); });
+  window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(true); });
+  setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 30000);
+  setInterval(() => { if ($('tab-status').classList.contains('active') && !document.hidden) renderLive(getActiveTower()); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && fbConfig) syncWithCloud(true); });
   window.addEventListener('offline', updateNetworkUI);
 });
 </script>
