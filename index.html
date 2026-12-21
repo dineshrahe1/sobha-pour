@@ -81,10 +81,16 @@
   /* Forms */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
+  @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
   label { display: block; font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 3px; }
   input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
   .readonly { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+
+  /* Design Mix Editor Box */
+  .mix-param-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; margin-top: 8px; }
+  .mix-param-box input { padding: 7px 8px; font-size: 12px; }
 
   /* Action toggles */
   .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -122,7 +128,7 @@
 
   /* Landscape Soft-Copy Preview & PDF Layout */
   .preview-stage { width: 100%; overflow-x: auto; padding-bottom: 4px; }
-  .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 6px; width: 100%; min-width: 920px; }
+  .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 6px; width: 100%; min-width: 980px; }
   .pdf-grid { display: grid; grid-template-columns: 22px 1fr; border: 1.5px solid #000; width: 100%; }
   .pdf-side-title {
     writing-mode: vertical-rl;
@@ -141,11 +147,11 @@
   .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.8px; display: flex; flex-direction: column; justify-content: space-between; }
   .pdf-banner { text-align: center; font-weight: 900; font-size: 10.5px; padding: 3px; border-bottom: 1.5px solid #000; letter-spacing: 0.4px; }
   .pdf-cp-row { display: flex; justify-content: space-between; padding: 3px 6px; font-size: 8.5px; font-weight: 800; border-bottom: 1px solid #000; }
-  table.card-table { width: 100%; border-collapse: collapse; font-size: 7.8px; color: #000; table-layout: fixed; }
+  table.card-table { width: 100%; border-collapse: collapse; font-size: 7.4px; color: #000; table-layout: fixed; }
   table.card-table th, table.card-table td { border: 1px solid #000; padding: 4px 2px; text-align: center; word-wrap: break-word; overflow: hidden; }
-  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 7.2px; line-height: 1.15; }
+  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 6.9px; line-height: 1.15; }
   .row-actions { display: flex; gap: 2px; justify-content: center; }
-  .act-mini { padding: 1px 4px; font-size: 7px; border-radius: 3px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 700; }
+  .act-mini { padding: 2px 4px; font-size: 7.2px; border-radius: 3px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 700; }
   .act-mini.edit { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
   .act-mini.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
   .sig-table { width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 4px; table-layout: fixed; }
@@ -235,19 +241,42 @@
       <div id="aiErrorBox" style="margin-top:8px;font-size:11px;color:#b91c1c;background:#fee2e2;padding:6px 8px;border-radius:6px;display:none;"></div>
     </div>
 
-    <!-- Approved Design Mix kept exactly as before -->
+    <!-- Approved Design Mix with Auto-Extract + Editable Parameters Box -->
     <div class="card">
       <div class="card-hdr" style="margin-bottom:4px;">
         <div>
           <div class="card-title">Approved Design Mix</div>
-          <div style="font-size:11px;color:#1d4ed8;font-weight:700;margin-top:2px;">C56/70 • Slump 120–220 mm • Max 32°C</div>
+          <div style="font-size:11px;color:#1d4ed8;font-weight:700;margin-top:2px;" id="mixSummaryLine">C56/70 • Slump 120–220 mm • Max 32°C</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <label class="btn-sm btn-upload">📎 Upload Mix <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.csv" class="hidden" onchange="handleDesignMixUpload(event)"></label>
+          <label class="btn-sm btn-upload">➕ Add Design Mix (Image/PDF) <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleDesignMixUpload(event)"></label>
           <span class="badge" id="mixLimitBadge">Default limits</span>
         </div>
       </div>
       <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
+
+      <!-- Editable Design Mix Parameters Box -->
+      <div class="mix-param-box">
+        <div style="font-size:10px;font-weight:800;color:#1e3a8a;margin-bottom:6px;text-transform:uppercase;">Design Mix Parameters (Auto-filled from PDF/Image • Edit if needed)</div>
+        <div class="grid-4">
+          <div>
+            <label>Grade</label>
+            <input id="mixGrade" value="C56/70" oninput="saveMixParams(); autoCalcChecks();">
+          </div>
+          <div>
+            <label>Min Slump (mm)</label>
+            <input id="mixMinSlump" type="number" value="120" oninput="saveMixParams(); autoCalcChecks();">
+          </div>
+          <div>
+            <label>Max Slump (mm)</label>
+            <input id="mixMaxSlump" type="number" value="220" oninput="saveMixParams(); autoCalcChecks();">
+          </div>
+          <div>
+            <label>Max Temp (°C)</label>
+            <input id="mixMaxTemp" type="number" step="0.1" value="32" oninput="saveMixParams(); autoCalcChecks();">
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -258,17 +287,17 @@
       <div class="grid" style="margin-bottom:8px;">
         <div>
           <label>Plant Name</label>
-          <input id="plantName" placeholder="Unmix - Plant name">
+          <input id="plantName" placeholder="Unimix - Jebel Ali">
         </div>
         <div>
           <label>Plant No.</label>
-          <input id="plantNo" placeholder="e.g. Plant 01 / 02">
+          <input id="plantNo" placeholder="e.g. Plant 6">
         </div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Del. Note No.</label><input id="delNote" placeholder="DN No"></div>
         <div><label>Truck No</label><input id="truckNo" placeholder="Truck No"></div>
-        <div><label>Grade (N/mm²)</label><input id="grade" placeholder="C56/70"></div>
+        <div><label>Grade (N/mm²)</label><input id="grade" placeholder="C56/70" oninput="autoCalcChecks()"></div>
       </div>
       <div class="grid-3">
         <div><label>Quantity (m³)</label><input id="qty" type="number" step="0.1" placeholder="10.0"></div>
@@ -280,7 +309,10 @@
     <div class="card">
       <div class="card-hdr">
         <span class="card-title">2. Onsite QC Checks</span>
-        <span class="badge" id="tempCtrlBadge">Temp Ctrl: —</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge" id="mixCheckBadge">Mix Check: —</span>
+          <span class="badge" id="tempCtrlBadge">Temp Ctrl: —</span>
+        </div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Truck In Time</label><input id="truckInTime" placeholder="HH:MM"></div>
@@ -289,10 +321,11 @@
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Temp Control (Auto)</label><input id="tempCtrl" class="readonly" readonly value="—"></div>
+        <div><label>Mix Check (Auto)</label><input id="mixCheck" class="readonly" readonly value="—"></div>
         <div><label>Pour Start Time</label><input id="pourStart" placeholder="HH:MM"></div>
-        <div><label>Pour End Time (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
       </div>
-      <div class="grid" style="margin-bottom:8px;">
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div><label>Pour End Time (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
         <div><label>No of Cubes</label><input id="cubes" type="number" placeholder=""></div>
         <div><label>Cube ID No</label><input id="cubeId" placeholder=""></div>
       </div>
@@ -401,7 +434,7 @@
     </div>
   </div>
 
-  <!-- ================= POUR CARD TAB (SOFT COPY PREVIEW + EDIT/DELETE + LANDSCAPE PDF/EXCEL) ================= -->
+  <!-- ================= POUR CARD TAB (SOFT COPY PREVIEW + EDIT/DELETE + MIX CHECK COLUMN) ================= -->
   <div id="viewCard" class="hidden">
     <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:6px;align-items:center;">
@@ -425,7 +458,7 @@
               <table class="pdf-meta-table">
                 <tr><td><b>Project:</b> Sobha Central</td><td><b>Client:</b> Sobha Realty</td></tr>
                 <tr><td><b>Consultant:</b> PNC Architects</td><td><b>Contractor:</b> Sobha Constructions LLC</td></tr>
-                <tr><td><b>Grade of Concrete:</b> C56/70</td><td><b>Location / Area:</b> T-4 Raft</td></tr>
+                <tr><td><b>Grade of Concrete:</b> <span id="sheetGrade">C56/70</span></td><td><b>Location / Area:</b> T-4 Raft</td></tr>
               </table>
               <div class="pdf-doc-box">
                 <div style="font-weight:900;font-size:9px;text-align:center;">SOBHA<br><span style="font-size:6.5px;">CONSTRUCTIONS</span></div>
@@ -442,25 +475,26 @@
             <table class="card-table">
               <thead>
                 <tr>
-                  <th style="width:3.2%;">S/N</th>
-                  <th style="width:9%;">Plant<br>Name</th>
-                  <th style="width:5.5%;">Plant<br>No.</th>
-                  <th style="width:7.5%;">Del.<br>Note No</th>
-                  <th style="width:6.8%;">Truck<br>No</th>
-                  <th style="width:5.5%;">Grade</th>
-                  <th style="width:4.8%;">Qty<br>(m³)</th>
-                  <th style="width:5.2%;">Cum<br>Qty</th>
-                  <th style="width:5.6%;">Batch<br>Time (A)</th>
-                  <th style="width:5.6%;">Truck<br>In</th>
-                  <th style="width:5%;">Slump<br>(mm)</th>
-                  <th style="width:5%;">Temp<br>(°C)</th>
-                  <th style="width:4.8%;">Temp<br>Ctrl</th>
-                  <th style="width:5.6%;">Pour<br>Start</th>
-                  <th style="width:5.6%;">Pour<br>End (B)</th>
-                  <th style="width:4.5%;">Cubes</th>
-                  <th style="width:6%;">Cube<br>ID</th>
-                  <th style="width:6.2%;">Action</th>
-                  <th style="width:8.2%;">Remarks</th>
+                  <th style="width:2.8%;">S/N</th>
+                  <th style="width:8.5%;">Plant<br>Name</th>
+                  <th style="width:5%;">Plant<br>No.</th>
+                  <th style="width:6.5%;">Del.<br>Note No</th>
+                  <th style="width:6%;">Truck<br>No</th>
+                  <th style="width:5%;">Grade</th>
+                  <th style="width:4.2%;">Qty<br>(m³)</th>
+                  <th style="width:4.5%;">Cum<br>Qty</th>
+                  <th style="width:5%;">Batch<br>Time (A)</th>
+                  <th style="width:5%;">Truck<br>In</th>
+                  <th style="width:4.5%;">Slump<br>(mm)</th>
+                  <th style="width:4.5%;">Temp<br>(°C)</th>
+                  <th style="width:4.3%;">Temp<br>Ctrl</th>
+                  <th style="width:5%;">Mix<br>Check</th>
+                  <th style="width:5%;">Pour<br>Start</th>
+                  <th style="width:5%;">Pour<br>End (B)</th>
+                  <th style="width:4%;">Cubes</th>
+                  <th style="width:5%;">Cube<br>ID</th>
+                  <th style="width:5.2%;">Action</th>
+                  <th style="width:6.8%;">Remarks</th>
                   <th class="no-print" style="width:6.2%;">Edit/Del</th>
                 </tr>
               </thead>
@@ -509,12 +543,12 @@
   <div class="modal">
     <div class="card-hdr">
       <span class="card-title">✏️ Edit Field Record</span>
-      <button class="btn-sm" onclick="closeEditModal()">Cancel</button>
+      <button type="button" class="btn-sm" onclick="closeEditModal()">Cancel</button>
     </div>
-    <input type="hidden" id="editId">
+    <input type="hidden" id="editIndex">
     <div class="grid" style="margin-bottom:8px;">
-      <div><label>Plant Name</label><input id="editPlantName"></div>
-      <div><label>Plant No.</label><input id="editPlantNo"></div>
+      <div><label>Plant Name</label><input id="editPlantName" placeholder="Unimix - Jebel Ali"></div>
+      <div><label>Plant No.</label><input id="editPlantNo" placeholder="Plant 6"></div>
     </div>
     <div class="grid-3" style="margin-bottom:8px;">
       <div><label>Del. Note No.</label><input id="editDelNote"></div>
@@ -545,7 +579,7 @@
       <div><label>Cube ID</label><input id="editCubeId"></div>
       <div><label>Remarks</label><input id="editRemarks"></div>
     </div>
-    <button class="btn btn-green" onclick="saveEditedRecord()">Update Record & Sync</button>
+    <button type="button" class="btn btn-green" onclick="saveEditedRecord()">Update Record & Sync</button>
   </div>
 </div>
 
@@ -622,6 +656,54 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.remove('hidden');
   setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function getMixParams() {
+  return {
+    grade: (document.getElementById('mixGrade').value || 'C56/70').trim(),
+    minSlump: parseFloat(document.getElementById('mixMinSlump').value) || 0,
+    maxSlump: parseFloat(document.getElementById('mixMaxSlump').value) || 999,
+    maxTemp: parseFloat(document.getElementById('mixMaxTemp').value) || 99
+  };
+}
+
+function saveMixParams() {
+  const p = getMixParams();
+  localStorage.setItem('sobha_mix_params', JSON.stringify(p));
+  document.getElementById('mixSummaryLine').textContent = `${p.grade} • Slump ${p.minSlump}–${p.maxSlump} mm • Max ${p.maxTemp}°C`;
+  document.getElementById('sheetGrade').textContent = p.grade;
+}
+
+function loadMixParams() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('sobha_mix_params') || 'null');
+    if (saved) {
+      document.getElementById('mixGrade').value = saved.grade || 'C56/70';
+      document.getElementById('mixMinSlump').value = saved.minSlump ?? 120;
+      document.getElementById('mixMaxSlump').value = saved.maxSlump ?? 220;
+      document.getElementById('mixMaxTemp').value = saved.maxTemp ?? 32;
+    }
+  } catch {}
+  saveMixParams();
+}
+
+function evaluateMixCheck(grade, slumpVal, tempVal) {
+  const p = getMixParams();
+  const hasAny = (grade && grade.trim() !== '') || !isNaN(slumpVal) || !isNaN(tempVal);
+  if (!hasAny) return '—';
+  let ok = true;
+  if (grade && grade.trim() !== '') {
+    const normTicket = grade.replace(/\s+/g,'').toUpperCase();
+    const normMix = p.grade.replace(/\s+/g,'').toUpperCase();
+    if (normTicket !== normMix && !normTicket.includes(normMix)) ok = false;
+  }
+  if (!isNaN(slumpVal)) {
+    if (slumpVal < p.minSlump || slumpVal > p.maxSlump) ok = false;
+  }
+  if (!isNaN(tempVal)) {
+    if (tempVal > p.maxTemp) ok = false;
+  }
+  return ok ? 'OK' : 'NOT OK';
 }
 
 function setCP(cp) {
@@ -709,19 +791,67 @@ function updateSyncBadge(ok, errText) {
   else { b.textContent = 'Local Mode'; b.className = 'badge'; }
 }
 
-function handleDesignMixUpload(e) {
+async function handleDesignMixUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
-    const mixObj = { name: file.name, type: file.type || 'application/octet-stream', dataUrl: ev.target.result };
-    try {
-      localStorage.setItem('sobha_design_mix_file', JSON.stringify(mixObj));
-    } catch {
-      localStorage.setItem('sobha_design_mix_file', JSON.stringify({ name: file.name, type: file.type || '', dataUrl: '' }));
-    }
+  reader.onload = async ev => {
+    const dataUrl = ev.target.result;
+    const mixObj = { name: file.name, type: file.type || 'application/octet-stream' };
+    localStorage.setItem('sobha_design_mix_file', JSON.stringify(mixObj));
     renderDesignMix();
-    toast(`Design mix uploaded: ${file.name}`);
+    toast(`Loaded: ${file.name}`);
+
+    const apiKey = (localStorage.getItem('sobha_gemini_key') || '').trim();
+    if (!apiKey) {
+      toast('Tip: Save Gemini API Key in Admin to auto-read mix');
+      return;
+    }
+
+    const mimeMatch = dataUrl.match(/^data:([^;]+);base64,/);
+    const mimeType = mimeMatch ? mimeMatch[1] : (file.type || 'image/jpeg');
+    const base64Data = dataUrl.replace(/^data:[^;]+;base64,/, '');
+
+    document.getElementById('mixLimitBadge').textContent = 'Reading Mix...';
+    document.getElementById('mixLimitBadge').className = 'badge ai';
+
+    const prompt = `Extract concrete design mix limits from this approved mix submittal image/PDF.
+Return ONLY valid JSON:
+{
+  "grade": "e.g. C56/70",
+  "minSlump": "minimum slump in mm (number only)",
+  "maxSlump": "maximum slump in mm (number only)",
+  "maxTemp": "maximum temperature in C (number only)"
+}`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+        })
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+      let text = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      text = text.replace(/```json|```/g, '').trim();
+      const data = JSON.parse(text);
+      if (data.grade) document.getElementById('mixGrade').value = String(data.grade).trim();
+      if (data.minSlump) document.getElementById('mixMinSlump').value = String(data.minSlump).trim();
+      if (data.maxSlump) document.getElementById('mixMaxSlump').value = String(data.maxSlump).trim();
+      if (data.maxTemp) document.getElementById('mixMaxTemp').value = String(data.maxTemp).trim();
+      saveMixParams();
+      autoCalcChecks();
+      document.getElementById('mixLimitBadge').textContent = 'Auto-Extracted ✓';
+      document.getElementById('mixLimitBadge').className = 'badge ok';
+      toast('Design mix parameters auto-filled ✓');
+    } catch (err) {
+      document.getElementById('mixLimitBadge').textContent = 'Edit Manually';
+      document.getElementById('mixLimitBadge').className = 'badge warn';
+      toast('Uploaded! You can edit limits in the box below.');
+    }
   };
   reader.readAsDataURL(file);
 }
@@ -740,7 +870,7 @@ function renderDesignMix() {
   if (!raw) {
     badge.textContent = 'Default limits';
     badge.className = 'badge';
-    box.innerHTML = '<span>No mix file uploaded yet (PDF / JPG / PNG / CSV).</span>';
+    box.innerHTML = '<span>No mix file uploaded yet (PDF / JPG / PNG).</span>';
     return;
   }
   try {
@@ -754,10 +884,20 @@ function renderDesignMix() {
 }
 
 function autoCalcChecks() {
+  const p = getMixParams();
   const temp = parseFloat(document.getElementById('temp').value);
-  const ctrl = isNaN(temp) ? '—' : (temp <= 32 ? 'Yes' : 'No');
+  const slump = parseFloat(document.getElementById('slump').value);
+  const grade = document.getElementById('grade').value.trim();
+
+  const ctrl = isNaN(temp) ? '—' : (temp <= p.maxTemp ? 'Yes' : 'No');
   document.getElementById('tempCtrl').value = ctrl;
   document.getElementById('tempCtrlBadge').textContent = `Temp Ctrl: ${ctrl}`;
+  document.getElementById('tempCtrlBadge').className = ctrl === 'Yes' ? 'badge ok' : (ctrl === 'No' ? 'badge err' : 'badge');
+
+  const mc = evaluateMixCheck(grade, slump, temp);
+  document.getElementById('mixCheck').value = mc;
+  document.getElementById('mixCheckBadge').textContent = `Mix Check: ${mc}`;
+  document.getElementById('mixCheckBadge').className = mc === 'OK' ? 'badge ok' : (mc === 'NOT OK' ? 'badge err' : 'badge');
 }
 
 function handleTicketPhoto(e) {
@@ -828,10 +968,13 @@ async function scanTicketWithAI() {
   const base64Data = ticketBase64.replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
 
   const prompt = `Extract data from this UAE ready-mix concrete batch ticket / delivery note photo.
+For Unimix tickets (e.g. header "Universal Concrete Products Ltd. Co (Unimix) L.L.C." and field "Plant Name / No: Jebel Ali Plant 6 RA-20"), format:
+- plantName as "Unimix - <Location>" (e.g. "Unimix - Jebel Ali")
+- plantNo as "Plant <number>" (e.g. "Plant 6")
 Return ONLY valid JSON with these exact keys (use "" if not visible):
 {
-  "plantName": "Ready-mix company / plant name (e.g. Unimix, Oryx Mix, Transgulf)",
-  "plantNo": "Plant number / batching plant ID if visible",
+  "plantName": "Supplier - Location (e.g. Unimix - Jebel Ali)",
+  "plantNo": "Plant number (e.g. Plant 6)",
   "delNote": "Delivery note / ticket number",
   "truckNo": "Truck / transit mixer number",
   "grade": "Concrete grade (e.g. C56/70, C40/50)",
@@ -891,6 +1034,9 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
 }
 
 function saveRecord() {
+  const p = getMixParams();
+  const grade = document.getElementById('grade').value.trim();
+  const slumpVal = parseFloat(document.getElementById('slump').value);
   const tempVal = parseFloat(document.getElementById('temp').value);
   const rec = {
     id: Date.now(),
@@ -899,14 +1045,15 @@ function saveRecord() {
     plantNo: document.getElementById('plantNo').value.trim(),
     delNote: document.getElementById('delNote').value.trim(),
     truckNo: document.getElementById('truckNo').value.trim(),
-    grade: document.getElementById('grade').value.trim(),
+    grade: grade,
     qty: parseFloat(document.getElementById('qty').value) || 0,
     batchTime: document.getElementById('batchTime').value.trim(),
     pumpNo: document.getElementById('pumpNo').value.trim(),
     truckInTime: document.getElementById('truckInTime').value.trim(),
     slump: document.getElementById('slump').value.trim(),
     temp: document.getElementById('temp').value.trim(),
-    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= 32 ? 'Yes' : 'No'),
+    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= p.maxTemp ? 'Yes' : 'No'),
+    mixCheck: evaluateMixCheck(grade, slumpVal, tempVal),
     pourStart: document.getElementById('pourStart').value.trim(),
     pourEnd: document.getElementById('pourEnd').value.trim(),
     cubes: document.getElementById('cubes').value.trim(),
@@ -927,7 +1074,11 @@ function clearForm() {
     document.getElementById(id).value = '';
   });
   document.getElementById('tempCtrl').value = '—';
+  document.getElementById('mixCheck').value = '—';
   document.getElementById('tempCtrlBadge').textContent = 'Temp Ctrl: —';
+  document.getElementById('tempCtrlBadge').className = 'badge';
+  document.getElementById('mixCheckBadge').textContent = 'Mix Check: —';
+  document.getElementById('mixCheckBadge').className = 'badge';
   ticketBase64 = '';
   sampleBase64 = '';
   document.getElementById('ticketPreview').innerHTML = '';
@@ -937,10 +1088,10 @@ function clearForm() {
   document.getElementById('aiErrorBox').style.display = 'none';
 }
 
-function openEditModal(id) {
-  const r = records.find(x => x.id === id);
-  if (!r) return;
-  document.getElementById('editId').value = r.id;
+function openEditByIndex(globalIdx) {
+  const r = records[globalIdx];
+  if (!r) { toast('Record not found'); return; }
+  document.getElementById('editIndex').value = String(globalIdx);
   document.getElementById('editPlantName').value = r.plantName || '';
   document.getElementById('editPlantNo').value = r.plantNo || '';
   document.getElementById('editDelNote').value = r.delNote || '';
@@ -963,9 +1114,11 @@ function openEditModal(id) {
 function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
 
 function saveEditedRecord() {
-  const id = Number(document.getElementById('editId').value);
-  const idx = records.findIndex(x => x.id === id);
-  if (idx === -1) return;
+  const idx = parseInt(document.getElementById('editIndex').value, 10);
+  if (isNaN(idx) || !records[idx]) return;
+  const p = getMixParams();
+  const grade = document.getElementById('editGrade').value.trim();
+  const slumpVal = parseFloat(document.getElementById('editSlump').value);
   const tempVal = parseFloat(document.getElementById('editTemp').value);
   records[idx] = {
     ...records[idx],
@@ -973,13 +1126,14 @@ function saveEditedRecord() {
     plantNo: document.getElementById('editPlantNo').value.trim(),
     delNote: document.getElementById('editDelNote').value.trim(),
     truckNo: document.getElementById('editTruckNo').value.trim(),
-    grade: document.getElementById('editGrade').value.trim(),
+    grade: grade,
     qty: parseFloat(document.getElementById('editQty').value) || 0,
     batchTime: document.getElementById('editBatchTime').value.trim(),
     truckInTime: document.getElementById('editTruckIn').value.trim(),
     slump: document.getElementById('editSlump').value.trim(),
     temp: document.getElementById('editTemp').value.trim(),
-    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= 32 ? 'Yes' : 'No'),
+    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= p.maxTemp ? 'Yes' : 'No'),
+    mixCheck: evaluateMixCheck(grade, slumpVal, tempVal),
     action: document.getElementById('editAction').value,
     pourStart: document.getElementById('editPourStart').value.trim(),
     pourEnd: document.getElementById('editPourEnd').value.trim(),
@@ -994,8 +1148,9 @@ function saveEditedRecord() {
   if (fbUrl) pushFirebase();
 }
 
-function deleteRecord(id) {
-  records = records.filter(r => r.id !== id);
+function deleteByIndex(globalIdx) {
+  if (isNaN(globalIdx) || !records[globalIdx]) return;
+  records.splice(globalIdx, 1);
   localStorage.setItem('sobha_pour_records', JSON.stringify(records));
   render();
   toast('Record deleted');
@@ -1010,8 +1165,8 @@ function inspectRate(type) {
     el.textContent = `Planned Rate: 238.1 m³/hr across 8 pumps (Target: 15,003.24 m³).`;
   } else {
     if (approved.length >= 2) {
-      const times = approved.map(r => r.id).sort((a,b) => a - b);
-      const hrs = Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000);
+      const times = approved.map(r => r.id).filter(Boolean).sort((a,b) => a - b);
+      const hrs = times.length >= 2 ? Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000) : 1;
       el.textContent = `Actual Rate: ${(total / hrs).toFixed(1)} m³/hr over ${hrs.toFixed(2)} hrs (${approved.length} approved trucks).`;
     } else {
       el.textContent = `Actual Rate: Need at least 2 approved trucks to compute live m³/hr.`;
@@ -1105,8 +1260,8 @@ function render() {
   document.getElementById('syncInfo').textContent = `${records.length} records stored locally.`;
 
   if (approvedCount >= 2) {
-    const times = records.filter(r => r.action === 'Approved').map(r => r.id).sort((a,b) => a - b);
-    const hrs = Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000);
+    const times = records.filter(r => r.action === 'Approved').map(r => r.id).filter(Boolean).sort((a,b) => a - b);
+    const hrs = times.length >= 2 ? Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000) : 1;
     const rate = total / hrs;
     document.getElementById('actualRate').textContent = `${rate.toFixed(1)} m³/hr`;
     document.getElementById('rateBadge').textContent = rate >= PLANNED_RATE ? 'On Track' : 'Behind Plan';
@@ -1117,22 +1272,29 @@ function render() {
     document.getElementById('rateBadge').className = 'badge';
   }
 
-  const cpRecs = records.filter(r => r.cp === currentCP);
+  const cpEntries = records
+    .map((r, globalIdx) => ({ r, globalIdx }))
+    .filter(item => item.r.cp === currentCP);
+
   const startIdx = (currentSet - 1) * 15;
-  const pageRecs = cpRecs.slice(startIdx, startIdx + 15);
+  const pageEntries = cpEntries.slice(startIdx, startIdx + 15);
   const endTruck = startIdx + 15;
   document.getElementById('setLabel').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck})`;
   document.getElementById('sheetSet').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck}) • Page 1/1`;
 
   let cum = 0;
-  cpRecs.slice(0, startIdx).forEach(r => { if (r.action === 'Approved') cum += Number(r.qty) || 0; });
+  cpEntries.slice(0, startIdx).forEach(item => { if (item.r.action === 'Approved') cum += Number(item.r.qty) || 0; });
 
   const body = document.getElementById('recordsBody');
   const rows = [];
   for (let i = 0; i < 15; i++) {
-    const r = pageRecs[i];
-    if (r) {
+    const item = pageEntries[i];
+    if (item) {
+      const r = item.r;
+      const gIdx = item.globalIdx;
+      const mc = r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp));
       if (r.action === 'Approved') cum += Number(r.qty) || 0;
+      const mcColor = mc === 'OK' ? 'color:#15803d;font-weight:800;' : (mc === 'NOT OK' ? 'color:#b91c1c;font-weight:800;' : '');
       rows.push(`
         <tr>
           <td>${startIdx + i + 1}</td>
@@ -1148,6 +1310,7 @@ function render() {
           <td>${r.slump || ''}</td>
           <td>${r.temp || ''}</td>
           <td>${r.tempCtrl || ''}</td>
+          <td style="${mcColor}">${mc}</td>
           <td>${r.pourStart || ''}</td>
           <td>${r.pourEnd || ''}</td>
           <td>${r.cubes || ''}</td>
@@ -1156,8 +1319,8 @@ function render() {
           <td>${r.remarks || ''}</td>
           <td class="no-print">
             <div class="row-actions">
-              <button class="act-mini edit" onclick="openEditModal(${r.id})">Edit</button>
-              <button class="act-mini del" onclick="deleteRecord(${r.id})">Del</button>
+              <button type="button" class="act-mini edit" onclick="openEditByIndex(${gIdx})">Edit</button>
+              <button type="button" class="act-mini del" onclick="deleteByIndex(${gIdx})">Del</button>
             </div>
           </td>
         </tr>
@@ -1166,7 +1329,7 @@ function render() {
       rows.push(`
         <tr>
           <td>${startIdx + i + 1}</td>
-          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
           <td class="no-print"></td>
         </tr>
       `);
@@ -1218,8 +1381,8 @@ function restoreJSON(e) {
 }
 
 function exportCSV() {
-  const cols = ['CP','Plant Name','Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
-  const rows = records.map(r => [r.cp,r.plantName,r.plantNo,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
+  const cols = ['CP','Plant Name','Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
+  const rows = records.map(r => [r.cp,r.plantName,r.plantNo,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp)),r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
     .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
   const csv = [cols.join(','), ...rows].join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
@@ -1229,6 +1392,7 @@ function exportCSV() {
   a.click();
 }
 
+loadMixParams();
 renderDesignMix();
 render();
 if (fbUrl) syncNow();
