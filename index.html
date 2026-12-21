@@ -493,7 +493,7 @@
           <table class="fr-table">
             <thead>
               <tr>
-                <th>S.N</th><th>Plant /<br>Plant No.</th><th>Delivery<br>Note No.</th><th>Truck<br>No</th><th>Pump</th>
+                <th>S.N</th><th>Plant</th><th>Delivery<br>Note No.</th><th>Truck<br>No</th><th>Pump</th>
                 <th>Grade<br>(N/mm²)</th><th>Qty<br>(m³)</th><th>Cum Qty<br>(m³)</th><th>Batch<br>Time (A)</th><th>Truck<br>In</th>
                 <th>Slump<br>@site (mm)</th><th>Temp<br>@site (°C)</th><th>Temp Ctrl<br>(Yes/No)</th><th>Pour<br>Start</th><th>Pour<br>End (B)</th>
                 <th>No of<br>Cubes</th><th>Cube<br>ID No</th><th>Mix Check<br>(Design Mix)</th><th>Concrete<br>Action</th><th>Remarks</th>
@@ -1107,24 +1107,33 @@ function parseJsonLoose(txt) { const raw = String(txt).replace(/```json|```/g, '
 async function callGemini(parts, timeoutMs = 30000) {
   if (!geminiKey) throw new Error('Gemini API key missing – open 👑 Admin and save it.');
   if (!navigator.onLine) throw new Error('Offline – AI needs internet.');
-  const queue = [...(geminiModel ? [geminiModel] : []), ...AI_MODELS], tried = new Set(); let lastErr = '';
-  while (queue.length) {
-    const model = queue.shift(); if (!model || tried.has(model)) continue; tried.add(model);
-    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-        method:'POST', signal: ctrl.signal, headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify({ contents:[{ parts }], generationConfig:{ responseMimeType:'application/json', temperature:0 } })
-      });
-      const j = await res.json().catch(() => ({})); clearTimeout(tm);
-      const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-      if (res.ok && txt) { if (geminiModel !== model) { geminiModel = model; saveConfig(); } return parseJsonLoose(txt); }
-      lastErr = j?.error?.message || `HTTP ${res.status}`;
-      if (/api key|API_KEY|permission/i.test(lastErr) && res.status !== 404) break;
-      const sug = [...lastErr.matchAll(/models\/([\w.\-]+)/g)].map(x => x[1]).filter(x => !tried.has(x));
-      queue.unshift(...sug.reverse());
-    } catch (e) { clearTimeout(tm); lastErr = e.name === 'AbortError' ? `Timeout (${model})` : (e.message || 'Network error'); }
+  let cands = [...new Set([...(geminiModel ? [geminiModel] : []), ...AI_MODELS])];
+  const dead = new Set(); let lastErr = '', busyErr = '';
+  const isBusy = (st, msg) => st === 429 || st === 503 || st === 500 || /high demand|overload|unavailable|try again|resource.?exhausted|rate/i.test(msg);
+  for (let round = 0; round < 3; round++) {
+    const busyNow = [];
+    for (let i = 0; i < cands.length; i++) {
+      const model = cands[i]; if (dead.has(model)) continue;
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+          method:'POST', signal: ctrl.signal, headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ responseMimeType:'application/json', temperature:0 } })
+        });
+        const j = await res.json().catch(() => ({})); clearTimeout(tm);
+        const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+        if (res.ok && txt) { if (geminiModel !== model) { geminiModel = model; saveConfig(); } return parseJsonLoose(txt); }
+        const msg = j?.error?.message || `HTTP ${res.status}`;
+        if (/api key|API_KEY|permission/i.test(msg) && res.status !== 404) throw Object.assign(new Error('Gemini API key problem: ' + msg), { fatal: true });
+        if (isBusy(res.status, msg)) { busyErr = msg; busyNow.push(model); }
+        else { lastErr = msg; dead.add(model); [...msg.matchAll(/models\/([\w.\-]+)/g)].map(x => x[1]).forEach(x => { if (!cands.includes(x)) cands.splice(i + 1, 0, x); }); }
+      } catch (e) { clearTimeout(tm); if (e.fatal) throw e; if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
+    }
+    if (!busyNow.length) break;
+    const st = $('ocrStatus'); if (st) st.textContent = `AI busy – retrying (${round + 1}/2)…`;
+    await new Promise(r => setTimeout(r, 2500 * (round + 1)));
   }
+  if (busyErr) throw new Error('Google AI is busy right now (high demand). Your photo is saved – tap ✨ Auto-Fill again in 1–2 minutes, or type the values.');
   throw new Error(lastErr || 'No response from Gemini');
 }
 async function scanTicketWithAI() {
@@ -1138,7 +1147,7 @@ async function scanTicketWithAI() {
     const small = await shrink(ticket.final, 1400, 0.75);
     const m = activeMix(); const names = m ? m.items.map(i => i.item).filter(Boolean) : DEFAULT_MIX_ITEMS;
     const prompt = `You read a ready-mix concrete DELIVERY TICKET / BATCH SHEET photo (e.g. Unimix). Return ONLY JSON:
-{"plantName":"supplier + plant location, e.g. Unimix - Jafza","plantNo":"plant number, e.g. Plant 18 (tickets often show P18)","delNote":"delivery ticket / note number",
+{"plantName":"SHORT supplier brand + plant location only, e.g. Unimix - Jebel Ali (never the full legal company name like 'Universal Concrete Products Limited')","plantNo":"plant number as 'Plant N', e.g. Plant 4 (ticket may show P4 / P18)","delNote":"delivery ticket / note number",
  "truckNo":"truck / mixer number","grade":"strength class e.g. C56/70","qty":"quantity of THIS truck load in m3 (field like 'Del. This Load' / 'Load Qty'); normally 1 to 12, e.g. 7.5",
  "batchTime":"batching / loading time HH:MM 24h","pump":"pump no only if printed or written",
  "siteSlump":"handwritten number in the SITE column of the Slump row (NOT the PLANT column)","siteTemp":"handwritten number in the SITE column of the Concrete Temp row (NOT the PLANT column)",
@@ -1150,7 +1159,7 @@ Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If th
     let filled = 0;
     const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; filled++; };
     const numStr = v => isNaN(nv(v)) ? '' : String(nv(v));
-    set('fPlantName', p.plantName); set('fPlantNo', p.plantNo); set('fNote', p.delNote); set('fTruck', p.truckNo); set('fGrade', p.grade);
+    set('fPlantName', cleanPlantName(p.plantName)); set('fPlantNo', cleanPlantNo(p.plantNo)); set('fNote', p.delNote); set('fTruck', p.truckNo); set('fGrade', p.grade);
     const q = nv(p.qty); if (q > 0 && q <= 15) set('fQty', String(q)); else if (!isNaN(q)) toast(`Load qty read as ${q} – please enter manually`);
     set('fBatch', p.batchTime, toTime);
     $('fSlump').value = ''; $('fTemp').value = '';
@@ -1336,7 +1345,7 @@ function computeStats(t) {
   const status = !app.length ? 'WAITING' : balance === 0 ? 'COMPLETED' : (end && eta ? (eta <= end ? 'ON TRACK' : 'BEHIND PLAN') : 'IN PROGRESS');
   let cum = 0; const points = app.map(r => ({ ts: r.timestamp, cum: (cum += Number(r.qty) || 0) }));
   const cps = t.checkpoints.map(c => { const cr = app.filter(r => r.cp === c.id); return { id: c.id, pumps: c.pumps, qty: cr.reduce((s, r) => s + (Number(r.qty) || 0), 0), n: cr.length }; });
-  const lastPlant = [...tr].reverse().find(r => r.plantName)?.plantName || '';
+  const lastPlant = plantText([...tr].reverse().find(r => r.plantName) || {});
   return { t, target, received, balance, trucks: app.length, rejected: tr.length - app.length, notOk: tr.filter(r => r.mixCheck === 'NOT OK').length,
     start, end, now, elapsedH, totalH, timeLeftH, plannedRate, avgRate, rate60, requiredRate, eta, etaAvg, targetByNow, ahead: received - targetByNow,
     avgLoad, truckLeft: Math.ceil(balance / Math.max(1, avgLoad)), status, points, cps, firstTs, lastTs, lastPlant,
@@ -1346,16 +1355,16 @@ const HATCH_DEF = `<pattern id="concHatch" width="22" height="22" patternUnits="
   <rect width="22" height="22" fill="#cbd5e1"/><circle cx="4" cy="5" r="1.1" fill="#475569"/><circle cx="15" cy="3" r=".8" fill="#475569"/><circle cx="11" cy="12" r="1" fill="#475569"/>
   <circle cx="19" cy="16" r="1.1" fill="#475569"/><circle cx="6" cy="18" r=".8" fill="#475569"/>
   <path d="M14 8 l3 5 h-6 z" fill="none" stroke="#475569" stroke-width=".9"/><path d="M2 11 l2.5 4 h-5 z" fill="none" stroke="#475569" stroke-width=".9"/><path d="M8 19.5 l2 3.5 h-4 z" fill="none" stroke="#475569" stroke-width=".8"/></pattern>`;
-function pourBlockSVG(S, W = 360, H = 150) {
-  const x = 34, y = 16, w = W - 80, h = H - 34, p = Math.max(0, Math.min(100, S.pct)), fh = p > 0 ? Math.max(2.5, h * p / 100) : 0, fy = y + h - fh;
+function pourBlockSVG(S, W = 360, H = 64) {
+  const x = 6, y = 10, w = W - 12, h = 30, p = Math.max(0, Math.min(100, S.pct)), fw = p > 0 ? Math.max(3, w * p / 100) : 0;
   const tp = S.totalH ? S.timePct : null;
-  let ticks = ''; [0, 25, 50, 75, 100].forEach(v => { const ty = y + h - h * v / 100; ticks += `<line x1="${x + w}" x2="${x + w + 5}" y1="${ty}" y2="${ty}" stroke="#334155"/><text x="${x + w + 8}" y="${ty + 3}" font-size="8" fill="#475569" font-weight="700">${v}%</text>`; });
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><defs>${HATCH_DEF}</defs>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#0f172a" stroke-width="2"/>
-    ${fh ? `<rect x="${x + 1}" y="${fy}" width="${w - 2}" height="${fh - 1}" fill="url(#concHatch)"/><line x1="${x}" x2="${x + w}" y1="${fy}" y2="${fy}" stroke="#0f2238" stroke-width="2"/>` : ''}
-    ${tp !== null ? `<line x1="${x - 6}" x2="${x + w}" y1="${y + h - h * tp / 100}" y2="${y + h - h * tp / 100}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${x - 8}" y="${y + h - h * tp / 100 + 3}" font-size="7.5" text-anchor="end" fill="#b45309" font-weight="800">Plan</text>` : ''}
-    <text x="${x + w / 2}" y="${fh > 26 ? fy + fh / 2 + 6 : fy - 8}" font-size="15" font-weight="900" text-anchor="middle" fill="#0f2238" style="paint-order:stroke;stroke:#fff;stroke-width:4px;">${n1(S.received)} m³ poured</text>
-    ${ticks}<text x="${x - 8}" y="${y + h + 12}" font-size="7.5" fill="#64748b">Base</text>
+  let ticks = ''; [0, 25, 50, 75, 100].forEach(v => { const tx = x + w * v / 100; ticks += `<line x1="${tx}" x2="${tx}" y1="${y + h}" y2="${y + h + 4}" stroke="#334155"/><text x="${Math.min(W - 10, Math.max(10, tx))}" y="${y + h + 13}" font-size="7.5" text-anchor="middle" fill="#475569" font-weight="700">${v}%</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><defs>${HATCH_DEF}<clipPath id="tubeClip"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15"/></clipPath></defs>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="#fff"/>
+    ${fw ? `<g clip-path="url(#tubeClip)"><rect x="${x}" y="${y}" width="${fw}" height="${h}" fill="url(#concHatch)"/><line x1="${x + fw}" x2="${x + fw}" y1="${y}" y2="${y + h}" stroke="#0f2238" stroke-width="2.5"/></g>` : ''}
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="none" stroke="#0f2238" stroke-width="2"/>
+    ${tp !== null ? `<line x1="${x + w * tp / 100}" x2="${x + w * tp / 100}" y1="${y - 6}" y2="${y + h + 2}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/><text x="${x + w * tp / 100 + (tp > 85 ? -3 : tp < 15 ? 3 : 0)}" y="${y - 2}" font-size="7" text-anchor="${tp > 85 ? 'end' : tp < 15 ? 'start' : 'middle'}" fill="#b45309" font-weight="900">PLAN NOW</text>` : ''}
+    ${ticks}
   </svg>`;
 }
 function statusCls(st) { return st === 'ON TRACK' ? 'st-ok' : st === 'BEHIND PLAN' ? 'st-bad' : st === 'COMPLETED' ? 'st-done' : 'st-wait'; }
@@ -1372,12 +1381,11 @@ function renderLive(t) {
         <div class="lv-date">${fmtD(new Date())}<br><span class="lv-live">● LIVE ${fmtT(new Date())}</span><br>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
       <div class="lv-pour">
         <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE COMPLETED</small>${S.pct.toFixed(1)}%</div>
-          <div style="text-align:right;"><div class="lv-lbl">Poured / Target</div><div class="lv-val" style="font-size:14px;">${n1(S.received)} / ${n1(S.target)} <small>m³</small></div></div></div>
+          <div style="text-align:right;"><div class="lv-lbl">Poured / Target</div><div class="lv-val" style="font-size:14px;">${n1(S.received)} / ${n1(S.target)} <small>m³</small></div>
+          <div class="lv-sub">Balance <b>${n1(S.balance)} m³</b> • ${S.trucks} trucks done</div></div></div>
         ${pourBlockSVG(S)}
       </div>
       <div class="lv-grid4">
-        ${ct('g-green', '🏗️', 'Poured', n1(S.received), 'm³', `${S.trucks} trucks`)}
-        ${ct('g-amber', '⏳', 'Balance', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`)}
         ${ct('g-blue', '⚡', 'Rate now', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`)}
         ${ct(timeUp ? 'g-red' : 'g-purple', '🎯', 'Need', req, req === '—' ? '' : 'm³/h', timeUp ? 'target time passed' : 'to finish on time')}
       </div>
@@ -1471,19 +1479,18 @@ async function buildStatusImage() {
   txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 44, 168, 24, '#cbd5e1', 600, 'right');
   let y = 262; txt(pourTitle(t).slice(0, 60), 44, y, 34, '#0f2238', 900); y += 44;
   txt(`${t.grade}${m ? '  •  ' + m.name : ''}${S.lastPlant ? '  •  ' + S.lastPlant : ''}`.slice(0, 70), 44, y, 28, '#334155', 700); y += 40;
-  // pour block
-  rr(30, y, W - 60, 600, 20, '#f8fafc', '#e2e8f0');
+  // pour tube
+  rr(30, y, W - 60, 300, 20, '#f8fafc', '#e2e8f0');
   txt('CONCRETE COMPLETED', 64, y + 54, 26, '#64748b', 800); txt(`${S.pct.toFixed(1)}%`, 64, y + 140, 92, NAVY, 900);
-  const stCol = { 'ON TRACK': ['#dcfce7', '#166534'], 'BEHIND PLAN': ['#fee2e2', '#991b1b'], 'COMPLETED': ['#dbeafe', '#1e40af'] }[S.status] || ['#e2e8f0', '#334155'];
   txt('POURED / TARGET', W - 64, y + 60, 24, '#64748b', 800, 'right'); txt(`${n1(S.received)} / ${n1(S.target)} m³`, W - 64, y + 110, 40, NAVY, 900, 'right');
-  const bx = 120, by = y + 190, bw = W - 300, bh = 360, p = Math.max(0, Math.min(100, S.pct)), fh = p > 0 ? Math.max(8, bh * p / 100) : 0;
-  g.fillStyle = '#fff'; g.fillRect(bx, by, bw, bh);
-  if (fh) { g.fillStyle = hatchPattern(g, 3); g.fillRect(bx, by + bh - fh, bw, fh); g.fillStyle = NAVY; g.fillRect(bx, by + bh - fh - 2, bw, 5); }
-  g.strokeStyle = NAVY; g.lineWidth = 6; g.strokeRect(bx, by, bw, bh);
-  [0, 25, 50, 75, 100].forEach(v => { const ty = by + bh - bh * v / 100; g.fillStyle = '#334155'; g.fillRect(bx + bw, ty - 1.5, 16, 3); txt(`${v}%`, bx + bw + 24, ty + 9, 24, '#475569', 700); });
-  if (S.totalH) { const ty = by + bh - bh * S.timePct / 100; g.setLineDash([16, 10]); g.strokeStyle = '#f59e0b'; g.lineWidth = 4; g.beginPath(); g.moveTo(bx - 20, ty); g.lineTo(bx + bw, ty); g.stroke(); g.setLineDash([]); txt('Plan', bx - 26, ty + 9, 22, '#b45309', 800, 'right'); }
-  const ly = fh > 90 ? by + bh - fh / 2 + 16 : by + bh - fh - 22; g.lineWidth = 10; g.strokeStyle = '#fff'; g.font = `900 44px ${F}`; g.textAlign = 'center'; g.strokeText(`${n1(S.received)} m³ poured`, bx + bw / 2, ly); txt(`${n1(S.received)} m³ poured`, bx + bw / 2, ly, 44, NAVY, 900, 'center');
-  y += 630;
+  txt(`Balance ${n1(S.balance)} m³ • ${S.trucks} trucks`, W - 64, y + 146, 24, '#475569', 700, 'right');
+  { const tx = 64, ty = y + 185, tw2 = W - 128, th = 70, p = Math.max(0, Math.min(100, S.pct)), fw = p > 0 ? Math.max(10, tw2 * p / 100) : 0;
+    rr(tx, ty, tw2, th, 35, '#fff');
+    if (fw) { g.save(); g.beginPath(); g.roundRect(tx, ty, tw2, th, 35); g.clip(); g.fillStyle = hatchPattern(g, 3); g.fillRect(tx, ty, fw, th); g.fillStyle = NAVY; g.fillRect(tx + fw - 3, ty, 6, th); g.restore(); }
+    rr(tx, ty, tw2, th, 35, null, NAVY, 5);
+    if (S.totalH) { const px = tx + tw2 * S.timePct / 100; g.setLineDash([10, 6]); g.strokeStyle = '#f59e0b'; g.lineWidth = 4; g.beginPath(); g.moveTo(px, ty - 14); g.lineTo(px, ty + th + 4); g.stroke(); g.setLineDash([]); txt('PLAN NOW', Math.min(W - 110, Math.max(110, px)), ty - 20, 20, '#b45309', 900, 'center'); }
+    [0, 25, 50, 75, 100].forEach(v => { const px = tx + tw2 * v / 100; txt(`${v}%`, Math.min(W - 50, Math.max(50, px)), ty + th + 32, 20, '#475569', 700, 'center'); }); }
+  y += 330;
   // tiles
   const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { const c2 = { '#0f2238':'#1e3a8a', '#16a34a':'#22c55e', '#f59e0b':'#fbbf24', '#dc2626':'#f43f5e', '#2563eb':'#3b82f6' }[col] || col;
     const gr = g.createLinearGradient(x, yy, x + tw, yy + 170); gr.addColorStop(0, col); gr.addColorStop(1, c2); rr(x, yy, tw, 170, 20, gr);
@@ -1528,6 +1535,13 @@ function renderReportSelect(cpRecs) {
   renderReportTable(cpRecs, Number(sel.value));
 }
 function pourTitle(t) { return [t.name, t.level ? (/^(level|lvl)/i.test(t.level) ? t.level : 'Level ' + t.level) : '', t.location && !String(t.name).includes(t.location) ? t.location : ''].filter(Boolean).join(' • '); }
+function cleanPlantName(v) {
+  let s = String(v || '').trim(); if (!s) return '';
+  s = s.replace(/universal concrete products?( (limited|ltd|l\.?l\.?c\.?|\(?fzc\)?|fze|co\.?))*\.?/i, 'Unimix').replace(/\b(l\.?l\.?c|ltd|limited|fz[ce]|co\.?)\b\.?/gi, '').replace(/\s*[-–,]\s*/g, ' - ').replace(/\s{2,}/g, ' ').replace(/^ - | - $/g, '').trim();
+  return s;
+}
+function cleanPlantNo(v) { const s = String(v || '').trim(); if (!s) return ''; const m = s.match(/(\d+)/); return m ? `Plant ${+m[1]}` : s; }
+function plantText(r) { return [cleanPlantName(r.plantName), cleanPlantNo(r.plantNo)].filter(Boolean).join(' - '); }
 function areaText(tw, lv, lc) { return [tw, lv ? (/^(level|lvl)/i.test(lv) ? lv : `Level ${lv}`) : '', lc].filter(Boolean).join(' • '); }
 function areaOf(rows) {
   const t = getActiveTower(); const lv = [...new Set(rows.map(r => r.level).filter(Boolean))], lc = [...new Set(rows.map(r => r.location).filter(Boolean))];
@@ -1550,7 +1564,7 @@ function renderReportTable(cpRecs, idx) {
     const q = Number(r.qty) || 0; if (r.action === 'Approved') { cum += q; setQty += q; }
     const mc = mixShort(r);
     html += `<tr class="${r.action === 'Rejected' ? 'rej-row' : ''}">
-      <td>${start + i + 1}</td><td class="wrap">${esc([r.plantName, r.plantNo].filter(Boolean).join(' / ') || '—')}</td>
+      <td>${start + i + 1}</td><td class="wrap">${esc(plantText(r) || '—')}</td>
       <td>${esc(r.delNote || '—')}</td><td>${esc(r.truckNo || '—')}</td><td>${esc(r.pump || '—')}</td><td>${esc(r.grade || '—')}</td>
       <td>${q || '0'}</td><td>${cum.toFixed(1)}</td><td>${esc(r.batchTime || '—')}</td><td>${esc(r.truckIn || '—')}</td>
       <td>${esc(r.slump || '—')}</td><td>${esc(r.temp || '—')}</td><td><b>${esc(r.tempCtrl || '—')}</b></td>
@@ -1643,8 +1657,10 @@ function renderManage(formTowerId) {
       <div style="font-size:10.5px;font-weight:800;margin-bottom:4px;">${isNew ? '＋ New Concrete Pour' : 'Edit Concrete Pour'}</div>
       <div class="form-grid-2">
         <div class="field"><label>Tower / Building</label><input id="twTower" value="${esc(f.tower || '')}" placeholder="e.g. Tower 4"></div>
-        <div class="field"><label>Level</label><select id="twLevel">${opts(levels, f.level)}</select></div>
-        <div class="field"><label>Location / Element</label><select id="twLoc">${opts(locations, f.location)}</select></div>
+        <div class="field"><label>Level (pick or type new)</label><input id="twLevel" list="dlLevels" value="${esc(f.level || '')}" placeholder="e.g. Raft / L12"></div>
+        <div class="field"><label>Location / Element (pick or type)</label><input id="twLoc" list="dlLocs" value="${esc(f.location || '')}" placeholder="e.g. Slab Zone A"></div>
+        <datalist id="dlLevels">${[...new Set([...levels, ...STD_LEVELS])].map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+        <datalist id="dlLocs">${[...new Set([...locations, ...STD_LOCATIONS])].map(o => `<option value="${esc(o)}">`).join('')}</datalist>
         <div class="field"><label>Pour Name (auto if blank)</label><input id="twName" value="${esc(f.name)}" placeholder="e.g. Tower 4 Raft"></div>
         <div class="field"><label>Grade</label><input id="twGrade" value="${esc(f.grade)}"></div>
         <div class="field"><label>Planned Qty (m³)</label><input id="twQty" type="number" step="0.01" value="${esc(f.plannedQty)}"></div>
@@ -1665,26 +1681,17 @@ function renderManage(formTowerId) {
       <div class="inline-add"><input id="pumpAdd_${ci}" placeholder="Pump no. or range e.g. 7 or 7-9"><button class="pbtn pbtn-blue" type="button" onclick="addPump(${ci})">＋ Add Pump</button></div>
     </div>`).join('');
   $('manageBody').innerHTML = `
-    <div class="sec"><div class="sec-title">1. Concrete Pours (any element – raft, slab, column, wall…)</div>${towerRows}
+    <div class="sec"><div class="sec-title">1. Concrete Pour Information (any element – raft, slab, column, wall…)</div>${towerRows}
       <button class="pbtn pbtn-dark" type="button" style="width:100%;margin-top:4px;" onclick="renderManage('')">＋ Add New Concrete Pour</button>${form}</div>
-    <div class="sec"><div class="sec-title">2. Lists for pours: Levels (bottom → top) &amp; Locations / Elements</div>
-      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-        <button class="pbtn pbtn-blue" type="button" onclick="addStd()">＋ Add standard list</button>
-        <input id="genTo" type="number" placeholder="Top floor e.g. 60" style="width:120px;height:28px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px;font-size:11px;">
-        <button class="pbtn" type="button" onclick="genFloors()">Make L01…Lxx</button>
-      </div>
-      <div class="form-grid-2">
-        <div><div style="font-size:9px;font-weight:800;color:#475569;">LEVELS</div>${chipList(levels, 'levels')}<div class="inline-add"><input id="newLevel" placeholder="e.g. L12 / B2"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('levels','newLevel')">＋</button></div></div>
-        <div><div style="font-size:9px;font-weight:800;color:#475569;">LOCATIONS</div>${chipList(locations, 'locations')}<div class="inline-add"><input id="newLocation" placeholder="e.g. Zone E / Core Walls"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('locations','newLocation')">＋</button></div></div>
-      </div></div>
-    <div class="sec" style="margin-bottom:0;"><div class="sec-title">3. Check Points &amp; Pumps – ${esc(pourTitle(t))}</div>${cps}
+    <div class="sec" style="margin-bottom:0;"><div class="sec-title">2. Check Points &amp; Pumps – ${esc(pourTitle(t))}</div>${cps}
       <div class="inline-add"><input id="newCp" placeholder="New CP name e.g. CP3"><button class="pbtn pbtn-dark" type="button" onclick="addCP()">＋ Add Check Point</button></div></div>`;
 }
 function openManage() { if (!canSetup()) return toast('View only'); renderManage(); openModal('manageModal'); }
 window.renderManage = renderManage;
 window.selectTower = id => { activeTowerId = id; const t = getActiveTower(); currentCP = t.checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); renderManage(); toast(`Switched to ${t.name}`); };
 window.saveTowerForm = id => {
-  const tw = $('twTower').value.trim(), lv = $('twLevel').value, lc = $('twLoc').value;
+  const tw = $('twTower').value.trim(), lv = $('twLevel').value.trim(), lc = $('twLoc').value.trim();
+  if (lv && !levels.includes(lv)) { levels.push(lv); sortLevels(); } if (lc && !locations.includes(lc)) locations.push(lc);
   const autoName = [tw, /full pour/i.test(lc) ? '' : lc].filter(Boolean).join(' ') || 'New Pour';
   const obj = { name: $('twName').value.trim() || autoName, tower: tw, level: lv, location: lc, grade: $('twGrade').value.trim() || 'C56/70', plannedQty: num($('twQty').value) || 0, planStart: $('twStart').value, planEnd: $('twEnd').value };
   if (!id) { const nt = { id: uid('t_'), ...obj, checkpoints:[{ id:'CP1', pumps:['1'] }] }; towers.push(nt); activeTowerId = nt.id; currentCP = 'CP1'; }
@@ -1804,12 +1811,12 @@ async function exportPdf() {
       const r = rows[i];
       if (!r) { body.push([start + i + 1, ...Array(19).fill('')]); continue; }
       const q = Number(r.qty) || 0; if (r.action === 'Approved') { cum += q; setQty += q; }
-      body.push([start + i + 1, [r.plantName, r.plantNo].filter(Boolean).join(' / ') || '-', r.delNote || '-', r.truckNo || '-', r.pump || '-', r.grade || '-', q, cum.toFixed(1),
+      body.push([start + i + 1, plantText(r) || '-', r.delNote || '-', r.truckNo || '-', r.pump || '-', r.grade || '-', q, cum.toFixed(1),
         r.batchTime || '-', r.truckIn || '-', r.slump || '-', r.temp || '-', r.tempCtrl || '-', r.pourStart || '-', r.pourEnd || '-', r.cubes || '-', r.cubeId || '-', r.mixCheck || '-', r.action, r.remarks || '']);
     }
     doc.autoTable({
       startY: M + 32, margin:{ left:M, right:M },
-      head:[['S.N','Plant / Plant No.','Del. Note No.','Truck No','Pump','Grade (N/mm²)','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site (mm)','Temp @site (°C)','Temp Ctrl (Yes/No)','Pour Start','Pour End (B)','No of Cubes','Cube ID No','Mix Check (Design Mix)','Concrete Action','Remarks']],
+      head:[['S.N','Plant','Del. Note No.','Truck No','Pump','Grade (N/mm²)','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site (mm)','Temp @site (°C)','Temp Ctrl (Yes/No)','Pour Start','Pour End (B)','No of Cubes','Cube ID No','Mix Check (Design Mix)','Concrete Action','Remarks']],
       body, theme:'grid',
       styles:{ fontSize:6.6, cellPadding:1.1, halign:'center', valign:'middle', lineColor:[0,0,0], lineWidth:0.15, textColor:[0,0,0], minCellHeight:6.2, overflow:'linebreak' },
       headStyles:{ fillColor:[226,232,240], textColor:[0,0,0], fontStyle:'bold', fontSize:6.2 },
@@ -1897,10 +1904,10 @@ function downloadPhotosZip() {
 function exportRows() {
   const t = getActiveTower(); const cpRecs = records.filter(r => r.towerId === t.id && r.cp === currentCP); let cum = 0;
   return cpRecs.map((r, i) => { if (r.action === 'Approved') cum += Number(r.qty) || 0;
-    return [i + 1, [r.plantName, r.plantNo].filter(Boolean).join(' / '), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl,
+    return [i + 1, plantText(r), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl,
       r.pourStart, r.pourEnd, r.cubes, r.cubeId, r.mixCheck, r.action, r.remarks, r.level, r.location, mixDetailText(r)]; });
 }
-const EXPORT_HEAD = ['S.N','Plant / Plant No.','Del. Note No.','Truck No','Pump','Grade','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Pour Start','Pour End (B)','No of Cubes','Cube ID','Mix Check','Action','Remarks','Level','Location','Batch vs Design'];
+const EXPORT_HEAD = ['S.N','Plant','Del. Note No.','Truck No','Pump','Grade','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Pour Start','Pour End (B)','No of Cubes','Cube ID','Mix Check','Action','Remarks','Level','Location','Batch vs Design'];
 function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 function exportXls() {
   const t = getActiveTower();
