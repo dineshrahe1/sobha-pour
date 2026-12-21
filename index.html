@@ -130,6 +130,14 @@
   .summary-line { text-align:center; font-size:9.5px; font-weight:700; color:#334155; margin-top:5px; }
 
   /* ===== Design Mix ===== */
+  .sub-sec { border-radius:9px; padding:7px; margin-bottom:6px; border:1.5px solid; }
+  .sec-ai { background:#faf5ff; border-color:#d8b4fe; }
+  .sec-qc { background:#fffbeb; border-color:#fcd34d; }
+  .ss-t { font-size:10.5px; font-weight:900; letter-spacing:.6px; margin-bottom:5px; }
+  .sec-ai .ss-t { color:#6b21a8; } .sec-qc .ss-t { color:#92400e; }
+  .ss-t span { display:block; font-size:8.5px; font-weight:600; letter-spacing:0; opacity:.85; margin-top:1px; }
+  .field input.ai-filled, .field select.ai-filled { background:#f3e8ff; border-color:#a855f7; }
+  .field label .ai-tag { color:#7e22ce; }
   .mix-list { display:flex; flex-direction:column; gap:4px; margin-bottom:6px; }
   .mix-item { display:flex; align-items:center; gap:6px; padding:5px 6px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; min-width:0; }
   .mix-item.on { border-color:#2563eb; background:#eff6ff; }
@@ -211,6 +219,18 @@
   .g-navy { background:linear-gradient(135deg,#0f2238,#1e3a8a); } .g-green { background:linear-gradient(135deg,#059669,#22c55e); }
   .g-amber { background:linear-gradient(135deg,#d97706,#fbbf24); } .g-blue { background:linear-gradient(135deg,#1d4ed8,#3b82f6); }
   .g-red { background:linear-gradient(135deg,#b91c1c,#f43f5e); } .g-purple { background:linear-gradient(135deg,#6d28d9,#a855f7); } .g-teal { background:linear-gradient(135deg,#0f766e,#14b8a6); }
+  .verdict { display:flex; gap:10px; align-items:center; border-radius:12px; padding:10px 12px; margin-bottom:7px; }
+  .verdict .vi { font-size:26px; } .verdict .vt { font-size:17px; font-weight:900; } .verdict .vs { font-size:10.5px; font-weight:600; margin-top:1px; }
+  .v-ok { background:#dcfce7; color:#14532d; border:1.5px solid #86efac; } .v-bad { background:#fee2e2; color:#7f1d1d; border:1.5px solid #fca5a5; } .v-wait { background:#f1f5f9; color:#334155; border:1.5px solid #cbd5e1; }
+  .sv-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:7px; }
+  .sv { background:#fff; border:1px solid #e2e8f0; border-top:4px solid; border-radius:10px; padding:8px 10px; position:relative; }
+  .sv-i { position:absolute; right:8px; top:6px; font-size:18px; } .sv-l { font-size:10px; font-weight:800; color:#475569; }
+  .sv-v { font-size:22px; font-weight:900; line-height:1.2; } .sv-v small { font-size:11px; color:#64748b; font-weight:700; } .sv-s { font-size:9.5px; color:#64748b; font-weight:600; }
+  .tech-btn { width:100%; border:1px dashed #94a3b8; background:#f8fafc; color:#334155; border-radius:8px; padding:8px; font-size:11px; font-weight:800; cursor:pointer; }
+  .tech { border:1px solid #e2e8f0; border-radius:10px; padding:6px 8px; margin-top:6px; background:#f8fafc; }
+  .tech .tr { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #e2e8f0; font-size:11px; }
+  .tech .tr:last-of-type { border-bottom:none; } .tech .tr span { color:#334155; font-weight:700; } .tech .tr em { display:block; font-style:normal; font-size:8.5px; color:#94a3b8; font-weight:600; }
+  .tech .tr b { color:#0f172a; text-align:right; white-space:nowrap; }
   .lv-cp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:6px 4px; border-top:1px solid #f1f5f9; cursor:pointer; }
   .lv-cp:first-of-type { border-top:none; }
   .lv-cp:active { background:#eff6ff; }
@@ -399,36 +419,43 @@
           <span id="mixCheckBadge" class="badge">Mix Check: —</span>
         </div>
       </div>
-      <div class="mini-note" style="margin:-2px 0 5px;">Fill what you have – no box is compulsory. Scan fills ticket details automatically.</div>
-      <div class="form-grid-3">
-        <div class="field"><label for="fNote">Delivery Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fTruck">Truck No</label><input id="fTruck" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fQty">Quantity (m³)</label><input id="fQty" type="number" step="0.5" inputmode="decimal" autocomplete="off"></div>
-        <div class="field"><label for="fGrade">Grade</label><input id="fGrade" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fPump">Pump No</label><select id="fPump"></select></div>
-        <div class="field"><label for="fBatch">Batch Time (A)</label><input id="fBatch" type="time"></div>
-        <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="from scan" autocomplete="off"></div>
-        <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="from scan" autocomplete="off"></div>
-        <div class="field"><label for="fIn">Truck In</label><input id="fIn" type="time"></div>
-        <div class="field"><label for="fSlump">Slump @site (mm)</label><input id="fSlump" type="number" inputmode="decimal" autocomplete="off"></div>
-        <div class="field"><label for="fTemp">Temp @site (°C)</label><input id="fTemp" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div>
-        <div class="field"><label for="fTempCtrl">Temp Ctrl (Auto)</label><input id="fTempCtrl" type="text" readonly></div>
-        <div class="field"><label for="fStart">Pour Start</label><input id="fStart" type="time"></div>
-        <div class="field"><label for="fEnd">Pour End (B)</label><input id="fEnd" type="time"></div>
-        <div class="field"><label for="fCubes">No of Cubes</label><input id="fCubes" type="number" inputmode="numeric" autocomplete="off"></div>
-        <div class="field"><label for="fCubeId">Cube ID No</label><input id="fCubeId" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fMixOverride">Mix Check</label>
-          <select id="fMixOverride"><option value="">Auto</option><option value="OK">OK</option><option value="NOT OK">NOT OK</option></select>
-        </div>
-        <div class="field">
-          <label>Concrete Action</label>
-          <div class="status-pair">
-            <button id="stOk" class="sbtn ok active" type="button">✓ OK</button>
-            <button id="stRej" class="sbtn rej" type="button">✕ Rej</button>
-          </div>
+      <div class="sub-sec sec-ai">
+        <div class="ss-t">📄 FROM DELIVERY TICKET <span>✨ AI fills from batch sheet photo – check & correct</span></div>
+        <div class="form-grid-3">
+          <div class="field"><label for="fNote">Delivery Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
+          <div class="field"><label for="fTruck">Truck No</label><input id="fTruck" type="text" autocomplete="off"></div>
+          <div class="field"><label for="fQty">Quantity (m³)</label><input id="fQty" type="number" step="0.5" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="fGrade">Grade</label><input id="fGrade" type="text" autocomplete="off"></div>
+          <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="from scan" autocomplete="off"></div>
+          <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="from scan" autocomplete="off"></div>
+          <div class="field"><label for="fBatch">Batch Time (A)</label><input id="fBatch" type="time"></div>
         </div>
       </div>
-      <div class="field" style="margin-top:5px;"><label for="fRemarks">Remarks</label><input id="fRemarks" type="text" autocomplete="off"></div>
+      <div class="sub-sec sec-qc">
+        <div class="ss-t">👷 SITE QC CHECK <span>Lab technician / QC fills at site – no box is compulsory</span></div>
+        <div class="form-grid-3">
+          <div class="field"><label for="fPump">Pump No</label><select id="fPump"></select></div>
+          <div class="field"><label for="fIn">Truck In</label><input id="fIn" type="time"></div>
+          <div class="field"><label for="fStart">Pour Start</label><input id="fStart" type="time"></div>
+          <div class="field"><label for="fEnd">Pour End (B)</label><input id="fEnd" type="time"></div>
+          <div class="field"><label for="fSlump">Slump @site (mm)</label><input id="fSlump" type="number" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="fTemp">Temp @site (°C)</label><input id="fTemp" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="fTempCtrl">Temp Ctrl (Auto)</label><input id="fTempCtrl" type="text" readonly></div>
+          <div class="field"><label for="fCubes">No of Cubes</label><input id="fCubes" type="number" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label for="fCubeId">Cube ID No</label><input id="fCubeId" type="text" autocomplete="off"></div>
+          <div class="field"><label for="fMixOverride">Mix Check</label>
+            <select id="fMixOverride"><option value="">Auto</option><option value="OK">OK</option><option value="NOT OK">NOT OK</option></select>
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Concrete Action</label>
+            <div class="status-pair">
+              <button id="stOk" class="sbtn ok active" type="button">✓ Approved</button>
+              <button id="stRej" class="sbtn rej" type="button">✕ Rejected</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:5px;"><label for="fRemarks">Remarks</label><input id="fRemarks" type="text" autocomplete="off"></div>
+      </div>
       <div id="cmpWrap"></div>
     </div>
 
@@ -461,6 +488,7 @@
           <button id="exportXlsBtn" class="pbtn pbtn-green" type="button">Excel</button>
           <button id="exportCsvBtn" class="pbtn" type="button">CSV</button>
           <button id="dlSetPhotosBtn" class="pbtn pbtn-blue" type="button">🗂 Photos ZIP</button>
+          <button id="archiveBtn" class="pbtn pbtn-amber" type="button">📦 Archive Full Pour</button>
           <button id="clearAllBtn" class="pbtn pbtn-del" type="button">Clear CP</button>
         </div>
       </div>
@@ -1157,7 +1185,8 @@ Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If th
     const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 35000);
     const nv = v => num(String(v ?? '').replace(',', '.'));
     let filled = 0;
-    const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; filled++; };
+    const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; $(id).classList.add('ai-filled'); filled++; };
+    document.querySelectorAll('.ai-filled').forEach(e => e.classList.remove('ai-filled'));
     const numStr = v => isNaN(nv(v)) ? '' : String(nv(v));
     set('fPlantName', cleanPlantName(p.plantName)); set('fPlantNo', cleanPlantNo(p.plantNo)); set('fNote', p.delNote); set('fTruck', p.truckNo); set('fGrade', p.grade);
     const q = nv(p.qty); if (q > 0 && q <= 15) set('fQty', String(q)); else if (!isNaN(q)) toast(`Load qty read as ${q} – please enter manually`);
@@ -1295,7 +1324,7 @@ function refreshUI() {
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
   $('quickCpPumpBtn').style.display = canSetup() ? 'inline-flex' : 'none';
-  ['exportPdfBtn','exportXlsBtn','exportCsvBtn','dlSetPhotosBtn'].forEach(id => $(id).style.display = canExport() ? 'inline-block' : 'none');
+  ['exportPdfBtn','exportXlsBtn','exportCsvBtn','dlSetPhotosBtn','archiveBtn'].forEach(id => $(id).style.display = canExport() ? 'inline-block' : 'none');
   $('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
   $('backupJsonBtn').style.display = canExport() ? 'flex' : 'none';
   const lb = $('cpLockBtn'); lb.textContent = cpLocked ? `🔒 ${currentCP}` : '🔓 Lock'; lb.classList.toggle('locked', cpLocked);
@@ -1363,49 +1392,70 @@ function pourBlockSVG(S, W = 360, H = 64) {
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="#fff"/>
     ${fw ? `<g clip-path="url(#tubeClip)"><rect x="${x}" y="${y}" width="${fw}" height="${h}" fill="url(#concHatch)"/><line x1="${x + fw}" x2="${x + fw}" y1="${y}" y2="${y + h}" stroke="#0f2238" stroke-width="2.5"/></g>` : ''}
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="none" stroke="#0f2238" stroke-width="2"/>
-    ${tp !== null ? `<line x1="${x + w * tp / 100}" x2="${x + w * tp / 100}" y1="${y - 6}" y2="${y + h + 2}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/><text x="${x + w * tp / 100 + (tp > 85 ? -3 : tp < 15 ? 3 : 0)}" y="${y - 2}" font-size="7" text-anchor="${tp > 85 ? 'end' : tp < 15 ? 'start' : 'middle'}" fill="#b45309" font-weight="900">PLAN NOW</text>` : ''}
+    ${tp !== null ? `<line x1="${x + w * tp / 100}" x2="${x + w * tp / 100}" y1="${y - 6}" y2="${y + h + 2}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/><text x="${x + w * tp / 100 + (tp > 85 ? -3 : tp < 15 ? 3 : 0)}" y="${y - 2}" font-size="7" text-anchor="${tp > 85 ? 'end' : tp < 15 ? 'start' : 'middle'}" fill="#b45309" font-weight="900">SHOULD BE HERE NOW</text>` : ''}
     ${ticks}
   </svg>`;
 }
 function statusCls(st) { return st === 'ON TRACK' ? 'st-ok' : st === 'BEHIND PLAN' ? 'st-bad' : st === 'COMPLETED' ? 'st-done' : 'st-wait'; }
+let techOpen = false;
+window.toggleTech = () => { techOpen = !techOpen; renderLive(getActiveTower()); };
 function renderLive(t) {
   const S = lastStats = computeStats(t); const m = activeMix();
-  const ct = (cls, icon, lbl, val, unit, sub) => `<div class="lv-ct ${cls}"><span class="i">${icon}</span><div class="l">${lbl}</div><div class="v">${val} <small>${unit || ''}</small></div><div class="s">${sub || '&nbsp;'}</div></div>`;
-  const timeUp = S.timeLeftH !== null && S.timeLeftH <= 0.25;
-  const req = S.requiredRate !== null && !timeUp ? S.requiredRate.toFixed(0) : '—';
+  const timeUp = S.timeLeftH !== null && S.timeLeftH <= 0;
+  const etaUnreal = S.eta && S.end && S.eta - S.end > 7 * 864e5;
+  // one plain-English verdict for management
+  let vCls = 'v-wait', vIcon = '⏸', vTxt = 'Waiting for first truck', vSub = 'No concrete received yet.';
+  if (S.status === 'COMPLETED') { vCls = 'v-ok'; vIcon = '✅'; vTxt = 'Pour completed'; vSub = `All ${n1(S.target)} m³ poured.`; }
+  else if (S.trucks) {
+    if (S.status === 'ON TRACK') { vCls = 'v-ok'; vIcon = '✅'; vTxt = 'On schedule'; vSub = `Expected to finish ${fmtDT(new Date(S.eta))} – before target time.`; }
+    else if (timeUp) { vCls = 'v-bad'; vIcon = '🔴'; vTxt = 'Target time passed'; vSub = `Planned finish was ${S.end ? fmtDT(new Date(S.end)) : '—'}. ${n1(S.balance)} m³ still to pour.`; }
+    else { vCls = 'v-bad'; vIcon = '⚠️'; vTxt = 'Behind schedule'; vSub = etaUnreal ? 'At the current speed the pour will not finish on time – more trucks/pumps needed.' : `Expected finish ${S.eta ? fmtDT(new Date(S.eta)) : '—'} (target ${S.end ? fmtDT(new Date(S.end)) : '—'}).`; }
+  }
+  const big = (icon, lbl, val, unit, sub, col) => `<div class="sv" style="border-top-color:${col}"><div class="sv-i">${icon}</div><div class="sv-l">${lbl}</div><div class="sv-v" style="color:${col}">${val}<small> ${unit}</small></div><div class="sv-s">${sub}</div></div>`;
+  const row = (lbl, val, hint) => `<div class="tr"><span>${lbl}${hint ? `<em>${hint}</em>` : ''}</span><b>${val}</b></div>`;
   $('liveCard').innerHTML = `
     <div class="lv">
       <div class="lv-head"><img src="${LOGO}">
         <div style="min-width:0;"><div class="lv-k">SOBHA CENTRAL • LIVE POUR STATUS</div><div class="lv-t">${esc(pourTitle(t))}</div>
           <div class="lv-s">${esc(t.grade)}${m ? ' • ' + esc(m.name) : ''}</div></div>
         <div class="lv-date">${fmtD(new Date())}<br><span class="lv-live">● LIVE ${fmtT(new Date())}</span><br>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
+
+      <div class="verdict ${vCls}"><div class="vi">${vIcon}</div><div><div class="vt">${vTxt}</div><div class="vs">${vSub}</div></div></div>
+
       <div class="lv-pour">
-        <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE COMPLETED</small>${S.pct.toFixed(1)}%</div>
-          <div style="text-align:right;"><div class="lv-lbl">Poured / Target</div><div class="lv-val" style="font-size:14px;">${n1(S.received)} / ${n1(S.target)} <small>m³</small></div>
-          <div class="lv-sub">Balance <b>${n1(S.balance)} m³</b> • ${S.trucks} trucks done</div></div></div>
+        <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE POURED</small>${S.pct.toFixed(1)}%</div>
+          <div style="text-align:right;"><div class="lv-val" style="font-size:15px;">${n1(S.received)} <small>of</small> ${n1(S.target)} <small>m³</small></div></div></div>
         ${pourBlockSVG(S)}
       </div>
-      <div class="lv-grid4">
-        ${ct('g-blue', '⚡', 'Rate now', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`)}
-        ${ct(timeUp ? 'g-red' : 'g-purple', '🎯', 'Need', req, req === '—' ? '' : 'm³/h', timeUp ? 'target time passed' : 'to finish on time')}
+
+      <div class="sv-grid">
+        ${big('🏗️', 'Concrete poured', n1(S.received), 'm³', `${S.trucks} trucks`, '#16a34a')}
+        ${big('⏳', 'Still to pour', n1(S.balance), 'm³', `about ${S.truckLeft} more trucks`, '#d97706')}
+        ${big('🕒', 'Planned finish', S.end ? fmtT(new Date(S.end)) : '—', '', S.end ? fmtD(new Date(S.end)) : 'not set', '#1e3a8a')}
+        ${big('⚠️', 'Problems', S.rejected + S.notOk, '', `${S.rejected} rejected • ${S.notOk} mix not OK`, S.rejected || S.notOk ? '#dc2626' : '#64748b')}
       </div>
-      <div class="lv-box" onclick="openChart()" style="cursor:pointer;">
-        <div class="lv-box-t"><span>⏱ Time vs Concrete</span><span class="lv-hint">📈 Tap for chart</span></div>
-        <div class="lv-bar2"><span>Time used</span><div class="lv-track"><div class="lv-fill" style="width:${S.timePct}%;background:#f59e0b;"></div></div><span>${S.totalH ? S.timePct.toFixed(0) + '%' : '—'}</span></div>
-        <div class="lv-bar2"><span>Concrete</span><div class="lv-track"><div class="lv-fill" style="width:${Math.min(100, S.pct)}%;background:#16a34a;"></div></div><span>${S.pct.toFixed(0)}%</span></div>
-        <div style="display:flex;justify-content:space-between;gap:6px;margin-top:7px;flex-wrap:wrap;">
-          <div><div class="lv-lbl">Target finish</div><div class="lv-val" style="font-size:14px;">${S.end ? fmtDT(new Date(S.end)) : '—'}</div></div>
-          <div style="text-align:right;"><div class="lv-lbl">Forecast finish</div><div class="lv-val" style="font-size:14px;color:${S.status === 'BEHIND PLAN' ? '#b91c1c' : '#15803d'};">${S.eta ? fmtDT(new Date(S.eta)) : '—'}</div></div>
-        </div>
-      </div>
-      <div class="lv-box" style="margin-bottom:0;">
-        <div class="lv-box-t"><span>📌 Check Points</span><span class="lv-hint">Tap → Pour Card</span></div>
+
+      <div class="lv-box" style="margin-bottom:6px;">
+        <div class="lv-box-t"><span>📌 By Check Point</span><span class="lv-hint">Tap → Pour Card</span></div>
         ${S.cps.map((c, i) => { const p = S.received ? c.qty / S.received * 100 : 0; const col = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#0d9488', '#dc2626'][i % 6]; return `<div class="lv-cp" onclick="gotoCP('${esc(c.id)}')">
           <div><b style="font-size:12px;color:${col};">${esc(c.id)}</b> <span class="lv-sub">Pumps ${esc(c.pumps.join(', ') || '—')}</span>
             <div class="lv-track" style="margin-top:3px;height:9px;"><div class="lv-fill" style="width:${p}%;background:${col};"></div></div></div>
           <div style="text-align:right;"><div class="lv-val" style="font-size:15px;">${n1(c.qty)} <small>m³</small></div><div class="lv-sub">${c.n} trucks</div></div></div>`; }).join('')}
-        ${S.rejected || S.notOk ? `<div style="margin-top:6px;font-size:10px;font-weight:800;color:#b91c1c;">⚠ Rejected trucks: ${S.rejected} • Mix NOT OK: ${S.notOk}</div>` : ''}
       </div>
+
+      <button class="tech-btn" type="button" onclick="toggleTech()">🔧 Technical details (QC / Engineers) ${techOpen ? '▲' : '▼'}</button>
+      ${techOpen ? `<div class="tech">
+        ${row('Pour speed – last 1 hour', `${S.rate60.toFixed(1)} m³/h`, 'actual trucks received in the last 60 min')}
+        ${row('Pour speed – average', `${S.avgRate.toFixed(1)} m³/h`, 'since first truck')}
+        ${row('Planned speed', `${S.plannedRate.toFixed(1)} m³/h`, 'target qty ÷ planned hours')}
+        ${row('Speed needed to finish on time', timeUp ? 'time passed' : S.requiredRate !== null ? S.requiredRate.toFixed(1) + ' m³/h' : '—', 'balance ÷ time left')}
+        ${row('Should be poured by now (plan)', `${n1(S.targetByNow)} m³`, S.trucks && S.totalH ? `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan` : '')}
+        ${row('Plan start → end', `${S.start ? fmtDT(new Date(S.start)) : '—'} → ${S.end ? fmtDT(new Date(S.end)) : '—'}`, '')}
+        ${row('Time used', S.totalH ? S.timePct.toFixed(0) + '%' : '—', `time left ${S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) + ' h' : '0 h') : '—'}`)}
+        ${row('Forecast finish', etaUnreal ? 'not realistic at current speed' : S.eta ? fmtDT(new Date(S.eta)) : '—', 'at last-hour speed')}
+        ${row('Average load per truck', `${S.avgLoad.toFixed(1)} m³`, '')}
+        <button class="abtn abtn-blue" type="button" style="width:100%;margin-top:6px;" onclick="openChart()">📈 Open pour rate chart</button>
+      </div>` : ''}
     </div>`;
   if ($('chartModal').classList.contains('open')) renderChart();
 }
@@ -1779,14 +1829,11 @@ async function ensurePdfLibs() {
   } catch { return false; }
 }
 function imgSize(src) { return loadImg(src).then(i => ({ w: i.width, h: i.height })); }
-async function exportPdf() {
+/* Builds one field-record PDF (page 1 landscape, then one portrait page per truck) and returns it as a Blob */
+async function buildSetPdf(CP, idx) {
   const t = getActiveTower(), m = activeMix();
-  const cpRecs = records.filter(r => r.towerId === t.id && r.cp === currentCP);
-  const idx = Number($('reportSelect').value || 1), start = (idx - 1) * BATCH_SIZE, rows = cpRecs.slice(start, start + BATCH_SIZE);
-  busy(true, 'Building landscape PDF…');
-  const ok = await ensurePdfLibs();
-  if (!ok) { busy(false); toast('Offline – using Print. Choose “Save as PDF”.'); setTimeout(() => window.print(), 300); return; }
-  try {
+  const cpRecs = records.filter(r => r.towerId === t.id && r.cp === CP);
+  const start = (idx - 1) * BATCH_SIZE, rows = cpRecs.slice(start, start + BATCH_SIZE);
     const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
     const PW = 297, PH = 210, M = 8;
     // header
@@ -1800,7 +1847,7 @@ async function exportPdf() {
     doc.setFontSize(7.3); doc.setFont('helvetica', 'normal');
     const meta = [
       ['Project: Sobha Central (Sheikh Zayed Road, Dubai)', `Tower / Level / Location: ${areaOf(rows)}`],
-      ['Client: Sobha Realty  •  Consultant: PNC Architects LLC', `Check Point: ${cpLabel(t, currentCP)}  •  Set #${idx} (Trucks ${start + 1}–${start + BATCH_SIZE})`],
+      ['Client: Sobha Realty  •  Consultant: PNC Architects LLC', `Check Point: ${cpLabel(t, CP)}  •  Set #${idx} (Trucks ${start + 1}–${start + BATCH_SIZE})`],
       ['Contractor: Sobha Constructions LLC', `Grade / Design Mix: ${t.grade}${m ? ' • ' + m.name : ''}`]
     ];
     meta.forEach((r, i) => { doc.text(r[0], M + 3, M + 22.5 + i * 3.2); doc.text(r[1], PW / 2 + 2, M + 22.5 + i * 3.2); });
@@ -1833,7 +1880,7 @@ async function exportPdf() {
     doc.setFontSize(7.5); doc.setFont('helvetica', 'bold');
     doc.text(`Set Total: ${rows.length} trucks • ${setQty.toFixed(1)} m³ approved • Cumulative ${cum.toFixed(1)} m³ • Rejected ${rows.filter(r => r.action === 'Rejected').length} • Mix NOT OK ${rows.filter(r => r.mixCheck === 'NOT OK').length}`, M, y);
     y += 3; if (y > PH - 22) { doc.addPage(); y = M; }
-    const s = sigs[getSigKey(idx)] || {}; const bw = (PW - 2 * M - 8) / 3;
+    const s = sigs[`${t.id}_${CP}_R${idx}`] || {}; const bw = (PW - 2 * M - 8) / 3;
     [['Prepared By (Lab Technician)', s.tech], ['Checked By (QA/QC Engineer)', s.qc], ['Approved By (Project Manager)', s.pm]].forEach((g, i) => {
       const x = M + i * (bw + 4); doc.rect(x, y, bw, 16); doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.text(g[0], x + 2, y + 4);
       doc.setFont('helvetica', 'normal'); doc.text(`Name: ${g[1] || ''}`, x + 2, y + 9); doc.text('Sign / Date:', x + 2, y + 14);
@@ -1853,7 +1900,7 @@ async function exportPdf() {
       doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
       doc.text(`S.No ${sn}   •   Delivery Note: ${r.delNote || '-'}`, m2 + 12, 13);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(90);
-      doc.text(`${pourTitle(t)} • ${currentCP} • Set #${idx}`, P - m2, 13, { align:'right' });
+      doc.text(`${pourTitle(t)} • ${CP} • Set #${idx}`, P - m2, 13, { align:'right' });
       doc.setDrawColor(0); doc.setLineWidth(0.3); doc.line(m2, 18, P - m2, 18); doc.setTextColor(0);
       const topY = 21, topH = Q / 2 - 24, botY = topY + topH + 6, botH = Q - botY - 14;
       if (r.ticketPhoto) { await fitImg(r.ticketPhoto, m2, topY, P - 2 * m2, topH, 1400, 0.72); doc.setFontSize(7); doc.text('Delivery / Batch Sheet', P / 2, topY + topH + 3.5, { align:'center' }); }
@@ -1862,13 +1909,65 @@ async function exportPdf() {
       for (let k = 0; k < ph.length; k++) { const x = ph.length === 1 ? m2 + (P - 2 * m2 - colW) / 2 : m2 + k * (colW + 6); await fitImg(ph[k], x, botY, colW, botH, 1000, 0.62); doc.setFontSize(7); doc.text(`Truck / Sample Photo ${k + 1}`, x + colW / 2, botY + botH + 4, { align:'center' }); }
     }
     const pages = doc.getNumberOfPages();
-    for (let p = 1; p <= pages; p++) { doc.setPage(p); const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${pourTitle(t)} • ${currentCP} • Set #${idx} • Page ${p}/${pages}`, pw - 8, ph - 4, { align:'right' }); }
-    const fn = `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${currentCP}_Set${idx}_FieldRecord.pdf`;
-    const blob = doc.output('blob'); const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast('PDF ready (A4 landscape) ✓');
+    for (let p = 1; p <= pages; p++) { doc.setPage(p); const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${pourTitle(t)} • ${CP} • Set #${idx} • Page ${p}/${pages}`, pw - 8, ph - 4, { align:'right' }); }
+    return doc.output('blob');
+}
+async function exportPdf() {
+  const t = getActiveTower(), idx = Number($('reportSelect').value || 1);
+  busy(true, 'Building PDF…');
+  const ok = await ensurePdfLibs();
+  if (!ok) { busy(false); toast('Offline – using Print. Choose “Save as PDF”.'); setTimeout(() => window.print(), 300); return; }
+  try {
+    const blob = await buildSetPdf(currentCP, idx);
+    download(blob, `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${currentCP}_Set${idx}_FieldRecord.pdf`);
+    toast(`PDF ready ✓ (${(blob.size / 1048576).toFixed(1)} MB)`);
   } catch (e) { toast('PDF error – using Print'); setTimeout(() => window.print(), 300); }
+  busy(false);
+}
+
+/* 📦 Archive full pour: every check point → every set → PDF + photos, plus one Excel, all in ONE zip */
+function setPhotoFiles(r, sn) {
+  const dn = String(r.delNote || 'NA').replace(/[^a-zA-Z0-9]+/g, ''), out = [], p2 = String(sn).padStart(2, '0');
+  if (r.ticketPhoto) out.push({ src: r.ticketPhoto, filename: `SN${p2}_DN${dn}_BatchSheet.jpg` });
+  (r.testPhotos || []).forEach((src, i) => out.push({ src, filename: `SN${p2}_DN${dn}_Photo${i + 1}.jpg` }));
+  return out;
+}
+function allRecordsXls(t, cps) {
+  const head = ['Check Point', ...EXPORT_HEAD]; let rowsHtml = '';
+  cps.forEach(cp => { let cum = 0; records.filter(r => r.towerId === t.id && r.cp === cp).forEach((r, i) => { if (r.action === 'Approved') cum += Number(r.qty) || 0;
+    const v = [cp, i + 1, plantText(r), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl, r.pourStart, r.pourEnd, r.cubes, r.cubeId, r.mixCheck, r.action, r.remarks, r.level, r.location, mixDetailText(r)];
+    rowsHtml += `<tr>${v.map((x, k) => `<td${k === 18 && x === 'NOT OK' ? ' style="background:#fee2e2;color:#991b1b"' : ''}>${esc(x)}</td>`).join('')}</tr>`; }); });
+  const html = `<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><td colspan="${head.length}"><b>SOBHA CONSTRUCTIONS LLC – FIELD RECORD OF CONCRETE • ${esc(pourTitle(t))}</b></td></tr>
+    <tr>${head.map(h => `<th style="background:#e2e8f0">${esc(h)}</th>`).join('')}</tr>${rowsHtml}</table></body></html>`;
+  return new TextEncoder().encode('\ufeff' + html);
+}
+async function archivePour() {
+  if (!canExport()) return toast('Owner / QC only');
+  const t = getActiveTower(); const allCps = t.checkpoints.map(c => c.id).filter(id => records.some(r => r.towerId === t.id && r.cp === id));
+  if (!allCps.length) return toast('No trucks in this pour yet');
+  const recs = records.filter(r => r.towerId === t.id && allCps.includes(r.cp));
+  const estMB = Math.round(recs.reduce((a, r) => a + (r.ticketPhoto ? r.ticketPhoto.length : 0) + (r.testPhotos || []).reduce((x, p) => x + p.length, 0), 0) * 0.75 * 1.6 / 1048576);
+  let cps = allCps;
+  if (allCps.length > 1 && !confirm(`📦 Archive ALL check points of ${pourTitle(t)}?\n${recs.length} trucks • about ${estMB} MB\n\nOK = all check points\nCancel = only ${currentCP}`)) cps = [currentCP];
+  if (estMB > 400 && cps.length > 1) toast('Big archive – if the phone struggles, archive one CP at a time');
+  const pdfOk = await ensurePdfLibs();
+  const safe = s => String(s).replace(/[^a-zA-Z0-9]+/g, '_');
+  const files = [];
+  try {
+    for (const cp of cps) {
+      const cpRecs = records.filter(r => r.towerId === t.id && r.cp === cp); const sets = Math.ceil(cpRecs.length / BATCH_SIZE);
+      for (let idx = 1; idx <= sets; idx++) {
+        busy(true, `📦 ${cp} • Set ${idx}/${sets} …`);
+        if (pdfOk) { const pdf = await buildSetPdf(cp, idx); files.push({ name: `${cp}/${cp}_Set${idx}_FieldRecord.pdf`, bytes: new Uint8Array(await pdf.arrayBuffer()) }); }
+        cpRecs.slice((idx - 1) * BATCH_SIZE, idx * BATCH_SIZE).forEach((r, i) => setPhotoFiles(r, (idx - 1) * BATCH_SIZE + i + 1).forEach(p => files.push({ name: `${cp}/Set${idx}_Photos/${p.filename}`, bytes: dataURLToBytes(p.src) })));
+      }
+    }
+    files.push({ name: `${safe(t.name)}_FieldRecord_All.xls`, bytes: allRecordsXls(t, cps) });
+    busy(true, 'Making ZIP…');
+    const zip = makeZip(files);
+    download(zip, `${safe(pourTitle(t))}_${cps.length > 1 ? 'ALL' : cps[0]}_Archive_${new Date().toISOString().slice(0, 10)}.zip`);
+    toast(`📦 Archive ready: ${(zip.size / 1048576).toFixed(1)} MB${pdfOk ? '' : ' (offline – photos + Excel only, no PDF)'}`);
+  } catch (e) { toast('Archive failed – try one check point at a time'); }
   busy(false);
 }
 
@@ -2017,6 +2116,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['fTemp','fSlump','fGrade','fQty'].forEach(id => $(id).addEventListener('input', updateAutoFields));
   $('fMixOverride').addEventListener('change', updateAutoFields);
   $('aiScanBtn').onclick = scanTicketWithAI;
+  // Smart time: tapping an empty time box opens near the expected time (Truck In ≈ batch + 1 h, Pour Start ≈ truck in + 10 min, Pour End ≈ start + 20 min)
+  const addMin = (hhmm, m) => { const [h, mi] = hhmm.split(':').map(Number); let t = h * 60 + mi + m; t = ((t % 1440) + 1440) % 1440; t = Math.round(t / 5) * 5 % 1440; return `${String(Math.floor(t / 60)).padStart(2,'0')}:${String(t % 60).padStart(2,'0')}`; };
+  const nowHM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const smart = { fIn: () => $('fBatch').value ? addMin($('fBatch').value, 60) : addMin(nowHM(), 0),
+                  fStart: () => $('fIn').value ? addMin($('fIn').value, 10) : $('fBatch').value ? addMin($('fBatch').value, 70) : addMin(nowHM(), 0),
+                  fEnd: () => $('fStart').value ? addMin($('fStart').value, 20) : addMin(nowHM(), 0),
+                  fBatch: () => addMin(nowHM(), -60) };
+  Object.keys(smart).forEach(id => { const el = $(id); const fill = () => { if (!el.value) { el.value = smart[id](); el.dataset.suggested = '1'; } };
+    el.addEventListener('pointerdown', fill); el.addEventListener('focus', fill); el.addEventListener('touchstart', fill, { passive:true }); });
 
   const handleTicket = async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -2055,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ticketPhoto: ticket ? ticket.final : null, testPhotos: [...currentTestPhotos]
     };
     records.push(rec); await saveRecordDB(rec); pushRecordToCloud(rec);
-    ['fPlantName','fPlantNo','fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => $(id).value = ''); $('fPump').value = ''; currentTicketDesign = {}; currentMaterials = [];
+    ['fPlantName','fPlantNo','fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => { $(id).value = ''; $(id).classList.remove('ai-filled'); }); $('fPump').value = ''; currentTicketDesign = {}; currentMaterials = [];
     $('fMixOverride').value = '';
     ticket = null; currentTestPhotos = []; currentBatchItems = {}; $('aiErrorBox').style.display = 'none';
     $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple';
@@ -2070,6 +2178,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const r of records.filter(r => r.towerId === activeTowerId && r.cp === currentCP)) await deleteRecordDB(r.id); refreshUI(); toast(`Cleared ${currentCP}`); };
   $('exportPdfBtn').onclick = exportPdf; $('exportXlsBtn').onclick = exportXls; $('exportCsvBtn').onclick = exportCsv;
   $('dlSetPhotosBtn').onclick = downloadPhotosZip;
+  $('archiveBtn').onclick = archivePour;
 
   window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(true); });
   setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 30000);
