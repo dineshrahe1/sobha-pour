@@ -21,12 +21,14 @@
 
   /* ===== Header ===== */
   .header { background:var(--navy); color:#fff; padding:8px 10px 0; box-shadow:0 2px 8px rgba(15,34,56,.2); }
-  .header-top { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+  .header-top { display:flex; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
+  .header-title { flex:1 1 calc(100% - 46px) !important; }
+  .header-pills { width:100%; justify-content:flex-end; }
   .logo { width:34px; height:34px; border-radius:8px; overflow:hidden; background:#000; flex-shrink:0; }
   .logo img { width:100%; height:100%; object-fit:cover; display:block; }
   .header-title { flex:1; min-width:0; }
-  .header-title h1 { margin:0; font-size:12.5px; font-weight:800; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .header-title .sub { font-size:8.5px; color:#fbbf24; font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .header-title h1 { margin:0; font-size:15px; font-weight:800; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .header-title .sub { font-size:8.5px; color:#fbbf24; font-weight:600; margin-top:1px; line-height:1.25; }
   .header-pills { display:flex; gap:3px; flex-shrink:0; align-items:center; }
   .pill { font-size:8.5px; font-weight:700; padding:4px 6px; border-radius:99px; display:inline-flex; align-items:center; gap:3px; white-space:nowrap; border:none; cursor:pointer; }
   .pill-online { background:rgba(16,185,129,.2); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
@@ -167,6 +169,34 @@
   .abtn { border:none; border-radius:8px; padding:9px 6px; font-size:11px; font-weight:800; cursor:pointer; color:#fff; display:flex; align-items:center; justify-content:center; gap:4px; }
   .abtn-wa { background:#16a34a; } .abtn-blue { background:var(--blue); } .abtn-navy { background:var(--navy); }
   .abtn-slate { background:#475569; } .abtn-red { background:#dc2626; } .abtn-purple { background:#7e22ce; }
+  /* Live dark/gold status card */
+  .lc { background:#0b0b0c; color:#e5e5e5; border-radius:14px; padding:10px; margin-bottom:7px; border:1px solid #2a2a2a; }
+  .lc-head { display:flex; gap:8px; align-items:center; padding-bottom:8px; border-bottom:1.5px solid #c9a227; margin-bottom:8px; }
+  .lc-head img { width:46px; height:46px; border-radius:8px; object-fit:cover; }
+  .lc-k { font-size:8px; letter-spacing:2px; color:#d4af37; font-weight:800; }
+  .lc-t { font-size:13px; font-weight:800; letter-spacing:.5px; color:#fff; }
+  .lc-tw { font-size:15px; font-weight:900; color:#e8c547; letter-spacing:.5px; }
+  .lc-s { font-size:9px; color:#a3a3a3; }
+  .lc-date { margin-left:auto; text-align:right; font-size:9px; color:#a3a3a3; }
+  .lc-date b { color:#e8c547; font-size:10px; display:block; }
+  .lc-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
+  .lc-box { background:#151515; border:1px solid #2a2a2a; border-top:2px solid #c9a227; border-radius:9px; padding:7px 8px; }
+  .lc-box.click { cursor:pointer; }
+  .lc-lbl { font-size:7.5px; letter-spacing:1.4px; color:#9ca3af; font-weight:800; text-transform:uppercase; }
+  .lc-val { font-size:19px; font-weight:900; color:#fff; line-height:1.15; margin-top:2px; }
+  .lc-val.gold { color:#e8c547; }
+  .lc-val small { font-size:9px; color:#a3a3a3; font-weight:600; }
+  .lc-sub { font-size:8.5px; color:#a3a3a3; margin-top:1px; }
+  .lc-sec { background:#121212; border:1px solid #2a2a2a; border-radius:10px; padding:8px; margin-bottom:6px; }
+  .lc-sec-t { font-size:8.5px; letter-spacing:1.6px; color:#d4af37; font-weight:900; margin-bottom:5px; display:flex; justify-content:space-between; }
+  .lc-bar { position:relative; height:12px; border-radius:99px; background:#262626; margin-top:6px; overflow:visible; }
+  .lc-bar-f { height:100%; border-radius:99px; background:linear-gradient(90deg,#8a6d1a,#e8c547); }
+  .lc-bar-m { position:absolute; top:-3px; width:2.5px; height:18px; background:#fff; border-radius:2px; }
+  .lc-pill { text-align:center; padding:6px; border-radius:8px; font-size:11px; font-weight:900; letter-spacing:2px; margin-top:6px; border:1.5px solid #c9a227; color:#e8c547; background:#2a2208; }
+  .lc-pill.bad { border-color:#ef4444; color:#fca5a5; background:#2a0f0f; }
+  .lc-pill.done { border-color:#10b981; color:#6ee7b7; background:#062a1e; }
+  .lc-cp { display:flex; justify-content:space-between; align-items:center; background:#0b0b0c; border:1px solid #2a2a2a; border-radius:8px; padding:6px 8px; margin-top:4px; cursor:pointer; }
+  .lc-hint { font-size:8px; color:#d4af37; font-weight:700; }
   .hour-info { font-size:9.5px; font-weight:700; color:#334155; text-align:center; margin-top:3px; min-height:13px; }
 
   /* ===== Field Record (report) ===== */
@@ -255,6 +285,7 @@
     <div class="header-title">
       <h1 id="hdrTitle">Sobha Central</h1>
       <div id="hdrSub" class="sub"></div>
+      <div id="hdrSub2" class="sub" style="color:#93c5fd;"></div>
     </div>
     <div class="header-pills">
       <button id="towerMenuBtn" class="pill pill-tower" type="button">⚙️ Setup</button>
@@ -350,8 +381,8 @@
         <span id="activeCpBadge" class="badge">CP1</span>
       </div>
       <div class="form-grid-2" style="margin-bottom:5px;">
-        <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="Unimix - Jebel Ali" autocomplete="off"></div>
-        <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="e.g. Plant 6" autocomplete="off"></div>
+        <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="from scan" autocomplete="off"></div>
+        <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="from scan" autocomplete="off"></div>
       </div>
       <div class="form-grid-3">
         <div class="field"><label for="fNote">Del. Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
@@ -403,48 +434,14 @@
 
   <!-- ================= LIVE STATUS ================= -->
   <section id="tab-status" class="page">
-    <div class="kpi-grid">
-      <div class="kpi k-green">
-        <div class="kpi-lbl">Completed (Approved)</div>
-        <div id="kpiDone" class="kpi-val">0.0 m³</div>
-        <div id="kpiDoneSub" class="kpi-sub"></div>
-      </div>
-      <div class="kpi k-amber">
-        <div id="kpiRemLbl" class="kpi-lbl">Remaining</div>
-        <div id="kpiRem" class="kpi-val">0 m³</div>
-        <div id="kpiRemSub" class="kpi-sub"></div>
-      </div>
-      <div class="kpi k-navy">
-        <div class="kpi-lbl" style="color:#64748b;">Planned Rate</div>
-        <div id="kpiPlannedRate" class="kpi-val">0.0 m³/hr</div>
-        <div id="kpiPlanSub" class="kpi-sub" style="color:#64748b;"></div>
-      </div>
-      <div class="kpi k-navy" style="background:#f0fdf4;border-color:#bbf7d0;">
-        <div class="kpi-lbl" style="color:#166534;">Actual Rate</div>
-        <div id="kpiActualRate" class="kpi-val" style="color:#15803d;">0.0 m³/hr</div>
-        <div id="rateStatus" class="kpi-sub" style="color:#166534;">Waiting</div>
-      </div>
+    <div id="liveCard" class="lc"></div>
+    <div class="action-grid" style="margin-top:0;margin-bottom:6px;">
+      <button id="chartBtn" class="abtn abtn-blue" type="button">📈 Pour Rate Chart</button>
+      <button id="waImgBtn" class="abtn abtn-wa" type="button">📲 WhatsApp Image</button>
+      <button id="waStatusBtn" class="abtn abtn-slate" type="button">💬 WhatsApp Text</button>
+      <button id="syncNowBtn" class="abtn abtn-purple" type="button">🔄 Sync <span id="syncBadge" style="font-size:9px;opacity:.85;">(Local)</span></button>
     </div>
-    <div class="kpi k-blue" style="margin-bottom:6px;">
-      <div id="kpiPlanLine1" style="font-size:10px;font-weight:900;"></div>
-      <div id="kpiChips"></div>
-    </div>
-
-    <div class="card card-blue">
-      <div class="card-head">
-        <h2 class="card-title">Check Point Progress <span style="font-weight:600;color:#64748b;font-size:9px;">(tap a row → open its Pour Card)</span></h2>
-        <span id="kpiRej" class="badge badge-fail">Rejected: 0</span>
-      </div>
-      <div id="cpProgress"></div>
-      <div style="margin-top:6px;font-size:9.5px;font-weight:800;color:var(--navy);">Hourly Pour Rate (last 12 h) <span style="font-weight:600;color:#64748b;">• tap a bar</span></div>
-      <div id="hourGraph"></div>
-      <div id="hourInfo" class="hour-info"></div>
-      <div class="action-grid">
-        <button id="waStatusBtn" class="abtn abtn-wa" type="button">📲 WhatsApp Status</button>
-        <button id="syncNowBtn" class="abtn abtn-purple" type="button">🔄 Sync <span id="syncBadge" style="font-size:9px;opacity:.85;">(Local)</span></button>
-      </div>
-      <div id="storageInfo" style="font-size:9px;color:#475569;margin-top:5px;text-align:center;"></div>
-    </div>
+    <div id="storageInfo" style="font-size:9px;color:#475569;text-align:center;"></div>
   </section>
 
   <!-- ================= POUR CARD / FIELD RECORD ================= -->
@@ -607,6 +604,22 @@
   </div>
 </div>
 
+<!-- ===== POUR RATE CHART ===== -->
+<div id="chartModal" class="modal-bg">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head"><h3 id="chartTitle">📈 Pour Rate Chart</h3><button class="modal-close" type="button" onclick="closeModal('chartModal')">Close</button></div>
+    <div class="modal-body">
+      <div style="font-size:10px;font-weight:900;color:var(--navy);">Cumulative received vs plan</div>
+      <div id="cumGraph"></div>
+      <div style="font-size:10px;font-weight:900;color:var(--navy);margin-top:8px;">Hourly pour rate (last 12 h) <span style="font-weight:600;color:#64748b;">• tap a bar</span></div>
+      <div id="hourGraph"></div>
+      <div id="hourInfo" class="hour-info"></div>
+      <div style="font-size:10px;font-weight:900;color:var(--navy);margin-top:8px;">Check points <span style="font-weight:600;color:#64748b;">• tap to open Pour Card</span></div>
+      <div id="cpProgress"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== LOGIN ===== -->
 <div id="loginModal" class="modal-bg">
   <div class="modal" style="max-width:400px;">
@@ -655,7 +668,9 @@ let records = [], db = null;
 let currentAction = 'Approved';
 let ticket = null;            // { orig, crop:{l,t,r,b}, rot, enhance, final }
 let currentTestPhotos = [];
-let currentBatchItems = {};   // { mixItemName: value }
+let currentBatchItems = {};   // { itemName: batched kg for the whole load }
+let currentTicketDesign = {};  // { itemName: design kg/m³ printed on ticket }
+let currentMaterials = [];     // raw rows read from ticket
 let lastSetPhotos = [];
 
 /* ---------- helpers ---------- */
@@ -999,6 +1014,13 @@ function findBatchValue(items, name) {
   Object.keys(items).forEach(n => { const kw = nameKey(n).split(' ').map(w => w.slice(0, 4)); const sc = words.filter(w => kw.includes(w)).length; if (sc > score) { score = sc; best = num(items[n]); } });
   return best;
 }
+function mixRows(r) {
+  // all items to compare: approved mix items + extra materials read from ticket
+  const m = activeMix(); const out = []; const seen = new Set();
+  (m ? m.items : []).forEach(it => { if (!it.item) return; seen.add(it.item); out.push({ item: it.item, tgt: mixTarget(it) > 0 ? mixTarget(it) : num((r.ticketDesign || {})[it.item]) }); });
+  Object.keys({ ...(r.ticketDesign || {}), ...(r.batchItems || {}) }).forEach(k => { if (!seen.has(k)) { seen.add(k); out.push({ item: k, tgt: num((r.ticketDesign || {})[k]), extra: true }); } });
+  return out;
+}
 function evalMix(r) {
   const m = activeMix(); const fails = [], details = [];
   if (!m) return { auto:'—', fails, details };
@@ -1007,26 +1029,28 @@ function evalMix(r) {
   if (g && mg) { checked++; if (!g.includes(mg) && !mg.includes(g)) fails.push('Grade'); }
   const sl = num(r.slump); if (!isNaN(sl) && (m.minSlump || m.maxSlump)) { checked++; if ((m.minSlump && sl < m.minSlump) || (m.maxSlump && sl > m.maxSlump)) fails.push('Slump'); }
   const tp = num(r.temp); if (!isNaN(tp) && m.maxTemp) { checked++; if (tp > m.maxTemp) fails.push('Temp'); }
-  m.items.forEach(it => {
-    const tgt = mixTarget(it); if (!it.item || isNaN(tgt) || tgt <= 0) return;
-    const act = findBatchValue(r.batchItems, it.item);
-    if (isNaN(act)) { details.push({ item: it.item, tgt, act: null, dev: null, ok: null }); return; }
+  const q = num(r.qty);
+  mixRows(r).forEach(({ item, tgt }) => {
+    const tot = r.batchItems ? num(r.batchItems[item]) : NaN;
+    const act = !isNaN(tot) && q > 0 ? Math.round(tot / q * 10) / 10 : NaN;
+    if (isNaN(tgt) || tgt <= 0 || isNaN(act)) { details.push({ item, tgt: isNaN(tgt) ? null : tgt, act: isNaN(act) ? null : act, tot: isNaN(tot) ? null : tot, dev: null, ok: null }); return; }
     const dev = (act - tgt) / tgt * 100, ok = Math.abs(dev) <= (Number(m.tol) || 3);
-    checked++; if (!ok) fails.push(it.item);
-    details.push({ item: it.item, tgt, act, dev, ok });
+    checked++; if (!ok) fails.push(item);
+    details.push({ item, tgt, act, tot, dev, ok });
   });
   return { auto: checked ? (fails.length ? 'NOT OK' : 'OK') : '—', fails, details };
 }
 function tempCtrlOf(temp) { const t = num(temp), m = activeMix(); if (isNaN(t)) return ''; return t <= (m ? Number(m.maxTemp) || 32 : 32) ? 'Yes' : 'No'; }
-function currentFormRec() { return { grade: $('fGrade').value, slump: $('fSlump').value, temp: $('fTemp').value, batchItems: currentBatchItems }; }
+function currentFormRec() { return { grade: $('fGrade').value, slump: $('fSlump').value, temp: $('fTemp').value, qty: $('fQty').value, batchItems: currentBatchItems, ticketDesign: currentTicketDesign }; }
 function renderCompare() {
-  const m = activeMix(); const wrap = $('cmpWrap'); if (!wrap) return;
-  const rows = m ? m.items.filter(it => it.item && mixTarget(it) > 0) : [];
+  const wrap = $('cmpWrap'); if (!wrap) return;
+  const rows = mixRows(currentFormRec()).filter(r => (r.tgt > 0) || currentBatchItems[r.item] !== undefined);
   if (!rows.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = `<table class="cmp-table"><thead><tr><th style="width:40%;">Batch Sheet vs Design</th><th>Target</th><th>Batch</th><th>Dev</th></tr></thead><tbody>
-    ${rows.map(it => { const v = currentBatchItems[it.item] ?? ''; return `<tr><td>${esc(it.item)}</td><td>${mixTarget(it)}</td>
-      <td><input inputmode="decimal" value="${esc(v)}" data-item="${esc(it.item)}" oninput="setBatchItem(this)"></td><td class="dev" data-item="${esc(it.item)}"></td></tr>`; }).join('')}
-  </tbody></table>`;
+  wrap.innerHTML = `<table class="cmp-table"><thead><tr><th style="width:32%;">Material</th><th>Design kg/m³</th><th>Batched (load)</th><th>Per m³</th><th>Dev</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.item)}${r.extra ? ' <span style="color:#94a3b8;">(ticket)</span>' : ''}</td><td>${r.tgt > 0 ? r.tgt : '—'}</td>
+      <td><input inputmode="decimal" value="${esc(currentBatchItems[r.item] ?? '')}" data-item="${esc(r.item)}" oninput="setBatchItem(this)"></td>
+      <td class="pm3" data-item="${esc(r.item)}"></td><td class="dev" data-item="${esc(r.item)}"></td></tr>`).join('')}
+  </tbody></table><div class="mini-note">Per m³ = Batched ÷ Quantity (m³) → compared with Design mix (±${activeMix() ? activeMix().tol : 3}%).</div>`;
   updateAutoFields();
 }
 window.setBatchItem = el => { const k = el.dataset.item; if (el.value.trim() === '') delete currentBatchItems[k]; else currentBatchItems[k] = el.value; updateAutoFields(); };
@@ -1039,6 +1063,7 @@ function updateAutoFields() {
   const final = $('fMixOverride').value || ev.auto;
   $('mixCheckBadge').textContent = `Mix Check: ${final}${ev.fails.length ? ' (' + ev.fails.slice(0, 3).join(', ') + ')' : ''}`;
   $('mixCheckBadge').className = 'badge ' + (final === 'OK' ? 'badge-pass' : final === 'NOT OK' ? 'badge-fail' : '');
+  document.querySelectorAll('#cmpWrap td.pm3').forEach(td => { const d = ev.details.find(x => x.item === td.dataset.item); td.textContent = d && d.act !== null ? d.act : '—'; });
   document.querySelectorAll('#cmpWrap td.dev').forEach(td => {
     const d = ev.details.find(x => x.item === td.dataset.item);
     if (!d || d.dev === null) { td.textContent = '—'; td.className = 'dev'; return; }
@@ -1082,21 +1107,32 @@ async function scanTicketWithAI() {
     if (!ticket.final) await finalizeTicket();
     const small = await shrink(ticket.final, 1400, 0.75);
     const m = activeMix(); const names = m ? m.items.map(i => i.item).filter(Boolean) : DEFAULT_MIX_ITEMS;
-    const prompt = `Read this ready-mix concrete BATCH SHEET / delivery ticket. Return ONLY JSON:
-{"plantName":"","plantNo":"","delNote":"delivery note no","truckNo":"truck / TM no","grade":"strength class e.g. C56/70","qty":"this load m3 number",
- "batchTime":"loading/batch time HH:MM 24h","pump":"pump no if shown","slump":"mm number","temp":"concrete temp °C number",
- "constituents":{${names.map(n => `"${n}":number`).join(',')}}}
-For constituents use EXACTLY these keys. Give ACTUAL batched quantity PER 1 m³ (if the sheet shows totals for the load, divide by the load m³). Use "" or omit if not visible.`;
-    const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 30000);
+    const prompt = `You read a ready-mix concrete DELIVERY TICKET / BATCH SHEET photo (e.g. Unimix). Return ONLY JSON:
+{"plantName":"supplier + plant location, e.g. Unimix - Jafza","plantNo":"plant number, e.g. Plant 18 (tickets often show P18)","delNote":"delivery ticket / note number",
+ "truckNo":"truck / mixer number","grade":"strength class e.g. C56/70","qty":"quantity of THIS truck load in m3 (field like 'Del. This Load' / 'Load Qty'); normally 1 to 12, e.g. 7.5",
+ "batchTime":"batching / loading time HH:MM 24h","pump":"pump no only if printed or written",
+ "siteSlump":"handwritten number in the SITE column of the Slump row (NOT the PLANT column)","siteTemp":"handwritten number in the SITE column of the Concrete Temp row (NOT the PLANT column)",
+ "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \\"\\" if none","design":"design kg/m3 printed","target":"target weight for this load","batched":"actual batched weight for this load"}]}
+Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If the SITE box is empty, return "" for siteSlump/siteTemp – never copy PLANT values. Numbers only for numeric fields, use "." as decimal (ticket may use comma). Use "" for anything not clearly visible – do not guess.`;
+    const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 35000);
+    const nv = v => num(String(v ?? '').replace(',', '.'));
     let filled = 0;
     const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; filled++; };
+    const numStr = v => isNaN(nv(v)) ? '' : String(nv(v));
     set('fPlantName', p.plantName); set('fPlantNo', p.plantNo); set('fNote', p.delNote); set('fTruck', p.truckNo); set('fGrade', p.grade);
-    set('fQty', p.qty, v => isNaN(num(v)) ? '' : String(num(v))); set('fBatch', p.batchTime, toTime);
-    set('fSlump', p.slump, v => isNaN(num(v)) ? '' : String(num(v))); set('fTemp', p.temp, v => isNaN(num(v)) ? '' : String(num(v)));
-    if (p.pump) { const opt = [...$('fPump').options].find(o => o.value === String(p.pump).replace(/\D/g, '')); if (opt) { $('fPump').value = opt.value; filled++; } }
-    if (p.constituents && typeof p.constituents === 'object') {
-      Object.entries(p.constituents).forEach(([k, v]) => { if (!isNaN(num(v)) && num(v) > 0) { currentBatchItems[k] = String(num(v)); filled++; } });
-    }
+    const q = nv(p.qty); if (q > 0 && q <= 15) set('fQty', String(q)); else if (!isNaN(q)) toast(`Load qty read as ${q} – please enter manually`);
+    set('fBatch', p.batchTime, toTime);
+    $('fSlump').value = ''; $('fTemp').value = '';
+    set('fSlump', p.siteSlump, numStr); set('fTemp', p.siteTemp, numStr);
+    if (p.pump) { const pv = String(p.pump).replace(/\D/g, ''); const opt = [...$('fPump').options].find(o => o.value && o.value === pv); if (opt) { $('fPump').value = opt.value; filled++; } }
+    currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = [];
+    (Array.isArray(p.materials) ? p.materials : []).forEach(x => {
+      if (!x) return; const key = (x.item && names.includes(x.item)) ? x.item : String(x.name || '').trim(); if (!key) return;
+      const d = nv(x.design), bt = nv(x.batched), tg = nv(x.target);
+      currentMaterials.push({ name: x.name || key, item: key, design: isNaN(d) ? '' : d, target: isNaN(tg) ? '' : tg, batched: isNaN(bt) ? '' : bt });
+      if (!isNaN(d) && d > 0) currentTicketDesign[key] = (num(currentTicketDesign[key]) || 0) + d;
+      if (!isNaN(bt) && bt > 0) { currentBatchItems[key] = String((num(currentBatchItems[key]) || 0) + bt); filled++; }
+    });
     renderCompare(); updateAutoFields();
     st.textContent = filled ? `Auto-Filled (${filled}) ✓ verify` : 'Nothing read – check photo'; st.className = 'badge ' + (filled ? 'badge-pass' : 'badge-fail');
     toast(filled ? `Auto-filled ${filled} fields – please verify` : 'Could not read the sheet clearly');
@@ -1156,7 +1192,7 @@ function renderCpBar() {
   });
   const cp = getCP(t, currentCP) || { pumps: [] };
   const prev = $('fPump').value;
-  $('fPump').innerHTML = (cp.pumps.length ? cp.pumps : ['']).map(p => `<option value="${esc(p)}">${p ? 'Pump ' + esc(p) : '—'}</option>`).join('');
+  $('fPump').innerHTML = ['', ...cp.pumps].map(p => `<option value="${esc(p)}">${p ? 'Pump ' + esc(p) : '— Select —'}</option>`).join('');
   if (cp.pumps.includes(prev)) $('fPump').value = prev;
 }
 
@@ -1165,8 +1201,10 @@ function refreshUI() {
   const t = getActiveTower();
   renderContext(); renderCpBar();
   const totalPumps = t.checkpoints.reduce((s, c) => s + c.pumps.length, 0);
-  $('hdrTitle').textContent = `Sobha Central • ${t.name}`;
-  $('hdrSub').textContent = `${Number(t.plannedQty || 0).toLocaleString()} m³ • ${t.checkpoints.length} CP • ${totalPumps} Pumps • ${t.grade} • ${currentRole}`;
+  const mx = activeMix();
+  $('hdrTitle').textContent = 'Sobha Central';
+  $('hdrSub').textContent = `${t.name} • ${t.grade}${mx ? ' • ' + mx.name : ''} • ${Number(t.plannedQty || 0).toLocaleString()} m³`;
+  $('hdrSub2').textContent = t.checkpoints.map(c => `${c.id} = Pumps ${c.pumps.join(',') || '—'}`).join(' · ') + ` • ${totalPumps} pumps`;
   const rm = ROLE_META[currentRole] || ROLE_META.Tech; $('roleBanner').className = 'role-banner ' + rm.cls; $('roleBannerText').textContent = rm.text;
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
@@ -1187,61 +1225,196 @@ function refreshUI() {
   $('saveBtn').textContent = otherLocked ? `🔒 ${currentCP} locked on another device` : canAdd() ? `💾 Save • ${currentCP} Set #${setNo} • Truck #${cpRecs.length + 1} (Offline Safe)` : 'View Only (Manager)';
   $('summaryLine').textContent = `${t.name} • ${currentCP}: ${cpRecs.length} trucks • ${cpQty.toFixed(1)} m³ • Set ${setNo} (${cpRecs.length % BATCH_SIZE}/${BATCH_SIZE}) • Rej: ${cpRej}`;
 
-  renderLive(t, towerRecs);
+  renderLive(t);
   renderReportSelect(cpRecs);
   updateNetworkUI(); updateAutoFields();
   if (navigator.storage?.estimate) navigator.storage.estimate().then(e => { $('storageInfo').textContent = `${((e.usage || 0) / 1048576).toFixed(1)} MB used on this device • ${records.length} trucks • ${fbConfig ? 'Cloud sync on' : 'Local only'}`; });
 }
 
 /* ---------- Live status ---------- */
-let hourData = [];
-function renderLive(t, towerRecs) {
-  const app = towerRecs.filter(r => r.action === 'Approved');
-  const qty = app.reduce((s, r) => s + (Number(r.qty) || 0), 0);
-  const rej = towerRecs.length - app.length;
-  const target = Number(t.plannedQty) || 0;
-  const pct = target ? qty / target * 100 : 0, rem = Math.max(0, target - qty);
-  let planH = 0; if (t.planStart && t.planEnd) { const ms = new Date(t.planEnd) - new Date(t.planStart); if (ms > 0) planH = ms / 3600000; }
-  const planRate = planH ? target / planH : 0;
-  let actRate = 0; if (app.length) { const first = Math.min(...app.map(r => r.timestamp)); actRate = qty / Math.max(0.5, (Date.now() - first) / 3600000); }
-  $('kpiDone').textContent = `${qty.toFixed(1)} m³`; $('kpiDoneSub').textContent = `${pct.toFixed(1)}% • ${app.length} trucks`;
-  $('kpiRemLbl').textContent = `Remaining of ${target.toLocaleString()} m³`; $('kpiRem').textContent = `${rem.toLocaleString(undefined, { maximumFractionDigits:1 })} m³`;
-  $('kpiRemSub').textContent = `~${Math.ceil(rem / 11)} trucks${actRate > 0 ? ` • ETA ${(rem / actRate).toFixed(1)} h` : ''}`;
-  $('kpiPlannedRate').textContent = `${planRate.toFixed(1)} m³/hr`; $('kpiPlanSub').textContent = planH ? `${planH.toFixed(0)} h planned` : 'Set plan dates in Setup';
-  $('kpiActualRate').textContent = `${actRate.toFixed(1)} m³/hr`;
-  $('rateStatus').textContent = !app.length ? 'Waiting' : actRate >= planRate ? 'On Track ✓' : 'Behind Plan ⚠';
-  $('kpiPlanLine1').textContent = `PLAN: ${(t.planStart || '—').replace('T', ' ')} → ${(t.planEnd || '—').replace('T', ' ')} • ${t.grade}`;
-  $('kpiRej').textContent = `Rejected: ${rej}`;
-  const per = target / Math.max(1, t.checkpoints.length);
-  let rows = t.checkpoints.map(c => {
-    const cr = towerRecs.filter(r => r.cp === c.id && r.action === 'Approved'); const q = cr.reduce((s, r) => s + (Number(r.qty) || 0), 0);
-    const p = per ? Math.min(100, q / per * 100) : 0;
-    return `<div class="prog-row" onclick="gotoCP('${esc(c.id)}')"><div class="prog-name">${esc(c.id)}<small>Pumps ${esc(c.pumps.join(',') || '—')}</small></div>
-      <div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div><div class="prog-txt">${q.toFixed(0)} m³ • ${cr.length}T</div></div>`;
-  }).join('');
-  rows += `<div class="prog-row" onclick="gotoTab('report')"><div class="prog-name" style="color:#059669;">ALL<small>${t.checkpoints.length} CP</small></div>
-    <div class="prog-track"><div class="prog-fill all" style="width:${Math.min(100, pct)}%"></div></div><div class="prog-txt" style="color:#059669;">${pct.toFixed(1)}%</div></div>`;
-  $('cpProgress').innerHTML = rows;
-  let chips = ''; t.checkpoints.forEach(c => { const q = towerRecs.filter(r => r.cp === c.id && r.action === 'Approved').reduce((s, r) => s + (Number(r.qty) || 0), 0); chips += `<span class="chip">${esc(c.id)}: ${q.toFixed(1)} m³</span>`; });
-  $('kpiChips').innerHTML = chips;
-
-  // hourly bars (last 12 h)
+let hourData = [], lastStats = null;
+const fmtT = d => d ? `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '—';
+const fmtD = d => d ? d.toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short' }) : '—';
+const fmtDT = d => d ? `${fmtD(d)} ${fmtT(d)}` : '—';
+const n1 = v => Number(v || 0).toLocaleString(undefined, { maximumFractionDigits:1 });
+function computeStats(t) {
+  const tr = records.filter(r => r.towerId === t.id);
+  const app = tr.filter(r => r.action === 'Approved').sort((a, b) => a.timestamp - b.timestamp);
+  const target = Number(t.plannedQty) || 0, now = Date.now();
+  const received = app.reduce((s, r) => s + (Number(r.qty) || 0), 0), balance = Math.max(0, target - received);
+  const firstTs = app.length ? app[0].timestamp : null, lastTs = app.length ? app[app.length - 1].timestamp : null;
+  const start = t.planStart ? new Date(t.planStart).getTime() : firstTs, end = t.planEnd ? new Date(t.planEnd).getTime() : null;
+  const totalH = start && end && end > start ? (end - start) / 3.6e6 : 0;
+  const elapsedH = start ? Math.max(0, (now - start) / 3.6e6) : 0;
+  const timeLeftH = end ? (end - now) / 3.6e6 : null;
+  const plannedRate = totalH ? target / totalH : 0;
+  const avgRate = firstTs ? received / Math.max(0.25, (now - firstTs) / 3.6e6) : 0;
+  const rate60 = app.filter(r => r.timestamp >= now - 3.6e6).reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  const requiredRate = timeLeftH && timeLeftH > 0 ? balance / timeLeftH : null;
+  const useRate = rate60 > 0 ? rate60 : avgRate;
+  const eta = balance === 0 && app.length ? lastTs : (useRate > 0 ? now + balance / useRate * 3.6e6 : null);
+  const etaAvg = avgRate > 0 ? now + balance / avgRate * 3.6e6 : null;
+  const targetByNow = plannedRate * Math.min(elapsedH, totalH || elapsedH);
+  const avgLoad = app.length ? received / app.length : 7.5;
+  const status = !app.length ? 'WAITING' : balance === 0 ? 'COMPLETED' : (end && eta ? (eta <= end ? 'ON TRACK' : 'BEHIND PLAN') : 'IN PROGRESS');
+  let cum = 0; const points = app.map(r => ({ ts: r.timestamp, cum: (cum += Number(r.qty) || 0) }));
+  const cps = t.checkpoints.map(c => { const cr = app.filter(r => r.cp === c.id); return { id: c.id, pumps: c.pumps, qty: cr.reduce((s, r) => s + (Number(r.qty) || 0), 0), n: cr.length }; });
+  const lastPlant = [...tr].reverse().find(r => r.plantName)?.plantName || '';
+  return { t, target, received, balance, trucks: app.length, rejected: tr.length - app.length, notOk: tr.filter(r => r.mixCheck === 'NOT OK').length,
+    start, end, now, elapsedH, totalH, timeLeftH, plannedRate, avgRate, rate60, requiredRate, eta, etaAvg, targetByNow, ahead: received - targetByNow,
+    avgLoad, truckLeft: Math.ceil(balance / Math.max(1, avgLoad)), status, points, cps, firstTs, lastTs, lastPlant,
+    pct: target ? received / target * 100 : 0, timePct: totalH ? Math.min(100, elapsedH / totalH * 100) : 0 };
+}
+function renderLive(t) {
+  const S = lastStats = computeStats(t); const m = activeMix();
+  const pill = S.status === 'COMPLETED' ? 'done' : S.status === 'BEHIND PLAN' ? 'bad' : '';
+  $('liveCard').innerHTML = `
+    <div class="lc-head"><img src="${LOGO}">
+      <div><div class="lc-k">SOBHA CENTRAL</div><div class="lc-t">CONCRETE UPDATE</div><div class="lc-tw">${esc(t.name.toUpperCase())}</div>
+        <div class="lc-s">${esc(S.lastPlant || 'Ready-mix')} · ${esc(t.grade)}${m ? ' · ' + esc(m.name) : ''} · ${esc(ctx.level)} / ${esc(ctx.location)}</div></div>
+      <div class="lc-date"><b>${fmtD(new Date())}</b>● LIVE ${fmtT(new Date())}<br>Last entry ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
+    <div class="lc-grid">
+      <div class="lc-box"><div class="lc-lbl">Target Qty</div><div class="lc-val">${n1(S.target)} <small>m³</small></div></div>
+      <div class="lc-box"><div class="lc-lbl">Target Time</div><div class="lc-val">${S.end ? fmtT(new Date(S.end)) : '—'}</div><div class="lc-sub">${S.end ? fmtD(new Date(S.end)) : 'Set plan end in Setup'}</div></div>
+      <div class="lc-box"><div class="lc-lbl">Received</div><div class="lc-val gold">${n1(S.received)} <small>m³</small></div><div class="lc-sub">${S.trucks} trucks • Rej ${S.rejected} • Mix NOT OK ${S.notOk}</div></div>
+      <div class="lc-box"><div class="lc-lbl">Balance</div><div class="lc-val">${n1(S.balance)} <small>m³</small></div><div class="lc-sub">≈ ${S.truckLeft} trucks @ ${S.avgLoad.toFixed(1)} m³</div></div>
+    </div>
+    <div class="lc-sec">
+      <div class="lc-sec-t"><span>PROGRESS</span><span style="color:#fff;font-size:18px;letter-spacing:0;">${S.pct.toFixed(1)}%</span></div>
+      <div class="lc-sub">Start: ${S.start ? fmtDT(new Date(S.start)) : '—'} | Target: <b style="color:#e8c547">${S.end ? fmtDT(new Date(S.end)) : '—'}</b> | Time left: <b style="color:#e8c547">${S.timeLeftH !== null ? S.timeLeftH.toFixed(1) + ' h' : '—'}</b></div>
+      <div class="lc-bar"><div class="lc-bar-f" style="width:${Math.min(100, S.pct)}%"></div>${S.totalH ? `<div class="lc-bar-m" style="left:${S.timePct}%"></div>` : ''}</div>
+      <div class="lc-sub" style="margin-top:3px;">Gold = quantity received · White mark = time elapsed</div>
+    </div>
+    <div class="lc-sec" onclick="openChart()" style="cursor:pointer;">
+      <div class="lc-sec-t"><span>SPEED REQUIRED TO ACHIEVE TARGET</span><span class="lc-hint">📈 TAP FOR CHART</span></div>
+      <div class="lc-grid" style="margin-bottom:0;">
+        <div class="lc-box click"><div class="lc-lbl">Required Rate</div><div class="lc-val gold">${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'} <small>m³/h</small></div><div class="lc-sub">to finish by target time</div></div>
+        <div class="lc-box click"><div class="lc-lbl">Current Rate (60 min)</div><div class="lc-val">${S.rate60.toFixed(1)} <small>m³/h</small></div><div class="lc-sub">Avg ${S.avgRate.toFixed(1)} m³/h</div></div>
+        <div class="lc-box click"><div class="lc-lbl">Planned Rate</div><div class="lc-val">${S.plannedRate.toFixed(1)} <small>m³/h</small></div><div class="lc-sub">Plan by now ${n1(S.targetByNow)} m³</div></div>
+        <div class="lc-box click"><div class="lc-lbl">Expected Finish</div><div class="lc-val">${S.eta ? fmtT(new Date(S.eta)) : '—'}</div><div class="lc-sub">${S.eta ? fmtD(new Date(S.eta)) + ' • at current rate' : 'waiting for trucks'}</div></div>
+      </div>
+      <div class="lc-sub" style="margin-top:5px;text-align:center;font-size:10px;font-weight:800;color:${S.ahead >= 0 ? '#6ee7b7' : '#fca5a5'};">${S.trucks && S.totalH ? `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead of' : 'behind'} plan` : ''}${S.etaAvg && S.trucks ? ` • At avg rate finish ${fmtDT(new Date(S.etaAvg))}` : ''}</div>
+      <div class="lc-pill ${pill}">${S.status}</div>
+    </div>
+    <div class="lc-sec">
+      <div class="lc-sec-t"><span>CHECKPOINT-WISE RECEIVED</span><span class="lc-hint">TAP → POUR CARD</span></div>
+      ${S.cps.map(c => `<div class="lc-cp" onclick="gotoCP('${esc(c.id)}')"><div><div class="lc-lbl">${esc(c.id)} • Pumps ${esc(c.pumps.join(', ') || '—')}</div><div class="lc-val gold" style="font-size:16px;">${n1(c.qty)} <small>m³</small></div></div><div style="text-align:right;" class="lc-sub">${c.n} trucks<br>${S.received ? (c.qty / S.received * 100).toFixed(0) : 0}%</div></div>`).join('')}
+    </div>`;
+  if ($('chartModal').classList.contains('open')) renderChart();
+}
+function cumChartSVG(S, W = 360, H = 190) {
+  const L = 38, R = 8, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
+  const t0 = S.start || S.firstTs || S.now; const span = (S.end || S.now) - t0; const t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6, (S.eta && S.eta - t0 < span * 1.6) ? S.eta : 0);
+  const yMax = Math.max(S.target, S.received, 1) * 1.08;
+  const X = ts => L + (ts - t0) / (t1 - t0) * pw, Y = v => T + ph - v / yMax * ph;
+  const pts = [{ ts: t0, cum: 0 }, ...S.points.filter(p => p.ts >= t0)];
+  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.ts).toFixed(1)},${Y(p.cum).toFixed(1)}`).join(' ');
+  const last = pts[pts.length - 1];
+  let grid = ''; for (let i = 0; i <= 4; i++) { const v = yMax / 4 * i; grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${L - 3}" y="${Y(v) + 3}" font-size="7.5" text-anchor="end" fill="#64748b">${Math.round(v)}</text>`; }
+  const xl = [t0, (t0 + t1) / 2, t1].map(ts => `<text x="${X(ts)}" y="${H - 12}" font-size="7.5" text-anchor="middle" fill="#64748b">${fmtD(new Date(ts)).replace(/^\w+ /, '')}</text><text x="${X(ts)}" y="${H - 3}" font-size="7.5" text-anchor="middle" fill="#64748b">${fmtT(new Date(ts))}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${grid}${xl}
+    ${S.end && S.start ? `<line x1="${X(S.start)}" y1="${Y(0)}" x2="${X(S.end)}" y2="${Y(S.target)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(S.end) - 2}" y="${Y(S.target) - 4}" font-size="8" text-anchor="end" fill="#475569" font-weight="800">TARGET ${n1(S.target)} m³</text>` : ''}
+    <path d="${path} L${X(last.ts)},${Y(0)} L${X(t0)},${Y(0)} Z" fill="rgba(201,162,39,.18)"/>
+    <path d="${path}" fill="none" stroke="#c9a227" stroke-width="2"/>
+    <circle cx="${X(last.ts)}" cy="${Y(last.cum)}" r="3.5" fill="#c9a227"/>
+    <line x1="${X(S.now)}" x2="${X(S.now)}" y1="${T}" y2="${T + ph}" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 2"/><text x="${X(S.now)}" y="${T - 2}" font-size="7.5" text-anchor="middle" fill="#2563eb" font-weight="800">NOW</text>
+  </svg><div style="font-size:8.5px;color:#64748b;text-align:center;">Gold = actual received · Grey dashed = planned progress to target</div>`;
+}
+function renderChart() {
+  const S = lastStats || computeStats(getActiveTower());
+  $('chartTitle').textContent = `📈 Pour Rate • ${S.t.name}`;
+  $('cumGraph').innerHTML = cumChartSVG(S);
   const now = new Date(); now.setMinutes(0, 0, 0); hourData = [];
+  const app = records.filter(r => r.towerId === S.t.id && r.action === 'Approved');
   for (let i = 11; i >= 0; i--) { const s = now.getTime() - i * 3600000; const inH = app.filter(r => r.timestamp >= s && r.timestamp < s + 3600000);
     hourData.push({ s, q: inH.reduce((a, r) => a + (Number(r.qty) || 0), 0), n: inH.length }); }
-  const maxQ = Math.max(planRate, ...hourData.map(h => h.q), 1), W = 360, H = 90, bw = W / 12;
-  const py = H - 14 - (planRate / maxQ) * (H - 24);
+  const planRate = S.plannedRate, base = Math.max(planRate, ...hourData.map(h => h.q), 1); const showReq = S.requiredRate && S.requiredRate <= base * 1.6; const maxQ = Math.max(base, showReq ? S.requiredRate : 0), W = 360, H = 100, bw = W / 12;
+  const yy = v => H - 14 - (v / maxQ) * (H - 24);
   $('hourGraph').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
     ${hourData.map((h, i) => { const bh = (h.q / maxQ) * (H - 24); const col = h.q >= planRate && h.q > 0 ? '#10b981' : '#2563eb';
       return `<g onclick="hourTap(${i})" style="cursor:pointer;"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>
       <rect x="${i * bw + 3}" y="${H - 14 - bh}" width="${bw - 6}" height="${Math.max(1, bh)}" rx="3" fill="${col}"/>
       <text x="${i * bw + bw / 2}" y="${H - 3}" font-size="8" text-anchor="middle" fill="#64748b">${String(new Date(h.s).getHours()).padStart(2, '0')}</text>
       ${h.q ? `<text x="${i * bw + bw / 2}" y="${H - 17 - bh}" font-size="7.5" font-weight="800" text-anchor="middle" fill="#0f172a">${h.q.toFixed(0)}</text>` : ''}</g>`; }).join('')}
-    ${planRate ? `<line x1="0" x2="${W}" y1="${py}" y2="${py}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${W - 2}" y="${py - 3}" font-size="8" text-anchor="end" fill="#b45309" font-weight="800">Plan ${planRate.toFixed(0)}</text>` : ''}
-  </svg>`;
+    ${planRate ? `<line x1="0" x2="${W}" y1="${yy(planRate)}" y2="${yy(planRate)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${W - 2}" y="${yy(planRate) - 3}" font-size="8" text-anchor="end" fill="#b45309" font-weight="800">Plan ${planRate.toFixed(0)}</text>` : ''}
+    ${showReq ? `<line x1="0" x2="${W}" y1="${yy(S.requiredRate)}" y2="${yy(S.requiredRate)}" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 3"/><text x="2" y="${yy(S.requiredRate) - 3}" font-size="8" fill="#dc2626" font-weight="800">Required ${S.requiredRate.toFixed(0)}</text>` : ''}
+  </svg>${S.requiredRate && !showReq ? `<div class="hour-info" style="color:#dc2626;">Required rate ${S.requiredRate.toFixed(0)} m³/h (off scale)</div>` : ''}`;
+  const per = S.target / Math.max(1, S.cps.length);
+  $('cpProgress').innerHTML = S.cps.map(c => { const p = per ? Math.min(100, c.qty / per * 100) : 0;
+    return `<div class="prog-row" onclick="closeModal('chartModal');gotoCP('${esc(c.id)}')"><div class="prog-name">${esc(c.id)}<small>Pumps ${esc(c.pumps.join(',') || '—')}</small></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div><div class="prog-txt">${c.qty.toFixed(0)} m³ • ${c.n}T</div></div>`; }).join('');
 }
+window.openChart = () => { renderChart(); openModal('chartModal'); };
 window.hourTap = i => { const h = hourData[i]; if (!h) return; const a = new Date(h.s), b = new Date(h.s + 3600000);
   $('hourInfo').textContent = `${String(a.getHours()).padStart(2,'0')}:00–${String(b.getHours()).padStart(2,'0')}:00 → ${h.q.toFixed(1)} m³ • ${h.n} truck(s)`; };
+
+/* WhatsApp status as image (canvas) */
+async function buildStatusImage() {
+  const S = computeStats(getActiveTower()), t = S.t, m = activeMix();
+  const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = 2600; const g = c.getContext('2d');
+  const GOLD = '#d4af37', GOLD2 = '#e8c547', F = 'Helvetica, Arial, sans-serif';
+  const txt = (s, x, y, size, col, w = 700, align = 'left', sp = 0) => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; if ('letterSpacing' in g) g.letterSpacing = sp + 'px'; g.fillText(s, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px'; };
+  const box = (x, y, w, h, top = true) => { g.fillStyle = '#151515'; g.strokeStyle = '#2a2a2a'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill(); g.stroke(); if (top) { g.fillStyle = '#c9a227'; g.fillRect(x + 14, y, w - 28, 4); } };
+  g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, W, c.height);
+  try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(50, 46, 130, 130, 22); g.clip(); g.drawImage(li, 50, 46, 130, 130); g.restore(); } catch {}
+  txt('SOBHA CENTRAL', 210, 74, 26, GOLD, 800, 'left', 6); txt('CONCRETE UPDATE', 210, 118, 40, '#fff', 700, 'left', 2);
+  txt(t.name.toUpperCase(), 210, 166, 46, GOLD2, 900); txt(`${S.lastPlant || 'Ready-mix'} · ${t.grade}${m ? ' · ' + m.name : ''}`.slice(0, 60), 210, 204, 26, '#a3a3a3', 500);
+  txt(fmtD(new Date()), W - 50, 80, 30, GOLD2, 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 50, 120, 26, '#d4d4d4', 600, 'right');
+  txt(`Last entry ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 50, 156, 24, '#a3a3a3', 500, 'right');
+  txt(`${ctx.level} / ${ctx.location}`, W - 50, 192, 24, '#a3a3a3', 500, 'right');
+  g.fillStyle = '#c9a227'; g.fillRect(40, 232, W - 80, 4);
+  const bw = (W - 120) / 2; let y = 262;
+  const kv = (x, y, lbl, val, unit, col, sub) => { box(x, y, bw, 170); txt(lbl, x + 30, y + 50, 24, '#9ca3af', 800, 'left', 3); txt(val, x + 30, y + 118, 62, col, 900); if (unit) { g.font = `900 62px ${F}`; const w = g.measureText(val).width; txt(unit, x + 40 + w, y + 118, 28, '#a3a3a3', 600); } if (sub) txt(sub, x + 30, y + 152, 22, '#a3a3a3', 500); };
+  kv(40, y, 'TARGET QTY', n1(S.target), 'm³', '#fff'); kv(80 + bw, y, 'TARGET TIME', S.end ? fmtT(new Date(S.end)) : '—', '', '#fff', S.end ? fmtD(new Date(S.end)) : '');
+  y += 190; kv(40, y, 'RECEIVED', n1(S.received), 'm³', GOLD2, `${S.trucks} trucks • Rej ${S.rejected}`); kv(80 + bw, y, 'BALANCE', n1(S.balance), 'm³', '#fff', `≈ ${S.truckLeft} trucks`);
+  y += 200; box(40, y, W - 80, 250, false);
+  txt('PROGRESS', 70, y + 50, 26, GOLD, 900, 'left', 4); txt(`${S.pct.toFixed(1)}%`, 70, y + 130, 80, GOLD2, 900);
+  txt(`Start: ${S.start ? fmtDT(new Date(S.start)) : '—'}  |  Target: ${S.end ? fmtDT(new Date(S.end)) : '—'}`, W - 70, y + 72, 24, '#d4d4d4', 500, 'right');
+  txt(`Time left: ${S.timeLeftH !== null ? S.timeLeftH.toFixed(1) + ' h' : '—'}`, W - 70, y + 112, 26, GOLD2, 700, 'right');
+  g.fillStyle = '#262626'; g.beginPath(); g.roundRect(70, y + 165, W - 140, 30, 15); g.fill();
+  const gr = g.createLinearGradient(70, 0, W - 70, 0); gr.addColorStop(0, '#8a6d1a'); gr.addColorStop(1, '#e8c547'); g.fillStyle = gr;
+  g.beginPath(); g.roundRect(70, y + 165, Math.max(30, (W - 140) * Math.min(100, S.pct) / 100), 30, 15); g.fill();
+  if (S.totalH) { g.fillStyle = '#fff'; g.fillRect(70 + (W - 140) * S.timePct / 100 - 3, y + 156, 6, 48); }
+  txt('Gold bar = quantity received · White mark = time elapsed', 70, y + 232, 21, '#a3a3a3', 500);
+  y += 270; box(40, y, W - 80, 470, false); txt('SPEED REQUIRED TO ACHIEVE TARGET', 70, y + 50, 26, GOLD, 900, 'left', 4);
+  const sw = (W - 140 - 20) / 2; const sp = (x, yy, lbl, val, sub, col) => { box(x, yy, sw, 150, false); txt(lbl, x + 26, yy + 42, 22, '#9ca3af', 800, 'left', 3); txt(val, x + 26, yy + 102, 52, col, 900); txt(sub, x + 26, yy + 134, 21, '#a3a3a3', 500); };
+  sp(70, y + 75, 'REQUIRED RATE', S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—', 'm³/h to finish by target', GOLD2);
+  sp(90 + sw, y + 75, 'CURRENT RATE (60 MIN)', S.rate60.toFixed(1), `m³/h • avg ${S.avgRate.toFixed(1)}`, '#fff');
+  sp(70, y + 240, 'PLANNED RATE', S.plannedRate.toFixed(1), 'm³/h', '#fff');
+  sp(90 + sw, y + 240, 'EXPECTED FINISH', S.eta ? fmtT(new Date(S.eta)) : '—', S.eta ? fmtD(new Date(S.eta)) + ' at current rate' : 'waiting', '#fff');
+  const bad = S.status === 'BEHIND PLAN'; g.fillStyle = bad ? '#2a0f0f' : '#2a2208'; g.strokeStyle = bad ? '#ef4444' : '#c9a227'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(70, y + 405, W - 140, 50, 12); g.fill(); g.stroke(); txt(S.status, W / 2, y + 440, 28, bad ? '#fca5a5' : GOLD2, 900, 'center', 6);
+  y += 490; const ch = 70 + S.cps.length * 110; box(40, y, W - 80, ch, false); txt('CHECKPOINT-WISE RECEIVED', 70, y + 50, 26, GOLD, 900, 'left', 4);
+  S.cps.forEach((cp, i) => { const yy = y + 75 + i * 110; g.fillStyle = '#0b0b0c'; g.strokeStyle = '#2a2a2a'; g.beginPath(); g.roundRect(70, yy, W - 140, 95, 14); g.fill(); g.stroke();
+    txt(`${cp.id}  •  PUMPS ${cp.pumps.join(', ') || '—'}`, 96, yy + 34, 22, '#9ca3af', 800, 'left', 3); txt(`${n1(cp.qty)} m³`, 96, yy + 80, 40, GOLD2, 900); txt(`${cp.n} trucks`, W - 96, yy + 70, 26, '#a3a3a3', 600, 'right'); });
+  y += ch + 20; txt(`${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead of' : 'behind'} plan  •  Mix NOT OK: ${S.notOk}`, W / 2, y + 30, 26, S.ahead >= 0 ? '#6ee7b7' : '#fca5a5', 800, 'center');
+  y += 60; box(40, y, W - 80, 470, false); txt('CUMULATIVE RECEIVED vs PLAN', 70, y + 50, 26, GOLD, 900, 'left', 4);
+  { const L = 150, R = W - 80, T = y + 80, Bt = y + 400; const t0 = S.start || S.firstTs || S.now; const span = (S.end || S.now) - t0;
+    const t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6, (S.eta && S.eta - t0 < span * 1.6) ? S.eta : 0); const yMax = Math.max(S.target, S.received, 1) * 1.08;
+    const X = ts => L + (ts - t0) / (t1 - t0) * (R - L), Y = v => Bt - v / yMax * (Bt - T);
+    g.strokeStyle = '#2a2a2a'; g.lineWidth = 1.5; for (let i = 0; i <= 4; i++) { const v = yMax / 4 * i; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); txt(String(Math.round(v)), L - 12, Y(v) + 8, 20, '#a3a3a3', 500, 'right'); }
+    [t0, (t0 + t1) / 2, t1].forEach(ts => { txt(fmtD(new Date(ts)).replace(/^\w+ /, ''), X(ts), Bt + 30, 19, '#a3a3a3', 500, 'center'); txt(fmtT(new Date(ts)), X(ts), Bt + 54, 19, '#a3a3a3', 500, 'center'); });
+    if (S.end && S.start) { g.setLineDash([12, 9]); g.strokeStyle = '#e5e5e5'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(S.start), Y(0)); g.lineTo(X(S.end), Y(S.target)); g.stroke(); g.setLineDash([]);
+      txt(`TARGET ${n1(S.target)} m³`, R, T - 8, 21, '#e5e5e5', 700, 'right'); }
+    const pts = [{ ts: t0, cum: 0 }, ...S.points.filter(p => p.ts >= t0)];
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.ts), Y(p.cum)) : g.moveTo(X(p.ts), Y(p.cum)));
+    const lp = pts[pts.length - 1]; g.lineTo(X(lp.ts), Y(0)); g.lineTo(X(t0), Y(0)); g.closePath(); g.fillStyle = 'rgba(201,162,39,.22)'; g.fill();
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.ts), Y(p.cum)) : g.moveTo(X(p.ts), Y(p.cum))); g.strokeStyle = GOLD2; g.lineWidth = 5; g.stroke();
+    g.fillStyle = GOLD2; g.beginPath(); g.arc(X(lp.ts), Y(lp.cum), 10, 0, 7); g.fill(); }
+  y += 490;
+  const finalH = y + 10; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.fillStyle = '#0b0b0c'; og.fillRect(0, 0, W, finalH); og.drawImage(c, 0, 0);
+  return new Promise(res => out.toBlob(b => res(b), 'image/png'));
+}
+async function shareStatusImage() {
+  busy(true, 'Creating image…');
+  try {
+    const blob = await buildStatusImage(); const t = getActiveTower();
+    const file = new File([blob], `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_Concrete_Update.png`, { type:'image/png' });
+    busy(false);
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { try { await navigator.share({ files:[file], title:'Sobha Central – Concrete Update' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    download(blob, file.name); toast('Image saved – send it in WhatsApp');
+  } catch (e) { busy(false); toast('Could not create image'); }
+}
 window.gotoCP = id => { if (cpLocked && id !== currentCP) return toast(`Locked to ${currentCP}`); currentCP = id; saveConfig(); gotoTab('report'); };
 function gotoTab(tab) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -1307,7 +1480,8 @@ function renderReportTable(cpRecs, idx) {
 }
 function mixDetailText(r) {
   const d = r.mixDetails || []; if (!d.length) return '';
-  return 'Batch vs Design: ' + d.filter(x => x.act !== null).map(x => `${x.item} ${x.act}/${x.tgt} ${x.ok ? '✓' : '✗'}`).join(' • ');
+  const v = d.filter(x => x.act !== null && x.tgt); if (!v.length) return '';
+  return 'Batched/m³ vs Design: ' + v.map(x => `${x.item} ${x.act}/${x.tgt} ${x.ok ? '✓' : '✗'}`).join(' • ');
 }
 window.deleteRecord = async id => { if (!canEdit()) return; const r = records.find(x => x.id === id); if (!r) return;
   if (!confirm(`Delete truck ${r.truckNo || ''} (DN ${r.delNote || '—'})? This can't be undone.`)) return; await deleteRecordDB(id); refreshUI(); toast('Deleted'); };
@@ -1439,7 +1613,7 @@ function updateThumbs() {
   $('ticketThumb').innerHTML = ticket?.final ? `<img src="${ticket.final}"><span class="thumb-tag">✓</span><button class="thumb-del" type="button" onclick="clearTicket(event)">×</button>` : 'No<br>Ticket';
   $('testThumb').innerHTML = currentTestPhotos.length ? `<img src="${currentTestPhotos[0]}"><span class="thumb-tag">${currentTestPhotos.length}</span><button class="thumb-del" type="button" onclick="clearTests(event)">×</button>` : 'No<br>Photo';
 }
-window.clearTicket = e => { e.stopPropagation(); ticket = null; currentBatchItems = {}; renderCompare(); updateThumbs(); $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple'; };
+window.clearTicket = e => { e.stopPropagation(); ticket = null; currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = []; renderCompare(); updateThumbs(); $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple'; };
 window.clearTests = e => { e.stopPropagation(); currentTestPhotos = []; updateThumbs(); };
 let cropTimer = null;
 window.openPhotoView = which => {
@@ -1669,11 +1843,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // live
   $('syncNowBtn').onclick = syncWithCloud;
+  $('chartBtn').onclick = () => window.openChart();
+  $('waImgBtn').onclick = shareStatusImage;
   $('waStatusBtn').onclick = () => {
-    const t = getActiveTower(); const tr = records.filter(r => r.towerId === t.id), app = tr.filter(r => r.action === 'Approved');
-    const q = app.reduce((s, r) => s + (Number(r.qty) || 0), 0), tgt = Number(t.plannedQty) || 1, rem = Math.max(0, tgt - q);
-    const cps = t.checkpoints.map(c => `• ${c.id} (P ${c.pumps.join(',')}): ${app.filter(r => r.cp === c.id).reduce((s, r) => s + (Number(r.qty) || 0), 0).toFixed(1)} m³`).join('\n');
-    const msg = `🏗️ *SOBHA CENTRAL – LIVE POUR UPDATE*\n📍 *${t.name}* • ${ctx.level} / ${ctx.location} (${t.grade})\n✅ Done: *${q.toFixed(1)} m³* (${(q / tgt * 100).toFixed(1)}%)\n⏳ Remaining: *${rem.toFixed(1)} m³* (~${Math.ceil(rem / 11)} trucks)\n🚚 ${app.length} approved | ${tr.length - app.length} rejected | Mix NOT OK: ${tr.filter(r => r.mixCheck === 'NOT OK').length}\n⚡ Rate: Plan ${$('kpiPlannedRate').textContent} | Actual ${$('kpiActualRate').textContent}\n📌 Check Points:\n${cps}\n🕒 ${new Date().toLocaleString('en-GB')}`;
+    const S = computeStats(getActiveTower()), t = S.t;
+    const msg = `🏗️ *SOBHA CENTRAL – CONCRETE UPDATE*\n📍 *${t.name}* • ${ctx.level} / ${ctx.location} • ${t.grade}\n🎯 Target: ${n1(S.target)} m³ by ${S.end ? fmtDT(new Date(S.end)) : '—'}\n✅ Received: *${n1(S.received)} m³* (${S.pct.toFixed(1)}%) • ${S.trucks} trucks\n⏳ Balance: *${n1(S.balance)} m³* (~${S.truckLeft} trucks)\n⚡ Current ${S.rate60.toFixed(1)} m³/h • Avg ${S.avgRate.toFixed(1)} • Plan ${S.plannedRate.toFixed(1)} • Required ${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'}\n🏁 Expected finish: ${S.eta ? fmtDT(new Date(S.eta)) : '—'} • *${S.status}*\n📌 ${S.cps.map(c => `${c.id} (P ${c.pumps.join(',')}): ${n1(c.qty)} m³`).join(' | ')}\n🚫 Rejected ${S.rejected} • Mix NOT OK ${S.notOk}\n🕒 ${new Date().toLocaleString('en-GB')}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -1696,7 +1870,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // entry
   $('stOk').onclick = () => { currentAction = 'Approved'; $('stOk').classList.add('active'); $('stRej').classList.remove('active'); };
   $('stRej').onclick = () => { currentAction = 'Rejected'; $('stRej').classList.add('active'); $('stOk').classList.remove('active'); };
-  ['fTemp','fSlump','fGrade'].forEach(id => $(id).addEventListener('input', updateAutoFields));
+  ['fTemp','fSlump','fGrade','fQty'].forEach(id => $(id).addEventListener('input', updateAutoFields));
   $('fMixOverride').addEventListener('change', updateAutoFields);
   $('aiScanBtn').onclick = scanTicketWithAI;
 
@@ -1707,7 +1881,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const orig = await shrink(await fileToDataURL(f), 2000, 0.85);
       ticket = { orig, crop:{ l:0, t:0, r:0, b:0 }, rot:0, enhance:true, final:null };
       ticket.crop = await autoDetectPage(orig);
-      await finalizeTicket(); currentBatchItems = {}; renderCompare(); updateThumbs();
+      await finalizeTicket(); currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = []; renderCompare(); updateThumbs();
       const cropped = ticket.crop.l + ticket.crop.t + ticket.crop.r + ticket.crop.b > 0.02;
       $('ocrStatus').textContent = cropped ? 'Page auto-cropped ✓' : 'Photo ready ✓'; $('ocrStatus').className = 'badge badge-pass';
     } catch { toast('Could not read photo'); }
@@ -1731,14 +1905,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       plantName: $('fPlantName').value.trim(), plantNo: $('fPlantNo').value.trim(), delNote: $('fNote').value.trim(), truckNo: $('fTruck').value.trim(),
       grade: $('fGrade').value.trim(), qty: num($('fQty').value) || 0, batchTime: $('fBatch').value, truckIn: $('fIn').value,
       slump: $('fSlump').value, temp: $('fTemp').value, tempCtrl: tempCtrlOf($('fTemp').value), pourStart: $('fStart').value, pourEnd: $('fEnd').value,
-      cubes: $('fCubes').value, cubeId: $('fCubeId').value.trim(), batchItems: { ...currentBatchItems }, mixId: activeMixId, mixDetails: ev.details,
+      cubes: $('fCubes').value, cubeId: $('fCubeId').value.trim(), batchItems: { ...currentBatchItems }, ticketDesign: { ...currentTicketDesign }, materials: currentMaterials.slice(), mixId: activeMixId, mixDetails: ev.details,
       mixOverride: ov, mixCheck: ov || ev.auto, action: currentAction, remarks: $('fRemarks').value.trim(),
       ticketPhoto: ticket ? ticket.final : null, testPhotos: [...currentTestPhotos]
     };
     records.push(rec); await saveRecordDB(rec); pushRecordToCloud(rec);
-    const keepPlant = [$('fPlantName').value, $('fPlantNo').value];
-    ['fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => $(id).value = '');
-    $('fPlantName').value = keepPlant[0]; $('fPlantNo').value = keepPlant[1]; $('fMixOverride').value = '';
+    ['fPlantName','fPlantNo','fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => $(id).value = ''); $('fPump').value = ''; currentTicketDesign = {}; currentMaterials = [];
+    $('fMixOverride').value = '';
     ticket = null; currentTestPhotos = []; currentBatchItems = {}; $('aiErrorBox').style.display = 'none';
     $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple';
     $('stOk').click(); updateThumbs(); renderCompare(); refreshUI(); window.scrollTo(0, 0);
