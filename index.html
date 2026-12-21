@@ -38,17 +38,17 @@
   .role-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
   /* CP Bar */
-  .cp-bar { display: flex; gap: 8px; padding: 10px 14px 6px; max-width: 960px; margin: 0 auto; }
+  .cp-bar { display: flex; gap: 8px; padding: 10px 14px 6px; max-width: 1100px; margin: 0 auto; }
   .cp-btn { flex: 1; padding: 9px 10px; border-radius: 999px; border: none; font-size: 12px; font-weight: 800; background: #334155; color: #e2e8f0; cursor: pointer; }
   .cp-btn.active { background: var(--blue); color: #fff; }
 
   /* Tabs */
-  .tabs { display: flex; border-bottom: 2px solid #334155; background: #0f172a; padding: 0 10px; max-width: 960px; margin: 0 auto; }
+  .tabs { display: flex; border-bottom: 2px solid #334155; background: #0f172a; padding: 0 10px; max-width: 1100px; margin: 0 auto; }
   .tab { flex: 1; text-align: center; padding: 11px 6px; font-size: 13px; font-weight: 800; color: #94a3b8; border-bottom: 3px solid transparent; cursor: pointer; }
   .tab.active { color: #facc15; border-bottom-color: #facc15; }
 
   /* Main Container */
-  .container { padding: 12px; max-width: 960px; margin: 0 auto; }
+  .container { padding: 12px; max-width: 1100px; margin: 0 auto; }
   .card { background: var(--panel); color: var(--text); border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
   .card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
   .card-title { font-size: 14px; font-weight: 800; }
@@ -92,59 +92,70 @@
   .action-btn.approved.active { border-color: var(--green); background: #dcfce7; color: #15803d; }
   .action-btn.rejected.active { border-color: var(--red); background: #fee2e2; color: #b91c1c; }
 
-  /* Live Status Dashboard */
+  /* Live Status Compact One-Screen Dashboard */
+  .live-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 680px) { .live-top-grid { grid-template-columns: 1fr; } }
   .stat-green { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
   .stat-amber { background: #fde68a; color: #0f172a; }
-  .stat-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; }
-  .big-num { font-size: 30px; font-weight: 900; margin: 4px 0; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip { background: rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .stat-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; margin-bottom: 10px; }
+  .big-num { font-size: 26px; font-weight: 900; margin: 2px 0; line-height: 1.1; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .chip { background: rgba(255,255,255,0.22); padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
 
-  .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .rate-box { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; text-align: center; }
+  .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .rate-box { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; }
+  .rate-box:hover { transform: translateY(-1px); border-color: var(--blue); }
   .rate-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
-  .rate-val { font-size: 22px; font-weight: 900; margin-top: 2px; color: #0f172a; }
+  .rate-val { font-size: 19px; font-weight: 900; margin-top: 2px; color: #0f172a; }
   .rate-val.actual { color: #059669; }
 
-  .prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 800; }
+  .prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 3px 4px; border-radius: 6px; }
+  .prog-row:hover { background: #f1f5f9; }
   .prog-label { width: 34px; }
-  .prog-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .prog-track { flex: 1; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
   .prog-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.3s ease; }
   .prog-fill.all { background: var(--green); }
-  .prog-text { width: 92px; text-align: right; font-size: 11px; color: #334155; }
+  .prog-text { width: 96px; text-align: right; font-size: 11px; color: #334155; }
 
-  /* Official Landscape Sobha Pour Card PDF Layout */
-  .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 4px; width: 100%; overflow: hidden; }
-  .pdf-grid { display: grid; grid-template-columns: 20px 1fr; border: 1.5px solid #000; width: 100%; }
+  .live-foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 680px) { .live-foot-grid { grid-template-columns: 1fr; } }
+
+  /* Landscape Soft-Copy Preview & PDF Layout */
+  .preview-stage { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+  .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 6px; width: 100%; min-width: 920px; }
+  .pdf-grid { display: grid; grid-template-columns: 22px 1fr; border: 1.5px solid #000; width: 100%; }
   .pdf-side-title {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     text-align: center;
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 800;
     border-right: 1.5px solid #000;
     padding: 4px 2px;
     background: #f1f5f9;
   }
   .pdf-main-col { min-width: 0; width: 100%; }
-  .pdf-top-strip { display: grid; grid-template-columns: 1fr 125px; border-bottom: 1.5px solid #000; font-size: 8.5px; width: 100%; }
-  .pdf-meta-table { width: 100%; border-collapse: collapse; font-size: 8px; }
-  .pdf-meta-table td { border: 1px solid #000; padding: 2px 4px; text-align: left; }
-  .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.5px; display: flex; flex-direction: column; justify-content: space-between; }
-  .pdf-banner { text-align: center; font-weight: 900; font-size: 10px; padding: 3px; border-bottom: 1.5px solid #000; letter-spacing: 0.4px; }
-  .pdf-cp-row { display: flex; justify-content: space-between; padding: 2px 6px; font-size: 8.5px; font-weight: 800; border-bottom: 1px solid #000; }
-  .table-wrap { width: 100%; overflow-x: auto; }
-  table.card-table { width: 100%; border-collapse: collapse; font-size: 7.2px; color: #000; table-layout: fixed; }
-  table.card-table th, table.card-table td { border: 1px solid #000; padding: 3px 1px; text-align: center; word-wrap: break-word; overflow: hidden; }
-  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 6.8px; line-height: 1.15; }
+  .pdf-top-strip { display: grid; grid-template-columns: 1fr 140px; border-bottom: 1.5px solid #000; font-size: 8.5px; width: 100%; }
+  .pdf-meta-table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+  .pdf-meta-table td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
+  .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.8px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pdf-banner { text-align: center; font-weight: 900; font-size: 10.5px; padding: 3px; border-bottom: 1.5px solid #000; letter-spacing: 0.4px; }
+  .pdf-cp-row { display: flex; justify-content: space-between; padding: 3px 6px; font-size: 8.5px; font-weight: 800; border-bottom: 1px solid #000; }
+  table.card-table { width: 100%; border-collapse: collapse; font-size: 7.8px; color: #000; table-layout: fixed; }
+  table.card-table th, table.card-table td { border: 1px solid #000; padding: 4px 2px; text-align: center; word-wrap: break-word; overflow: hidden; }
+  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 7.2px; line-height: 1.15; }
+  .row-actions { display: flex; gap: 2px; justify-content: center; }
+  .act-mini { padding: 1px 4px; font-size: 7px; border-radius: 3px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 700; }
+  .act-mini.edit { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+  .act-mini.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
   .sig-table { width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 4px; table-layout: fixed; }
-  .sig-table th, .sig-table td { border: 1px solid #000; padding: 3px 4px; text-align: left; }
+  .sig-table th, .sig-table td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
   .sig-table th { background: #f1f5f9; }
   .sig-table input { border: none; padding: 1px 2px; font-size: 8px; background: transparent; width: 100%; }
 
   .hidden { display: none !important; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 12px; }
-  .modal { background: var(--panel); color: var(--text); border-radius: 14px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; padding: 14px; }
+  .modal { background: var(--panel); color: var(--text); border-radius: 14px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 14px; }
   .admin-sec { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid #334155; }
 
@@ -154,9 +165,9 @@
     .header, .role-bar, .cp-bar, .tabs, .no-print { display: none !important; }
     .container { max-width: 100%; width: 100%; padding: 0; margin: 0; }
     .card { box-shadow: none; border: none; padding: 0; margin: 0; }
-    .sobha-sheet { border: none; padding: 0; margin: 0; width: 100%; transform: none; page-break-inside: avoid; break-inside: avoid; }
+    .preview-stage { overflow: visible; }
+    .sobha-sheet { border: none; padding: 0; margin: 0; width: 100%; min-width: 0; transform: none; page-break-inside: avoid; break-inside: avoid; }
     .pdf-grid { width: 100%; }
-    .table-wrap { overflow: visible; width: 100%; }
     table.card-table { width: 100%; }
   }
 </style>
@@ -224,6 +235,7 @@
       <div id="aiErrorBox" style="margin-top:8px;font-size:11px;color:#b91c1c;background:#fee2e2;padding:6px 8px;border-radius:6px;display:none;"></div>
     </div>
 
+    <!-- Approved Design Mix kept exactly as before -->
     <div class="card">
       <div class="card-hdr" style="margin-bottom:4px;">
         <div>
@@ -243,9 +255,15 @@
         <span class="card-title">1. Plant Ticket Info</span>
         <span class="badge" id="activeCpBadge">CP1: Pump No. 1 to 6</span>
       </div>
-      <div style="margin-bottom:8px;">
-        <label>Plant Name</label>
-        <input id="plantName" placeholder="e.g. Oryx Mix / Unimix / Transgulf">
+      <div class="grid" style="margin-bottom:8px;">
+        <div>
+          <label>Plant Name</label>
+          <input id="plantName" placeholder="Unmix - Plant name">
+        </div>
+        <div>
+          <label>Plant No.</label>
+          <input id="plantNo" placeholder="e.g. Plant 01 / 02">
+        </div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Del. Note No.</label><input id="delNote" placeholder="DN No"></div>
@@ -253,8 +271,8 @@
         <div><label>Grade (N/mm²)</label><input id="grade" placeholder="C56/70"></div>
       </div>
       <div class="grid-3">
-        <div><label>Quantity (m³)</label><input id="qty" type="number" step="0.1" placeholder="11.0"></div>
-        <div><label>batch time (A)</label><input id="batchTime" placeholder="HH:MM" oninput="autoCalcChecks()"></div>
+        <div><label>Quantity (m³)</label><input id="qty" type="number" step="0.1" placeholder="10.0"></div>
+        <div><label>Batch Time (A)</label><input id="batchTime" placeholder="HH:MM" oninput="autoCalcChecks()"></div>
         <div><label>Pump No</label><input id="pumpNo" placeholder="1"></div>
       </div>
     </div>
@@ -262,21 +280,21 @@
     <div class="card">
       <div class="card-hdr">
         <span class="card-title">2. Onsite QC Checks</span>
-        <span class="badge" id="lapseBadge">Lapse (B-A): —</span>
+        <span class="badge" id="tempCtrlBadge">Temp Ctrl: —</span>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Truck In Time</label><input id="truckInTime" placeholder="HH:MM"></div>
-        <div><label>Slump (mm) at site</label><input id="slump" type="number" placeholder="180" oninput="autoCalcChecks()"></div>
-        <div><label>Temp at site (°C)</label><input id="temp" type="number" step="0.1" placeholder="29.5" oninput="autoCalcChecks()"></div>
+        <div><label>Slump (mm) at site</label><input id="slump" type="number" placeholder="" oninput="autoCalcChecks()"></div>
+        <div><label>Temp at site (°C)</label><input id="temp" type="number" step="0.1" placeholder="" oninput="autoCalcChecks()"></div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Temp Control (Auto)</label><input id="tempCtrl" class="readonly" readonly value="—"></div>
         <div><label>Pour Start Time</label><input id="pourStart" placeholder="HH:MM"></div>
-        <div><label>Pour End Time (B)</label><input id="pourEnd" placeholder="HH:MM" oninput="autoCalcChecks()"></div>
+        <div><label>Pour End Time (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
       </div>
       <div class="grid" style="margin-bottom:8px;">
-        <div><label>No of Cubes</label><input id="cubes" type="number" placeholder="6"></div>
-        <div><label>Cube ID No</label><input id="cubeId" placeholder="T4-001"></div>
+        <div><label>No of Cubes</label><input id="cubes" type="number" placeholder=""></div>
+        <div><label>Cube ID No</label><input id="cubeId" placeholder=""></div>
       </div>
       <div>
         <label>Remarks</label>
@@ -293,89 +311,97 @@
     </div>
   </div>
 
-  <!-- ================= LIVE STATUS TAB ================= -->
+  <!-- ================= LIVE STATUS TAB (ONE-SCREEN COMPACT) ================= -->
   <div id="viewLive" class="hidden">
-    <div class="card stat-green">
-      <div style="font-size:12px;font-weight:700;">Completed • Approved Concrete</div>
-      <div class="big-num" id="statTotal">0.0 m³</div>
-      <div class="chip-row" id="statChips">
-        <span class="chip">0.0%</span>
-        <span class="chip">0 trucks</span>
-        <span class="chip">CP1: 0.0 m³</span>
-        <span class="chip">CP2: 0.0 m³</span>
+    <div class="live-top-grid">
+      <div class="card stat-green" style="margin-bottom:0;">
+        <div style="font-size:11px;font-weight:700;">Completed • Approved Concrete</div>
+        <div class="big-num" id="statTotal">0.0 m³</div>
+        <div class="chip-row" id="statChips">
+          <span class="chip">0.0%</span>
+          <span class="chip">0 trucks</span>
+          <span class="chip">CP1: 0.0 m³</span>
+          <span class="chip">CP2: 0.0 m³</span>
+        </div>
+      </div>
+      <div class="card stat-amber" style="margin-bottom:0;">
+        <div style="font-size:11px;font-weight:800;">REMAINING TO 15,003.24 m³</div>
+        <div class="big-num" id="statRem">15,003.24 m³</div>
+        <div style="font-size:11px;font-weight:700;margin-top:4px;" id="statRemTrucks">~1364 trucks • Rejected: 0</div>
       </div>
     </div>
 
-    <div class="card stat-amber">
-      <div style="font-size:12px;font-weight:800;">REMAINING TO 15,003.24 m³</div>
-      <div class="big-num" id="statRem">15,003.24 m³ • ~1364 trucks</div>
+    <div class="card stat-blue" style="margin-top:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:11px;font-weight:800;">PLANNED POUR: 2026-12-19 03:00 → 2026-12-21 18:00</span>
+        <span style="font-size:11px;font-weight:700;">8 Pumps • 2 CPs • C56/70</span>
+      </div>
     </div>
 
-    <div class="card stat-blue">
-      <div style="font-size:11px;font-weight:800;opacity:0.9;">PLANNED POUR DETAILS</div>
-      <div style="font-size:14px;font-weight:900;margin:4px 0;">Start: 2026-12-19 03:00 → End: 2026-12-21 18:00</div>
-      <div style="font-size:12px;opacity:0.95;">8 Pumps • 2 Check Points • Grade C56/70</div>
-    </div>
-
-    <div class="card">
-      <div class="card-hdr">
-        <span class="card-title">Pouring Rate (m³/hr) & Tracking Graph</span>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr" style="margin-bottom:6px;">
+        <span class="card-title">Pouring Rate (m³/hr) & Tracking Graph (Tap to Inspect)</span>
         <span class="badge" id="rateBadge">Waiting</span>
       </div>
       <div class="rate-grid">
-        <div class="rate-box">
+        <div class="rate-box" onclick="inspectRate('planned')">
           <div class="rate-lbl">Planned Rate</div>
           <div class="rate-val">238.1 m³/hr</div>
         </div>
-        <div class="rate-box">
+        <div class="rate-box" onclick="inspectRate('actual')">
           <div class="rate-lbl">Actual Rate</div>
           <div class="rate-val actual" id="actualRate">0.0 m³/hr</div>
         </div>
       </div>
 
-      <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:#334155;">Progress by Check Point & Total (Planned vs Actual)</div>
-      <div class="prog-row">
+      <div class="prog-row" onclick="inspectCP('CP1')">
         <span class="prog-label">CP1</span>
         <div class="prog-track"><div class="prog-fill" id="barCP1" style="width:0%"></div></div>
         <span class="prog-text" id="txtCP1">0 m³ (0%)</span>
       </div>
-      <div class="prog-row">
+      <div class="prog-row" onclick="inspectCP('CP2')">
         <span class="prog-label">CP2</span>
         <div class="prog-track"><div class="prog-fill" id="barCP2" style="width:0%"></div></div>
         <span class="prog-text" id="txtCP2">0 m³ (0%)</span>
       </div>
-      <div class="prog-row" style="margin-bottom:12px;">
+      <div class="prog-row" style="margin-bottom:8px;" onclick="inspectCP('ALL')">
         <span class="prog-label">ALL</span>
         <div class="prog-track"><div class="prog-fill all" id="barALL" style="width:0%"></div></div>
         <span class="prog-text" id="txtALL">0 m³ (0.0%)</span>
       </div>
 
+      <div id="graphActionDetail" style="font-size:11px;background:#eef2ff;color:#1e3a8a;padding:7px 10px;border-radius:8px;margin-bottom:8px;font-weight:700;">
+        Tap Planned Rate, Actual Rate, CP1, CP2, or ALL to view pump/rate breakdown.
+      </div>
+
       <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Send Live Status on WhatsApp</button>
     </div>
 
-    <div class="card">
-      <div class="card-hdr">
-        <span class="card-title">Overall Progress</span>
-        <span style="font-size:12px;font-weight:800;color:#dc2626;" id="rejCount">Rejected: 0</span>
+    <div class="live-foot-grid">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-hdr" style="margin-bottom:4px;">
+          <span class="card-title">Overall Progress</span>
+          <span style="font-size:11px;font-weight:800;color:#dc2626;" id="rejCount">Rejected: 0</span>
+        </div>
+        <div class="prog-track" style="height:12px;margin-bottom:5px;"><div class="prog-fill all" id="barOverall" style="width:0%"></div></div>
+        <div style="text-align:center;font-size:11px;font-weight:800;color:#334155;" id="overallTxt">0.0 / 15,003.24 m³ • 0.0%</div>
       </div>
-      <div class="prog-track" style="height:14px;margin-bottom:6px;"><div class="prog-fill all" id="barOverall" style="width:0%"></div></div>
-      <div style="text-align:center;font-size:12px;font-weight:800;color:#334155;" id="overallTxt">0.0 / 15,003.24 m³ • 0.0%</div>
-    </div>
 
-    <div class="card">
-      <div class="card-hdr">
-        <span class="card-title">Cloud Sync & Storage</span>
-        <span class="badge" id="syncBadge">Local Mode</span>
-      </div>
-      <div style="font-size:12px;color:#475569;margin-bottom:8px;" id="syncInfo">0 records stored locally.</div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-blue" onclick="syncNow()">Sync Now</button>
-        <button class="btn btn-dark" onclick="backupJSON()">Backup JSON</button>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-hdr" style="margin-bottom:4px;">
+          <span class="card-title">Cloud Sync</span>
+          <span class="badge" id="syncBadge">Local Mode</span>
+        </div>
+        <div style="font-size:11px;color:#475569;margin-bottom:6px;" id="syncInfo">0 records stored locally.</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-blue" style="padding:7px;font-size:12px;" onclick="syncNow()">Sync</button>
+          <button class="btn btn-dark" style="padding:7px;font-size:12px;" onclick="backupJSON()">JSON</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= POUR CARD TAB (LANDSCAPE SOBHA PDF FORMAT) ================= -->
+  <!-- ================= POUR CARD TAB (SOFT COPY PREVIEW + EDIT/DELETE + LANDSCAPE PDF/EXCEL) ================= -->
   <div id="viewCard" class="hidden">
     <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:6px;align-items:center;">
@@ -383,97 +409,143 @@
         <span style="font-size:12px;font-weight:800;color:#0f172a;" id="setLabel">Set #1 (Trucks 1–15)</span>
         <button class="btn-sm" onclick="changeSet(1)">Next Set ▶</button>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn-sm" onclick="exportCSV()">Export CSV</button>
-        <button class="btn-sm" onclick="window.print()">Export PDF</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <span class="badge ok">Soft Copy Preview (Landscape)</span>
+        <button class="btn-sm btn-upload" onclick="exportCSV()">Export Excel (CSV)</button>
+        <button class="btn-sm btn-retake" onclick="window.print()">Export PDF (Landscape)</button>
       </div>
     </div>
 
-    <div class="sobha-sheet">
-      <div class="pdf-grid">
-        <div class="pdf-side-title">Field Record of Concrete (SCL)</div>
-        <div class="pdf-main-col">
-          <div class="pdf-top-strip">
-            <table class="pdf-meta-table">
-              <tr><td><b>Project:</b> Sobha Central</td><td><b>Client:</b> Sobha Realty</td></tr>
-              <tr><td><b>Consultant:</b> PNC Architects</td><td><b>Contractor:</b> Sobha Constructions LLC</td></tr>
-              <tr><td><b>Grade of Concrete:</b> C56/70</td><td><b>Location / Area:</b> T-4 Raft</td></tr>
-            </table>
-            <div class="pdf-doc-box">
-              <div style="font-weight:900;font-size:9px;text-align:center;">SOBHA<br><span style="font-size:6.5px;">CONSTRUCTIONS</span></div>
-              <div>SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate">21/12/2026</span></div>
+    <div class="preview-stage">
+      <div class="sobha-sheet">
+        <div class="pdf-grid">
+          <div class="pdf-side-title">Field Record of Concrete (SCL)</div>
+          <div class="pdf-main-col">
+            <div class="pdf-top-strip">
+              <table class="pdf-meta-table">
+                <tr><td><b>Project:</b> Sobha Central</td><td><b>Client:</b> Sobha Realty</td></tr>
+                <tr><td><b>Consultant:</b> PNC Architects</td><td><b>Contractor:</b> Sobha Constructions LLC</td></tr>
+                <tr><td><b>Grade of Concrete:</b> C56/70</td><td><b>Location / Area:</b> T-4 Raft</td></tr>
+              </table>
+              <div class="pdf-doc-box">
+                <div style="font-weight:900;font-size:9px;text-align:center;">SOBHA<br><span style="font-size:6.5px;">CONSTRUCTIONS</span></div>
+                <div>SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate">21/12/2026</span></div>
+              </div>
             </div>
-          </div>
 
-          <div class="pdf-banner">SOBHA CONSTRUCTIONS LLC. — QUALITY MANAGEMENT SYSTEM — FIELD RECORD OF CONCRETE</div>
-          <div class="pdf-cp-row">
-            <span id="sheetCP">Check Point - 01 (Pump No. 1 to 6)</span>
-            <span id="sheetSet">Set #1 (Trucks 1–15) • Page 1/1</span>
-          </div>
+            <div class="pdf-banner">SOBHA CONSTRUCTIONS LLC. — QUALITY MANAGEMENT SYSTEM — FIELD RECORD OF CONCRETE</div>
+            <div class="pdf-cp-row">
+              <span id="sheetCP">Check Point - 01 (Pump No. 1 to 6)</span>
+              <span id="sheetSet">Set #1 (Trucks 1–15) • Page 1/1</span>
+            </div>
 
-          <div class="table-wrap">
             <table class="card-table">
               <thead>
                 <tr>
-                  <th style="width:3%;">S/N</th>
-                  <th style="width:7%;">Plant<br>Name</th>
-                  <th style="width:6.5%;">Del.<br>Note No</th>
-                  <th style="width:5.5%;">Truck<br>No</th>
-                  <th style="width:4.5%;">Grade</th>
-                  <th style="width:4%;">Qty<br>(m³)</th>
-                  <th style="width:4.5%;">Cum<br>Qty</th>
-                  <th style="width:5%;">Batch<br>Time (A)</th>
-                  <th style="width:5%;">Truck<br>In</th>
-                  <th style="width:4.5%;">Slump<br>(mm)</th>
-                  <th style="width:4.5%;">Temp<br>(°C)</th>
-                  <th style="width:4.5%;">Temp<br>Ctrl</th>
-                  <th style="width:5%;">Pour<br>Start</th>
-                  <th style="width:5%;">Pour<br>End (B)</th>
-                  <th style="width:5%;">Lapse<br>(B-A)</th>
-                  <th style="width:4%;">Cubes</th>
-                  <th style="width:5.5%;">Cube<br>ID</th>
-                  <th style="width:5.5%;">Action</th>
-                  <th style="width:8.5%;">Remarks</th>
-                  <th class="no-print" style="width:3.5%;">Del</th>
+                  <th style="width:3.2%;">S/N</th>
+                  <th style="width:9%;">Plant<br>Name</th>
+                  <th style="width:5.5%;">Plant<br>No.</th>
+                  <th style="width:7.5%;">Del.<br>Note No</th>
+                  <th style="width:6.8%;">Truck<br>No</th>
+                  <th style="width:5.5%;">Grade</th>
+                  <th style="width:4.8%;">Qty<br>(m³)</th>
+                  <th style="width:5.2%;">Cum<br>Qty</th>
+                  <th style="width:5.6%;">Batch<br>Time (A)</th>
+                  <th style="width:5.6%;">Truck<br>In</th>
+                  <th style="width:5%;">Slump<br>(mm)</th>
+                  <th style="width:5%;">Temp<br>(°C)</th>
+                  <th style="width:4.8%;">Temp<br>Ctrl</th>
+                  <th style="width:5.6%;">Pour<br>Start</th>
+                  <th style="width:5.6%;">Pour<br>End (B)</th>
+                  <th style="width:4.5%;">Cubes</th>
+                  <th style="width:6%;">Cube<br>ID</th>
+                  <th style="width:6.2%;">Action</th>
+                  <th style="width:8.2%;">Remarks</th>
+                  <th class="no-print" style="width:6.2%;">Edit/Del</th>
                 </tr>
               </thead>
               <tbody id="recordsBody"></tbody>
             </table>
-          </div>
 
-          <table class="sig-table">
-            <tr>
-              <th style="width:14%;">Role</th>
-              <th style="width:24%;">Name</th>
-              <th style="width:18%;">Position</th>
-              <th style="width:26%;">Signature</th>
-              <th style="width:18%;">Date</th>
-            </tr>
-            <tr>
-              <td><b>Prepared By:</b></td>
-              <td><input placeholder="Enter Name"></td>
-              <td>Lab Technician</td>
-              <td><input placeholder="Sign"></td>
-              <td><input placeholder="DD/MM/YY"></td>
-            </tr>
-            <tr>
-              <td><b>Checked By:</b></td>
-              <td><input placeholder="Enter Name"></td>
-              <td>QA/QC Engineer</td>
-              <td><input placeholder="Sign"></td>
-              <td><input placeholder="DD/MM/YY"></td>
-            </tr>
-            <tr>
-              <td><b>Approved By:</b></td>
-              <td><input placeholder="Enter Name"></td>
-              <td>Project Manager</td>
-              <td><input placeholder="Sign"></td>
-              <td><input placeholder="DD/MM/YY"></td>
-            </tr>
-          </table>
+            <table class="sig-table">
+              <tr>
+                <th style="width:14%;">Role</th>
+                <th style="width:24%;">Name</th>
+                <th style="width:18%;">Position</th>
+                <th style="width:26%;">Signature</th>
+                <th style="width:18%;">Date</th>
+              </tr>
+              <tr>
+                <td><b>Prepared By:</b></td>
+                <td><input placeholder="Enter Name"></td>
+                <td>Lab Technician</td>
+                <td><input placeholder="Sign"></td>
+                <td><input placeholder="DD/MM/YY"></td>
+              </tr>
+              <tr>
+                <td><b>Checked By:</b></td>
+                <td><input placeholder="Enter Name"></td>
+                <td>QA/QC Engineer</td>
+                <td><input placeholder="Sign"></td>
+                <td><input placeholder="DD/MM/YY"></td>
+              </tr>
+              <tr>
+                <td><b>Approved By:</b></td>
+                <td><input placeholder="Enter Name"></td>
+                <td>Project Manager</td>
+                <td><input placeholder="Sign"></td>
+                <td><input placeholder="DD/MM/YY"></td>
+              </tr>
+            </table>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ================= EDIT RECORD MODAL ================= -->
+<div class="modal-bg hidden" id="editModal">
+  <div class="modal">
+    <div class="card-hdr">
+      <span class="card-title">✏️ Edit Field Record</span>
+      <button class="btn-sm" onclick="closeEditModal()">Cancel</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div class="grid" style="margin-bottom:8px;">
+      <div><label>Plant Name</label><input id="editPlantName"></div>
+      <div><label>Plant No.</label><input id="editPlantNo"></div>
+    </div>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div><label>Del. Note No.</label><input id="editDelNote"></div>
+      <div><label>Truck No</label><input id="editTruckNo"></div>
+      <div><label>Grade</label><input id="editGrade"></div>
+    </div>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div><label>Qty (m³)</label><input id="editQty" type="number" step="0.1"></div>
+      <div><label>Batch Time (A)</label><input id="editBatchTime"></div>
+      <div><label>Truck In</label><input id="editTruckIn"></div>
+    </div>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div><label>Slump (mm)</label><input id="editSlump" type="number"></div>
+      <div><label>Temp (°C)</label><input id="editTemp" type="number" step="0.1"></div>
+      <div><label>Action</label>
+        <select id="editAction">
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div><label>Pour Start</label><input id="editPourStart"></div>
+      <div><label>Pour End (B)</label><input id="editPourEnd"></div>
+      <div><label>Cubes</label><input id="editCubes" type="number"></div>
+    </div>
+    <div class="grid" style="margin-bottom:10px;">
+      <div><label>Cube ID</label><input id="editCubeId"></div>
+      <div><label>Remarks</label><input id="editRemarks"></div>
+    </div>
+    <button class="btn btn-green" onclick="saveEditedRecord()">Update Record & Sync</button>
   </div>
 </div>
 
@@ -681,29 +753,11 @@ function renderDesignMix() {
   }
 }
 
-function parseMinutes(hhmm) {
-  const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
-  if (!m) return null;
-  return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-}
-
-function calcLapse(batchTime, pourEnd) {
-  const a = parseMinutes(batchTime);
-  const b = parseMinutes(pourEnd);
-  if (a === null || b === null) return '—';
-  let diff = b - a;
-  if (diff < 0) diff += 1440;
-  return `${diff} min`;
-}
-
 function autoCalcChecks() {
-  const batchTime = document.getElementById('batchTime').value;
-  const pourEnd = document.getElementById('pourEnd').value;
   const temp = parseFloat(document.getElementById('temp').value);
-
-  const lapse = calcLapse(batchTime, pourEnd);
-  document.getElementById('lapseBadge').textContent = `Lapse (B-A): ${lapse}`;
-  document.getElementById('tempCtrl').value = isNaN(temp) ? '—' : (temp <= 32 ? 'Yes' : 'No');
+  const ctrl = isNaN(temp) ? '—' : (temp <= 32 ? 'Yes' : 'No');
+  document.getElementById('tempCtrl').value = ctrl;
+  document.getElementById('tempCtrlBadge').textContent = `Temp Ctrl: ${ctrl}`;
 }
 
 function handleTicketPhoto(e) {
@@ -776,7 +830,8 @@ async function scanTicketWithAI() {
   const prompt = `Extract data from this UAE ready-mix concrete batch ticket / delivery note photo.
 Return ONLY valid JSON with these exact keys (use "" if not visible):
 {
-  "plantName": "Ready-mix company / plant name (e.g. Oryx Mix, Unimix, Transgulf, ReadyMix)",
+  "plantName": "Ready-mix company / plant name (e.g. Unimix, Oryx Mix, Transgulf)",
+  "plantNo": "Plant number / batching plant ID if visible",
   "delNote": "Delivery note / ticket number",
   "truckNo": "Truck / transit mixer number",
   "grade": "Concrete grade (e.g. C56/70, C40/50)",
@@ -811,7 +866,7 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
       const data = JSON.parse(text);
 
       let filled = 0;
-      const map = { plantName:'plantName', delNote:'delNote', truckNo:'truckNo', grade:'grade', qty:'qty', batchTime:'batchTime', slump:'slump', temp:'temp' };
+      const map = { plantName:'plantName', plantNo:'plantNo', delNote:'delNote', truckNo:'truckNo', grade:'grade', qty:'qty', batchTime:'batchTime', slump:'slump', temp:'temp' };
       for (const k in map) {
         if (data[k] !== undefined && data[k] !== null && String(data[k]).trim() !== '') {
           document.getElementById(map[k]).value = String(data[k]).trim();
@@ -836,10 +891,12 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
 }
 
 function saveRecord() {
+  const tempVal = parseFloat(document.getElementById('temp').value);
   const rec = {
     id: Date.now(),
     cp: currentCP,
     plantName: document.getElementById('plantName').value.trim(),
+    plantNo: document.getElementById('plantNo').value.trim(),
     delNote: document.getElementById('delNote').value.trim(),
     truckNo: document.getElementById('truckNo').value.trim(),
     grade: document.getElementById('grade').value.trim(),
@@ -849,10 +906,9 @@ function saveRecord() {
     truckInTime: document.getElementById('truckInTime').value.trim(),
     slump: document.getElementById('slump').value.trim(),
     temp: document.getElementById('temp').value.trim(),
-    tempCtrl: document.getElementById('tempCtrl').value.trim(),
+    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= 32 ? 'Yes' : 'No'),
     pourStart: document.getElementById('pourStart').value.trim(),
     pourEnd: document.getElementById('pourEnd').value.trim(),
-    lapse: calcLapse(document.getElementById('batchTime').value, document.getElementById('pourEnd').value),
     cubes: document.getElementById('cubes').value.trim(),
     cubeId: document.getElementById('cubeId').value.trim(),
     remarks: document.getElementById('remarks').value.trim(),
@@ -867,11 +923,11 @@ function saveRecord() {
 }
 
 function clearForm() {
-  ['plantName','delNote','truckNo','grade','qty','batchTime','pumpNo','truckInTime','slump','temp','pourStart','pourEnd','cubes','cubeId','remarks'].forEach(id => {
+  ['plantName','plantNo','delNote','truckNo','grade','qty','batchTime','pumpNo','truckInTime','slump','temp','pourStart','pourEnd','cubes','cubeId','remarks'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('tempCtrl').value = '—';
-  document.getElementById('lapseBadge').textContent = 'Lapse (B-A): —';
+  document.getElementById('tempCtrlBadge').textContent = 'Temp Ctrl: —';
   ticketBase64 = '';
   sampleBase64 = '';
   document.getElementById('ticketPreview').innerHTML = '';
@@ -881,11 +937,95 @@ function clearForm() {
   document.getElementById('aiErrorBox').style.display = 'none';
 }
 
+function openEditModal(id) {
+  const r = records.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('editId').value = r.id;
+  document.getElementById('editPlantName').value = r.plantName || '';
+  document.getElementById('editPlantNo').value = r.plantNo || '';
+  document.getElementById('editDelNote').value = r.delNote || '';
+  document.getElementById('editTruckNo').value = r.truckNo || '';
+  document.getElementById('editGrade').value = r.grade || '';
+  document.getElementById('editQty').value = r.qty ?? '';
+  document.getElementById('editBatchTime').value = r.batchTime || '';
+  document.getElementById('editTruckIn').value = r.truckInTime || '';
+  document.getElementById('editSlump').value = r.slump || '';
+  document.getElementById('editTemp').value = r.temp || '';
+  document.getElementById('editAction').value = r.action || 'Approved';
+  document.getElementById('editPourStart').value = r.pourStart || '';
+  document.getElementById('editPourEnd').value = r.pourEnd || '';
+  document.getElementById('editCubes').value = r.cubes || '';
+  document.getElementById('editCubeId').value = r.cubeId || '';
+  document.getElementById('editRemarks').value = r.remarks || '';
+  document.getElementById('editModal').classList.remove('hidden');
+}
+
+function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); }
+
+function saveEditedRecord() {
+  const id = Number(document.getElementById('editId').value);
+  const idx = records.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  const tempVal = parseFloat(document.getElementById('editTemp').value);
+  records[idx] = {
+    ...records[idx],
+    plantName: document.getElementById('editPlantName').value.trim(),
+    plantNo: document.getElementById('editPlantNo').value.trim(),
+    delNote: document.getElementById('editDelNote').value.trim(),
+    truckNo: document.getElementById('editTruckNo').value.trim(),
+    grade: document.getElementById('editGrade').value.trim(),
+    qty: parseFloat(document.getElementById('editQty').value) || 0,
+    batchTime: document.getElementById('editBatchTime').value.trim(),
+    truckInTime: document.getElementById('editTruckIn').value.trim(),
+    slump: document.getElementById('editSlump').value.trim(),
+    temp: document.getElementById('editTemp').value.trim(),
+    tempCtrl: isNaN(tempVal) ? '—' : (tempVal <= 32 ? 'Yes' : 'No'),
+    action: document.getElementById('editAction').value,
+    pourStart: document.getElementById('editPourStart').value.trim(),
+    pourEnd: document.getElementById('editPourEnd').value.trim(),
+    cubes: document.getElementById('editCubes').value.trim(),
+    cubeId: document.getElementById('editCubeId').value.trim(),
+    remarks: document.getElementById('editRemarks').value.trim()
+  };
+  localStorage.setItem('sobha_pour_records', JSON.stringify(records));
+  closeEditModal();
+  render();
+  toast('Record updated ✓');
+  if (fbUrl) pushFirebase();
+}
+
 function deleteRecord(id) {
   records = records.filter(r => r.id !== id);
   localStorage.setItem('sobha_pour_records', JSON.stringify(records));
   render();
+  toast('Record deleted');
   if (fbUrl) pushFirebase();
+}
+
+function inspectRate(type) {
+  const el = document.getElementById('graphActionDetail');
+  const approved = records.filter(r => r.action === 'Approved');
+  const total = approved.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  if (type === 'planned') {
+    el.textContent = `Planned Rate: 238.1 m³/hr across 8 pumps (Target: 15,003.24 m³).`;
+  } else {
+    if (approved.length >= 2) {
+      const times = approved.map(r => r.id).sort((a,b) => a - b);
+      const hrs = Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000);
+      el.textContent = `Actual Rate: ${(total / hrs).toFixed(1)} m³/hr over ${hrs.toFixed(2)} hrs (${approved.length} approved trucks).`;
+    } else {
+      el.textContent = `Actual Rate: Need at least 2 approved trucks to compute live m³/hr.`;
+    }
+  }
+}
+
+function inspectCP(cp) {
+  const el = document.getElementById('graphActionDetail');
+  const list = cp === 'ALL' ? records : records.filter(r => r.cp === cp);
+  const okList = list.filter(r => r.action === 'Approved');
+  const rejList = list.filter(r => r.action === 'Rejected');
+  const vol = okList.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  el.innerHTML = `${cp}: ${vol.toFixed(1)} m³ approved (${okList.length} trucks, ${rejList.length} rejected) — <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="${cp !== 'ALL' ? `setCP('${cp}');switchTab('card');` : `switchTab('card');`}">Open Pour Card</button>`;
 }
 
 async function pushFirebase() {
@@ -949,7 +1089,8 @@ function render() {
     <span class="chip">CP1: ${cp1.toFixed(1)} m³</span>
     <span class="chip">CP2: ${cp2.toFixed(1)} m³</span>
   `;
-  document.getElementById('statRem').textContent = `${rem.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} m³ • ~${Math.ceil(rem / 11)} trucks`;
+  document.getElementById('statRem').textContent = `${rem.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} m³`;
+  document.getElementById('statRemTrucks').textContent = `~${Math.ceil(rem / 11)} trucks • Rejected: ${rejectedCount}`;
 
   document.getElementById('barCP1').style.width = `${Math.min(100, cp1Pct)}%`;
   document.getElementById('txtCP1').textContent = `${cp1.toFixed(0)} m³ (${cp1Pct.toFixed(0)}%)`;
@@ -996,6 +1137,7 @@ function render() {
         <tr>
           <td>${startIdx + i + 1}</td>
           <td>${r.plantName || ''}</td>
+          <td>${r.plantNo || ''}</td>
           <td>${r.delNote || ''}</td>
           <td>${r.truckNo || ''}</td>
           <td>${r.grade || ''}</td>
@@ -1008,12 +1150,16 @@ function render() {
           <td>${r.tempCtrl || ''}</td>
           <td>${r.pourStart || ''}</td>
           <td>${r.pourEnd || ''}</td>
-          <td>${r.lapse || ''}</td>
           <td>${r.cubes || ''}</td>
           <td>${r.cubeId || ''}</td>
           <td>${r.action || ''}</td>
           <td>${r.remarks || ''}</td>
-          <td class="no-print"><button class="btn-sm" style="padding:1px 4px;font-size:8px;" onclick="deleteRecord(${r.id})">Del</button></td>
+          <td class="no-print">
+            <div class="row-actions">
+              <button class="act-mini edit" onclick="openEditModal(${r.id})">Edit</button>
+              <button class="act-mini del" onclick="deleteRecord(${r.id})">Del</button>
+            </div>
+          </td>
         </tr>
       `);
     } else {
@@ -1072,8 +1218,8 @@ function restoreJSON(e) {
 }
 
 function exportCSV() {
-  const cols = ['CP','Plant Name','Del Note','Truck No','Grade','Qty (m3)','batch time','Truck In','Slump (mm) at site','Temp at site','Temp Ctrl','Pour Start','Pour End','Lapse','Cubes','Cube ID','Status','Remarks'];
-  const rows = records.map(r => [r.cp,r.plantName,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.pourStart,r.pourEnd,r.lapse,r.cubes,r.cubeId,r.action,r.remarks]
+  const cols = ['CP','Plant Name','Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
+  const rows = records.map(r => [r.cp,r.plantName,r.plantNo,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
     .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
   const csv = [cols.join(','), ...rows].join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
