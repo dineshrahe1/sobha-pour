@@ -171,7 +171,6 @@
 
   @page { size: A4 landscape; margin: 4mm; }
   @media print {
-    @page { size: landscape; margin: 4mm; }
     html, body {
       width: 100% !important;
       height: auto !important;
@@ -182,32 +181,25 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .header, .role-bar, .cp-bar, .tabs, .no-print { display: none !important; }
+    .header, .role-bar, .cp-bar, .tabs, .no-print, .modal-bg, .toast { display: none !important; }
     .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
     .preview-stage { overflow: visible !important; width: 100% !important; padding: 0 !important; }
     .sobha-sheet {
       border: 1.5px solid #000 !important;
-      padding: 4px !important;
+      padding: 3mm !important;
       margin: 0 !important;
-      width: 100% !important;
-      min-width: 0 !important;
+      width: 288mm !important;
+      min-width: 288mm !important;
+      max-width: 288mm !important;
+      transform: none !important;
+      position: static !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
-    /* On iPhone/Safari where AirPrint forces Portrait paper, rotate the sheet 90deg to fill the full page in Landscape */
-    body.force-landscape-rotate .sobha-sheet {
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      width: 268mm !important;
-      height: 192mm !important;
-      transform: translate(-50%, -50%) rotate(90deg) !important;
-      transform-origin: center center !important;
-    }
     .pdf-grid { width: 100% !important; }
-    table.card-table { width: 100% !important; font-size: 6.4px !important; }
-    table.card-table th { font-size: 6px !important; padding: 2px 1px !important; }
-    table.card-table td { padding: 3px 1px !important; }
+    table.card-table { width: 100% !important; font-size: 6.2px !important; }
+    table.card-table th { font-size: 5.9px !important; padding: 2px 1px !important; }
+    table.card-table td { padding: 2.5px 1px !important; }
   }
 </style>
 </head>
@@ -253,6 +245,8 @@
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="ticketCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTicketPhoto(event)"></label>
             <label class="btn-sm">Imp <input id="ticketImpInput" type="file" accept="image/*" class="hidden" onchange="handleTicketPhoto(event)"></label>
+            <button type="button" class="btn-sm btn-upload" onclick="openDocCamModal('ticket')">Scan/Crop</button>
+            <button type="button" class="btn-sm" onclick="viewPhotoModal('ticket')">View</button>
             <button type="button" class="btn-sm btn-retake" onclick="retakeTicketPhoto()">↻ Retake</button>
           </div>
           <div id="ticketPreview"></div>
@@ -262,6 +256,8 @@
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="sampleCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSamplePhoto(event)"></label>
             <label class="btn-sm">Imp <input id="sampleImpInput" type="file" accept="image/*" class="hidden" onchange="handleSamplePhoto(event)"></label>
+            <button type="button" class="btn-sm btn-upload" onclick="openDocCamModal('sample')">Scan/Crop</button>
+            <button type="button" class="btn-sm" onclick="viewPhotoModal('sample')">View</button>
             <button type="button" class="btn-sm btn-retake" onclick="retakeSamplePhoto()">↻ Retake</button>
           </div>
           <div id="samplePreview"></div>
@@ -284,6 +280,7 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <label class="btn-sm btn-upload">➕ Add Design Mix (Image/PDF) <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleDesignMixUpload(event)"></label>
           <span class="badge" id="mixLimitBadge">Default limits</span>
+          <button type="button" class="btn-sm btn-upload" onclick="openMixDetailsModal()">Mix Details</button>
           <button type="button" class="btn-sm" id="toggleMixBtn" onclick="toggleDesignMixBody()">Hide ▲</button>
         </div>
       </div>
@@ -685,6 +682,79 @@
   </div>
 </div>
 
+
+<!-- ================= PHOTO VIEW MODAL ================= -->
+<div class="modal-bg hidden" id="photoViewModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="card-hdr">
+      <span class="card-title" id="photoViewTitle">Photo Preview</span>
+      <button type="button" class="btn-sm" onclick="closePhotoViewModal()">Close</button>
+    </div>
+    <div style="background:#000;border-radius:8px;padding:6px;text-align:center;">
+      <img id="photoViewImg" src="" style="max-width:100%;max-height:68vh;object-fit:contain;border-radius:4px;">
+    </div>
+  </div>
+</div>
+
+<!-- ================= DOC CAM / MANUAL CROP MODAL ================= -->
+<div class="modal-bg hidden" id="docCamModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="card-hdr">
+      <span class="card-title" id="docCamTitle">Doc Cam Scan & Crop</span>
+      <button type="button" class="btn-sm" onclick="closeDocCamModal()">Cancel</button>
+    </div>
+    <div style="font-size:11px;color:#475569;margin-bottom:8px;">
+      Align the batch sheet inside the frame or adjust crop margins below, then apply scan.
+    </div>
+    <div style="position:relative;background:#0b1120;border:2px solid #2563eb;border-radius:10px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+      <img id="docCamSourceImg" src="" style="max-width:100%;max-height:300px;display:none;">
+      <div id="docCamFrame" style="position:absolute;inset:8%;border:2px dashed #facc15;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,0.35);"></div>
+      <div id="docCamPlaceholder" style="color:#94a3b8;font-size:12px;padding:20px;text-align:center;">Take or Import a photo to scan inside the frame.</div>
+    </div>
+    <div class="grid" style="margin-bottom:8px;">
+      <div>
+        <label>Crop Inset (%)</label>
+        <input id="cropInsetRange" type="range" min="0" max="25" value="8" oninput="updateCropFrame()">
+      </div>
+      <div style="display:flex;gap:6px;align-items:end;">
+        <label class="btn-sm" style="flex:1;padding:8px;">Take Photo <input type="file" accept="image/*" capture="environment" class="hidden" onchange="loadDocCamFile(event)"></label>
+        <label class="btn-sm" style="flex:1;padding:8px;">Import <input type="file" accept="image/*" class="hidden" onchange="loadDocCamFile(event)"></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn-sm btn-upload" style="flex:1;padding:9px;" onclick="applyDocCamCrop(false)">Apply Crop</button>
+      <button type="button" class="btn btn-green" style="flex:1;padding:9px;" onclick="applyDocCamCrop(true)">Doc Cam Enhance + Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DESIGN MIX DETAILS MODAL (SOFT COPY LIST + ADD ROW + RIGHT EMPTY BOX) ================= -->
+<div class="modal-bg hidden" id="mixDetailsModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="card-hdr">
+      <span class="card-title">Design Mix Constituents (Soft Copy List)</span>
+      <button type="button" class="btn-sm" onclick="closeMixDetailsModal()">Close</button>
+    </div>
+    <div class="grid" style="align-items:start;gap:10px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="margin:0;">Constituents (Cement, Sand, Aggregates, GGBS, Water, Admixture)</label>
+          <button type="button" class="btn-sm btn-upload" onclick="addMixConstituentRow()">+ Add Row</button>
+        </div>
+        <div id="mixConstituentsList" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;max-height:300px;overflow-y:auto;"></div>
+      </div>
+      <div>
+        <label style="margin-bottom:6px;">+ Add New Value (Empty Box)</label>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px;">
+          <input id="quickMixName" placeholder="Material (e.g. Microsilica)" style="margin-bottom:6px;padding:7px;font-size:12px;">
+          <input id="quickMixValue" placeholder="Target / Limit (e.g. 35 kg/m³)" style="margin-bottom:6px;padding:7px;font-size:12px;">
+          <button type="button" class="btn btn-green" style="padding:8px;font-size:12px;" onclick="saveQuickMixValue()">Save to Mix List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -937,14 +1007,9 @@ function toggleDesignMixBody() {
 
 
 function exportLandscapePDF() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  if (isIOS) {
-    document.body.classList.add('force-landscape-rotate');
-    window.print();
-    setTimeout(() => document.body.classList.remove('force-landscape-rotate'), 1500);
-  } else {
-    window.print();
-  }
+  document.body.classList.remove('force-landscape-rotate');
+  switchTab('card');
+  setTimeout(() => window.print(), 120);
 }
 
 let savedMixes = JSON.parse(localStorage.getItem('sobha_saved_mixes') || '[]');
@@ -1017,6 +1082,140 @@ function renderSavedMixesList() {
       <button type="button" class="act-mini del" onclick="deleteSavedMix(${i})">×</button>
     </div>
   `).join('');
+}
+
+
+let docCamTarget = 'ticket';
+let mixConstituents = JSON.parse(localStorage.getItem('sobha_mix_constituents') || 'null') || [
+  { name: 'Cement', value: '' },
+  { name: 'Sand (Fine Agg.)', value: '' },
+  { name: 'Aggregates (Coarse)', value: '' },
+  { name: 'GGBS', value: '' },
+  { name: 'Water', value: '' },
+  { name: 'Admixture', value: '' }
+];
+
+function viewPhotoModal(which) {
+  const src = which === 'ticket' ? ticketBase64 : sampleBase64;
+  if (!src) { toast('No photo available to view'); return; }
+  document.getElementById('photoViewTitle').textContent = which === 'ticket' ? 'Batch Sheet Photo' : 'Sample Test Photo';
+  document.getElementById('photoViewImg').src = src;
+  document.getElementById('photoViewModal').classList.remove('hidden');
+}
+function closePhotoViewModal() { document.getElementById('photoViewModal').classList.add('hidden'); }
+
+function openDocCamModal(which) {
+  docCamTarget = which;
+  const src = which === 'ticket' ? ticketBase64 : sampleBase64;
+  document.getElementById('docCamTitle').textContent = which === 'ticket' ? 'Batch Sheet Doc Cam Scan & Crop' : 'Sample Test Doc Cam Scan & Crop';
+  const img = document.getElementById('docCamSourceImg');
+  const ph = document.getElementById('docCamPlaceholder');
+  if (src) {
+    img.src = src;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    ph.style.display = 'block';
+  }
+  document.getElementById('cropInsetRange').value = 8;
+  updateCropFrame();
+  document.getElementById('docCamModal').classList.remove('hidden');
+}
+function closeDocCamModal() { document.getElementById('docCamModal').classList.add('hidden'); }
+
+function updateCropFrame() {
+  const inset = parseInt(document.getElementById('cropInsetRange').value || '8', 10);
+  const frame = document.getElementById('docCamFrame');
+  if (frame) frame.style.inset = inset + '%';
+}
+
+function loadDocCamFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('docCamSourceImg');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('docCamPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyDocCamCrop(enhance) {
+  const img = document.getElementById('docCamSourceImg');
+  if (!img.src || img.style.display === 'none') { toast('Select or take a photo first'); return; }
+  const insetPct = (parseInt(document.getElementById('cropInsetRange').value || '0', 10)) / 100;
+  const srcImg = new Image();
+  srcImg.onload = () => {
+    const sx = Math.round(srcImg.width * insetPct);
+    const sy = Math.round(srcImg.height * insetPct);
+    const sw = Math.max(10, srcImg.width - sx * 2);
+    const sh = Math.max(10, srcImg.height - sy * 2);
+    const c = document.createElement('canvas');
+    c.width = sw; c.height = sh;
+    const ctx = c.getContext('2d');
+    if (enhance) ctx.filter = 'contrast(1.35) brightness(1.08)';
+    ctx.drawImage(srcImg, sx, sy, sw, sh, 0, 0, sw, sh);
+    const out = c.toDataURL('image/jpeg', 0.92);
+    if (docCamTarget === 'ticket') {
+      ticketBase64 = out;
+      document.getElementById('ticketPreview').innerHTML = `<img src="${out}">`;
+    } else {
+      sampleBase64 = out;
+      document.getElementById('samplePreview').innerHTML = `<img src="${out}">`;
+    }
+    closeDocCamModal();
+    toast(enhance ? 'Doc Cam scanned & applied ✓' : 'Cropped & applied ✓');
+  };
+  srcImg.src = img.src;
+}
+
+function openMixDetailsModal() {
+  renderMixConstituents();
+  document.getElementById('mixDetailsModal').classList.remove('hidden');
+}
+function closeMixDetailsModal() { document.getElementById('mixDetailsModal').classList.add('hidden'); }
+
+function renderMixConstituents() {
+  const box = document.getElementById('mixConstituentsList');
+  if (!box) return;
+  box.innerHTML = mixConstituents.map((item, i) => `
+    <div style="display:flex;gap:4px;margin-bottom:5px;align-items:center;">
+      <input value="${(item.name || '').replace(/"/g,'&quot;')}" oninput="mixConstituents[${i}].name=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;flex:1;">
+      <input value="${(item.value || '').replace(/"/g,'&quot;')}" placeholder="Value/Limit" oninput="mixConstituents[${i}].value=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;flex:1;">
+      <button type="button" class="act-mini del" onclick="removeMixConstituent(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function addMixConstituentRow() {
+  mixConstituents.push({ name: '', value: '' });
+  saveMixConstituents();
+  renderMixConstituents();
+}
+
+function removeMixConstituent(idx) {
+  mixConstituents.splice(idx, 1);
+  saveMixConstituents();
+  renderMixConstituents();
+}
+
+function saveQuickMixValue() {
+  const name = document.getElementById('quickMixName').value.trim();
+  const value = document.getElementById('quickMixValue').value.trim();
+  if (!name) { toast('Enter material name'); return; }
+  mixConstituents.push({ name, value });
+  document.getElementById('quickMixName').value = '';
+  document.getElementById('quickMixValue').value = '';
+  saveMixConstituents();
+  renderMixConstituents();
+  toast('Added to Design Mix list ✓');
+}
+
+function saveMixConstituents() {
+  localStorage.setItem('sobha_mix_constituents', JSON.stringify(mixConstituents));
 }
 
 function renderDesignMix() {
@@ -1197,6 +1396,11 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
   "slump": "Slump in mm (number only)",
   "temp": "Temperature in C (number only)"
 }`;
+  const filledConst = mixConstituents.filter(m => m.name && m.value);
+  if (filledConst.length > 0) {
+    const cText = filledConst.map(m => `${m.name}: ${m.value}`).join(', ');
+    prompt += `\nAlso compare against approved mix constituents: ${cText}.`;
+  }
   if (customParams.length > 0) {
     const pText = customParams.map(p => `${p.name} (limit: ${p.val})`).join(', ');
     prompt += `\nAlso verify these custom mix parameters if printed on the ticket: ${pText}.`;
