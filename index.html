@@ -80,7 +80,11 @@
 
   /* Forms */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
+  .grid { align-items: end; }
+  .grid-4 { align-items: end; }
+  .card { overflow: hidden; }
+  label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
   @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
   label { display: block; font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 3px; }
@@ -316,16 +320,16 @@
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
         <div><label>Truck In Time</label><input id="truckInTime" placeholder="HH:MM"></div>
-        <div><label>Slump (mm) at site</label><input id="slump" type="number" placeholder="" oninput="autoCalcChecks()"></div>
-        <div><label>Temp at site (°C)</label><input id="temp" type="number" step="0.1" placeholder="" oninput="autoCalcChecks()"></div>
+        <div><label>Slump @site</label><input id="slump" type="number" placeholder="" oninput="autoCalcChecks()"></div>
+        <div><label>Temp @site</label><input id="temp" type="number" step="0.1" placeholder="" oninput="autoCalcChecks()"></div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
-        <div><label>Temp Control (Auto)</label><input id="tempCtrl" class="readonly" readonly value="—"></div>
-        <div><label>Mix Check (Auto)</label><input id="mixCheck" class="readonly" readonly value="—"></div>
-        <div><label>Pour Start Time</label><input id="pourStart" placeholder="HH:MM"></div>
+        <div><label>Temp Ctrl</label><input id="tempCtrl" class="readonly" readonly value="—"></div>
+        <div><label>Mix Check</label><input id="mixCheck" class="readonly" readonly value="—"></div>
+        <div><label>Pour Start</label><input id="pourStart" placeholder="HH:MM"></div>
       </div>
       <div class="grid-3" style="margin-bottom:8px;">
-        <div><label>Pour End Time (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
+        <div><label>Pour End (B)</label><input id="pourEnd" placeholder="HH:MM"></div>
         <div><label>No of Cubes</label><input id="cubes" type="number" placeholder=""></div>
         <div><label>Cube ID No</label><input id="cubeId" placeholder=""></div>
       </div>
@@ -476,8 +480,7 @@
               <thead>
                 <tr>
                   <th style="width:2.8%;">S/N</th>
-                  <th style="width:8.5%;">Plant<br>Name</th>
-                  <th style="width:5%;">Plant<br>No.</th>
+                  <th style="width:13.5%;">Plant Name /<br>Plant No.</th>
                   <th style="width:6.5%;">Del.<br>Note No</th>
                   <th style="width:6%;">Truck<br>No</th>
                   <th style="width:5%;">Grade</th>
@@ -825,7 +828,7 @@ Return ONLY valid JSON:
 }`;
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -900,15 +903,73 @@ function autoCalcChecks() {
   document.getElementById('mixCheckBadge').className = mc === 'OK' ? 'badge ok' : (mc === 'NOT OK' ? 'badge err' : 'badge');
 }
 
+
+function autoCropDocument(dataUrl, callback) {
+  const img = new Image();
+  img.onload = () => {
+    const maxDim = 1800;
+    let w = img.width, h = img.height;
+    if (w > maxDim || h > maxDim) {
+      const scale = maxDim / Math.max(w, h);
+      w = Math.round(w * scale);
+      h = Math.round(h * scale);
+    }
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    let minX = w, minY = h, maxX = 0, maxY = 0;
+    const step = 4;
+    for (let y = 0; y < h; y += step) {
+      for (let x = 0; x < w; x += step) {
+        const i = (y * w + x) * 4;
+        const r = d[i], g = d[i+1], b = d[i+2];
+        const lum = 0.299*r + 0.587*g + 0.114*b;
+        const maxC = Math.max(r,g,b), minC = Math.min(r,g,b);
+        const sat = maxC - minC;
+        // Detect bright, low-saturation paper area
+        if (lum > 155 && sat < 45) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    // Crop if a valid document region was found
+    if (maxX > minX + w * 0.25 && maxY > minY + h * 0.25) {
+      const pad = 8;
+      minX = Math.max(0, minX - pad);
+      minY = Math.max(0, minY - pad);
+      maxX = Math.min(w, maxX + pad);
+      maxY = Math.min(h, maxY + pad);
+      const cw = maxX - minX, ch = maxY - minY;
+      const out = document.createElement('canvas');
+      out.width = cw; out.height = ch;
+      out.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
+      callback(out.toDataURL('image/jpeg', 0.92));
+    } else {
+      callback(c.toDataURL('image/jpeg', 0.92));
+    }
+  };
+  img.src = dataUrl;
+}
+
 function handleTicketPhoto(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    ticketBase64 = ev.target.result;
-    document.getElementById('ticketPreview').innerHTML = `<img src="${ticketBase64}">`;
-    document.getElementById('aiStatus').textContent = 'AI Auto-Fill: Ready';
-    document.getElementById('aiStatus').className = 'badge ai';
+    autoCropDocument(ev.target.result, cropped => {
+      ticketBase64 = cropped;
+      document.getElementById('ticketPreview').innerHTML = `<img src="${ticketBase64}">`;
+      document.getElementById('aiStatus').textContent = 'Auto-Cropped & Ready ✓';
+      document.getElementById('aiStatus').className = 'badge ok';
+      toast('Page auto-cropped (HD)');
+    });
   };
   reader.readAsDataURL(file);
 }
@@ -984,7 +1045,7 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
   "temp": "Temperature in C (number only)"
 }`;
 
-  const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+  const models = ['gemini-3.5-flash-lite'];
   let lastErr = '';
 
   for (const model of models) {
@@ -1298,8 +1359,7 @@ function render() {
       rows.push(`
         <tr>
           <td>${startIdx + i + 1}</td>
-          <td>${r.plantName || ''}</td>
-          <td>${r.plantNo || ''}</td>
+          <td>${[r.plantName, r.plantNo].filter(Boolean).join(' / ')}</td>
           <td>${r.delNote || ''}</td>
           <td>${r.truckNo || ''}</td>
           <td>${r.grade || ''}</td>
@@ -1329,7 +1389,7 @@ function render() {
       rows.push(`
         <tr>
           <td>${startIdx + i + 1}</td>
-          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
           <td class="no-print"></td>
         </tr>
       `);
@@ -1381,8 +1441,8 @@ function restoreJSON(e) {
 }
 
 function exportCSV() {
-  const cols = ['CP','Plant Name','Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
-  const rows = records.map(r => [r.cp,r.plantName,r.plantNo,r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp)),r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
+  const cols = ['CP','Plant Name / Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
+  const rows = records.map(r => [r.cp,[r.plantName,r.plantNo].filter(Boolean).join(' / '),r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp)),r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
     .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
   const csv = [cols.join(','), ...rows].join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
