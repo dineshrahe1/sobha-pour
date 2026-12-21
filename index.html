@@ -202,6 +202,15 @@
   .lv-fill { height:100%; border-radius:99px; }
   .lv-status { display:inline-block; padding:3px 10px; border-radius:99px; font-size:10px; font-weight:900; letter-spacing:1px; }
   .st-ok { background:#dcfce7; color:#166534; } .st-bad { background:#fee2e2; color:#991b1b; } .st-wait { background:#e2e8f0; color:#334155; } .st-done { background:#dbeafe; color:#1e40af; }
+  .lv-ct { border-radius:12px; padding:9px 10px; color:#fff; min-width:0; box-shadow:0 2px 6px rgba(15,23,42,.12); position:relative; overflow:hidden; }
+  .lv-ct .i { position:absolute; right:6px; top:4px; font-size:22px; opacity:.35; }
+  .lv-ct .l { font-size:8.5px; font-weight:900; letter-spacing:1px; opacity:.92; text-transform:uppercase; }
+  .lv-ct .v { font-size:20px; font-weight:900; line-height:1.15; margin-top:2px; }
+  .lv-ct .v small { font-size:10px; font-weight:700; opacity:.85; }
+  .lv-ct .s { font-size:9px; font-weight:700; opacity:.92; margin-top:1px; }
+  .g-navy { background:linear-gradient(135deg,#0f2238,#1e3a8a); } .g-green { background:linear-gradient(135deg,#059669,#22c55e); }
+  .g-amber { background:linear-gradient(135deg,#d97706,#fbbf24); } .g-blue { background:linear-gradient(135deg,#1d4ed8,#3b82f6); }
+  .g-red { background:linear-gradient(135deg,#b91c1c,#f43f5e); } .g-purple { background:linear-gradient(135deg,#6d28d9,#a855f7); } .g-teal { background:linear-gradient(135deg,#0f766e,#14b8a6); }
   .lv-cp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:6px 4px; border-top:1px solid #f1f5f9; cursor:pointer; }
   .lv-cp:first-of-type { border-top:none; }
   .lv-cp:active { background:#eff6ff; }
@@ -234,7 +243,8 @@
   .ap-item { border:1px solid #94a3b8; border-radius:6px; padding:6px; margin-bottom:6px; background:#f8fafc; break-inside:avoid; page-break-inside:avoid; }
   .ap-note { font-size:9px; font-weight:800; color:#0f172a; line-height:1.35; }
   .ap-note .mc { font-size:8.5px; font-weight:700; color:#334155; }
-  .ap-imgs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:5px; }
+  .ap-imgs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:5px; }
+  .ap-imgs figure.big { grid-column:1 / -1; } .ap-imgs figure.big img { max-height:420px; }
   .ap-imgs figure { margin:0; }
   .ap-imgs img { width:100%; max-height:240px; object-fit:contain; background:#fff; border:1px solid #cbd5e1; border-radius:4px; display:block; }
   .ap-imgs figcaption { font-size:8px; font-weight:700; color:#475569; text-align:center; margin-top:2px; }
@@ -299,22 +309,15 @@
       <button id="adminMenuBtn" class="pill pill-admin" type="button">👑 Admin</button>
       <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock</button>
       <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
+      <button id="roleUnlockBtn" class="pill pill-admin" type="button" style="background:rgba(255,255,255,.14);color:#fff;"><span id="rolePillText">👑 Owner</span> ▾</button>
     </div>
   </div>
-  <div class="pour-info">
-    <div class="pi-h">CONCRETE POUR INFORMATION</div>
+  <div class="pour-info" id="pourInfoBox" style="cursor:pointer;">
+    <div class="pi-h" style="display:flex;justify-content:space-between;"><span>CONCRETE POUR INFORMATION</span><span style="color:#93c5fd;letter-spacing:0;">✎ change</span></div>
     <div class="pi-r"><span>Pour</span><b id="piPour"></b></div>
     <div class="pi-r"><span>Concrete</span><b id="piConc"></b></div>
+    <div class="pi-r"><span>Plan</span><b id="piPlan"></b></div>
     <div class="pi-r"><span>Pumps</span><b id="piPumps"></b></div>
-  </div>
-  <div id="roleBanner" class="role-banner rb-owner">
-    <span id="roleBannerText"></span>
-    <button id="roleUnlockBtn" class="role-unlock-link" type="button">Switch Role</button>
-  </div>
-  <div class="ctx-row">
-    <div class="ctx"><label>Tower</label><select id="ctxTower"></select></div>
-    <div class="ctx"><label>Level</label><select id="ctxLevel"></select></div>
-    <div class="ctx"><label>Location</label><select id="ctxLocation"></select></div>
   </div>
   <div class="cp-row">
     <div id="cpBar" class="cp-bar"></div>
@@ -388,35 +391,25 @@
       </div>
     </div>
 
-    <div class="card card-blue">
-      <div class="card-head">
-        <h2 class="card-title">1. Plant Ticket Info</h2>
-        <span id="activeCpBadge" class="badge">CP1</span>
-      </div>
-      <div class="form-grid-2" style="margin-bottom:5px;">
-        <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="from scan" autocomplete="off"></div>
-        <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="from scan" autocomplete="off"></div>
-      </div>
-      <div class="form-grid-3">
-        <div class="field"><label for="fNote">Del. Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fTruck">Truck No</label><input id="fTruck" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fGrade">Grade (N/mm²)</label><input id="fGrade" type="text" autocomplete="off"></div>
-        <div class="field"><label for="fQty">Quantity (m³)</label><input id="fQty" type="number" step="0.5" inputmode="decimal" autocomplete="off"></div>
-        <div class="field"><label for="fBatch">Batch Time (A)</label><input id="fBatch" type="time"></div>
-        <div class="field"><label for="fPump">Pump No</label><select id="fPump"></select></div>
-      </div>
-    </div>
-
     <div class="card card-amber">
       <div class="card-head">
-        <h2 class="card-title">2. Onsite QC Checks</h2>
+        <h2 class="card-title">🚚 Truck Entry <span id="activeCpBadge" class="badge" style="margin-left:4px;">CP1</span></h2>
         <div style="display:flex;gap:4px;flex-wrap:wrap;">
           <span id="tempCtrlBadge" class="badge">Temp Ctrl: —</span>
           <span id="mixCheckBadge" class="badge">Mix Check: —</span>
         </div>
       </div>
+      <div class="mini-note" style="margin:-2px 0 5px;">Fill what you have – no box is compulsory. Scan fills ticket details automatically.</div>
       <div class="form-grid-3">
-        <div class="field"><label for="fIn">Truck In Time</label><input id="fIn" type="time"></div>
+        <div class="field"><label for="fNote">Delivery Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
+        <div class="field"><label for="fTruck">Truck No</label><input id="fTruck" type="text" autocomplete="off"></div>
+        <div class="field"><label for="fQty">Quantity (m³)</label><input id="fQty" type="number" step="0.5" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="fGrade">Grade</label><input id="fGrade" type="text" autocomplete="off"></div>
+        <div class="field"><label for="fPump">Pump No</label><select id="fPump"></select></div>
+        <div class="field"><label for="fBatch">Batch Time (A)</label><input id="fBatch" type="time"></div>
+        <div class="field"><label for="fPlantName">Plant Name</label><input id="fPlantName" type="text" placeholder="from scan" autocomplete="off"></div>
+        <div class="field"><label for="fPlantNo">Plant No.</label><input id="fPlantNo" type="text" placeholder="from scan" autocomplete="off"></div>
+        <div class="field"><label for="fIn">Truck In</label><input id="fIn" type="time"></div>
         <div class="field"><label for="fSlump">Slump @site (mm)</label><input id="fSlump" type="number" inputmode="decimal" autocomplete="off"></div>
         <div class="field"><label for="fTemp">Temp @site (°C)</label><input id="fTemp" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div>
         <div class="field"><label for="fTempCtrl">Temp Ctrl (Auto)</label><input id="fTempCtrl" type="text" readonly></div>
@@ -427,18 +420,16 @@
         <div class="field"><label for="fMixOverride">Mix Check</label>
           <select id="fMixOverride"><option value="">Auto</option><option value="OK">OK</option><option value="NOT OK">NOT OK</option></select>
         </div>
-      </div>
-      <div id="cmpWrap"></div>
-      <div class="form-grid-2" style="margin-top:5px;">
         <div class="field">
           <label>Concrete Action</label>
           <div class="status-pair">
-            <button id="stOk" class="sbtn ok active" type="button">✓ Approved</button>
-            <button id="stRej" class="sbtn rej" type="button">✕ Rejected</button>
+            <button id="stOk" class="sbtn ok active" type="button">✓ OK</button>
+            <button id="stRej" class="sbtn rej" type="button">✕ Rej</button>
           </div>
         </div>
-        <div class="field"><label for="fRemarks">Remarks / Photo Annotation</label><input id="fRemarks" type="text" autocomplete="off"></div>
       </div>
+      <div class="field" style="margin-top:5px;"><label for="fRemarks">Remarks</label><input id="fRemarks" type="text" autocomplete="off"></div>
+      <div id="cmpWrap"></div>
     </div>
 
     <button id="saveBtn" class="save-btn" type="button">Save</button>
@@ -469,7 +460,7 @@
           <button id="exportPdfBtn" class="pbtn pbtn-dark" type="button">📄 PDF (Landscape)</button>
           <button id="exportXlsBtn" class="pbtn pbtn-green" type="button">Excel</button>
           <button id="exportCsvBtn" class="pbtn" type="button">CSV</button>
-          <button id="dlSetPhotosBtn" class="pbtn pbtn-blue" type="button">⬇ Photos</button>
+          <button id="dlSetPhotosBtn" class="pbtn pbtn-blue" type="button">🗂 Photos ZIP</button>
           <button id="clearAllBtn" class="pbtn pbtn-del" type="button">Clear CP</button>
         </div>
       </div>
@@ -532,7 +523,7 @@
 <!-- ===== SETUP: Towers / Levels / Locations / CP / Pumps ===== -->
 <div id="manageModal" class="modal-bg">
   <div class="modal">
-    <div class="modal-head"><h3>⚙️ Towers, Levels, Locations, Check Points &amp; Pumps</h3><button class="modal-close" type="button" onclick="closeModal('manageModal')">Close</button></div>
+    <div class="modal-head"><h3>⚙️ Concrete Pour Setup</h3><button class="modal-close" type="button" onclick="closeModal('manageModal')">Close</button></div>
     <div class="modal-body" id="manageBody"></div>
   </div>
 </div>
@@ -1252,9 +1243,11 @@ async function pushLock(key, info) { if (!fbConfig?.databaseURL || !navigator.on
 /* ---------- Header / context / CP bar ---------- */
 function fillSelect(el, arr, val, labelFn) { el.innerHTML = arr.map(v => `<option value="${esc(v)}">${esc(labelFn ? labelFn(v) : v)}</option>`).join(''); el.value = arr.includes(val) ? val : (arr[0] || ''); }
 function renderContext() {
-  const ts = $('ctxTower'); ts.innerHTML = towers.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join(''); ts.value = activeTowerId;
-  fillSelect($('ctxLevel'), levels, ctx.level); fillSelect($('ctxLocation'), locations, ctx.location);
-  ctx.level = $('ctxLevel').value; ctx.location = $('ctxLocation').value;
+  const t = getActiveTower();
+  if (t.level === undefined) t.level = ctx.level || levels[0] || '';
+  if (t.location === undefined) t.location = ctx.location || locations[0] || '';
+  if (t.tower === undefined) t.tower = t.name;
+  ctx.level = t.level; ctx.location = t.location;
 }
 function renderCpBar() {
   const t = getActiveTower(); const bar = $('cpBar'); bar.innerHTML = '';
@@ -1284,11 +1277,12 @@ function refreshUI() {
   const totalPumps = t.checkpoints.reduce((s, c) => s + c.pumps.length, 0);
   const mx = activeMix();
   $('hdrTitle').textContent = 'Sobha Central';
-  $('piPour').textContent = areaText(t.name, ctx.level, ctx.location);
+  $('piPour').textContent = pourTitle(t);
+  $('piPlan').textContent = t.planStart || t.planEnd ? `${t.planStart ? fmtDT(new Date(t.planStart)) : '—'} → ${t.planEnd ? fmtDT(new Date(t.planEnd)) : '—'}` : 'Tap to set start / end time';
   const mxName = mx ? mx.name.replace(t.grade, '').replace(/\s+/g, ' ').trim() : '';
   $('piConc').textContent = `Grade ${t.grade}${mxName ? ' • Mix ' + mxName : ''} • Target ${Number(t.plannedQty || 0).toLocaleString()} m³`;
   $('piPumps').textContent = t.checkpoints.map(c => `${c.id} → ${c.pumps.join(', ') || '—'}`).join('  |  ') + `  (${totalPumps} pumps)`;
-  const rm = ROLE_META[currentRole] || ROLE_META.Tech; $('roleBanner').className = 'role-banner ' + rm.cls; $('roleBannerText').textContent = rm.text;
+  const rm = ROLE_META[currentRole] || ROLE_META.Tech; $('rolePillText').textContent = rm.text.split('•')[0].trim(); $('roleUnlockBtn').title = rm.text;
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
   $('quickCpPumpBtn').style.display = canSetup() ? 'inline-flex' : 'none';
@@ -1357,7 +1351,6 @@ function pourBlockSVG(S, W = 360, H = 150) {
   const tp = S.totalH ? S.timePct : null;
   let ticks = ''; [0, 25, 50, 75, 100].forEach(v => { const ty = y + h - h * v / 100; ticks += `<line x1="${x + w}" x2="${x + w + 5}" y1="${ty}" y2="${ty}" stroke="#334155"/><text x="${x + w + 8}" y="${ty + 3}" font-size="8" fill="#475569" font-weight="700">${v}%</text>`; });
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><defs>${HATCH_DEF}</defs>
-    <text x="${x}" y="11" font-size="8.5" font-weight="800" fill="#475569">TARGET ${n1(S.target)} m³</text>
     <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#0f172a" stroke-width="2"/>
     ${fh ? `<rect x="${x + 1}" y="${fy}" width="${w - 2}" height="${fh - 1}" fill="url(#concHatch)"/><line x1="${x}" x2="${x + w}" y1="${fy}" y2="${fy}" stroke="#0f2238" stroke-width="2"/>` : ''}
     ${tp !== null ? `<line x1="${x - 6}" x2="${x + w}" y1="${y + h - h * tp / 100}" y2="${y + h - h * tp / 100}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${x - 8}" y="${y + h - h * tp / 100 + 3}" font-size="7.5" text-anchor="end" fill="#b45309" font-weight="800">Plan</text>` : ''}
@@ -1368,49 +1361,42 @@ function pourBlockSVG(S, W = 360, H = 150) {
 function statusCls(st) { return st === 'ON TRACK' ? 'st-ok' : st === 'BEHIND PLAN' ? 'st-bad' : st === 'COMPLETED' ? 'st-done' : 'st-wait'; }
 function renderLive(t) {
   const S = lastStats = computeStats(t); const m = activeMix();
-  const tile = (lbl, val, unit, sub, col) => `<div class="lv-tile" style="border-left-color:${col}"><div class="lv-lbl">${lbl}</div><div class="lv-val">${val} <small>${unit || ''}</small></div><div class="lv-sub">${sub || '&nbsp;'}</div></div>`;
+  const ct = (cls, icon, lbl, val, unit, sub) => `<div class="lv-ct ${cls}"><span class="i">${icon}</span><div class="l">${lbl}</div><div class="v">${val} <small>${unit || ''}</small></div><div class="s">${sub || '&nbsp;'}</div></div>`;
+  const timeUp = S.timeLeftH !== null && S.timeLeftH <= 0.25;
+  const req = S.requiredRate !== null && !timeUp ? S.requiredRate.toFixed(0) : '—';
   $('liveCard').innerHTML = `
     <div class="lv">
       <div class="lv-head"><img src="${LOGO}">
-        <div style="min-width:0;"><div class="lv-k">SOBHA CENTRAL • CONCRETE POUR STATUS</div><div class="lv-t">${esc(areaText(t.name, ctx.level, ctx.location))}</div>
-          <div class="lv-s">${esc(t.grade)}${m ? ' • ' + esc(m.name) : ''}${S.lastPlant ? ' • ' + esc(S.lastPlant) : ''}</div></div>
+        <div style="min-width:0;"><div class="lv-k">SOBHA CENTRAL • LIVE POUR STATUS</div><div class="lv-t">${esc(pourTitle(t))}</div>
+          <div class="lv-s">${esc(t.grade)}${m ? ' • ' + esc(m.name) : ''}</div></div>
         <div class="lv-date">${fmtD(new Date())}<br><span class="lv-live">● LIVE ${fmtT(new Date())}</span><br>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
       <div class="lv-pour">
-        <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE COMPLETED</small>${S.pct.toFixed(1)}%</div><span class="lv-status ${statusCls(S.status)}">${S.status}</span></div>
+        <div class="lv-pour-top"><div class="lv-pct"><small>CONCRETE COMPLETED</small>${S.pct.toFixed(1)}%</div>
+          <div style="text-align:right;"><div class="lv-lbl">Poured / Target</div><div class="lv-val" style="font-size:14px;">${n1(S.received)} / ${n1(S.target)} <small>m³</small></div></div></div>
         ${pourBlockSVG(S)}
-        <div class="lv-sub" style="text-align:center;">Hatched = concrete poured • Orange dashed = where plan should be now</div>
       </div>
       <div class="lv-grid4">
-        ${tile('Target', n1(S.target), 'm³', S.end ? 'by ' + fmtDT(new Date(S.end)) : 'set plan end', '#0f2238')}
-        ${tile('Received', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a')}
-        ${tile('Balance', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks @ ${S.avgLoad.toFixed(1)}`, '#f59e0b')}
-        ${tile('Quality', `${S.rejected}`, 'rej', `Mix NOT OK: ${S.notOk}`, S.rejected || S.notOk ? '#dc2626' : '#94a3b8')}
-      </div>
-      <div class="lv-box">
-        <div class="lv-box-t"><span>⏱ Time vs Concrete</span><span class="lv-sub">Start ${S.start ? fmtDT(new Date(S.start)) : '—'}</span></div>
-        <div class="lv-bar2"><span>Time used</span><div class="lv-track"><div class="lv-fill" style="width:${S.timePct}%;background:#f59e0b;"></div></div><span>${S.totalH ? S.timePct.toFixed(0) + '%' : '—'}</span></div>
-        <div class="lv-bar2"><span>Concrete</span><div class="lv-track"><div class="lv-fill" style="width:${Math.min(100, S.pct)}%;background:#0f2238;"></div></div><span>${S.pct.toFixed(0)}%</span></div>
-        <div class="lv-sub" style="margin-top:5px;">Target ${S.end ? fmtDT(new Date(S.end)) : '—'} • Time left <b>${S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) + ' h' : 'overdue') : '—'}</b>${S.trucks && S.totalH ? ` • <b style="color:${S.ahead >= 0 ? '#15803d' : '#b91c1c'}">${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ ${S.ahead >= 0 ? 'ahead' : 'behind'}</b> (plan by now ${n1(S.targetByNow)})` : ''}</div>
+        ${ct('g-green', '🏗️', 'Poured', n1(S.received), 'm³', `${S.trucks} trucks`)}
+        ${ct('g-amber', '⏳', 'Balance', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`)}
+        ${ct('g-blue', '⚡', 'Rate now', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`)}
+        ${ct(timeUp ? 'g-red' : 'g-purple', '🎯', 'Need', req, req === '—' ? '' : 'm³/h', timeUp ? 'target time passed' : 'to finish on time')}
       </div>
       <div class="lv-box" onclick="openChart()" style="cursor:pointer;">
-        <div class="lv-box-t"><span>⚡ Pour Rate (m³/h)</span><span class="lv-hint">📈 Tap for chart</span></div>
-        <div class="lv-grid4" style="margin-bottom:5px;">
-          ${tile('Current 60 min', S.rate60.toFixed(1), 'm³/h', 'last hour', '#2563eb')}
-          ${tile('Average', S.avgRate.toFixed(1), 'm³/h', 'since 1st truck', '#64748b')}
-          ${tile('Planned', S.plannedRate.toFixed(1), 'm³/h', S.totalH ? S.totalH.toFixed(0) + ' h plan' : '', '#0f2238')}
-          ${tile('Required', S.requiredRate !== null && S.timeLeftH > 0 ? S.requiredRate.toFixed(1) : '—', 'm³/h', 'to meet target', '#dc2626')}
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-          <div><div class="lv-lbl">Forecast finish</div><div class="lv-val" style="font-size:15px;">${S.eta ? fmtDT(new Date(S.eta)) : '—'}</div><div class="lv-sub">${S.etaAvg && S.trucks ? 'At avg rate: ' + fmtDT(new Date(S.etaAvg)) : 'waiting for trucks'}</div></div>
-          <span class="lv-status ${statusCls(S.status)}">${S.status}</span>
+        <div class="lv-box-t"><span>⏱ Time vs Concrete</span><span class="lv-hint">📈 Tap for chart</span></div>
+        <div class="lv-bar2"><span>Time used</span><div class="lv-track"><div class="lv-fill" style="width:${S.timePct}%;background:#f59e0b;"></div></div><span>${S.totalH ? S.timePct.toFixed(0) + '%' : '—'}</span></div>
+        <div class="lv-bar2"><span>Concrete</span><div class="lv-track"><div class="lv-fill" style="width:${Math.min(100, S.pct)}%;background:#16a34a;"></div></div><span>${S.pct.toFixed(0)}%</span></div>
+        <div style="display:flex;justify-content:space-between;gap:6px;margin-top:7px;flex-wrap:wrap;">
+          <div><div class="lv-lbl">Target finish</div><div class="lv-val" style="font-size:14px;">${S.end ? fmtDT(new Date(S.end)) : '—'}</div></div>
+          <div style="text-align:right;"><div class="lv-lbl">Forecast finish</div><div class="lv-val" style="font-size:14px;color:${S.status === 'BEHIND PLAN' ? '#b91c1c' : '#15803d'};">${S.eta ? fmtDT(new Date(S.eta)) : '—'}</div></div>
         </div>
       </div>
       <div class="lv-box" style="margin-bottom:0;">
-        <div class="lv-box-t"><span>📌 Check Point-wise</span><span class="lv-hint">Tap → Pour Card</span></div>
-        ${S.cps.map(c => { const p = S.received ? c.qty / S.received * 100 : 0; return `<div class="lv-cp" onclick="gotoCP('${esc(c.id)}')">
-          <div><b style="font-size:11px;color:#0f2238;">${esc(c.id)}</b> <span class="lv-sub">Pumps ${esc(c.pumps.join(', ') || '—')}</span>
-            <div class="lv-track" style="margin-top:3px;height:8px;"><div class="lv-fill" style="width:${p}%;background:#2563eb;"></div></div></div>
-          <div style="text-align:right;"><div class="lv-val" style="font-size:14px;">${n1(c.qty)} <small>m³</small></div><div class="lv-sub">${c.n} trucks • ${p.toFixed(0)}%</div></div></div>`; }).join('')}
+        <div class="lv-box-t"><span>📌 Check Points</span><span class="lv-hint">Tap → Pour Card</span></div>
+        ${S.cps.map((c, i) => { const p = S.received ? c.qty / S.received * 100 : 0; const col = ['#2563eb', '#16a34a', '#d97706', '#9333ea', '#0d9488', '#dc2626'][i % 6]; return `<div class="lv-cp" onclick="gotoCP('${esc(c.id)}')">
+          <div><b style="font-size:12px;color:${col};">${esc(c.id)}</b> <span class="lv-sub">Pumps ${esc(c.pumps.join(', ') || '—')}</span>
+            <div class="lv-track" style="margin-top:3px;height:9px;"><div class="lv-fill" style="width:${p}%;background:${col};"></div></div></div>
+          <div style="text-align:right;"><div class="lv-val" style="font-size:15px;">${n1(c.qty)} <small>m³</small></div><div class="lv-sub">${c.n} trucks</div></div></div>`; }).join('')}
+        ${S.rejected || S.notOk ? `<div style="margin-top:6px;font-size:10px;font-weight:800;color:#b91c1c;">⚠ Rejected trucks: ${S.rejected} • Mix NOT OK: ${S.notOk}</div>` : ''}
       </div>
     </div>`;
   if ($('chartModal').classList.contains('open')) renderChart();
@@ -1483,13 +1469,13 @@ async function buildStatusImage() {
 
   txt(fmtD(new Date()), W - 44, 86, 30, '#fff', 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 44, 128, 28, '#6ee7b7', 800, 'right');
   txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 44, 168, 24, '#cbd5e1', 600, 'right');
-  let y = 262; txt(areaText(t.name, ctx.level, ctx.location).slice(0, 60), 44, y, 34, '#0f2238', 900); y += 44;
+  let y = 262; txt(pourTitle(t).slice(0, 60), 44, y, 34, '#0f2238', 900); y += 44;
   txt(`${t.grade}${m ? '  •  ' + m.name : ''}${S.lastPlant ? '  •  ' + S.lastPlant : ''}`.slice(0, 70), 44, y, 28, '#334155', 700); y += 40;
   // pour block
   rr(30, y, W - 60, 600, 20, '#f8fafc', '#e2e8f0');
   txt('CONCRETE COMPLETED', 64, y + 54, 26, '#64748b', 800); txt(`${S.pct.toFixed(1)}%`, 64, y + 140, 92, NAVY, 900);
   const stCol = { 'ON TRACK': ['#dcfce7', '#166534'], 'BEHIND PLAN': ['#fee2e2', '#991b1b'], 'COMPLETED': ['#dbeafe', '#1e40af'] }[S.status] || ['#e2e8f0', '#334155'];
-  g.font = `900 30px ${F}`; const sw = g.measureText(S.status).width + 60; rr(W - 64 - sw, y + 90, sw, 60, 30, stCol[0]); txt(S.status, W - 64 - sw / 2, y + 131, 30, stCol[1], 900, 'center');
+  txt('POURED / TARGET', W - 64, y + 60, 24, '#64748b', 800, 'right'); txt(`${n1(S.received)} / ${n1(S.target)} m³`, W - 64, y + 110, 40, NAVY, 900, 'right');
   const bx = 120, by = y + 190, bw = W - 300, bh = 360, p = Math.max(0, Math.min(100, S.pct)), fh = p > 0 ? Math.max(8, bh * p / 100) : 0;
   g.fillStyle = '#fff'; g.fillRect(bx, by, bw, bh);
   if (fh) { g.fillStyle = hatchPattern(g, 3); g.fillRect(bx, by + bh - fh, bw, fh); g.fillStyle = NAVY; g.fillRect(bx, by + bh - fh - 2, bw, 5); }
@@ -1499,11 +1485,12 @@ async function buildStatusImage() {
   const ly = fh > 90 ? by + bh - fh / 2 + 16 : by + bh - fh - 22; g.lineWidth = 10; g.strokeStyle = '#fff'; g.font = `900 44px ${F}`; g.textAlign = 'center'; g.strokeText(`${n1(S.received)} m³ poured`, bx + bw / 2, ly); txt(`${n1(S.received)} m³ poured`, bx + bw / 2, ly, 44, NAVY, 900, 'center');
   y += 630;
   // tiles
-  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { rr(x, yy, tw, 170, 16, '#fff', '#e2e8f0'); g.fillStyle = col; g.fillRect(x, yy + 10, 8, 150);
-    txt(lbl, x + 32, yy + 46, 24, '#64748b', 800); txt(val, x + 32, yy + 112, 58, '#0f172a', 900); g.font = `900 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, '#64748b', 700); txt(sub, x + 32, yy + 150, 22, '#64748b', 600); };
-  tile(30, y, 'TARGET', n1(S.target), 'm³', S.end ? 'by ' + fmtDT(new Date(S.end)) : '', NAVY); tile(60 + tw, y, 'RECEIVED', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a');
-  y += 190; tile(30, y, 'BALANCE', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`, '#f59e0b'); tile(60 + tw, y, 'TIME LEFT', S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) : '0') : '—', 'h', `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan`, S.ahead >= 0 ? '#16a34a' : '#dc2626');
-  y += 190; tile(30, y, 'CURRENT RATE (60 MIN)', S.rate60.toFixed(1), 'm³/h', `avg ${S.avgRate.toFixed(1)} m³/h`, '#2563eb'); tile(60 + tw, y, 'REQUIRED RATE', S.requiredRate !== null && S.timeLeftH > 0 ? S.requiredRate.toFixed(1) : '—', 'm³/h', `planned ${S.plannedRate.toFixed(1)} m³/h`, '#dc2626');
+  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { const c2 = { '#0f2238':'#1e3a8a', '#16a34a':'#22c55e', '#f59e0b':'#fbbf24', '#dc2626':'#f43f5e', '#2563eb':'#3b82f6' }[col] || col;
+    const gr = g.createLinearGradient(x, yy, x + tw, yy + 170); gr.addColorStop(0, col); gr.addColorStop(1, c2); rr(x, yy, tw, 170, 20, gr);
+    txt(lbl, x + 32, yy + 46, 24, 'rgba(255,255,255,.9)', 800); txt(val, x + 32, yy + 112, 58, '#fff', 900); g.font = `900 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, 'rgba(255,255,255,.85)', 700); txt(sub, x + 32, yy + 150, 22, 'rgba(255,255,255,.92)', 600); };
+  tile(30, y, 'POURED', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a'); tile(60 + tw, y, 'BALANCE', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`, '#f59e0b');
+  y += 190; tile(30, y, 'TARGET FINISH', S.end ? fmtT(new Date(S.end)) : '—', '', S.end ? fmtD(new Date(S.end)) : '', NAVY); tile(60 + tw, y, 'TIME LEFT', S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) : '0') : '—', 'h', `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan`, S.ahead >= 0 ? '#16a34a' : '#dc2626');
+  y += 190; tile(30, y, 'RATE NOW (60 MIN)', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`, '#2563eb'); tile(60 + tw, y, 'NEED TO FINISH ON TIME', S.requiredRate !== null && S.timeLeftH > 0.25 ? S.requiredRate.toFixed(0) : '—', 'm³/h', S.timeLeftH !== null && S.timeLeftH <= 0.25 ? 'target time passed' : 'required rate', '#dc2626');
   y += 190; rr(30, y, W - 60, 120, 16, '#eff6ff', '#bfdbfe'); txt('FORECAST FINISH', 64, y + 46, 24, '#1e40af', 800); txt(S.eta ? fmtDT(new Date(S.eta)) : '—', 64, y + 96, 44, NAVY, 900);
   txt(`Rejected ${S.rejected}  •  Mix NOT OK ${S.notOk}`, W - 64, y + 80, 26, S.rejected || S.notOk ? '#b91c1c' : '#475569', 800, 'right');
   y += 150; txt('CHECK POINT-WISE RECEIVED', 44, y, 26, NAVY, 900); y += 20;
@@ -1540,6 +1527,7 @@ function renderReportSelect(cpRecs) {
   sel.dataset.cp = currentCP; sel.value = prev && Number(prev) <= total ? prev : String(total);
   renderReportTable(cpRecs, Number(sel.value));
 }
+function pourTitle(t) { return [t.name, t.level ? (/^(level|lvl)/i.test(t.level) ? t.level : 'Level ' + t.level) : '', t.location && !String(t.name).includes(t.location) ? t.location : ''].filter(Boolean).join(' • '); }
 function areaText(tw, lv, lc) { return [tw, lv ? (/^(level|lvl)/i.test(lv) ? lv : `Level ${lv}`) : '', lc].filter(Boolean).join(' • '); }
 function areaOf(rows) {
   const t = getActiveTower(); const lv = [...new Set(rows.map(r => r.level).filter(Boolean))], lc = [...new Set(rows.map(r => r.location).filter(Boolean))];
@@ -1579,13 +1567,11 @@ function renderReportTable(cpRecs, idx) {
   $('appendixList').innerHTML = items.map(({ r, sn }) => {
     const tk = String(r.truckNo || sn).replace(/[^a-zA-Z0-9]+/g, '');
     const imgs = [];
-    if (r.ticketPhoto) { const fn = `${safeT}_${currentCP}_Set${idx}_SN${sn}_T${tk}_BatchSheet.jpg`; imgs.push({ src: r.ticketPhoto, cap: 'Batch Sheet', fn }); }
-    (r.testPhotos || []).forEach((src, pi) => imgs.push({ src, cap: `Truck / Sample ${pi + 1}`, fn: `${safeT}_${currentCP}_Set${idx}_SN${sn}_T${tk}_Sample${pi + 1}.jpg` }));
+    if (r.ticketPhoto) { const fn = `SN${String(sn).padStart(2,'0')}_DN${String(r.delNote || 'NA').replace(/[^a-zA-Z0-9]+/g, '')}_BatchSheet.jpg`; imgs.push({ src: r.ticketPhoto, cap: 'Batch Sheet', fn }); }
+    (r.testPhotos || []).forEach((src, pi) => imgs.push({ src, cap: `Truck / Sample ${pi + 1}`, fn: `SN${String(sn).padStart(2,'0')}_DN${String(r.delNote || 'NA').replace(/[^a-zA-Z0-9]+/g, '')}_Photo${pi + 1}.jpg` }));
     imgs.forEach(x => lastSetPhotos.push({ src: x.src, filename: x.fn }));
-    return `<div class="ap-item"><div class="ap-note">S.N ${sn} • DN ${esc(r.delNote || '—')} • Truck ${esc(r.truckNo || '—')} • ${esc(r.cp)} / Pump ${esc(r.pump || '—')} • ${esc(r.level || '')} ${esc(r.location || '')}
-      • ${esc(r.qty)} m³ • Slump ${esc(r.slump || '—')} • Temp ${esc(r.temp || '—')}°C • <span style="color:${r.mixCheck === 'NOT OK' ? '#b91c1c' : '#166534'}">Mix: ${esc(r.mixCheck || '—')}</span> • ${esc(r.action)}
-      ${r.remarks ? `<br>📝 ${esc(r.remarks)}` : ''}${mixDetailText(r) ? `<div class="mc">${esc(mixDetailText(r))}</div>` : ''}</div>
-      <div class="ap-imgs">${imgs.map(x => `<figure><img src="${x.src}"><figcaption>${x.cap}</figcaption>${canExport() ? `<a class="ap-dl" href="${x.src}" download="${x.fn}">⬇ JPG</a>` : ''}</figure>`).join('')}</div></div>`;
+    return `<div class="ap-item"><div class="ap-note">S.No ${sn} • Delivery Note: ${esc(r.delNote || '—')}</div>
+      <div class="ap-imgs">${imgs.map(x => `<figure class="${x.cap === 'Batch Sheet' ? 'big' : ''}"><img src="${x.src}"><figcaption>${x.cap}</figcaption>${canExport() ? `<a class="ap-dl" href="${x.src}" download="${x.fn}">⬇ JPG</a>` : ''}</figure>`).join('')}</div></div>`;
   }).join('') || '<div style="font-size:10px;color:#64748b;">No photos attached for this set.</div>';
 }
 function mixDetailText(r) {
@@ -1641,7 +1627,7 @@ function renderManage(formTowerId) {
   const t = getActiveTower();
   const towerRows = towers.map(x => `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px;border:1px solid ${x.id === activeTowerId ? '#2563eb' : '#e2e8f0'};border-radius:8px;margin-bottom:4px;background:${x.id === activeTowerId ? '#eff6ff' : '#fff'};">
-      <div style="min-width:0;"><div style="font-size:11px;font-weight:800;">${esc(x.name)} ${x.id === activeTowerId ? '(Active)' : ''}</div>
+      <div style="min-width:0;"><div style="font-size:11px;font-weight:800;">${esc(pourTitle(x))} ${x.id === activeTowerId ? '<span class="badge badge-pass">Active</span>' : ''}</div>
       <div style="font-size:8.5px;color:#475569;">${Number(x.plannedQty || 0).toLocaleString()} m³ • ${esc(x.grade)} • ${x.checkpoints.length} CP • ${x.checkpoints.reduce((s, c) => s + c.pumps.length, 0)} pumps</div></div>
       <div style="display:flex;gap:3px;flex-shrink:0;">
         <button class="pbtn" type="button" onclick="selectTower('${x.id}')">Open</button>
@@ -1651,17 +1637,21 @@ function renderManage(formTowerId) {
   let form = '';
   if (formTowerId !== undefined) {
     const isNew = formTowerId === '';
-    const f = isNew ? { name:'', grade: t.grade, plannedQty:'', planStart:'', planEnd:'' } : towers.find(x => x.id === formTowerId);
+    const f = isNew ? { name:'', tower: t.tower || '', level: levels[0], location: locations[0], grade: t.grade, plannedQty:'', planStart:'', planEnd:'' } : towers.find(x => x.id === formTowerId);
+    const opts = (arr, v) => [...new Set([v, ...arr].filter(Boolean))].map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('');
     form = `<div class="cp-edit" style="border-color:#2563eb;">
-      <div style="font-size:10.5px;font-weight:800;margin-bottom:4px;">${isNew ? '＋ New Tower / Pour' : 'Edit ' + esc(f.name)}</div>
+      <div style="font-size:10.5px;font-weight:800;margin-bottom:4px;">${isNew ? '＋ New Concrete Pour' : 'Edit Concrete Pour'}</div>
       <div class="form-grid-2">
-        <div class="field"><label>Tower / Pour Name</label><input id="twName" value="${esc(f.name)}"></div>
+        <div class="field"><label>Tower / Building</label><input id="twTower" value="${esc(f.tower || '')}" placeholder="e.g. Tower 4"></div>
+        <div class="field"><label>Level</label><select id="twLevel">${opts(levels, f.level)}</select></div>
+        <div class="field"><label>Location / Element</label><select id="twLoc">${opts(locations, f.location)}</select></div>
+        <div class="field"><label>Pour Name (auto if blank)</label><input id="twName" value="${esc(f.name)}" placeholder="e.g. Tower 4 Raft"></div>
         <div class="field"><label>Grade</label><input id="twGrade" value="${esc(f.grade)}"></div>
         <div class="field"><label>Planned Qty (m³)</label><input id="twQty" type="number" step="0.01" value="${esc(f.plannedQty)}"></div>
-        <div class="field"><label>&nbsp;</label><button class="pbtn pbtn-green" style="width:100%;height:30px;" type="button" onclick="saveTowerForm('${isNew ? '' : f.id}')">Save Tower</button></div>
         <div class="field"><label>Planned Start</label><input id="twStart" type="datetime-local" value="${esc(f.planStart || '')}"></div>
         <div class="field"><label>Planned End</label><input id="twEnd" type="datetime-local" value="${esc(f.planEnd || '')}"></div>
-      </div></div>`;
+      </div>
+      <button class="pbtn pbtn-green" style="width:100%;height:32px;margin-top:6px;font-size:11px;" type="button" onclick="saveTowerForm('${isNew ? '' : f.id}')">💾 Save Concrete Pour</button></div>`;
   }
   const chipList = (arr, key) => arr.map((v, i) => `<span class="chip-tag">${esc(v)}<button type="button" onclick="delMeta('${key}',${i})">×</button></span>`).join('');
   const cps = t.checkpoints.map((c, ci) => `
@@ -1675,9 +1665,9 @@ function renderManage(formTowerId) {
       <div class="inline-add"><input id="pumpAdd_${ci}" placeholder="Pump no. or range e.g. 7 or 7-9"><button class="pbtn pbtn-blue" type="button" onclick="addPump(${ci})">＋ Add Pump</button></div>
     </div>`).join('');
   $('manageBody').innerHTML = `
-    <div class="sec"><div class="sec-title">1. Towers / Pours</div>${towerRows}
-      <button class="pbtn pbtn-dark" type="button" style="width:100%;margin-top:4px;" onclick="renderManage('')">＋ Add New Tower</button>${form}</div>
-    <div class="sec"><div class="sec-title">2. Levels (bottom → top) &amp; Locations (zone / element)</div>
+    <div class="sec"><div class="sec-title">1. Concrete Pours (any element – raft, slab, column, wall…)</div>${towerRows}
+      <button class="pbtn pbtn-dark" type="button" style="width:100%;margin-top:4px;" onclick="renderManage('')">＋ Add New Concrete Pour</button>${form}</div>
+    <div class="sec"><div class="sec-title">2. Lists for pours: Levels (bottom → top) &amp; Locations / Elements</div>
       <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
         <button class="pbtn pbtn-blue" type="button" onclick="addStd()">＋ Add standard list</button>
         <input id="genTo" type="number" placeholder="Top floor e.g. 60" style="width:120px;height:28px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px;font-size:11px;">
@@ -1687,22 +1677,24 @@ function renderManage(formTowerId) {
         <div><div style="font-size:9px;font-weight:800;color:#475569;">LEVELS</div>${chipList(levels, 'levels')}<div class="inline-add"><input id="newLevel" placeholder="e.g. L12 / B2"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('levels','newLevel')">＋</button></div></div>
         <div><div style="font-size:9px;font-weight:800;color:#475569;">LOCATIONS</div>${chipList(locations, 'locations')}<div class="inline-add"><input id="newLocation" placeholder="e.g. Zone E / Core Walls"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('locations','newLocation')">＋</button></div></div>
       </div></div>
-    <div class="sec" style="margin-bottom:0;"><div class="sec-title">3. Check Points &amp; Pumps – ${esc(t.name)}</div>${cps}
+    <div class="sec" style="margin-bottom:0;"><div class="sec-title">3. Check Points &amp; Pumps – ${esc(pourTitle(t))}</div>${cps}
       <div class="inline-add"><input id="newCp" placeholder="New CP name e.g. CP3"><button class="pbtn pbtn-dark" type="button" onclick="addCP()">＋ Add Check Point</button></div></div>`;
 }
 function openManage() { if (!canSetup()) return toast('View only'); renderManage(); openModal('manageModal'); }
 window.renderManage = renderManage;
 window.selectTower = id => { activeTowerId = id; const t = getActiveTower(); currentCP = t.checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); renderManage(); toast(`Switched to ${t.name}`); };
 window.saveTowerForm = id => {
-  const obj = { name: $('twName').value.trim() || 'New Tower', grade: $('twGrade').value.trim() || 'C56/70', plannedQty: num($('twQty').value) || 0, planStart: $('twStart').value, planEnd: $('twEnd').value };
+  const tw = $('twTower').value.trim(), lv = $('twLevel').value, lc = $('twLoc').value;
+  const autoName = [tw, /full pour/i.test(lc) ? '' : lc].filter(Boolean).join(' ') || 'New Pour';
+  const obj = { name: $('twName').value.trim() || autoName, tower: tw, level: lv, location: lc, grade: $('twGrade').value.trim() || 'C56/70', plannedQty: num($('twQty').value) || 0, planStart: $('twStart').value, planEnd: $('twEnd').value };
   if (!id) { const nt = { id: uid('t_'), ...obj, checkpoints:[{ id:'CP1', pumps:['1'] }] }; towers.push(nt); activeTowerId = nt.id; currentCP = 'CP1'; }
   else Object.assign(towers.find(x => x.id === id), obj);
-  saveConfig(); refreshUI(); renderManage(); toast(`Saved ${obj.name}`);
+  saveConfig(); refreshUI(); renderManage(); toast(`Concrete pour saved: ${obj.name}`);
 };
 window.deleteTower = id => {
-  if (towers.length <= 1) return toast('Keep at least 1 tower');
+  if (towers.length <= 1) return toast('Keep at least 1 concrete pour');
   const n = records.filter(r => r.towerId === id).length;
-  if (!confirm(`Delete tower "${towers.find(x => x.id === id).name}"?${n ? ` Its ${n} truck record(s) stay saved but hidden.` : ''}`)) return;
+  if (!confirm(`Delete concrete pour "${towers.find(x => x.id === id).name}"?${n ? ` Its ${n} truck record(s) stay saved but hidden.` : ''}`)) return;
   towers = towers.filter(x => x.id !== id); if (activeTowerId === id) { activeTowerId = towers[0].id; currentCP = towers[0].checkpoints[0]?.id || 'CP1'; }
   saveConfig(); refreshUI(); renderManage();
 };
@@ -1713,7 +1705,7 @@ window.addStd = () => { STD_LEVELS.forEach(v => { if (!levels.includes(v)) level
 window.genFloors = () => { const n = parseInt($('genTo').value); if (!(n > 0 && n <= 150)) return toast('Enter top floor number (1–150)');
   for (let i = 1; i <= n; i++) { const v = 'L' + String(i).padStart(2, '0'); if (!levels.includes(v)) levels.push(v); } sortLevels(); saveConfig(); refreshUI(); renderManage(); toast(`Levels L01–L${String(n).padStart(2,'0')} added`); };
 window.addMeta = (key, inp) => { const v = $(inp).value.trim(); const arr = key === 'levels' ? levels : locations; if (!v || arr.includes(v)) return; arr.push(v); if (key === 'levels') sortLevels();
-  if (key === 'levels') ctx.level = v; else ctx.location = v; saveConfig(); refreshUI(); renderManage(); };
+  saveConfig(); refreshUI(); renderManage(); };
 window.delMeta = (key, i) => { const arr = key === 'levels' ? levels : locations; if (arr.length <= 1) return toast('Keep at least 1'); arr.splice(i, 1); saveConfig(); refreshUI(); renderManage(); };
 window.addCP = () => { const t = getActiveTower(); const id = $('newCp').value.trim().toUpperCase() || ('CP' + (t.checkpoints.length + 1));
   if (t.checkpoints.some(c => c.id === id)) return toast('CP already exists'); t.checkpoints.push({ id, pumps: [] }); saveConfig(); refreshUI(); renderManage(); toast(`Added ${id} – now add its pumps`); };
@@ -1839,35 +1831,31 @@ async function exportPdf() {
       const x = M + i * (bw + 4); doc.rect(x, y, bw, 16); doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.text(g[0], x + 2, y + 4);
       doc.setFont('helvetica', 'normal'); doc.text(`Name: ${g[1] || ''}`, x + 2, y + 9); doc.text('Sign / Date:', x + 2, y + 14);
     });
-    // appendix pages: 2 records per page, images fitted
+    // Pages 2+ (A4 portrait): one truck per page – delivery sheet on top half, 2 photos below (left / right)
     const items = rows.map((r, i) => ({ r, sn: start + i + 1 })).filter(x => x.r.ticketPhoto || (x.r.testPhotos || []).length);
-    if (items.length) {
-      doc.addPage();
-      let slot = 0; const slotH = (PH - 2 * M - 8) / 2;
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(`ATTACHED BATCH SHEETS & TRUCK / SAMPLE PHOTOS — ${t.name} • ${currentCP} • Set #${idx}`, M, M + 4);
-      for (const { r, sn } of items) {
-        if (slot === 2) { doc.addPage(); slot = 0; doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(`ATTACHED PHOTOS (cont.) — ${currentCP} • Set #${idx}`, M, M + 4); }
-        const top = M + 7 + slot * slotH;
-        doc.setDrawColor(100); doc.rect(M, top, PW - 2 * M, slotH - 2);
-        doc.setFontSize(7.4); doc.setFont('helvetica', 'bold'); doc.setTextColor(0);
-        const note = `S.N ${sn} • DN ${r.delNote || '-'} • Truck ${r.truckNo || '-'} • ${r.cp} / Pump ${r.pump || '-'} • ${r.level || ''} ${r.location || ''} • ${r.qty} m³ • Slump ${r.slump || '-'} mm • Temp ${r.temp || '-'}°C • Mix Check: ${r.mixCheck || '-'} • ${r.action}`;
-        doc.text(doc.splitTextToSize(note, PW - 2 * M - 4), M + 2, top + 4);
-        doc.setFont('helvetica', 'normal'); let ny = top + 8;
-        if (r.remarks) { doc.text(doc.splitTextToSize('Note: ' + r.remarks, PW - 2 * M - 4), M + 2, ny); ny += 3.5; }
-        const md = mixDetailText(r); if (md) { doc.setFontSize(6.5); doc.text(doc.splitTextToSize(md, PW - 2 * M - 4).slice(0, 2), M + 2, ny); ny += 6; }
-        const imgs = []; if (r.ticketPhoto) imgs.push({ src: r.ticketPhoto, cap:'Batch Sheet' }); (r.testPhotos || []).slice(0, 3).forEach((src, i) => imgs.push({ src, cap:`Truck / Sample ${i + 1}` }));
-        const areaY = ny + 1, areaH = top + slotH - 2 - areaY - 4, colW = (PW - 2 * M - 4 - (imgs.length - 1) * 3) / Math.max(1, imgs.length);
-        for (let k = 0; k < imgs.length; k++) {
-          const { w, h } = await imgSize(imgs[k].src); const sc = Math.min(colW / w, areaH / h); const iw = w * sc, ih = h * sc;
-          const x = M + 2 + k * (colW + 3) + (colW - iw) / 2;
-          try { doc.addImage(imgs[k].src, 'JPEG', x, areaY, iw, ih); } catch {}
-          doc.setFontSize(6.5); doc.text(imgs[k].cap, M + 2 + k * (colW + 3) + colW / 2, areaY + areaH + 3, { align:'center' });
-        }
-        slot++;
-      }
+    const fitImg = async (src, x, y, w, h, maxPx, q) => {
+      const small = await shrink(src, maxPx, q); const { w: iw, h: ih } = await imgSize(small);
+      const sc = Math.min(w / iw, h / ih), dw = iw * sc, dh = ih * sc;
+      try { doc.addImage(small, 'JPEG', x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); } catch {}
+      doc.setDrawColor(180); doc.setLineWidth(0.2); doc.rect(x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    };
+    for (const { r, sn } of items) {
+      doc.addPage('a4', 'portrait');
+      const P = 210, Q = 297, m2 = 10;
+      try { doc.addImage(LOGO, 'JPEG', m2, 7, 9, 9); } catch {}
+      doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.text(`S.No ${sn}   •   Delivery Note: ${r.delNote || '-'}`, m2 + 12, 13);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(90);
+      doc.text(`${pourTitle(t)} • ${currentCP} • Set #${idx}`, P - m2, 13, { align:'right' });
+      doc.setDrawColor(0); doc.setLineWidth(0.3); doc.line(m2, 18, P - m2, 18); doc.setTextColor(0);
+      const topY = 21, topH = Q / 2 - 24, botY = topY + topH + 6, botH = Q - botY - 14;
+      if (r.ticketPhoto) { await fitImg(r.ticketPhoto, m2, topY, P - 2 * m2, topH, 1400, 0.72); doc.setFontSize(7); doc.text('Delivery / Batch Sheet', P / 2, topY + topH + 3.5, { align:'center' }); }
+      const ph = (r.testPhotos || []).slice(0, 2);
+      const colW = (P - 2 * m2 - 6) / 2;
+      for (let k = 0; k < ph.length; k++) { const x = ph.length === 1 ? m2 + (P - 2 * m2 - colW) / 2 : m2 + k * (colW + 6); await fitImg(ph[k], x, botY, colW, botH, 1000, 0.62); doc.setFontSize(7); doc.text(`Truck / Sample Photo ${k + 1}`, x + colW / 2, botY + botH + 4, { align:'center' }); }
     }
     const pages = doc.getNumberOfPages();
-    for (let p = 1; p <= pages; p++) { doc.setPage(p); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${t.name} • ${currentCP} • Set #${idx} • Page ${p}/${pages}`, PW - M, PH - 3, { align:'right' }); }
+    for (let p = 1; p <= pages; p++) { doc.setPage(p); const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${pourTitle(t)} • ${currentCP} • Set #${idx} • Page ${p}/${pages}`, pw - 8, ph - 4, { align:'right' }); }
     const fn = `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${currentCP}_Set${idx}_FieldRecord.pdf`;
     const blob = doc.output('blob'); const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
@@ -1875,6 +1863,34 @@ async function exportPdf() {
     toast('PDF ready (A4 landscape) ✓');
   } catch (e) { toast('PDF error – using Print'); setTimeout(() => window.print(), 300); }
   busy(false);
+}
+
+/* ---------- ZIP (no library, store method – JPEGs are already compressed) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function dataURLToBytes(d) { const b = atob(d.split(',')[1]); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const now = new Date(), dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)), dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate());
+  files.forEach(f => {
+    const name = enc.encode(f.name), data = f.bytes, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length;
+  });
+  const cSize = central.reduce((a, p) => a + p.length, 0);
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type:'application/zip' });
+}
+function downloadPhotosZip() {
+  if (!lastSetPhotos.length) return toast('No photos in this field report');
+  const idx = Number($('reportSelect').value || 1), t = getActiveTower();
+  const blob = makeZip(lastSetPhotos.map(p => ({ name: p.filename, bytes: dataURLToBytes(p.src) })));
+  download(blob, `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${currentCP}_Set${idx}_Photos.zip`);
+  toast(`ZIP ready: ${lastSetPhotos.length} photos • ${(blob.size / 1048576).toFixed(1)} MB`);
 }
 
 /* ---------- Excel / CSV ---------- */
@@ -1914,13 +1930,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   await openDB(); await loadRecords(); await migrateV11Records();
   renderMix(); renderCompare(); refreshUI(); updateThumbs();
   if (fbConfig && navigator.onLine) syncWithCloud(true);
+  try { if (navigator.storage?.persist) navigator.storage.persist(); } catch {}
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   // context selects
-  $('ctxTower').onchange = e => window.selectTowerQuiet(e.target.value);
+  $('pourInfoBox').onclick = () => canSetup() ? openManage() : toast('View only');
   window.selectTowerQuiet = id => { activeTowerId = id; currentCP = getActiveTower().checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); };
-  $('ctxLevel').onchange = e => { ctx.level = e.target.value; saveConfig(); refreshUI(); };
-  $('ctxLocation').onchange = e => { ctx.location = e.target.value; saveConfig(); refreshUI(); };
   $('towerMenuBtn').onclick = openManage; $('quickCpPumpBtn').onclick = () => { openManage(); setTimeout(() => $('manageBody').lastElementChild?.scrollIntoView({ behavior:'smooth' }), 80); };
   $('adminMenuBtn').onclick = () => isOwner() ? openAdmin() : toast('Owner only');
   $('mixToggleBtn').onclick = () => { mixOpen = !mixOpen; saveConfig(); renderMix(); };
@@ -1969,7 +1984,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('waImgBtn').onclick = shareStatusImage;
   $('waStatusBtn').onclick = () => {
     const S = computeStats(getActiveTower()), t = S.t;
-    const msg = `🏗️ *SOBHA CENTRAL – CONCRETE UPDATE*\n📍 *${t.name}* • ${ctx.level} / ${ctx.location} • ${t.grade}\n🎯 Target: ${n1(S.target)} m³ by ${S.end ? fmtDT(new Date(S.end)) : '—'}\n✅ Received: *${n1(S.received)} m³* (${S.pct.toFixed(1)}%) • ${S.trucks} trucks\n⏳ Balance: *${n1(S.balance)} m³* (~${S.truckLeft} trucks)\n⚡ Current ${S.rate60.toFixed(1)} m³/h • Avg ${S.avgRate.toFixed(1)} • Plan ${S.plannedRate.toFixed(1)} • Required ${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'}\n🏁 Expected finish: ${S.eta ? fmtDT(new Date(S.eta)) : '—'} • *${S.status}*\n📌 ${S.cps.map(c => `${c.id} (P ${c.pumps.join(',')}): ${n1(c.qty)} m³`).join(' | ')}\n🚫 Rejected ${S.rejected} • Mix NOT OK ${S.notOk}\n🕒 ${new Date().toLocaleString('en-GB')}`;
+    const msg = `🏗️ *SOBHA CENTRAL – CONCRETE UPDATE*\n📍 *${pourTitle(t)}* • ${t.grade}\n🎯 Target: ${n1(S.target)} m³ by ${S.end ? fmtDT(new Date(S.end)) : '—'}\n✅ Received: *${n1(S.received)} m³* (${S.pct.toFixed(1)}%) • ${S.trucks} trucks\n⏳ Balance: *${n1(S.balance)} m³* (~${S.truckLeft} trucks)\n⚡ Current ${S.rate60.toFixed(1)} m³/h • Avg ${S.avgRate.toFixed(1)} • Plan ${S.plannedRate.toFixed(1)} • Required ${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'}\n🏁 Expected finish: ${S.eta ? fmtDT(new Date(S.eta)) : '—'} • *${S.status}*\n📌 ${S.cps.map(c => `${c.id} (P ${c.pumps.join(',')}): ${n1(c.qty)} m³`).join(' | ')}\n🚫 Rejected ${S.rejected} • Mix NOT OK ${S.notOk}\n🕒 ${new Date().toLocaleString('en-GB')}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -2019,7 +2034,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   $('saveBtn').onclick = async () => {
     if (!canAdd()) return; if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
-    if (!$('fNote').value.trim() && !$('fTruck').value.trim() && !$('fQty').value.trim()) return toast('Enter at least DN, Truck or Qty');
+    if (!ticket && !currentTestPhotos.length && !['fNote','fTruck','fQty','fSlump','fTemp','fRemarks','fCubeId'].some(id => $(id).value.trim())) return toast('Nothing to save yet');
     const qv = num($('fQty').value); if (qv > 15 && !confirm(`Quantity is ${qv} m³ for one truck – is that correct?`)) return;
     if (ticket && !ticket.final) await finalizeTicket();
     const ev = evalMix(currentFormRec()); const ov = $('fMixOverride').value;
@@ -2047,7 +2062,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!n) return toast('Nothing to clear'); if (!confirm(`Delete ALL ${n} records of ${getActiveTower().name} ${currentCP}? This can't be undone.`)) return;
     for (const r of records.filter(r => r.towerId === activeTowerId && r.cp === currentCP)) await deleteRecordDB(r.id); refreshUI(); toast(`Cleared ${currentCP}`); };
   $('exportPdfBtn').onclick = exportPdf; $('exportXlsBtn').onclick = exportXls; $('exportCsvBtn').onclick = exportCsv;
-  $('dlSetPhotosBtn').onclick = () => { if (!lastSetPhotos.length) return toast('No photos in this set'); lastSetPhotos.forEach((p, i) => setTimeout(() => { const a = document.createElement('a'); a.href = p.src; a.download = p.filename; document.body.appendChild(a); a.click(); a.remove(); }, i * 350)); toast(`Downloading ${lastSetPhotos.length} photo(s)…`); };
+  $('dlSetPhotosBtn').onclick = downloadPhotosZip;
 
   window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(true); });
   setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 30000);
