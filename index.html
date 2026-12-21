@@ -31,12 +31,11 @@
   .pill { font-size: 11px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 700; }
   .pill.admin { background: #3b2f10; border-color: #eab308; color: #fde047; }
   .pill.online { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
-  .pill.offline { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
 
   /* Role Bar */
   .role-bar { background: linear-gradient(90deg, #4c1d95, #3730a3); padding: 7px 14px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .role-bar span { font-weight: 600; color: #ede9fe; }
-  .role-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .role-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.15); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
   /* CP Bar */
   .cp-bar { display: flex; gap: 8px; padding: 10px 14px 6px; max-width: 960px; margin: 0 auto; }
@@ -61,13 +60,16 @@
   .badge.ai { background: #f3e8ff; color: #6d28d9; }
   .badge.warn { background: #fef3c7; color: #b45309; }
 
-  /* Photos */
+  /* Photos & Retake */
   .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .photo-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 8px; text-align: center; background: #fff; }
+  .photo-actions { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
   .photo-box img { max-width: 100%; max-height: 92px; border-radius: 6px; margin-top: 6px; object-fit: cover; }
 
   /* Buttons */
-  .btn-sm { padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: #0f172a; }
+  .btn-sm { padding: 5px 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-retake { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .btn-upload { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
   .btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-size: 13px; font-weight: 800; cursor: pointer; color: #fff; }
   .btn-purple { background: var(--purple); }
   .btn-green { background: var(--green); }
@@ -111,19 +113,33 @@
   .prog-fill.all { background: var(--green); }
   .prog-text { width: 92px; text-align: right; font-size: 11px; color: #334155; }
 
-  /* Official Sobha Pour Card */
-  .sobha-sheet { background: #fff; color: #000; border: 2px solid #0f172a; border-radius: 6px; padding: 10px; }
-  .sobha-hdr { display: grid; grid-template-columns: 110px 1fr 95px; border: 1.5px solid #000; margin-bottom: 6px; }
-  .sobha-hdr > div { padding: 6px; border-right: 1px solid #000; display: flex; flex-direction: column; justify-content: center; }
-  .sobha-hdr > div:last-child { border-right: none; text-align: right; font-size: 9px; font-weight: 700; }
-  .sobha-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 10px; margin-bottom: 8px; border: 1px solid #000; padding: 6px; }
+  /* Official Landscape Sobha Pour Card PDF Layout */
+  .sobha-sheet { background: #fff; color: #000; border: 1.5px solid #000; border-radius: 4px; padding: 6px; }
+  .pdf-grid { display: grid; grid-template-columns: 22px 1fr; border: 1.5px solid #000; }
+  .pdf-side-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    font-size: 8px;
+    font-weight: 800;
+    border-right: 1.5px solid #000;
+    padding: 4px 2px;
+    background: #f1f5f9;
+  }
+  .pdf-top-strip { display: grid; grid-template-columns: 1fr 110px; border-bottom: 1.5px solid #000; font-size: 8.5px; }
+  .pdf-meta-table { width: 100%; border-collapse: collapse; font-size: 8px; }
+  .pdf-meta-table td { border: 1px solid #000; padding: 2px 4px; text-align: left; }
+  .pdf-doc-box { border-left: 1.5px solid #000; padding: 4px; font-size: 7.5px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pdf-banner { text-align: center; font-weight: 900; font-size: 10px; padding: 3px; border-bottom: 1.5px solid #000; letter-spacing: 0.4px; }
+  .pdf-cp-row { display: flex; justify-content: space-between; padding: 2px 6px; font-size: 8.5px; font-weight: 800; border-bottom: 1px solid #000; }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 10px; color: #000; }
-  th, td { border: 1px solid #334155; padding: 5px 4px; text-align: center; white-space: nowrap; }
-  th { background: #e2e8f0; color: #000; font-weight: 800; font-size: 9.5px; }
-  .sig-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .sig-box { border: 1px solid #000; padding: 6px; font-size: 9.5px; }
-  .sig-box input { border: none; border-bottom: 1px dotted #64748b; border-radius: 0; padding: 3px 0; font-size: 10px; margin-top: 2px; }
+  table.card-table { width: 100%; border-collapse: collapse; font-size: 7.5px; color: #000; }
+  table.card-table th, table.card-table td { border: 1px solid #000; padding: 3px 2px; text-align: center; white-space: nowrap; }
+  table.card-table th { background: #e2e8f0; color: #000; font-weight: 800; }
+  .sig-table { width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 4px; }
+  .sig-table th, .sig-table td { border: 1px solid #000; padding: 3px 4px; text-align: left; }
+  .sig-table th { background: #f1f5f9; width: 95px; }
+  .sig-table input { border: none; padding: 1px 2px; font-size: 8px; background: transparent; }
 
   .hidden { display: none !important; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 12px; }
@@ -131,12 +147,14 @@
   .admin-sec { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid #334155; }
 
+  @page { size: A4 landscape; margin: 6mm; }
   @media print {
-    body { background: #fff; color: #000; padding: 0; }
+    html, body { width: 100%; height: auto; background: #fff; color: #000; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .header, .role-bar, .cp-bar, .tabs, .no-print { display: none !important; }
-    .container { max-width: 100%; padding: 0; }
-    .card { box-shadow: none; border: none; padding: 0; }
-    .sobha-sheet { border: none; }
+    .container { max-width: 100%; padding: 0; margin: 0; }
+    .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+    .sobha-sheet { border: none; padding: 0; transform: scale(0.98); transform-origin: top left; page-break-inside: avoid; break-inside: avoid; }
+    .table-wrap { overflow: visible; }
   }
 </style>
 </head>
@@ -179,22 +197,20 @@
       <div class="photo-row">
         <div class="photo-box">
           <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Batch Sheet Photo</div>
-          <label class="btn-sm" style="display:inline-block;margin-right:4px;">
-            Take <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTicketPhoto(event)">
-          </label>
-          <label class="btn-sm" style="display:inline-block;">
-            Imp <input type="file" accept="image/*" class="hidden" onchange="handleTicketPhoto(event)">
-          </label>
+          <div class="photo-actions">
+            <label class="btn-sm">Take <input id="ticketCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTicketPhoto(event)"></label>
+            <label class="btn-sm">Imp <input id="ticketImpInput" type="file" accept="image/*" class="hidden" onchange="handleTicketPhoto(event)"></label>
+            <button type="button" class="btn-sm btn-retake" onclick="retakeTicketPhoto()">↻ Retake</button>
+          </div>
           <div id="ticketPreview"></div>
         </div>
         <div class="photo-box">
           <div style="font-size:11px;font-weight:800;margin-bottom:5px;">Sample Test Photo</div>
-          <label class="btn-sm" style="display:inline-block;margin-right:4px;">
-            Take <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSamplePhoto(event)">
-          </label>
-          <label class="btn-sm" style="display:inline-block;">
-            Imp <input type="file" accept="image/*" class="hidden" onchange="handleSamplePhoto(event)">
-          </label>
+          <div class="photo-actions">
+            <label class="btn-sm">Take <input id="sampleCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSamplePhoto(event)"></label>
+            <label class="btn-sm">Imp <input id="sampleImpInput" type="file" accept="image/*" class="hidden" onchange="handleSamplePhoto(event)"></label>
+            <button type="button" class="btn-sm btn-retake" onclick="retakeSamplePhoto()">↻ Retake</button>
+          </div>
           <div id="samplePreview"></div>
         </div>
       </div>
@@ -206,13 +222,17 @@
     </div>
 
     <div class="card">
-      <div class="card-hdr">
+      <div class="card-hdr" style="margin-bottom:4px;">
         <div>
           <div class="card-title">Approved Design Mix</div>
           <div style="font-size:11px;color:#1d4ed8;font-weight:700;margin-top:2px;">C56/70 • Slump 120–220 mm • Max 32°C</div>
         </div>
-        <span class="badge">Default limits</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <label class="btn-sm btn-upload">📎 Upload Mix <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.csv" class="hidden" onchange="handleDesignMixUpload(event)"></label>
+          <span class="badge" id="mixLimitBadge">Default limits</span>
+        </div>
       </div>
+      <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
     </div>
 
     <div class="card">
@@ -353,7 +373,7 @@
     </div>
   </div>
 
-  <!-- ================= POUR CARD TAB (OFFICIAL SOBHA FORMAT) ================= -->
+  <!-- ================= POUR CARD TAB (LANDSCAPE SOBHA PDF FORMAT) ================= -->
   <div id="viewCard" class="hidden">
     <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:6px;align-items:center;">
@@ -363,80 +383,95 @@
       </div>
       <div style="display:flex;gap:6px;">
         <button class="btn-sm" onclick="exportCSV()">Export CSV</button>
-        <button class="btn-sm" onclick="window.print()">Print PDF</button>
+        <button class="btn-sm" onclick="window.print()">Export PDF</button>
       </div>
     </div>
 
     <div class="sobha-sheet">
-      <div class="sobha-hdr">
-        <div style="text-align:center;font-weight:900;font-size:14px;letter-spacing:1px;">
-          SOBHA<br><span style="font-size:7px;font-weight:700;letter-spacing:0.5px;">CONSTRUCTIONS</span>
-        </div>
-        <div style="text-align:center;font-weight:900;font-size:11px;line-height:1.3;">
-          SOBHA CONSTRUCTIONS LLC.<br>
-          <span style="font-size:9px;font-weight:700;">QUALITY MANAGEMENT SYSTEM</span><br>
-          FIELD RECORD OF CONCRETE
-        </div>
+      <div class="pdf-grid">
+        <div class="pdf-side-title">Field Record of Concrete (SCL)</div>
         <div>
-          SCL/QP003/OF07<br>
-          Rev. 01<br>
-          <span id="sheetDate">21/12/2026</span>
-        </div>
-      </div>
+          <div class="pdf-top-strip">
+            <table class="pdf-meta-table">
+              <tr><td><b>Project:</b> Sobha Central</td><td><b>Client:</b> Sobha Realty</td></tr>
+              <tr><td><b>Consultant:</b> PNC Architects</td><td><b>Contractor:</b> Sobha Constructions LLC</td></tr>
+              <tr><td><b>Grade of Concrete:</b> C56/70</td><td><b>Location / Area:</b> T-4 Raft</td></tr>
+            </table>
+            <div class="pdf-doc-box">
+              <div style="font-weight:900;font-size:9px;text-align:center;">SOBHA<br><span style="font-size:6.5px;">CONSTRUCTIONS</span></div>
+              <div>SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate">21/12/2026</span></div>
+            </div>
+          </div>
 
-      <div class="sobha-meta">
-        <div>
-          <b>Project:</b> Sobha Central (Sheikh Zayed Road, Dubai)<br>
-          <b>Client:</b> Sobha Realty<br>
-          <b>Consultant:</b> PNC Architects LLC<br>
-          <b>Contractor:</b> Sobha Constructions LLC
-        </div>
-        <div>
-          <b>Tower / Pour:</b> Tower 4 Raft<br>
-          <b>Check Point:</b> <span id="sheetCP">CP1: Pump No. 1 to 6</span><br>
-          <b>Grade of Concrete:</b> C56/70<br>
-          <b>Location / Area:</b> <span id="sheetSet">Set #1 (Trucks 1–15)</span>
-        </div>
-      </div>
+          <div class="pdf-banner">SOBHA CONSTRUCTIONS LLC. — QUALITY MANAGEMENT SYSTEM — FIELD RECORD OF CONCRETE</div>
+          <div class="pdf-cp-row">
+            <span id="sheetCP">Check Point - 01 (Pump No. 1 to 6)</span>
+            <span id="sheetSet">Set #1 (Trucks 1–15) • Page 1/1</span>
+          </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
+          <div class="table-wrap">
+            <table class="card-table">
+              <thead>
+                <tr>
+                  <th>S/N</th>
+                  <th>Plant Name</th>
+                  <th>Delivery Note No</th>
+                  <th>Truck No</th>
+                  <th>Grade</th>
+                  <th>Qty (m³)</th>
+                  <th>Cum Qty</th>
+                  <th>Batch Time (A)</th>
+                  <th>Truck In</th>
+                  <th>Slump (mm)</th>
+                  <th>Temp (°C)</th>
+                  <th>Temp Ctrl</th>
+                  <th>Pour Start</th>
+                  <th>Pour End (B)</th>
+                  <th>Lapse (B-A)</th>
+                  <th>Cubes</th>
+                  <th>Cube ID</th>
+                  <th>Batch Check</th>
+                  <th>Mix Check</th>
+                  <th>Action</th>
+                  <th>Remarks</th>
+                  <th class="no-print">Del</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+
+          <table class="sig-table">
             <tr>
-              <th>#</th>
-              <th>Plant Name</th>
-              <th>Del. Note</th>
-              <th>Truck No</th>
-              <th>Grade</th>
-              <th>Qty (m³)</th>
-              <th>Cum Qty (m³)</th>
-              <th>batch time (A)</th>
-              <th>Truck In (HH:MM)</th>
-              <th>Slump (mm) at site</th>
-              <th>Temp at site (°C)</th>
-              <th>Temp Ctrl</th>
-              <th>Pour Start</th>
-              <th>Pour End (B)</th>
-              <th>Lapse (B-A)</th>
-              <th>No of Cubes</th>
-              <th>Cube ID</th>
-              <th>Batch Check</th>
-              <th>Mix Check</th>
-              <th>Action</th>
-              <th>Remarks</th>
-              <th class="no-print">Del</th>
+              <th>Role</th>
+              <th>Name</th>
+              <th>Position</th>
+              <th>Signature</th>
+              <th>Date</th>
             </tr>
-          </thead>
-          <tbody id="recordsBody"></tbody>
-        </table>
-      </div>
-
-      <div style="font-size:10px;font-weight:800;margin-top:8px;" id="setTotalTxt">Set Total: 0 Trucks • 0.0 m³ Approved</div>
-
-      <div class="sig-row">
-        <div class="sig-box"><b>Prepared By (Lab Technician)</b><input placeholder="Enter Technician Name"></div>
-        <div class="sig-box"><b>Checked By (QA/QC Engineer)</b><input placeholder="Enter QA/QC Engineer Name"></div>
-        <div class="sig-box"><b>Approved By (Project Manager)</b><input placeholder="Enter PM Name"></div>
+            <tr>
+              <td><b>Prepared By:</b></td>
+              <td><input placeholder="Enter Name"></td>
+              <td>Lab Technician</td>
+              <td><input placeholder="Sign"></td>
+              <td><input placeholder="DD/MM/YY"></td>
+            </tr>
+            <tr>
+              <td><b>Checked By:</b></td>
+              <td><input placeholder="Enter Name"></td>
+              <td>QA/QC Engineer</td>
+              <td><input placeholder="Sign"></td>
+              <td><input placeholder="DD/MM/YY"></td>
+            </tr>
+            <tr>
+              <td><b>Approved By:</b></td>
+              <td><input placeholder="Enter Name"></td>
+              <td>Project Manager</td>
+              <td><input placeholder="Sign"></td>
+              <td><input placeholder="DD/MM/YY"></td>
+            </tr>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -461,7 +496,6 @@
         </select>
         <button class="btn btn-green" onclick="copyShareLink()">Copy / Share Link</button>
       </div>
-      <div style="font-size:10px;color:#64748b;">Share link with team; data auto-syncs via Firebase.</div>
     </div>
 
     <div class="admin-sec">
@@ -496,8 +530,8 @@
 <script>
 const TARGET_VOL = 15003.24;
 const PLANNED_RATE = 238.1;
-const CP1_TARGET = 11252.43; // ~6/8 pumps
-const CP2_TARGET = 3750.81;  // ~2/8 pumps
+const CP1_TARGET = 11252.43;
+const CP2_TARGET = 3750.81;
 
 let currentCP = 'CP1';
 let currentAction = 'Approved';
@@ -523,9 +557,8 @@ function setCP(cp) {
   currentSet = 1;
   document.getElementById('cp1Btn').classList.toggle('active', cp === 'CP1');
   document.getElementById('cp2Btn').classList.toggle('active', cp === 'CP2');
-  const txt = cp === 'CP1' ? 'CP1: Pump No. 1 to 6' : 'CP2: Pump No. 7 & 8';
-  document.getElementById('activeCpBadge').textContent = txt;
-  document.getElementById('sheetCP').textContent = txt;
+  document.getElementById('activeCpBadge').textContent = cp === 'CP1' ? 'CP1: Pump No. 1 to 6' : 'CP2: Pump No. 7 & 8';
+  document.getElementById('sheetCP').textContent = cp === 'CP1' ? 'Check Point - 01 (Pump No. 1 to 6)' : 'Check Point - 02 (Pump No. 7 & 8)';
   render();
 }
 
@@ -604,6 +637,50 @@ function updateSyncBadge(ok, errText) {
   else { b.textContent = 'Local Mode'; b.className = 'badge'; }
 }
 
+function handleDesignMixUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const mixObj = { name: file.name, type: file.type || 'application/octet-stream', dataUrl: ev.target.result };
+    try {
+      localStorage.setItem('sobha_design_mix_file', JSON.stringify(mixObj));
+    } catch {
+      localStorage.setItem('sobha_design_mix_file', JSON.stringify({ name: file.name, type: file.type || '', dataUrl: '' }));
+    }
+    renderDesignMix();
+    toast(`Design mix uploaded: ${file.name}`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearDesignMix() {
+  localStorage.removeItem('sobha_design_mix_file');
+  document.getElementById('designMixInput').value = '';
+  renderDesignMix();
+  toast('Design mix cleared');
+}
+
+function renderDesignMix() {
+  const box = document.getElementById('designMixStatus');
+  const badge = document.getElementById('mixLimitBadge');
+  const raw = localStorage.getItem('sobha_design_mix_file');
+  if (!raw) {
+    badge.textContent = 'Default limits';
+    badge.className = 'badge';
+    box.innerHTML = '<span>No mix file uploaded yet (PDF / JPG / PNG / CSV).</span>';
+    return;
+  }
+  try {
+    const obj = JSON.parse(raw);
+    badge.textContent = 'Mix Uploaded ✓';
+    badge.className = 'badge ok';
+    box.innerHTML = `<span><b>Uploaded:</b> ${obj.name}</span><button type="button" class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="clearDesignMix()">Remove</button>`;
+  } catch {
+    box.innerHTML = '';
+  }
+}
+
 function parseMinutes(hhmm) {
   const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
@@ -627,12 +704,7 @@ function autoCalcChecks() {
 
   const lapse = calcLapse(batchTime, pourEnd);
   document.getElementById('lapseBadge').textContent = `Lapse (B-A): ${lapse}`;
-
-  if (!isNaN(temp)) {
-    document.getElementById('tempCtrl').value = temp <= 32 ? 'Yes (OK)' : 'No (>32°C)';
-  } else {
-    document.getElementById('tempCtrl').value = '—';
-  }
+  document.getElementById('tempCtrl').value = isNaN(temp) ? '—' : (temp <= 32 ? 'Yes' : 'No');
 
   let mixOk = true;
   if (!isNaN(slump) && (slump < 120 || slump > 220)) mixOk = false;
@@ -648,8 +720,21 @@ function handleTicketPhoto(e) {
   reader.onload = ev => {
     ticketBase64 = ev.target.result;
     document.getElementById('ticketPreview').innerHTML = `<img src="${ticketBase64}">`;
+    document.getElementById('aiStatus').textContent = 'AI Auto-Fill: Ready';
+    document.getElementById('aiStatus').className = 'badge ai';
   };
   reader.readAsDataURL(file);
+}
+
+function retakeTicketPhoto() {
+  ticketBase64 = '';
+  document.getElementById('ticketCamInput').value = '';
+  document.getElementById('ticketImpInput').value = '';
+  document.getElementById('ticketPreview').innerHTML = '';
+  document.getElementById('aiErrorBox').style.display = 'none';
+  document.getElementById('aiStatus').textContent = 'AI Auto-Fill: Ready';
+  document.getElementById('aiStatus').className = 'badge ai';
+  document.getElementById('ticketCamInput').click();
 }
 
 function handleSamplePhoto(e) {
@@ -661,6 +746,14 @@ function handleSamplePhoto(e) {
     document.getElementById('samplePreview').innerHTML = `<img src="${sampleBase64}">`;
   };
   reader.readAsDataURL(file);
+}
+
+function retakeSamplePhoto() {
+  sampleBase64 = '';
+  document.getElementById('sampleCamInput').value = '';
+  document.getElementById('sampleImpInput').value = '';
+  document.getElementById('samplePreview').innerHTML = '';
+  document.getElementById('sampleCamInput').click();
 }
 
 async function scanTicketWithAI() {
@@ -676,7 +769,7 @@ async function scanTicketWithAI() {
     return;
   }
   if (!ticketBase64) {
-    toast('Upload a Batch Sheet photo first');
+    toast('Take or import a Batch Sheet photo first');
     return;
   }
 
@@ -700,7 +793,7 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
   "temp": "Temperature in C (number only)"
 }`;
 
-  const models = ['gemini-2.5-flash', 'gemini-1.5-flash'];
+  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
   let lastErr = '';
 
   for (const model of models) {
@@ -881,7 +974,6 @@ function render() {
   document.getElementById('rejCount').textContent = `Rejected: ${rejectedCount}`;
   document.getElementById('syncInfo').textContent = `${records.length} records stored locally.`;
 
-  // Actual rate calculation (since first approved truck timestamp)
   if (approvedCount >= 2) {
     const times = records.filter(r => r.action === 'Approved').map(r => r.id).sort((a,b) => a - b);
     const hrs = Math.max(0.25, (times[times.length - 1] - times[0]) / 3600000);
@@ -895,50 +987,59 @@ function render() {
     document.getElementById('rateBadge').className = 'badge';
   }
 
-  // Pour Card 15/Set Table
   const cpRecs = records.filter(r => r.cp === currentCP);
   const startIdx = (currentSet - 1) * 15;
   const pageRecs = cpRecs.slice(startIdx, startIdx + 15);
   const endTruck = startIdx + 15;
   document.getElementById('setLabel').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck})`;
-  document.getElementById('sheetSet').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck})`;
+  document.getElementById('sheetSet').textContent = `Set #${currentSet} (Trucks ${startIdx + 1}–${endTruck}) • Page 1/1`;
 
   let cum = 0;
   cpRecs.slice(0, startIdx).forEach(r => { if (r.action === 'Approved') cum += Number(r.qty) || 0; });
-  let setApproved = 0, setQty = 0;
 
   const body = document.getElementById('recordsBody');
-  body.innerHTML = pageRecs.map((r, i) => {
-    if (r.action === 'Approved') { cum += Number(r.qty) || 0; setApproved++; setQty += Number(r.qty) || 0; }
-    return `
-      <tr>
-        <td>${startIdx + i + 1}</td>
-        <td>${r.plantName || ''}</td>
-        <td>${r.delNote || ''}</td>
-        <td>${r.truckNo || ''}</td>
-        <td>${r.grade || ''}</td>
-        <td>${r.qty || ''}</td>
-        <td>${cum.toFixed(1)}</td>
-        <td>${r.batchTime || ''}</td>
-        <td>${r.truckInTime || ''}</td>
-        <td>${r.slump || ''}</td>
-        <td>${r.temp || ''}</td>
-        <td>${r.tempCtrl || ''}</td>
-        <td>${r.pourStart || ''}</td>
-        <td>${r.pourEnd || ''}</td>
-        <td>${r.lapse || ''}</td>
-        <td>${r.cubes || ''}</td>
-        <td>${r.cubeId || ''}</td>
-        <td>${r.batchCheck || ''}</td>
-        <td>${r.mixCheck || ''}</td>
-        <td>${r.action || ''}</td>
-        <td>${r.remarks || ''}</td>
-        <td class="no-print"><button class="btn-sm" style="padding:2px 6px;font-size:10px;" onclick="deleteRecord(${r.id})">Del</button></td>
-      </tr>
-    `;
-  }).join('');
-
-  document.getElementById('setTotalTxt').textContent = `Set Total: ${setApproved} Trucks • ${setQty.toFixed(1)} m³ Approved`;
+  const rows = [];
+  for (let i = 0; i < 15; i++) {
+    const r = pageRecs[i];
+    if (r) {
+      if (r.action === 'Approved') cum += Number(r.qty) || 0;
+      rows.push(`
+        <tr>
+          <td>${startIdx + i + 1}</td>
+          <td>${r.plantName || ''}</td>
+          <td>${r.delNote || ''}</td>
+          <td>${r.truckNo || ''}</td>
+          <td>${r.grade || ''}</td>
+          <td>${r.qty || ''}</td>
+          <td>${cum.toFixed(0)}</td>
+          <td>${r.batchTime || ''}</td>
+          <td>${r.truckInTime || ''}</td>
+          <td>${r.slump || ''}</td>
+          <td>${r.temp || ''}</td>
+          <td>${r.tempCtrl || ''}</td>
+          <td>${r.pourStart || ''}</td>
+          <td>${r.pourEnd || ''}</td>
+          <td>${r.lapse || ''}</td>
+          <td>${r.cubes || ''}</td>
+          <td>${r.cubeId || ''}</td>
+          <td>${r.batchCheck || ''}</td>
+          <td>${r.mixCheck || ''}</td>
+          <td>${r.action || ''}</td>
+          <td>${r.remarks || ''}</td>
+          <td class="no-print"><button class="btn-sm" style="padding:1px 5px;font-size:9px;" onclick="deleteRecord(${r.id})">Del</button></td>
+        </tr>
+      `);
+    } else {
+      rows.push(`
+        <tr>
+          <td>${startIdx + i + 1}</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td class="no-print"></td>
+        </tr>
+      `);
+    }
+  }
+  body.innerHTML = rows.join('');
 }
 
 function shareWhatsApp() {
@@ -995,6 +1096,7 @@ function exportCSV() {
   a.click();
 }
 
+renderDesignMix();
 render();
 if (fbUrl) syncNow();
 </script>
