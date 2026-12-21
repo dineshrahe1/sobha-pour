@@ -171,16 +171,43 @@
 
   @page { size: A4 landscape; margin: 4mm; }
   @media print {
-    html, body { width: 289mm; height: auto; background: #fff; color: #000; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: landscape; margin: 4mm; }
+    html, body {
+      width: 100% !important;
+      height: auto !important;
+      background: #fff !important;
+      color: #000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     .header, .role-bar, .cp-bar, .tabs, .no-print { display: none !important; }
-    .container { max-width: none; width: 289mm; padding: 0; margin: 0; }
-    .card { box-shadow: none; border: none; padding: 0; margin: 0; }
-    .preview-stage { overflow: visible; width: 289mm; }
-    .sobha-sheet { border: none; padding: 0; margin: 0; width: 289mm; min-width: 289mm; page-break-inside: avoid; break-inside: avoid; }
-    .pdf-grid { width: 100%; }
-    table.card-table { width: 100%; font-size: 6.5px; }
-    table.card-table th { font-size: 6.2px; padding: 2px 1px; }
-    table.card-table td { padding: 3px 1px; }
+    .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    .preview-stage { overflow: visible !important; width: 100% !important; padding: 0 !important; }
+    .sobha-sheet {
+      border: 1.5px solid #000 !important;
+      padding: 4px !important;
+      margin: 0 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    /* On iPhone/Safari where AirPrint forces Portrait paper, rotate the sheet 90deg to fill the full page in Landscape */
+    body.force-landscape-rotate .sobha-sheet {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 268mm !important;
+      height: 192mm !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+    }
+    .pdf-grid { width: 100% !important; }
+    table.card-table { width: 100% !important; font-size: 6.4px !important; }
+    table.card-table th { font-size: 6px !important; padding: 2px 1px !important; }
+    table.card-table td { padding: 3px 1px !important; }
   }
 </style>
 </head>
@@ -188,7 +215,7 @@
 
 <div class="header">
   <div class="brand-wrap">
-    <div class="logo-box">S</div>
+    <div class="logo-box" style="padding:0;overflow:hidden;background:#000;"><img src="data:image/jpeg;base64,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" alt="Sobha Logo" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
     <div class="brand">
       <h1>Sobha Central</h1>
       <p>Tower 4 Raft • 15,003.24 m³ • 8 Pumps • C56/70</p>
@@ -263,10 +290,29 @@
       <div id="designMixBody">
       <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
 
-      <!-- Editable Design Mix Parameters Box -->
+      <!-- Editable Design Mix Parameters Box: Left Soft Copy List (with Tick Option) + Right Empty Box for New Parameter -->
       <div class="mix-param-box">
-        <div style="font-size:10px;font-weight:800;color:#1e3a8a;margin-bottom:6px;text-transform:uppercase;">Design Mix Parameters (Auto-filled from PDF/Image • Edit if needed)</div>
-        <div class="grid-4">
+        <div style="font-size:10px;font-weight:800;color:#1e3a8a;margin-bottom:6px;text-transform:uppercase;">Design Mix Soft Copy List (Tick Active Mix) • Edit or Add New Parameter</div>
+        <div class="grid" style="align-items:start;gap:10px;">
+          <!-- Left: Saved Design Mix List with Tick/Checkbox -->
+          <div>
+            <label style="margin-bottom:4px;">Saved Design Mixes (Tick ✓ to check Batch Sheet)</label>
+            <div id="designMixListBox" style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;max-height:150px;overflow-y:auto;font-size:11px;"></div>
+          </div>
+          <!-- Right: Empty Box to Add New Parameter (applied to Active Mix + Batch Sheet AI Scan) -->
+          <div>
+            <label style="margin-bottom:4px;">+ Add / Edit Parameter (Optional)</label>
+            <div style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;">
+              <div style="display:flex;gap:4px;margin-bottom:5px;">
+                <input id="newParamName" placeholder="Param (e.g. w/c, Cement, FlyAsh)" style="padding:5px 7px;font-size:11px;">
+                <input id="newParamValue" placeholder="Limit (e.g. <=0.38)" style="padding:5px 7px;font-size:11px;">
+              </div>
+              <button type="button" class="btn-sm btn-upload" style="width:100%;padding:5px;" onclick="addCustomMixParam()">+ Add Parameter to Mix</button>
+              <div id="customParamsDisplay" style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-4" style="margin-top:8px;">
           <div>
             <label>Grade</label>
             <input id="mixGrade" value="C56/70" oninput="saveMixParams(); autoCalcChecks();">
@@ -454,7 +500,7 @@
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <span class="badge ok">Soft Copy Preview (Landscape)</span>
         <button class="btn-sm btn-upload" onclick="exportCSV()">Export Excel (CSV)</button>
-        <button class="btn-sm btn-retake" onclick="window.print()">Export PDF (Landscape)</button>
+        <button class="btn-sm btn-retake" onclick="exportLandscapePDF()">Export PDF (Landscape)</button>
       </div>
     </div>
 
@@ -470,7 +516,7 @@
                 <tr><td><b>Grade of Concrete:</b> <span id="sheetGrade">C56/70</span></td><td><b>Location / Area:</b> T-4 Raft</td></tr>
               </table>
               <div class="pdf-doc-box">
-                <div style="font-weight:900;font-size:9px;text-align:center;">SOBHA<br><span style="font-size:6.5px;">CONSTRUCTIONS</span></div>
+                <div style="display:flex;align-items:center;justify-content:center;gap:4px;"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4HpduR0zShakAxwKAKrxFeQMj+VR1oBc9agmt8Deg49KAK1KrFWDDqKSigDRhcSx5HUdRUoU1nQSmKUHt0NawQnnFAEe2jbUuw+lOEfHNAEG2jbU5j44zTdh9DQBCVpCvFTFDTSvFAEJGKbipivFNK0AQ4pjDvUxFNIoAhIOKaRUrA4xTCKAHqCKeBQBTgKAFAp4WhRxUirxQBnXcHlvvUfKf0qtW1PD5lu6e2R9axaACtuzbzLNGPYYrErb0sZsBz/EaALASpY4GkfaBk1s6B4S8TeKroW3hvw9qerS5xtsrZ5cfXaOK9e8MfsvfGq9kjmn+H9/bRkg/6S8cRx9GYGplNR3Y1Fs8gtPDt3cJuWIn8KjvNBubUEyRMMe1fe3w/wD2YdVS1VPEOnLaPjkF1f8AkTXC/Gz4MJ4UieRYP3ZHDbeDXKsRd67G/sdNz4rkiKEgioigxW9rNoLe9dAOAcVjFetdad1cwasVynFRkYNWiB0qJl5piK5WmkVMRkVGwoAiI5qMr6VMRzTDQA4VIopoGTUigUAOUVIqk0irzUygUAG3g1zx+8a3L2YQWjf3mGBWFQBYsbG71LUoNPsLaW5uriRYoYIlLPI7HAUAdSTX3l8Ev2R9A0LSbXV/ifCusaq4Eg0hWP2a2zziQjmVh3H3R05ry79i7wPaah4r1bx/fwrK2lBbSwDDIWZwS7j3VOB/v19h+PfFMnhH4S+IPEtum6exsnliXtvxhc+2SK8fH4uXP7GmelhcPHl9rMxvHn7Qvw3+Clgnh20t4Xvo0Hl6PpESxrGO2/GFUfXmvGG/bl8U3+phLDwjp9pbk/8ALadpGx+AFfJt5c3mp6ncalqVzJc3lzIZZppWyzsTkkmmxAxnI4x6V008vpxj7+rOeeLk37uiP0M8GftRC9t1m1extonxk+S5H863tS+PXw08TWk+heI7oW1vdoYnW6A8sg8fe6A88HivzvtdcurZNqSMB9ahvNYubnO+RmqJYBPROyKWLe7RtfFXwzP4R+I1/orzLc2wbzbO7QgrcwNykgI4ORwfcEVwTKa0bi6urmCKCe4lljhBESOxIjBOSF9BnnFVHSvQgmkkzlk03dFYio2Xmp2WmEVRJWZTURGBVlh2qJxjpQBXYc0w1MQO9RkUAOUDNSKBWUJ5R0dqf9rnA4kP6UAbCgUya7gtx8xDP2UGsd7iZxhpGPtmiOGaQ/u42b6CgB1xcSXMu9z7ADoKjjjeRwiKWY9AK0bfR5nOZmWMenU1rQ2cFtFthTB7sepoA+w/2O1ig+C2pW4I85dWdpAvXJjjx+gr3zxb4e/4TL4Z654WDBH1GykgjdjwrkZQn/gQFfHn7LXjqDw947vPCmozCO21cK8DMcATqDx/wJT+YFfbljL0IYkHtXy2PUqWIcvme5hWp0VE/MHUNOvdK1a50zUrZ7a8tZWhnhkGGR1OCD+IquF4r7y+OH7PVl8ToW8S+FjDY+K40w6yfLFqIA4Vz/DJ2DdD0PqPiDWtC1jw3r1zouvabc6dqFs2ya2uUKOh+ncehHB7V9BhcTCvG636nlV6DpSs9jNI7U0ipdtNIrpMCErTGUEVORkVGy0AV3TmoWWrLDIqFhQBXYConAxU7AZxUTjNAFZgajI55qZhzUTdaAE8qI9Y1/KpFt4CeYl/KkFTL94UAPjhhHKxIPwqynQVEnSpUHGaAJkHFShcio161KvSgCNWmtrqO5t5HimiYOkiHBVhyCD65r7V+Anx4sfF9lB4Z8TTrb+IIlCq7sFW7A/iX/a9R/kfGJQMKjXzra5S4t5XiljYMkkbbWUjoQR0NcuKwsa8eWW/Rm9CvKlK62P1os5fkBABB75rF+IXwu8EfFbQBp/i2wH2mNSLXVLfC3Nsf9lv4l/2WyP518u/BP8Aana2+zeGPiRcEJxHDq/QDsBKO3+909cda+wrG/tr6wju7O5jngkUMkkbBlYHoQa+bnTq4Od3oexGVPERPz2+LnwB8Z/Ci5a8uY/7W8Os+IdYtEOweiyryY2+vB7E15MRzX61SzxTWctreQwz28yGOWCaMOkinghlIwR7GvlH40fsp29xHc+KfhJD84zLceHS2fcm2J/9Fn/gJ7V7WDzGNX3Z6M83EYN09Y7HyARxUbCrVxBPb3D29xDJDLGSrxyKVZSOCCDyD7VWavUOIiYVA45zVhuhqB8kYoAhYc1Aw5qdqhcc0AQNUTd6lfrUTdaAAVMnUVCtSoaALCdKlTpUCnBqdaAJ1qZegqBD2qZTQBKtPKhhUampAeKAIJIAeQK9P+E/x28W/C29jtBI+p6CW/eafM2dg7mMn7p9un0615yMHtUckYI4qKlKNSPLNXRcJyg7xZ+mXgX4leFviT4aXVfDl/5pGBNbNhZIW/usvUH+fat9ryW1nEiMwwc4J/8ArV+YHhXxb4h8CeKIde8OXz2tzGfmXOUlXurjuK+6/hf8WNK+KPhEX1vi31OABLyyJyY29R6qexr5vGYGWGfPD4fyPZw2KVf3ZbnbeMPgv8P/AIuW82pajZxWWvmMhb6BQpmOOPMH8R9+tfnL4v0WXw74z1HRJ0KS2k7QupHIIOK/Rm11SexugUdxzn0r5O/bR8OrpHi3SPH+l24EWuRtBdsB8q3MYHzY9WQg/VTXoZbi/ae7J6nHjaHJ70T5zubmC2TdNIF9B3P4VkT62OlvF/wJ/wDCsmSWSaQySuWY9STSIjyOFRSxPYV6555Yk1C7kJzKVB7KMVXaWRvvSMfqa0ItKfrO4X/ZXk1OLG2T/lnu+poAx8n1NG4joTWs1vAM4iX8qhaCE/8ALMD6UASLUyHmoAeeKlU0AToc1MpGc1AhGKlUigCwpqZG4qsrYAqZH5oAsK1SA8VXDd6kVuKAJs0oIqINS7qACRQwxW78O/Gl78P/AIi2Ou20ji3DiK7jHSSEn5gfp1HuKwi3FUrrAUn2qZxU48r2ZUZOLTR+k32mC5to7qCQNHIodWBzkEZBryv9qS3t9S/ZPvpZADJp+o2txEfQsxiP6SV2XhGOaH4aeHobv/XrpluJM9d3lLmvMv2ptdh0/wDZ0OkNKPO1PUYY0T1VMyMfwKr+dfLYBNYhJdz3cU70W2fDigswUDk10FnaLawDO0yH7zf0rI09A+pRg8gc/kK3mNfVngDWPU1Ex4NPY9qhcnNAEbVE3WnsTUbE5oAQHmpFPNQg809TzQBOpNTKTiqwOBUqsaALCmpFaoA1OByKAPVPBPhDR/iX4cm060vItL8UWC/u2k/1N7F2345Vh03DPGMjvXK+JPCPiXwdf/Y/EekXNix+5Iy5ik90cfKw+hrM8LeJr7wl4stNd08/vbdvmQniRD95T9RX094a+P8A4B8QWP8AZ/iKOOzWQYkttQiEsLH8QV/PFcFerWoSvGPNF/ejspQpVY2btL8z5aDc07dX18fhb8BvGv8ApFgttZvJzv0i/wDKH/fB3KPwApg/ZV+GjnzE8Xa8qdcebbnj67P6VKzSj9q6foP6hU6WZ8hl+K9H+D/wp1P4ieLIL68tJYvDVlKJLy7YbVm2nPkxk/eY9DjoM+1fRNj8EPgR4PK32qOdSaM7gdY1AGP8UTaD9DmmeKf2gPhn4X09NO0a6hvfIXZDZaZEPLjA7DGFUVhVzB1FyYeLbfU0p4NQfNWkkd9qN5BZwPcTPHbwRAlizYVFA/QAV8LfHn4nJ8RPHqRaa5Oi6YrQ2vpKxPzyfjgAewHrR8Ufjf4q8fTy6aT/AGZpIJH2SBjmQf7bd/p0+teUGry/AOh+8qfELGYtVfdhsWbGTy9QjY9zj863GbmuaBwcitu2uBPADn5xwwr1TzyZjwahYmlZqiZqAEYmoyacxphNADRTwahDetSA0ASq1PBqEGnq1AFhW5qQMM1WDc08NzQBOcGk2+lMV+aeHHrQA5DJG26Nih9VODVkanqwG0anegeguHH9aq7qN2KVkO7JJGlnbNxLJKfV2LfzpAAOlN30m73oSsIztVixOsw6MMH61nVuTqs0JjY9e/pWLIjRyFGGCKYDafFK8MgdDz/OmUUAascySplTyOooY1lqzIwKnBq1HchsBuD60ATk0wnmgnvTGINADAeakVvzqIGlBoAnBpwNQqe1PBxQBKG5pwbmogaUGgCYNzTt1QhuaXdQBPvPrRvNQhqXdQBLvNIXPrUe6kLUASbqr3MImXPRh3p+6kLc0AZjKVJBGDSVemiWQZ6N2qkysjYYc0AJRRRQBIkrL15qTcG5BqvSgkHigD//2Q==" alt="Sobha" style="width:20px;height:20px;border-radius:3px;object-fit:cover;"><div style="font-weight:900;font-size:8.5px;text-align:left;line-height:1.05;">SOBHA<br><span style="font-size:6px;">CONSTRUCTIONS</span></div></div>
                 <div>SCL/QP003/OF07<br>Rev. 01<br>Date: <span id="sheetDate">21/12/2026</span></div>
               </div>
             </div>
@@ -851,6 +897,16 @@ Return ONLY valid JSON:
       if (data.maxSlump) document.getElementById('mixMaxSlump').value = String(data.maxSlump).trim();
       if (data.maxTemp) document.getElementById('mixMaxTemp').value = String(data.maxTemp).trim();
       saveMixParams();
+      savedMixes.push({
+        name: file.name,
+        grade: document.getElementById('mixGrade').value.trim(),
+        minSlump: document.getElementById('mixMinSlump').value.trim(),
+        maxSlump: document.getElementById('mixMaxSlump').value.trim(),
+        maxTemp: document.getElementById('mixMaxTemp').value.trim(),
+        active: true
+      });
+      localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
+      renderSavedMixesList();
       autoCalcChecks();
       document.getElementById('mixLimitBadge').textContent = 'Auto-Extracted ✓';
       document.getElementById('mixLimitBadge').className = 'badge ok';
@@ -877,6 +933,90 @@ function toggleDesignMixBody() {
   const btn = document.getElementById('toggleMixBtn');
   const hidden = body.classList.toggle('hidden');
   btn.textContent = hidden ? 'Show ▼' : 'Hide ▲';
+}
+
+
+function exportLandscapePDF() {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (isIOS) {
+    document.body.classList.add('force-landscape-rotate');
+    window.print();
+    setTimeout(() => document.body.classList.remove('force-landscape-rotate'), 1500);
+  } else {
+    window.print();
+  }
+}
+
+let savedMixes = JSON.parse(localStorage.getItem('sobha_saved_mixes') || '[]');
+let customParams = JSON.parse(localStorage.getItem('sobha_custom_params') || '[]');
+
+function addCustomMixParam() {
+  const name = document.getElementById('newParamName').value.trim();
+  const val = document.getElementById('newParamValue').value.trim();
+  if (!name || !val) { toast('Enter both Parameter name and Limit'); return; }
+  customParams.push({ name, val });
+  localStorage.setItem('sobha_custom_params', JSON.stringify(customParams));
+  document.getElementById('newParamName').value = '';
+  document.getElementById('newParamValue').value = '';
+  renderCustomParams();
+  toast(`Added: ${name} (${val})`);
+}
+
+function removeCustomParam(idx) {
+  customParams.splice(idx, 1);
+  localStorage.setItem('sobha_custom_params', JSON.stringify(customParams));
+  renderCustomParams();
+}
+
+function renderCustomParams() {
+  const box = document.getElementById('customParamsDisplay');
+  if (!box) return;
+  box.innerHTML = customParams.map((p, i) => `
+    <span class="badge ai" style="font-size:10px;display:inline-flex;align-items:center;gap:4px;">
+      ${p.name}: ${p.val}
+      <b style="cursor:pointer;color:#b91c1c;" onclick="removeCustomParam(${i})">×</b>
+    </span>
+  `).join('');
+}
+
+function toggleMixActive(idx) {
+  savedMixes = savedMixes.map((m, i) => ({ ...m, active: i === idx ? !m.active : m.active }));
+  localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
+  const activeMix = savedMixes[idx];
+  if (activeMix && activeMix.active) {
+    document.getElementById('mixGrade').value = activeMix.grade || 'C56/70';
+    document.getElementById('mixMinSlump').value = activeMix.minSlump ?? 120;
+    document.getElementById('mixMaxSlump').value = activeMix.maxSlump ?? 220;
+    document.getElementById('mixMaxTemp').value = activeMix.maxTemp ?? 32;
+    saveMixParams();
+    autoCalcChecks();
+    toast(`Active mix: ${activeMix.grade}`);
+  }
+  renderSavedMixesList();
+}
+
+function deleteSavedMix(idx) {
+  savedMixes.splice(idx, 1);
+  localStorage.setItem('sobha_saved_mixes', JSON.stringify(savedMixes));
+  renderSavedMixesList();
+}
+
+function renderSavedMixesList() {
+  const box = document.getElementById('designMixListBox');
+  if (!box) return;
+  if (savedMixes.length === 0) {
+    box.innerHTML = '<div style="color:#64748b;padding:4px;">No extra mixes saved yet. Upload PDF/Image to auto-add here.</div>';
+    return;
+  }
+  box.innerHTML = savedMixes.map((m, i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px;border-bottom:1px solid #e2e8f0;">
+      <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;text-transform:none;font-size:11px;color:#0f172a;font-weight:700;">
+        <input type="checkbox" ${m.active ? 'checked' : ''} onchange="toggleMixActive(${i})" style="width:auto;margin:0;">
+        <span>${m.grade} (${m.minSlump}-${m.maxSlump}mm, ≤${m.maxTemp}°C)</span>
+      </label>
+      <button type="button" class="act-mini del" onclick="deleteSavedMix(${i})">×</button>
+    </div>
+  `).join('');
 }
 
 function renderDesignMix() {
@@ -1057,6 +1197,10 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
   "slump": "Slump in mm (number only)",
   "temp": "Temperature in C (number only)"
 }`;
+  if (customParams.length > 0) {
+    const pText = customParams.map(p => `${p.name} (limit: ${p.val})`).join(', ');
+    prompt += `\nAlso verify these custom mix parameters if printed on the ticket: ${pText}.`;
+  }
 
   const models = ['gemini-3.5-flash-lite'];
   let lastErr = '';
@@ -1467,6 +1611,8 @@ function exportCSV() {
 
 loadMixParams();
 renderDesignMix();
+renderSavedMixesList();
+renderCustomParams();
 render();
 if (fbUrl) syncNow();
 </script>
