@@ -169,16 +169,18 @@
   .admin-sec { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid #334155; }
 
-  @page { size: A4 landscape; margin: 5mm; }
+  @page { size: A4 landscape; margin: 4mm; }
   @media print {
-    html, body { width: 100%; height: auto; background: #fff; color: #000; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { width: 289mm; height: auto; background: #fff; color: #000; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .header, .role-bar, .cp-bar, .tabs, .no-print { display: none !important; }
-    .container { max-width: 100%; width: 100%; padding: 0; margin: 0; }
+    .container { max-width: none; width: 289mm; padding: 0; margin: 0; }
     .card { box-shadow: none; border: none; padding: 0; margin: 0; }
-    .preview-stage { overflow: visible; }
-    .sobha-sheet { border: none; padding: 0; margin: 0; width: 100%; min-width: 0; transform: none; page-break-inside: avoid; break-inside: avoid; }
+    .preview-stage { overflow: visible; width: 289mm; }
+    .sobha-sheet { border: none; padding: 0; margin: 0; width: 289mm; min-width: 289mm; page-break-inside: avoid; break-inside: avoid; }
     .pdf-grid { width: 100%; }
-    table.card-table { width: 100%; }
+    table.card-table { width: 100%; font-size: 6.5px; }
+    table.card-table th { font-size: 6.2px; padding: 2px 1px; }
+    table.card-table td { padding: 3px 1px; }
   }
 </style>
 </head>
@@ -255,8 +257,10 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <label class="btn-sm btn-upload">➕ Add Design Mix (Image/PDF) <input id="designMixInput" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleDesignMixUpload(event)"></label>
           <span class="badge" id="mixLimitBadge">Default limits</span>
+          <button type="button" class="btn-sm" id="toggleMixBtn" onclick="toggleDesignMixBody()">Hide ▲</button>
         </div>
       </div>
+      <div id="designMixBody">
       <div id="designMixStatus" style="font-size:11px;color:#475569;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
 
       <!-- Editable Design Mix Parameters Box -->
@@ -280,6 +284,7 @@
             <input id="mixMaxTemp" type="number" step="0.1" value="32" oninput="saveMixParams(); autoCalcChecks();">
           </div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -488,8 +493,8 @@
                   <th style="width:4.5%;">Cum<br>Qty</th>
                   <th style="width:5%;">Batch<br>Time (A)</th>
                   <th style="width:5%;">Truck<br>In</th>
-                  <th style="width:4.5%;">Slump<br>(mm)</th>
-                  <th style="width:4.5%;">Temp<br>(°C)</th>
+                  <th style="width:4.5%;">Slump<br>@site</th>
+                  <th style="width:4.5%;">Temp<br>@site</th>
                   <th style="width:4.3%;">Temp<br>Ctrl</th>
                   <th style="width:5%;">Mix<br>Check</th>
                   <th style="width:5%;">Pour<br>Start</th>
@@ -864,6 +869,14 @@ function clearDesignMix() {
   document.getElementById('designMixInput').value = '';
   renderDesignMix();
   toast('Design mix cleared');
+}
+
+
+function toggleDesignMixBody() {
+  const body = document.getElementById('designMixBody');
+  const btn = document.getElementById('toggleMixBtn');
+  const hidden = body.classList.toggle('hidden');
+  btn.textContent = hidden ? 'Show ▼' : 'Hide ▲';
 }
 
 function renderDesignMix() {
@@ -1441,7 +1454,7 @@ function restoreJSON(e) {
 }
 
 function exportCSV() {
-  const cols = ['CP','Plant Name / Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump (mm)','Temp (°C)','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
+  const cols = ['CP','Plant Name / Plant No.','Del Note','Truck No','Grade','Qty (m3)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Mix Check','Pour Start','Pour End (B)','Cubes','Cube ID','Status','Remarks'];
   const rows = records.map(r => [r.cp,[r.plantName,r.plantNo].filter(Boolean).join(' / '),r.delNote,r.truckNo,r.grade,r.qty,r.batchTime,r.truckInTime,r.slump,r.temp,r.tempCtrl,r.mixCheck || evaluateMixCheck(r.grade, parseFloat(r.slump), parseFloat(r.temp)),r.pourStart,r.pourEnd,r.cubes,r.cubeId,r.action,r.remarks]
     .map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(','));
   const csv = [cols.join(','), ...rows].join('\n');
