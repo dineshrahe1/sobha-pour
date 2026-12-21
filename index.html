@@ -29,6 +29,10 @@
   .header-title { flex:1; min-width:0; }
   .header-title h1 { margin:0; font-size:15px; font-weight:800; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .header-title .sub { font-size:8.5px; color:#fbbf24; font-weight:600; margin-top:1px; line-height:1.25; }
+  .pour-info { width:100%; background:rgba(255,255,255,.07); border:1px solid rgba(251,191,36,.35); border-radius:8px; padding:5px 8px; margin-bottom:6px; }
+  .pour-info .pi-h { font-size:8.5px; font-weight:900; letter-spacing:1.5px; color:#fbbf24; margin-bottom:2px; }
+  .pour-info .pi-r { display:flex; gap:6px; font-size:11.5px; line-height:1.4; color:#fff; font-weight:700; }
+  .pour-info .pi-r span:first-child { color:#93c5fd; min-width:66px; font-weight:800; font-size:10.5px; }
   .header-pills { display:flex; gap:3px; flex-shrink:0; align-items:center; }
   .pill { font-size:8.5px; font-weight:700; padding:4px 6px; border-radius:99px; display:inline-flex; align-items:center; gap:3px; white-space:nowrap; border:none; cursor:pointer; }
   .pill-online { background:rgba(16,185,129,.2); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
@@ -144,6 +148,7 @@
   table.cmp-table { width:100%; border-collapse:collapse; font-size:9.5px; margin-top:6px; table-layout:fixed; }
   table.cmp-table th { background:#f1f5f9; font-size:8px; text-transform:uppercase; padding:3px; border:1px solid #e2e8f0; text-align:left; }
   table.cmp-table td { border:1px solid #e2e8f0; padding:2px 3px; }
+  table.cmp6 { font-size:9px; } table.cmp6 th { font-size:7px; padding:2px; } table.cmp6 td { padding:2px; } table.cmp6 input { font-size:9.5px !important; padding:0 2px !important; }
   table.cmp-table input { width:100%; height:22px; border:1px solid #cbd5e1; border-radius:4px; font-size:10px; padding:0 3px; min-width:0; }
 
   /* ===== Live status ===== */
@@ -284,8 +289,7 @@
     <div class="logo"><img src="data:image/jpeg;base64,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" alt="Sobha"></div>
     <div class="header-title">
       <h1 id="hdrTitle">Sobha Central</h1>
-      <div id="hdrSub" class="sub"></div>
-      <div id="hdrSub2" class="sub" style="color:#93c5fd;"></div>
+      <div class="sub" style="color:#cbd5e1;">Concrete Pour Tracker • Field QC</div>
     </div>
     <div class="header-pills">
       <button id="towerMenuBtn" class="pill pill-tower" type="button">⚙️ Setup</button>
@@ -293,6 +297,12 @@
       <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock</button>
       <span id="netPill" class="pill pill-online"><span class="dot"></span>Online</span>
     </div>
+  </div>
+  <div class="pour-info">
+    <div class="pi-h">CONCRETE POUR INFORMATION</div>
+    <div class="pi-r"><span>Pour</span><b id="piPour"></b></div>
+    <div class="pi-r"><span>Concrete</span><b id="piConc"></b></div>
+    <div class="pi-r"><span>Pumps</span><b id="piPumps"></b></div>
   </div>
   <div id="roleBanner" class="role-banner rb-owner">
     <span id="roleBannerText"></span>
@@ -657,6 +667,9 @@ const DEFAULT_TOWERS = [
   { id:'t2', name:'Tower 2 Raft', grade:'C56/70', plannedQty:12000, planStart:'2027-01-02T03:00', planEnd:'2027-01-04T18:00',
     checkpoints:[{ id:'CP1', pumps:['1','2','3'] }, { id:'CP2', pumps:['4','5','6'] }] }
 ];
+// Standard building hierarchy: Tower → Level (bottom → top) → Location (zone / structural element)
+const STD_LEVELS = ['Raft / Foundation','Pile Cap','B3','B2','B1','Ground Floor (GF)','Mezzanine','Podium P1','Podium P2','Podium P3','L01','L02','L03','L04','L05','Roof','Upper Roof'];
+const STD_LOCATIONS = ['Full Pour','Zone A','Zone B','Zone C','Zone D','Core Walls','Shear Walls','Columns','Slab','Beams','Slab + Beams','Staircase','Lift Pit','Ramp','Transfer Slab'];
 const DEFAULT_MIX_ITEMS = ['Cement (OPC)','GGBS','Micro Silica','Fine Aggregate (Sand)','Coarse Aggregate 10mm','Coarse Aggregate 20mm','Water','Admixture (SP)'];
 
 let towers = [], levels = [], locations = [], ctx = { level:'', location:'' };
@@ -676,7 +689,7 @@ let lastSetPhotos = [];
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const num = v => { const n = parseFloat(String(v ?? '').replace(/[^0-9.\-]/g,'')); return isNaN(n) ? NaN : n; };
+const num = v => { let t = String(v ?? '').trim(); if (/^-?\d+,\d+$/.test(t)) t = t.replace(',', '.'); else t = t.replace(/,(?=\d{3}\b)/g, ''); const n = parseFloat(t.replace(/[^0-9.\-]/g,'')); return isNaN(n) ? NaN : n; };
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
 function busy(on, txt) { $('busy').classList.toggle('open', !!on); if (txt) $('busyText').textContent = txt; }
@@ -730,8 +743,10 @@ function loadConfig() {
   try { const s = JSON.parse(localStorage.getItem('horizon_towers') || 'null'); towers = Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(DEFAULT_TOWERS)); }
   catch { towers = JSON.parse(JSON.stringify(DEFAULT_TOWERS)); }
   towers = towers.map(migrateTower);
-  try { levels = JSON.parse(localStorage.getItem('horizon_levels') || 'null') || ['Raft','B1','Ground','L01']; } catch { levels = ['Raft']; }
-  try { locations = JSON.parse(localStorage.getItem('horizon_locations') || 'null') || ['Zone A','Zone B','Core']; } catch { locations = ['Zone A']; }
+  try { levels = JSON.parse(localStorage.getItem('horizon_levels') || 'null') || STD_LEVELS.slice(); } catch { levels = STD_LEVELS.slice(); }
+  try { locations = JSON.parse(localStorage.getItem('horizon_locations') || 'null') || STD_LOCATIONS.slice(); } catch { locations = STD_LOCATIONS.slice(); }
+  if (JSON.stringify(levels) === JSON.stringify(['Raft','B1','Ground','L01'])) levels = STD_LEVELS.slice();
+  if (JSON.stringify(locations) === JSON.stringify(['Zone A','Zone B','Core'])) locations = STD_LOCATIONS.slice();
   try { ctx = JSON.parse(localStorage.getItem('horizon_ctx') || 'null') || { level: levels[0], location: locations[0] }; } catch { ctx = { level: levels[0], location: locations[0] }; }
 
   // Migrate settings from the other (V11) version if present
@@ -1046,11 +1061,13 @@ function renderCompare() {
   const wrap = $('cmpWrap'); if (!wrap) return;
   const rows = mixRows(currentFormRec()).filter(r => (r.tgt > 0) || currentBatchItems[r.item] !== undefined);
   if (!rows.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = `<table class="cmp-table"><thead><tr><th style="width:32%;">Material</th><th>Design kg/m³</th><th>Batched (load)</th><th>Per m³</th><th>Dev</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.item)}${r.extra ? ' <span style="color:#94a3b8;">(ticket)</span>' : ''}</td><td>${r.tgt > 0 ? r.tgt : '—'}</td>
+  wrap.innerHTML = `<div class="table-wrap"><table class="cmp-table cmp6"><thead>
+    <tr><th rowspan="2" style="width:26%;">Material</th><th colspan="2" style="text-align:center;background:#dbeafe;">Design Mix</th><th colspan="2" style="text-align:center;background:#fef3c7;">Batched Concrete</th><th rowspan="2">Dev</th></tr>
+    <tr><th style="background:#dbeafe;">kg/m³</th><th style="background:#dbeafe;">For load <span class="qlbl"></span></th><th style="background:#fef3c7;">Load (kg)</th><th style="background:#fef3c7;">kg/m³</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.item)}${r.extra ? ' <span style="color:#94a3b8;">(ticket)</span>' : ''}</td><td>${r.tgt > 0 ? r.tgt : '—'}</td><td class="dl" data-item="${esc(r.item)}"></td>
       <td><input inputmode="decimal" value="${esc(currentBatchItems[r.item] ?? '')}" data-item="${esc(r.item)}" oninput="setBatchItem(this)"></td>
       <td class="pm3" data-item="${esc(r.item)}"></td><td class="dev" data-item="${esc(r.item)}"></td></tr>`).join('')}
-  </tbody></table><div class="mini-note">Per m³ = Batched ÷ Quantity (m³) → compared with Design mix (±${activeMix() ? activeMix().tol : 3}%).</div>`;
+  </tbody></table></div><div id="qtyHint"></div><div class="mini-note">Design for load = Design kg/m³ × Quantity (m³). Batched kg/m³ = Batched load ÷ Quantity → checked against design (±${activeMix() ? activeMix().tol : 3}%).</div>`;
   updateAutoFields();
 }
 window.setBatchItem = el => { const k = el.dataset.item; if (el.value.trim() === '') delete currentBatchItems[k]; else currentBatchItems[k] = el.value; updateAutoFields(); };
@@ -1063,6 +1080,16 @@ function updateAutoFields() {
   const final = $('fMixOverride').value || ev.auto;
   $('mixCheckBadge').textContent = `Mix Check: ${final}${ev.fails.length ? ' (' + ev.fails.slice(0, 3).join(', ') + ')' : ''}`;
   $('mixCheckBadge').className = 'badge ' + (final === 'OK' ? 'badge-pass' : final === 'NOT OK' ? 'badge-fail' : '');
+  const qn = num($('fQty').value);
+  document.querySelectorAll('#cmpWrap .qlbl').forEach(e => e.textContent = qn > 0 ? `(${qn} m³)` : '');
+  document.querySelectorAll('#cmpWrap td.dl').forEach(td => { const d = ev.details.find(x => x.item === td.dataset.item); td.textContent = d && d.tgt && qn > 0 ? (d.tgt * qn).toFixed(1) : '—'; });
+  // smart check: if all materials are off by the same factor, the load quantity is probably wrong
+  const hint = $('qtyHint');
+  if (hint) { const rs = ev.details.filter(d => d.tot && d.tgt && qn > 0).map(d => d.tot / d.tgt).sort((a, b) => a - b);
+    let msg = ''; if (rs.length >= 3) { const med = rs[Math.floor(rs.length / 2)], close = rs.filter(r => Math.abs(r - med) / med < 0.06).length;
+      if (close >= rs.length * 0.6 && Math.abs(med - qn) / qn > 0.06) { const sq = Math.round(med * 2) / 2;
+        msg = `<div style="margin-top:5px;padding:6px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:800;">⚠ Batched weights match a <b>${sq} m³</b> load, but Quantity is ${qn} m³. <button class="pbtn pbtn-amber" type="button" onclick="$('fQty').value='${sq}';updateAutoFields();">Use ${sq} m³</button></div>`; } }
+    hint.innerHTML = msg; }
   document.querySelectorAll('#cmpWrap td.pm3').forEach(td => { const d = ev.details.find(x => x.item === td.dataset.item); td.textContent = d && d.act !== null ? d.act : '—'; });
   document.querySelectorAll('#cmpWrap td.dev').forEach(td => {
     const d = ev.details.find(x => x.item === td.dataset.item);
@@ -1113,6 +1140,7 @@ async function scanTicketWithAI() {
  "batchTime":"batching / loading time HH:MM 24h","pump":"pump no only if printed or written",
  "siteSlump":"handwritten number in the SITE column of the Slump row (NOT the PLANT column)","siteTemp":"handwritten number in the SITE column of the Concrete Temp row (NOT the PLANT column)",
  "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \\"\\" if none","design":"design kg/m3 printed","target":"target weight for this load","batched":"actual batched weight for this load"}]}
+Materials: one entry per printed line, never add two lines together; set "item" only when it is the SAME material (e.g. Dune Sand is not Crushed/Fine sand, each admixture is separate) – otherwise "".
 Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If the SITE box is empty, return "" for siteSlump/siteTemp – never copy PLANT values. Numbers only for numeric fields, use "." as decimal (ticket may use comma). Use "" for anything not clearly visible – do not guess.`;
     const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 35000);
     const nv = v => num(String(v ?? '').replace(',', '.'));
@@ -1130,8 +1158,9 @@ Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If th
       if (!x) return; const key = (x.item && names.includes(x.item)) ? x.item : String(x.name || '').trim(); if (!key) return;
       const d = nv(x.design), bt = nv(x.batched), tg = nv(x.target);
       currentMaterials.push({ name: x.name || key, item: key, design: isNaN(d) ? '' : d, target: isNaN(tg) ? '' : tg, batched: isNaN(bt) ? '' : bt });
-      if (!isNaN(d) && d > 0) currentTicketDesign[key] = (num(currentTicketDesign[key]) || 0) + d;
-      if (!isNaN(bt) && bt > 0) { currentBatchItems[key] = String((num(currentBatchItems[key]) || 0) + bt); filled++; }
+      const k2 = (currentTicketDesign[key] !== undefined || currentBatchItems[key] !== undefined) ? String(x.name || key) : key;
+      if (!isNaN(d) && d > 0) currentTicketDesign[k2] = d;
+      if (!isNaN(bt) && bt > 0) { currentBatchItems[k2] = String(bt); filled++; }
     });
     renderCompare(); updateAutoFields();
     st.textContent = filled ? `Auto-Filled (${filled}) ✓ verify` : 'Nothing read – check photo'; st.className = 'badge ' + (filled ? 'badge-pass' : 'badge-fail');
@@ -1203,8 +1232,10 @@ function refreshUI() {
   const totalPumps = t.checkpoints.reduce((s, c) => s + c.pumps.length, 0);
   const mx = activeMix();
   $('hdrTitle').textContent = 'Sobha Central';
-  $('hdrSub').textContent = `${t.name} • ${t.grade}${mx ? ' • ' + mx.name : ''} • ${Number(t.plannedQty || 0).toLocaleString()} m³`;
-  $('hdrSub2').textContent = t.checkpoints.map(c => `${c.id} = Pumps ${c.pumps.join(',') || '—'}`).join(' · ') + ` • ${totalPumps} pumps`;
+  $('piPour').textContent = areaText(t.name, ctx.level, ctx.location);
+  const mxName = mx ? mx.name.replace(t.grade, '').replace(/\s+/g, ' ').trim() : '';
+  $('piConc').textContent = `Grade ${t.grade}${mxName ? ' • Mix ' + mxName : ''} • Target ${Number(t.plannedQty || 0).toLocaleString()} m³`;
+  $('piPumps').textContent = t.checkpoints.map(c => `${c.id} → ${c.pumps.join(', ') || '—'}`).join('  |  ') + `  (${totalPumps} pumps)`;
   const rm = ROLE_META[currentRole] || ROLE_META.Tech; $('roleBanner').className = 'role-banner ' + rm.cls; $('roleBannerText').textContent = rm.text;
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
@@ -1431,9 +1462,10 @@ function renderReportSelect(cpRecs) {
   sel.dataset.cp = currentCP; sel.value = prev && Number(prev) <= total ? prev : String(total);
   renderReportTable(cpRecs, Number(sel.value));
 }
+function areaText(tw, lv, lc) { return [tw, lv ? (/^(level|lvl)/i.test(lv) ? lv : `Level ${lv}`) : '', lc].filter(Boolean).join(' • '); }
 function areaOf(rows) {
   const t = getActiveTower(); const lv = [...new Set(rows.map(r => r.level).filter(Boolean))], lc = [...new Set(rows.map(r => r.location).filter(Boolean))];
-  return `${t.name} / ${lv.join(', ') || ctx.level} / ${lc.join(', ') || ctx.location}`;
+  return areaText(t.name, lv.join(', ') || ctx.level, lc.join(', ') || ctx.location);
 }
 function mixShort(r) { return r.mixCheck || '—'; }
 function renderReportTable(cpRecs, idx) {
@@ -1567,10 +1599,15 @@ function renderManage(formTowerId) {
   $('manageBody').innerHTML = `
     <div class="sec"><div class="sec-title">1. Towers / Pours</div>${towerRows}
       <button class="pbtn pbtn-dark" type="button" style="width:100%;margin-top:4px;" onclick="renderManage('')">＋ Add New Tower</button>${form}</div>
-    <div class="sec"><div class="sec-title">2. Levels &amp; Locations</div>
+    <div class="sec"><div class="sec-title">2. Levels (bottom → top) &amp; Locations (zone / element)</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+        <button class="pbtn pbtn-blue" type="button" onclick="addStd()">＋ Add standard list</button>
+        <input id="genTo" type="number" placeholder="Top floor e.g. 60" style="width:120px;height:28px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px;font-size:11px;">
+        <button class="pbtn" type="button" onclick="genFloors()">Make L01…Lxx</button>
+      </div>
       <div class="form-grid-2">
-        <div><div style="font-size:9px;font-weight:800;color:#475569;">LEVELS</div>${chipList(levels, 'levels')}<div class="inline-add"><input id="newLevel" placeholder="e.g. L02"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('levels','newLevel')">＋</button></div></div>
-        <div><div style="font-size:9px;font-weight:800;color:#475569;">LOCATIONS</div>${chipList(locations, 'locations')}<div class="inline-add"><input id="newLocation" placeholder="e.g. Zone C"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('locations','newLocation')">＋</button></div></div>
+        <div><div style="font-size:9px;font-weight:800;color:#475569;">LEVELS</div>${chipList(levels, 'levels')}<div class="inline-add"><input id="newLevel" placeholder="e.g. L12 / B2"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('levels','newLevel')">＋</button></div></div>
+        <div><div style="font-size:9px;font-weight:800;color:#475569;">LOCATIONS</div>${chipList(locations, 'locations')}<div class="inline-add"><input id="newLocation" placeholder="e.g. Zone E / Core Walls"><button class="pbtn pbtn-blue" type="button" onclick="addMeta('locations','newLocation')">＋</button></div></div>
       </div></div>
     <div class="sec" style="margin-bottom:0;"><div class="sec-title">3. Check Points &amp; Pumps – ${esc(t.name)}</div>${cps}
       <div class="inline-add"><input id="newCp" placeholder="New CP name e.g. CP3"><button class="pbtn pbtn-dark" type="button" onclick="addCP()">＋ Add Check Point</button></div></div>`;
@@ -1591,7 +1628,13 @@ window.deleteTower = id => {
   towers = towers.filter(x => x.id !== id); if (activeTowerId === id) { activeTowerId = towers[0].id; currentCP = towers[0].checkpoints[0]?.id || 'CP1'; }
   saveConfig(); refreshUI(); renderManage();
 };
-window.addMeta = (key, inp) => { const v = $(inp).value.trim(); const arr = key === 'levels' ? levels : locations; if (!v || arr.includes(v)) return; arr.push(v);
+const lvlRank = v => { const s = String(v).toLowerCase(); if (/raft|found/.test(s)) return -100; if (/pile/.test(s)) return -99; const b = s.match(/^b(\d+)/); if (b) return -10 - +b[1] + 0; if (/ground|^gf/.test(s)) return 0;
+  if (/mezz/.test(s)) return 0.5; const p = s.match(/podium\s*p?(\d+)/); if (p) return 0.6 + +p[1] / 100; const l = s.match(/^(?:l|level\s*)(\d+)/); if (l) return +l[1]; if (/upper roof/.test(s)) return 1001; if (/roof/.test(s)) return 1000; return 500; };
+const sortLevels = () => levels.sort((a, b) => lvlRank(a) - lvlRank(b) || a.localeCompare(b));
+window.addStd = () => { STD_LEVELS.forEach(v => { if (!levels.includes(v)) levels.push(v); }); STD_LOCATIONS.forEach(v => { if (!locations.includes(v)) locations.push(v); }); sortLevels(); saveConfig(); refreshUI(); renderManage(); toast('Standard levels & locations added'); };
+window.genFloors = () => { const n = parseInt($('genTo').value); if (!(n > 0 && n <= 150)) return toast('Enter top floor number (1–150)');
+  for (let i = 1; i <= n; i++) { const v = 'L' + String(i).padStart(2, '0'); if (!levels.includes(v)) levels.push(v); } sortLevels(); saveConfig(); refreshUI(); renderManage(); toast(`Levels L01–L${String(n).padStart(2,'0')} added`); };
+window.addMeta = (key, inp) => { const v = $(inp).value.trim(); const arr = key === 'levels' ? levels : locations; if (!v || arr.includes(v)) return; arr.push(v); if (key === 'levels') sortLevels();
   if (key === 'levels') ctx.level = v; else ctx.location = v; saveConfig(); refreshUI(); renderManage(); };
 window.delMeta = (key, i) => { const arr = key === 'levels' ? levels : locations; if (arr.length <= 1) return toast('Keep at least 1'); arr.splice(i, 1); saveConfig(); refreshUI(); renderManage(); };
 window.addCP = () => { const t = getActiveTower(); const id = $('newCp').value.trim().toUpperCase() || ('CP' + (t.checkpoints.length + 1));
@@ -1898,6 +1941,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('saveBtn').onclick = async () => {
     if (!canAdd()) return; if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
     if (!$('fNote').value.trim() && !$('fTruck').value.trim() && !$('fQty').value.trim()) return toast('Enter at least DN, Truck or Qty');
+    const qv = num($('fQty').value); if (qv > 15 && !confirm(`Quantity is ${qv} m³ for one truck – is that correct?`)) return;
     if (ticket && !ticket.final) await finalizeTicket();
     const ev = evalMix(currentFormRec()); const ov = $('fMixOverride').value;
     const rec = {
