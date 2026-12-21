@@ -224,6 +224,11 @@
   <button class="role-btn" onclick="openAdmin()">Switch Role</button>
 </div>
 
+<div style="display:flex;gap:8px;padding:8px 14px 0;max-width:1100px;margin:0 auto;align-items:center;">
+  <span style="font-size:11px;font-weight:800;color:#cbd5e1;white-space:nowrap;">TOWER:</span>
+  <select id="activeTowerSelect" onchange="setActiveTower(this.value)" style="flex:1;padding:6px 10px;font-size:12px;font-weight:700;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
+  <button type="button" class="btn-sm" style="background:#334155;color:#fff;border-color:#475569;" onclick="openAdmin()">+ Edit</button>
+</div>
 <div class="cp-bar">
   <button class="cp-btn active" id="cp1Btn" onclick="setCP('CP1')">CP1: Pump No. 1 to 6</button>
   <button class="cp-btn" id="cp2Btn" onclick="setCP('CP2')">CP2: Pump No. 7 & 8</button>
@@ -245,7 +250,6 @@
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="ticketCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTicketPhoto(event)"></label>
             <label class="btn-sm">Imp <input id="ticketImpInput" type="file" accept="image/*" class="hidden" onchange="handleTicketPhoto(event)"></label>
-            <button type="button" class="btn-sm btn-upload" onclick="openDocCamModal('ticket')">Scan/Crop</button>
             <button type="button" class="btn-sm" onclick="viewPhotoModal('ticket')">View</button>
             <button type="button" class="btn-sm btn-retake" onclick="retakeTicketPhoto()">↻ Retake</button>
           </div>
@@ -256,7 +260,6 @@
           <div class="photo-actions">
             <label class="btn-sm">Take <input id="sampleCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSamplePhoto(event)"></label>
             <label class="btn-sm">Imp <input id="sampleImpInput" type="file" accept="image/*" class="hidden" onchange="handleSamplePhoto(event)"></label>
-            <button type="button" class="btn-sm btn-upload" onclick="openDocCamModal('sample')">Scan/Crop</button>
             <button type="button" class="btn-sm" onclick="viewPhotoModal('sample')">View</button>
             <button type="button" class="btn-sm btn-retake" onclick="retakeSamplePhoto()">↻ Retake</button>
           </div>
@@ -290,24 +293,9 @@
       <!-- Editable Design Mix Parameters Box: Left Soft Copy List (with Tick Option) + Right Empty Box for New Parameter -->
       <div class="mix-param-box">
         <div style="font-size:10px;font-weight:800;color:#1e3a8a;margin-bottom:6px;text-transform:uppercase;">Design Mix Soft Copy List (Tick Active Mix) • Edit or Add New Parameter</div>
-        <div class="grid" style="align-items:start;gap:10px;">
-          <!-- Left: Saved Design Mix List with Tick/Checkbox -->
-          <div>
-            <label style="margin-bottom:4px;">Saved Design Mixes (Tick ✓ to check Batch Sheet)</label>
-            <div id="designMixListBox" style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;max-height:150px;overflow-y:auto;font-size:11px;"></div>
-          </div>
-          <!-- Right: Empty Box to Add New Parameter (applied to Active Mix + Batch Sheet AI Scan) -->
-          <div>
-            <label style="margin-bottom:4px;">+ Add / Edit Parameter (Optional)</label>
-            <div style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;">
-              <div style="display:flex;gap:4px;margin-bottom:5px;">
-                <input id="newParamName" placeholder="Param (e.g. w/c, Cement, FlyAsh)" style="padding:5px 7px;font-size:11px;">
-                <input id="newParamValue" placeholder="Limit (e.g. <=0.38)" style="padding:5px 7px;font-size:11px;">
-              </div>
-              <button type="button" class="btn-sm btn-upload" style="width:100%;padding:5px;" onclick="addCustomMixParam()">+ Add Parameter to Mix</button>
-              <div id="customParamsDisplay" style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px;"></div>
-            </div>
-          </div>
+        <div>
+          <label style="margin-bottom:4px;">Saved Design Mixes (Tick ✓ to check Batch Sheet)</label>
+          <div id="designMixListBox" style="background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;max-height:150px;overflow-y:auto;font-size:11px;"></div>
         </div>
         <div class="grid-4" style="margin-top:8px;">
           <div>
@@ -670,8 +658,32 @@
       </div>
     </div>
 
+    <div class="admin-sec">
+      <label>4. Manage Towers & Pumps (Add / Edit)</label>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Towers</div>
+        <div id="towerListBox" style="margin-bottom:6px;"></div>
+        <div style="display:flex;gap:6px;">
+          <input id="newTowerInput" placeholder="e.g. Tower 5 Raft" style="padding:6px 8px;font-size:12px;">
+          <button type="button" class="btn-sm btn-upload" onclick="addTower()">+ Add Tower</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Pumps (Edit Label / CP)</div>
+        <div id="pumpListBox" style="margin-bottom:6px;max-height:130px;overflow-y:auto;"></div>
+        <div style="display:flex;gap:6px;">
+          <input id="newPumpName" placeholder="Pump No (e.g. Pump 9)" style="padding:6px 8px;font-size:12px;">
+          <select id="newPumpCP" style="width:auto;padding:6px 8px;font-size:12px;">
+            <option value="CP1">CP1</option>
+            <option value="CP2">CP2</option>
+          </select>
+          <button type="button" class="btn-sm btn-upload" onclick="addPump()">+ Add Pump</button>
+        </div>
+      </div>
+    </div>
+
     <div class="admin-sec" style="margin-bottom:0;">
-      <label>4. Backup / Restore JSON</label>
+      <label>5. Backup / Restore JSON</label>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-dark" onclick="backupJSON()">Backup JSON</button>
         <label class="btn btn-blue" style="text-align:center;line-height:1.2;">
@@ -728,29 +740,26 @@
   </div>
 </div>
 
-<!-- ================= DESIGN MIX DETAILS MODAL (SOFT COPY LIST + ADD ROW + RIGHT EMPTY BOX) ================= -->
+<!-- ================= DESIGN MIX DETAILS MODAL ================= -->
 <div class="modal-bg hidden" id="mixDetailsModal">
   <div class="modal" style="max-width:680px;">
     <div class="card-hdr">
-      <span class="card-title">Design Mix Constituents (Soft Copy List)</span>
+      <span class="card-title">Design Mix Details (Check Every Batch Sheet)</span>
       <button type="button" class="btn-sm" onclick="closeMixDetailsModal()">Close</button>
     </div>
-    <div class="grid" style="align-items:start;gap:10px;">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <label style="margin:0;">Constituents (Cement, Sand, Aggregates, GGBS, Water, Admixture)</label>
-          <button type="button" class="btn-sm btn-upload" onclick="addMixConstituentRow()">+ Add Row</button>
-        </div>
-        <div id="mixConstituentsList" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;max-height:300px;overflow-y:auto;"></div>
-      </div>
-      <div>
-        <label style="margin-bottom:6px;">+ Add New Value (Empty Box)</label>
-        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px;">
-          <input id="quickMixName" placeholder="Material (e.g. Microsilica)" style="margin-bottom:6px;padding:7px;font-size:12px;">
-          <input id="quickMixValue" placeholder="Target / Limit (e.g. 35 kg/m³)" style="margin-bottom:6px;padding:7px;font-size:12px;">
-          <button type="button" class="btn btn-green" style="padding:8px;font-size:12px;" onclick="saveQuickMixValue()">Save to Mix List</button>
-        </div>
-      </div>
+    <div style="font-size:11px;color:#475569;margin-bottom:8px;">
+      Values in <b>Design Mix Value</b> auto-fill when you upload a Design Mix image/PDF. Use <b>Manual Value</b> for site requirements.
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 28px;gap:4px;font-size:10px;font-weight:800;color:#1e3a8a;text-transform:uppercase;padding:0 6px 4px;">
+      <div>Item</div>
+      <div>Design Mix Value</div>
+      <div>Manual Value</div>
+      <div></div>
+    </div>
+    <div id="mixConstituentsList" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;max-height:320px;overflow-y:auto;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn-sm btn-upload" style="flex:1;padding:8px;" onclick="addMixConstituentRow()">+ Add Row</button>
+      <button type="button" class="btn btn-green" style="flex:1;padding:8px;" onclick="closeMixDetailsModal();toast('Mix details saved ✓');">Done</button>
     </div>
   </div>
 </div>
@@ -939,13 +948,21 @@ async function handleDesignMixUpload(e) {
     document.getElementById('mixLimitBadge').textContent = 'Reading Mix...';
     document.getElementById('mixLimitBadge').className = 'badge ai';
 
-    const prompt = `Extract concrete design mix limits from this approved mix submittal image/PDF.
+    const prompt = `Extract concrete design mix limits AND constituent quantities from this approved mix submittal image/PDF.
 Return ONLY valid JSON:
 {
   "grade": "e.g. C56/70",
   "minSlump": "minimum slump in mm (number only)",
   "maxSlump": "maximum slump in mm (number only)",
-  "maxTemp": "maximum temperature in C (number only)"
+  "maxTemp": "maximum temperature in C (number only)",
+  "constituents": [
+    {"name": "Cement", "value": "e.g. 220 kg/m3"},
+    {"name": "Sand (Fine Agg.)", "value": ""},
+    {"name": "Aggregates (Coarse)", "value": ""},
+    {"name": "GGBS", "value": ""},
+    {"name": "Water", "value": ""},
+    {"name": "Admixture", "value": ""}
+  ]
 }`;
 
     try {
@@ -966,6 +983,15 @@ Return ONLY valid JSON:
       if (data.minSlump) document.getElementById('mixMinSlump').value = String(data.minSlump).trim();
       if (data.maxSlump) document.getElementById('mixMaxSlump').value = String(data.maxSlump).trim();
       if (data.maxTemp) document.getElementById('mixMaxTemp').value = String(data.maxTemp).trim();
+      if (Array.isArray(data.constituents) && data.constituents.length > 0) {
+        data.constituents.forEach(c => {
+          if (!c || !c.name) return;
+          const idx = mixConstituents.findIndex(m => m.name.toLowerCase().includes(c.name.toLowerCase().split(' ')[0]));
+          if (idx >= 0) mixConstituents[idx].value = String(c.value || '').trim();
+          else mixConstituents.push({ name: String(c.name).trim(), value: String(c.value || '').trim(), manualValue: '' });
+        });
+        saveMixConstituents();
+      }
       saveMixParams();
       savedMixes.push({
         name: file.name,
@@ -1087,13 +1113,111 @@ function renderSavedMixesList() {
 
 let docCamTarget = 'ticket';
 let mixConstituents = JSON.parse(localStorage.getItem('sobha_mix_constituents') || 'null') || [
-  { name: 'Cement', value: '' },
-  { name: 'Sand (Fine Agg.)', value: '' },
-  { name: 'Aggregates (Coarse)', value: '' },
-  { name: 'GGBS', value: '' },
-  { name: 'Water', value: '' },
-  { name: 'Admixture', value: '' }
+  { name: 'Cement', value: '', manualValue: '' },
+  { name: 'Sand (Fine Agg.)', value: '', manualValue: '' },
+  { name: 'Aggregates (Coarse)', value: '', manualValue: '' },
+  { name: 'GGBS', value: '', manualValue: '' },
+  { name: 'Water', value: '', manualValue: '' },
+  { name: 'Admixture', value: '', manualValue: '' }
 ];
+
+let towers = JSON.parse(localStorage.getItem('sobha_towers') || 'null') || ['Tower 4 Raft'];
+let activeTower = localStorage.getItem('sobha_active_tower') || towers[0];
+let pumps = JSON.parse(localStorage.getItem('sobha_pumps') || 'null') || [
+  { name: '1', cp: 'CP1' }, { name: '2', cp: 'CP1' }, { name: '3', cp: 'CP1' },
+  { name: '4', cp: 'CP1' }, { name: '5', cp: 'CP1' }, { name: '6', cp: 'CP1' },
+  { name: '7', cp: 'CP2' }, { name: '8', cp: 'CP2' }
+];
+
+function renderTowersAndPumps() {
+  const sel = document.getElementById('activeTowerSelect');
+  if (sel) {
+    sel.innerHTML = towers.map(t => `<option value="${t.replace(/"/g,'&quot;')}" ${t===activeTower?'selected':''}>${t}</option>`).join('');
+  }
+  const tBox = document.getElementById('towerListBox');
+  if (tBox) {
+    tBox.innerHTML = towers.map((t, i) => `
+      <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;">
+        <input value="${t.replace(/"/g,'&quot;')}" oninput="towers[${i}]=this.value;localStorage.setItem('sobha_towers',JSON.stringify(towers));renderTowerSelectOnly();" style="padding:5px 7px;font-size:11px;flex:1;">
+        <button type="button" class="act-mini del" onclick="removeTower(${i})">×</button>
+      </div>
+    `).join('');
+  }
+  const pBox = document.getElementById('pumpListBox');
+  if (pBox) {
+    pBox.innerHTML = pumps.map((p, i) => `
+      <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;">
+        <input value="${(p.name||'').replace(/"/g,'&quot;')}" oninput="pumps[${i}].name=this.value;savePumps();" style="padding:5px 7px;font-size:11px;flex:1;">
+        <select onchange="pumps[${i}].cp=this.value;savePumps();" style="width:auto;padding:4px 6px;font-size:11px;">
+          <option value="CP1" ${p.cp==='CP1'?'selected':''}>CP1</option>
+          <option value="CP2" ${p.cp==='CP2'?'selected':''}>CP2</option>
+        </select>
+        <button type="button" class="act-mini del" onclick="removePump(${i})">×</button>
+      </div>
+    `).join('');
+  }
+  updateCPButtonLabels();
+}
+
+function renderTowerSelectOnly() {
+  const sel = document.getElementById('activeTowerSelect');
+  if (sel) sel.innerHTML = towers.map(t => `<option value="${t.replace(/"/g,'&quot;')}" ${t===activeTower?'selected':''}>${t}</option>`).join('');
+}
+
+function setActiveTower(t) {
+  activeTower = t;
+  localStorage.setItem('sobha_active_tower', t);
+  toast(`Tower: ${t}`);
+}
+
+function addTower() {
+  const v = document.getElementById('newTowerInput').value.trim();
+  if (!v) return;
+  towers.push(v);
+  localStorage.setItem('sobha_towers', JSON.stringify(towers));
+  document.getElementById('newTowerInput').value = '';
+  renderTowersAndPumps();
+  toast(`Added ${v}`);
+}
+
+function removeTower(idx) {
+  if (towers.length <= 1) { toast('Keep at least 1 tower'); return; }
+  towers.splice(idx, 1);
+  if (!towers.includes(activeTower)) activeTower = towers[0];
+  localStorage.setItem('sobha_towers', JSON.stringify(towers));
+  renderTowersAndPumps();
+}
+
+function savePumps() {
+  localStorage.setItem('sobha_pumps', JSON.stringify(pumps));
+  updateCPButtonLabels();
+}
+
+function addPump() {
+  const name = document.getElementById('newPumpName').value.trim();
+  const cp = document.getElementById('newPumpCP').value;
+  if (!name) return;
+  pumps.push({ name, cp });
+  document.getElementById('newPumpName').value = '';
+  savePumps();
+  renderTowersAndPumps();
+  toast(`Added Pump ${name} (${cp})`);
+}
+
+function removePump(idx) {
+  pumps.splice(idx, 1);
+  savePumps();
+  renderTowersAndPumps();
+}
+
+function updateCPButtonLabels() {
+  const cp1 = pumps.filter(p => p.cp === 'CP1').map(p => p.name).join(', ') || 'None';
+  const cp2 = pumps.filter(p => p.cp === 'CP2').map(p => p.name).join(', ') || 'None';
+  const b1 = document.getElementById('cp1Btn');
+  const b2 = document.getElementById('cp2Btn');
+  if (b1) b1.textContent = `CP1: Pump ${cp1}`;
+  if (b2) b2.textContent = `CP2: Pump ${cp2}`;
+}
 
 function viewPhotoModal(which) {
   const src = which === 'ticket' ? ticketBase64 : sampleBase64;
@@ -1182,16 +1306,17 @@ function renderMixConstituents() {
   const box = document.getElementById('mixConstituentsList');
   if (!box) return;
   box.innerHTML = mixConstituents.map((item, i) => `
-    <div style="display:flex;gap:4px;margin-bottom:5px;align-items:center;">
-      <input value="${(item.name || '').replace(/"/g,'&quot;')}" oninput="mixConstituents[${i}].name=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;flex:1;">
-      <input value="${(item.value || '').replace(/"/g,'&quot;')}" placeholder="Value/Limit" oninput="mixConstituents[${i}].value=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;flex:1;">
-      <button type="button" class="act-mini del" onclick="removeMixConstituent(${i})">×</button>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 28px;gap:4px;margin-bottom:5px;align-items:center;">
+      <input value="${(item.name || '').replace(/"/g,'&quot;')}" placeholder="Item" oninput="mixConstituents[${i}].name=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;">
+      <input value="${(item.value || '').replace(/"/g,'&quot;')}" placeholder="Auto / Mix" oninput="mixConstituents[${i}].value=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;background:#f8fafc;">
+      <input value="${(item.manualValue || '').replace(/"/g,'&quot;')}" placeholder="Site req." oninput="mixConstituents[${i}].manualValue=this.value;saveMixConstituents();" style="padding:5px;font-size:11px;">
+      <button type="button" class="act-mini del" onclick="removeMixConstituent(${i})" title="Remove">×</button>
     </div>
   `).join('');
 }
 
 function addMixConstituentRow() {
-  mixConstituents.push({ name: '', value: '' });
+  mixConstituents.push({ name: '', value: '', manualValue: '' });
   saveMixConstituents();
   renderMixConstituents();
 }
@@ -1396,10 +1521,10 @@ Return ONLY valid JSON with these exact keys (use "" if not visible):
   "slump": "Slump in mm (number only)",
   "temp": "Temperature in C (number only)"
 }`;
-  const filledConst = mixConstituents.filter(m => m.name && m.value);
+  const filledConst = mixConstituents.filter(m => m.name && (m.value || m.manualValue));
   if (filledConst.length > 0) {
-    const cText = filledConst.map(m => `${m.name}: ${m.value}`).join(', ');
-    prompt += `\nAlso compare against approved mix constituents: ${cText}.`;
+    const cText = filledConst.map(m => `${m.name}: Mix=${m.value || '-'}, Manual=${m.manualValue || '-'}`).join(', ');
+    prompt += `\nAlso check this batch sheet against approved design mix constituents: ${cText}.`;
   }
   if (customParams.length > 0) {
     const pText = customParams.map(p => `${p.name} (limit: ${p.val})`).join(', ');
@@ -1817,6 +1942,7 @@ loadMixParams();
 renderDesignMix();
 renderSavedMixesList();
 renderCustomParams();
+renderTowersAndPumps();
 render();
 if (fbUrl) syncNow();
 </script>
