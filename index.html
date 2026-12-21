@@ -317,6 +317,104 @@
   .busy.open { display:flex; }
   .busy div { background:#fff; padding:14px 18px; border-radius:10px; font-size:12px; font-weight:800; color:var(--navy); }
 
+  /* ===== Live status – executive style ===== */
+  .lx { background:#fff; border:1px solid #e6e2da; border-radius:14px; padding:14px; margin-bottom:8px; }
+  .lx-head { display:flex; gap:10px; align-items:center; padding-bottom:12px; border-bottom:1px solid #e6e2da; }
+  .lx-head img { width:40px; height:40px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+  .lx-hm { min-width:0; flex:1; }
+  .lx-k { font-size:10px; color:#8a92a3; font-weight:600; }
+  .lx-t { font-size:17px; font-weight:700; color:#14213d; line-height:1.2; }
+  .lx-s { font-size:11px; color:#4a5468; }
+  .lx-date { text-align:right; font-size:10.5px; color:#4a5468; flex-shrink:0; line-height:1.55; }
+  .lx-live { color:#2f7d5b; font-weight:700; display:flex; align-items:center; gap:5px; justify-content:flex-end; }
+  .lx-live i, .tv-live i { width:6px; height:6px; border-radius:50%; background:currentColor; animation:lxp 2s infinite; display:inline-block; }
+  @keyframes lxp { 50% { opacity:.25; } }
+  .lx-verdict { margin:12px 0; padding:10px 12px; border-left:3px solid; border-radius:6px; font-size:11.5px; line-height:1.4; }
+  .lx-verdict b { display:block; font-size:13.5px; margin-bottom:1px; }
+  .vx-ok { background:#eef6f1; border-color:#2f7d5b; color:#24543f; } .vx-bad { background:#fbf1f0; border-color:#b23a3a; color:#6b2626; } .vx-wait { background:#f3f4f6; border-color:#8a92a3; color:#4a5468; }
+  .lx-hero { background:#14213d; color:#fff; border-radius:12px; padding:16px; }
+  .lx-hr { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }
+  .lx-lbl { font-size:10px; color:#8fa0bf; font-weight:600; }
+  .lx-pct { font-size:46px; font-weight:300; line-height:1; letter-spacing:-1px; font-variant-numeric:tabular-nums; margin-top:4px; }
+  .lx-pct small { font-size:18px; color:#8fa0bf; }
+  .lx-of { text-align:right; font-size:11px; color:#c9d2e3; } .lx-of b { display:block; font-size:22px; color:#fff; font-weight:500; font-variant-numeric:tabular-nums; }
+  .lx-bar { position:relative; height:6px; background:#2a3a5e; border-radius:6px; margin:18px 0 6px; }
+  .lx-bar i { position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg,#b08d57,#d9bd86); }
+  .lx-bar em { position:absolute; top:-5px; width:2px; height:16px; background:#fff; opacity:.75; }
+  .lx-ticks { display:flex; justify-content:space-between; font-size:9.5px; color:#6e7fa0; }
+  .lx-plan { font-size:10px; color:#c9d2e3; margin-top:8px; } .lx-plan i { display:inline-block; width:2px; height:9px; background:#fff; opacity:.75; margin-right:6px; vertical-align:-1px; }
+  .lx-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#e6e2da; border:1px solid #e6e2da; border-radius:12px; overflow:hidden; margin-top:12px; }
+  .lx-kpi { background:#fff; padding:12px 14px; min-width:0; }
+  .lx-kpi .v { font-size:24px; font-weight:500; color:#14213d; margin:4px 0 1px; font-variant-numeric:tabular-nums; letter-spacing:-.5px; white-space:nowrap; }
+  .lx-kpi .v small { font-size:11px; color:#8a92a3; margin-left:2px; letter-spacing:0; }
+  .lx-kpi .s { font-size:10.5px; color:#4a5468; }
+  .lx-kpi.bad .v { color:#b23a3a; } .lx-kpi.warn .v { color:#b7791f; } .lx-kpi.good .v { color:#2f7d5b; }
+  .lx-cap { display:flex; justify-content:space-between; align-items:baseline; margin:16px 2px 8px; font-size:11px; font-weight:700; color:#14213d; }
+  .lx-cap span { color:#b08d57; font-weight:600; font-size:10.5px; }
+  .lx-cps { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; }
+  .lx-cp { border:1px solid #e6e2da; border-radius:10px; padding:11px 12px; cursor:pointer; min-width:0; }
+  .lx-cp:active { background:#f7f5f1; }
+  .lx-cp .n { font-size:10.5px; color:#4a5468; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lx-cp .v { font-size:21px; font-weight:500; color:#14213d; margin:4px 0 8px; font-variant-numeric:tabular-nums; } .lx-cp .v small { font-size:11px; color:#8a92a3; }
+  .lx-mini { height:4px; background:#eceae5; border-radius:4px; } .lx-mini i { display:block; height:100%; background:#14213d; border-radius:4px; }
+  .lx-cp .s { font-size:10px; color:#8a92a3; margin-top:6px; }
+  .lx-tech { width:100%; margin-top:12px; border:1px solid #e6e2da; background:#faf9f7; color:#4a5468; border-radius:8px; padding:9px; font-size:11px; font-weight:600; cursor:pointer; }
+  .lx-acts { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
+  .lx-btn { border:1px solid #e6e2da; background:#fff; color:#14213d; border-radius:9px; padding:11px 6px; font-size:12px; font-weight:600; cursor:pointer; }
+  .lx-btn:active { background:#f7f5f1; }
+  .lx-btn.tv { grid-column:1/-1; background:#14213d; color:#fff; border-color:#14213d; display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; padding:13px; }
+  .lx-btn.tv svg { stroke:#d9bd86; }
+  .pill-tv { background:#d9bd86; color:#14213d; border:1px solid #d9bd86; }
+
+  /* ===== TV mode (full screen live display) ===== */
+  #tvMode { position:fixed; inset:0; z-index:400; display:none; background:radial-gradient(ellipse at top left,#17284c 0%,#0a1428 65%); color:#fff; padding:3vh 2.6vw; overflow:hidden; }
+  #tvMode.on { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:2.4vh; }
+  .tv-top { display:flex; align-items:center; gap:1.2vw; padding-bottom:1.8vh; border-bottom:1px solid #22355f; min-width:0; }
+  .tv-top img { width:6.5vh; height:6.5vh; border-radius:1vh; object-fit:cover; flex-shrink:0; }
+  .tv-k { font-size:1.6vh; color:#8fa0bf; letter-spacing:.08em; }
+  .tv-t { font-size:3.6vh; font-weight:600; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tv-clock { margin-left:auto; text-align:right; flex-shrink:0; }
+  .tv-clock b { display:block; font-size:5.2vh; font-weight:300; font-variant-numeric:tabular-nums; line-height:1; }
+  .tv-live { font-size:1.7vh; color:#5fd39c; display:flex; gap:.5vw; align-items:center; justify-content:flex-end; margin-top:.7vh; }
+  .tv-main { display:grid; grid-template-columns:1fr 1.65fr; gap:2vw; min-height:0; }
+  .tv-ringbox { background:rgba(255,255,255,.03); border:1px solid #22355f; border-radius:2vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2vh; min-height:0; }
+  .tv-ring { position:relative; width:min(42vh,27vw); aspect-ratio:1; }
+  .tv-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .tv-ring .c { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .tv-pct { font-size:9vh; font-weight:200; line-height:1; font-variant-numeric:tabular-nums; } .tv-pct small { font-size:3.2vh; color:#8fa0bf; }
+  .tv-q { font-size:1.9vh; color:#c9d2e3; margin-top:1vh; }
+  .tv-lbl2 { font-size:1.5vh; color:#8fa0bf; margin-top:1.4vh; }
+  .tv-verdict { margin-top:2vh; font-size:2vh; font-weight:600; padding:.8vh 1.6vw; border-radius:99px; text-align:center; }
+  .tv-right { display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:1.8vh; min-height:0; }
+  .tv-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1vw; }
+  .tv-k6 { background:rgba(255,255,255,.04); border:1px solid #22355f; border-radius:1.5vh; padding:1.8vh 1.2vw; transition:border-color .6s,background .6s; min-width:0; }
+  .tv-k6.hl { border-color:#b08d57; background:rgba(176,141,87,.13); }
+  .tv-k6 .l { font-size:1.45vh; color:#8fa0bf; } .tv-k6 .v { font-size:4.6vh; margin:.6vh 0 .3vh; font-variant-numeric:tabular-nums; white-space:nowrap; } .tv-k6 .v small { font-size:1.8vh; color:#8fa0bf; margin-left:.3vw; }
+  .tv-k6 .s { font-size:1.55vh; color:#aeb9cf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tv-k6.bad .v { color:#f08a8a; } .tv-k6.warn .v { color:#f2c46d; } .tv-k6.good .v { color:#7ddcaa; }
+  .tv-cps { display:grid; gap:1vw; }
+  .tv-cp { background:rgba(255,255,255,.04); border:1px solid #22355f; border-radius:1.5vh; padding:1.5vh 1.2vw; min-width:0; }
+  .tv-cp .r { display:flex; justify-content:space-between; font-size:1.5vh; color:#8fa0bf; gap:.6vw; white-space:nowrap; }
+  .tv-cp .v { font-size:3.6vh; margin-top:.5vh; font-variant-numeric:tabular-nums; } .tv-cp .v small { font-size:1.7vh; color:#8fa0bf; }
+  .tv-cp .bar { height:.7vh; background:#22355f; border-radius:1vh; margin-top:1vh; } .tv-cp .bar i { display:block; height:100%; border-radius:1vh; background:linear-gradient(90deg,#b08d57,#e5c992); }
+  .tv-chart { background:rgba(255,255,255,.04); border:1px solid #22355f; border-radius:1.5vh; padding:1.5vh 1.2vw; display:flex; flex-direction:column; min-height:0; }
+  .tv-ch { display:flex; justify-content:space-between; font-size:1.5vh; color:#8fa0bf; gap:1vw; }
+  .tv-ch i { display:inline-block; width:1.4vw; height:2px; vertical-align:middle; margin:0 .4vw 0 1vw; }
+  .tv-svgw { flex:1; min-height:0; position:relative; margin-top:1vh; }
+  #tvChart { position:absolute; inset:0; width:100%; height:100%; }
+  .tv-bot { display:flex; align-items:center; gap:1.2vw; border-top:1px solid #22355f; padding-top:1.6vh; min-width:0; }
+  .tv-tag { font-size:1.5vh; font-weight:700; letter-spacing:.1em; padding:.7vh .9vw; border-radius:.6vh; flex-shrink:0; }
+  .tv-msg { font-size:2.1vh; color:#e6ebf5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .5s; min-width:0; }
+  .tv-exit { margin-left:auto; flex-shrink:0; background:transparent; border:1px solid #2e4370; color:#8fa0bf; font-size:1.5vh; padding:.8vh 1vw; border-radius:.6vh; cursor:pointer; transition:opacity .4s; }
+  #tvMode.idle { cursor:none; } #tvMode.idle .tv-exit { opacity:0; }
+  @media (orientation:portrait) {
+    #tvMode.on { overflow-y:auto; grid-template-rows:auto auto auto; padding:2vh 4vw; }
+    .tv-main { grid-template-columns:1fr; gap:1.6vh; } .tv-ring { width:30vh; }
+    .tv-kpis { grid-template-columns:1fr 1fr; gap:2vw; } .tv-k6 { padding:1.4vh 3vw; } .tv-k6 .v { font-size:3.6vh; }
+    .tv-cp { padding:1.4vh 3vw; } .tv-chart { min-height:26vh; } .tv-t { font-size:2.4vh; white-space:normal; } .tv-clock b { font-size:4vh; }
+  }
+  @media (prefers-reduced-motion:reduce) { .lx-live i, .tv-live i { animation:none; } }
+
   /* ===== Print fallback (A4 landscape) ===== */
   @page { size: A4 landscape; margin: 6mm; }
   @media print {
@@ -345,6 +443,7 @@
       <div class="sub" style="color:#cbd5e1;">Concrete Pour Tracker • Field QC</div>
     </div>
     <div class="header-pills">
+      <button id="tvPillBtn" class="pill pill-tv" type="button">▣ TV Mode</button>
       <button id="towerMenuBtn" class="pill pill-tower" type="button">⚙️ Setup</button>
       <button id="adminMenuBtn" class="pill pill-admin" type="button">👑 Admin</button>
       <button id="cpLockBtn" class="pill pill-lock" type="button">🔓 Lock</button>
@@ -486,11 +585,12 @@
   <!-- ================= LIVE STATUS ================= -->
   <section id="tab-status" class="page">
     <div id="liveCard" class="lc"></div>
-    <div class="action-grid" style="margin-top:0;margin-bottom:6px;">
-      <button id="chartBtn" class="abtn abtn-blue" type="button">📈 Pour Rate Chart</button>
-      <button id="waImgBtn" class="abtn abtn-wa" type="button">📲 WhatsApp Image</button>
-      <button id="waStatusBtn" class="abtn abtn-slate" type="button">💬 WhatsApp Text</button>
-      <button id="syncNowBtn" class="abtn abtn-purple" type="button">🔄 Sync <span id="syncBadge" style="font-size:9px;opacity:.85;">(Local)</span></button>
+    <div class="lx-acts">
+      <button id="tvOpenBtn" class="lx-btn tv" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>TV Mode · Live Display</button>
+      <button id="chartBtn" class="lx-btn" type="button">Pour Rate Chart</button>
+      <button id="waImgBtn" class="lx-btn" type="button">WhatsApp Image</button>
+      <button id="waStatusBtn" class="lx-btn" type="button">WhatsApp Text</button>
+      <button id="syncNowBtn" class="lx-btn" type="button">Sync <span id="syncBadge" style="font-size:10px;color:#8a92a3;font-weight:500;">(Local)</span></button>
     </div>
     <div id="storageInfo" style="font-size:9px;color:#475569;text-align:center;"></div>
   </section>
@@ -688,6 +788,34 @@
       <div id="loginError" style="font-size:10px;font-weight:700;color:#dc2626;text-align:center;margin-top:6px;display:none;"></div>
     </div>
   </div>
+</div>
+
+<!-- ===== TV MODE ===== -->
+<div id="tvMode" class="no-print">
+  <div class="tv-top"><img id="tvLogo" alt="Sobha">
+    <div style="min-width:0;"><div class="tv-k">SOBHA CENTRAL · LIVE CONCRETE POUR</div><div class="tv-t" id="tvTitle"></div></div>
+    <div class="tv-clock"><b id="tvClock"></b><div class="tv-live"><i></i><span id="tvDate"></span></div></div>
+  </div>
+  <div class="tv-main">
+    <div class="tv-ringbox">
+      <div class="tv-ring">
+        <svg viewBox="0 0 200 200"><defs><linearGradient id="tvG" x1="0" x2="1"><stop offset="0" stop-color="#b08d57"/><stop offset="1" stop-color="#e5c992"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#1e2f55" stroke-width="10"/>
+          <circle id="tvPlanArc" cx="100" cy="100" r="88" fill="none" stroke="#6b80b0" stroke-width="2" stroke-dasharray="0 999"/>
+          <circle id="tvArc" cx="100" cy="100" r="88" fill="none" stroke="url(#tvG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 999" style="transition:stroke-dasharray 1.5s ease"/></svg>
+        <div class="c"><div class="tv-pct" id="tvPct"></div><div class="tv-q" id="tvQ"></div></div>
+      </div>
+      <div class="tv-lbl2">Concrete poured · thin ring = plan position now</div>
+      <div class="tv-verdict" id="tvVerdict"></div>
+    </div>
+    <div class="tv-right">
+      <div class="tv-kpis" id="tvKpis"></div>
+      <div class="tv-cps" id="tvCps"></div>
+      <div class="tv-chart"><div class="tv-ch"><span>Cumulative pour · actual vs plan</span><span><i style="background:#e5c992"></i>Actual<i style="background:#6b80b0"></i>Plan</span></div>
+        <div class="tv-svgw"><svg id="tvChart"></svg></div></div>
+    </div>
+  </div>
+  <div class="tv-bot"><span class="tv-tag" id="tvTag"></span><span class="tv-msg" id="tvMsg"></span><button class="tv-exit" id="tvExit" type="button">Exit TV mode ✕</button></div>
 </div>
 
 <div id="busy" class="busy"><div id="busyText">Working…</div></div>
@@ -1419,75 +1547,148 @@ function pourBlockSVG(S, W = 360, H = 64) {
 function statusCls(st) { return st === 'ON TRACK' ? 'st-ok' : st === 'BEHIND PLAN' ? 'st-bad' : st === 'COMPLETED' ? 'st-done' : 'st-wait'; }
 let techOpen = false;
 window.toggleTech = () => { techOpen = !techOpen; renderLive(getActiveTower()); };
-function renderLive(t) {
-  const S = lastStats = computeStats(t); const m = activeMix();
+function verdictOf(S) {
   const timeUp = S.timeLeftH !== null && S.timeLeftH <= 0;
-  const etaUnreal = S.eta && S.end && S.eta - S.end > 7 * 864e5;
-  // one plain-English verdict for management
-  let vCls = 'v-wait', vIcon = '⏸', vTxt = 'Waiting for first truck', vSub = 'No concrete received yet.';
-  if (S.status === 'COMPLETED') { vCls = 'v-ok'; vIcon = '✅'; vTxt = 'Pour completed'; vSub = `All ${n1(S.target)} m³ poured.`; }
+  const etaUnreal = !!(S.eta && S.end && S.eta - S.end > 7 * 864e5);
+  let k = 'wait', txt = 'Waiting for first truck', sub = 'No concrete received yet.';
+  if (S.status === 'COMPLETED') { k = 'ok'; txt = 'Pour completed'; sub = `All ${n1(S.target)} m³ poured.`; }
   else if (S.trucks) {
-    if (S.status === 'ON TRACK') { vCls = 'v-ok'; vIcon = '✅'; vTxt = 'On schedule'; vSub = `Expected to finish ${fmtDT(new Date(S.eta))} – before target time.`; }
-    else if (timeUp) { vCls = 'v-bad'; vIcon = '🔴'; vTxt = 'Target time passed'; vSub = `Planned finish was ${S.end ? fmtDT(new Date(S.end)) : '—'}. ${n1(S.balance)} m³ still to pour.`; }
-    else { vCls = 'v-bad'; vIcon = '⚠️'; vTxt = 'Behind schedule'; vSub = etaUnreal ? 'At the current speed the pour will not finish on time – more trucks/pumps needed.' : `Expected finish ${S.eta ? fmtDT(new Date(S.eta)) : '—'} (target ${S.end ? fmtDT(new Date(S.end)) : '—'}).`; }
+    if (S.status === 'ON TRACK') { k = 'ok'; txt = 'On schedule'; sub = `Expected to finish ${fmtDT(new Date(S.eta))} – before target time.`; }
+    else if (timeUp) { k = 'bad'; txt = 'Target time passed'; sub = `Planned finish was ${S.end ? fmtDT(new Date(S.end)) : '—'}. ${n1(S.balance)} m³ still to pour.`; }
+    else { k = 'bad'; txt = 'Behind schedule'; sub = etaUnreal ? 'At the current speed the pour will not finish on time – more trucks / pumps needed.' : `Expected finish ${S.eta ? fmtDT(new Date(S.eta)) : '—'} (target ${S.end ? fmtDT(new Date(S.end)) : '—'}).`; }
   }
-  const big = (icon, lbl, val, unit, sub, col) => `<div class="sv" style="border-top-color:${col}"><div class="sv-i">${icon}</div><div class="sv-l">${lbl}</div><div class="sv-v" style="color:${col}">${val}<small> ${unit}</small></div><div class="sv-s">${sub}</div></div>`;
+  return { k, txt, sub, timeUp, etaUnreal, done: S.status === 'COMPLETED' };
+}
+function kpiList(S, V) {
+  const slow = S.trucks && S.plannedRate && S.rate60 < S.plannedRate * 0.8 && !V.done;
+  return [
+    { l:'Still to pour', v:n1(S.balance), u:'m³', s:`≈ ${S.truckLeft.toLocaleString()} more trucks` },
+    { l:'Trucks received', v:S.trucks, u:'', s:`${S.avgLoad.toFixed(1)} m³ avg load` },
+    { l:'Pour speed now', v:S.rate60.toFixed(0), u:'m³/h', s:`Plan ${S.plannedRate.toFixed(0)} m³/h`, k: slow ? 'warn' : '', chart:true },
+    { l:'Planned finish', v:S.end ? fmtT(new Date(S.end)) : '—', u:'', s:S.end ? fmtD(new Date(S.end)) : 'Not set' },
+    { l:'Expected finish', v:V.done ? 'Done' : V.etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta)), u:'', s:V.done ? 'Completed' : V.etaUnreal ? 'Too slow – add trucks' : S.eta ? fmtD(new Date(S.eta)) : 'Waiting', k: V.done || V.k === 'ok' ? 'good' : V.k === 'bad' ? 'bad' : '' },
+    { l:'Quality issues', v:S.rejected + S.notOk, u:'', s:`${S.rejected} rejected · ${S.notOk} mix not OK`, k:(S.rejected || S.notOk) ? 'bad' : '' }
+  ];
+}
+function renderLive(t) {
+  const S = lastStats = computeStats(t); const m = activeMix(); const V = verdictOf(S);
   const row = (lbl, val, hint) => `<div class="tr"><span>${lbl}${hint ? `<em>${hint}</em>` : ''}</span><b>${val}</b></div>`;
-  const cpCols = [['#1d4ed8','#3b82f6'], ['#047857','#10b981'], ['#b45309','#f59e0b'], ['#7e22ce','#a855f7'], ['#0f766e','#14b8a6'], ['#be123c','#f43f5e']];
-  const late = vCls === 'v-bad', done = S.status === 'COMPLETED';
   const p = Math.max(0, Math.min(100, S.pct));
   $('liveCard').innerHTML = `
-    <div class="lv lv2">
-      <div class="lv-head"><img src="${LOGO}">
-        <div style="min-width:0;"><div class="lv-k">SOBHA CENTRAL • LIVE POUR STATUS</div><div class="lv-t">${esc(pourTitle(t))}</div>
-          <div class="lv-s">${esc(t.grade)}${m ? ' • ' + esc(m.name) : ''}</div></div>
-        <div class="lv-date">${fmtD(new Date())}<br><span class="lv-live">● LIVE ${fmtT(new Date())}</span><br>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
+    <div class="lx">
+      <div class="lx-head"><img src="${LOGO}" alt="Sobha">
+        <div class="lx-hm"><div class="lx-k">Sobha Central · Live pour status</div><div class="lx-t">${esc(pourTitle(t))}</div>
+          <div class="lx-s">${esc(t.grade)}${m ? ' · ' + esc(m.name) : ''}</div></div>
+        <div class="lx-date">${fmtD(new Date())}<div class="lx-live"><i></i>Live ${fmtT(new Date())}</div>Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}</div></div>
 
-      <div class="bt bt-status ${done || vCls === 'v-ok' ? 'g-green' : late ? 'g-red' : 'g-slate'}">
-        <div class="bt-ico">${vIcon}</div><div><div class="bt-big">${vTxt}</div><div class="bt-sub">${vSub}</div></div>
+      <div class="lx-verdict vx-${V.k}"><b>${V.txt}</b>${V.sub}</div>
+
+      <div class="lx-hero">
+        <div class="lx-hr"><div><div class="lx-lbl">Concrete poured</div><div class="lx-pct">${p.toFixed(1)}<small>%</small></div></div>
+          <div class="lx-of"><b>${n1(S.received)} m³</b>of ${n1(S.target)} m³</div></div>
+        <div class="lx-bar"><i style="width:${p > 0 ? Math.max(1, p) : 0}%"></i>${S.totalH ? `<em style="left:calc(${S.timePct}% - 1px)"></em>` : ''}</div>
+        <div class="lx-ticks"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        ${S.totalH ? `<div class="lx-plan"><i></i>Plan position now: ${n1(S.targetByNow)} m³ (${S.timePct.toFixed(0)}% of time used)</div>` : ''}
       </div>
 
-      <div class="bt bt-hero g-navy">
-        <div class="bt-row"><div><div class="bt-lbl">CONCRETE POURED</div><div class="bt-huge">${p.toFixed(1)}<small>%</small></div></div>
-          <div style="text-align:right;"><div class="bt-lbl">POURED / TARGET</div><div class="bt-mid">${n1(S.received)}</div><div class="bt-sub">of ${n1(S.target)} m³</div></div></div>
-        <div class="hero-tube"><div class="hero-fill" style="width:${p > 0 ? Math.max(2, p) : 0}%"></div>
-          ${S.totalH ? `<div class="hero-mark" style="left:${S.timePct}%"><span style="transform:translateX(${S.timePct > 80 ? '-100%' : S.timePct < 20 ? '0' : '-50%'})">plan says here now</span></div>` : ''}</div>
-        <div class="hero-ticks"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div class="lx-grid">
+        ${kpiList(S, V).map(k => `<div class="lx-kpi ${k.k || ''}"${k.chart ? ' onclick="openChart()" style="cursor:pointer;"' : ''}><div class="lx-lbl" style="color:#8a92a3;">${k.l}</div><div class="v">${k.v}<small>${k.u}</small></div><div class="s">${k.s}${k.chart ? ' · chart ›' : ''}</div></div>`).join('')}
       </div>
 
-      <div class="bt-grid">
-        <div class="bt g-amber"><div class="bt-ico2">⏳</div><div class="bt-lbl">STILL TO POUR</div><div class="bt-mid">${n1(S.balance)}<small> m³</small></div><div class="bt-sub">≈ ${S.truckLeft} more trucks</div></div>
-        <div class="bt g-blue"><div class="bt-ico2">🚚</div><div class="bt-lbl">TRUCKS RECEIVED</div><div class="bt-mid">${S.trucks}</div><div class="bt-sub">${S.avgLoad.toFixed(1)} m³ avg load</div></div>
-        <div class="bt g-purple"><div class="bt-ico2">🕒</div><div class="bt-lbl">PLANNED FINISH</div><div class="bt-mid">${S.end ? fmtT(new Date(S.end)) : '—'}</div><div class="bt-sub">${S.end ? fmtD(new Date(S.end)) : 'not set'}</div></div>
-        <div class="bt ${late ? 'g-red' : 'g-teal'}"><div class="bt-ico2">🏁</div><div class="bt-lbl">EXPECTED FINISH</div><div class="bt-mid">${done ? 'Done' : etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta))}</div><div class="bt-sub">${done ? 'completed' : etaUnreal ? 'too slow – add trucks' : S.eta ? fmtD(new Date(S.eta)) : 'waiting'}</div></div>
-        <div class="bt g-pink" onclick="openChart()" style="cursor:pointer;"><div class="bt-ico2">⚡</div><div class="bt-lbl">POUR SPEED NOW</div><div class="bt-mid">${S.rate60.toFixed(0)}<small> m³/h</small></div><div class="bt-sub">plan ${S.plannedRate.toFixed(0)} m³/h • tap chart</div></div>
-        <div class="bt ${S.rejected || S.notOk ? 'g-red' : 'g-slate'}"><div class="bt-ico2">⚠️</div><div class="bt-lbl">QUALITY ISSUES</div><div class="bt-mid">${S.rejected + S.notOk}</div><div class="bt-sub">${S.rejected} rejected • ${S.notOk} mix not OK</div></div>
+      <div class="lx-cap">By check point <span>Tap for pour card ›</span></div>
+      <div class="lx-cps">
+        ${S.cps.map(c => { const share = S.received ? c.qty / S.received * 100 : 0;
+          return `<div class="lx-cp" onclick="gotoCP('${esc(c.id)}')"><div class="n">${esc(c.id)} · Pumps ${esc(c.pumps.join(', ') || '—')}</div>
+            <div class="v">${n1(c.qty)} <small>m³</small></div><div class="lx-mini"><i style="width:${share}%"></i></div>
+            <div class="s">${c.n} trucks · ${share.toFixed(0)}% of poured</div></div>`; }).join('')}
       </div>
 
-      <div class="bt-cap">📌 BY CHECK POINT <span>tap → Pour Card</span></div>
-      <div class="bt-grid">
-        ${S.cps.map((c, i) => { const cc = cpCols[i % cpCols.length]; const share = S.received ? c.qty / S.received * 100 : 0;
-          return `<div class="bt" style="background:linear-gradient(135deg,${cc[0]},${cc[1]});cursor:pointer;" onclick="gotoCP('${esc(c.id)}')">
-            <div class="bt-lbl">${esc(c.id)} • PUMPS ${esc(c.pumps.join(', ') || '—')}</div><div class="bt-mid">${n1(c.qty)}<small> m³</small></div>
-            <div class="mini-tube"><div style="width:${share}%"></div></div><div class="bt-sub">${c.n} trucks • ${share.toFixed(0)}% of poured</div></div>`; }).join('')}
-      </div>
-
-      <button class="tech-btn" type="button" onclick="toggleTech()">🔧 Technical details (QC / Engineers) ${techOpen ? '▲' : '▼'}</button>
+      <button class="lx-tech" type="button" onclick="toggleTech()">Technical details (QC / Engineers) ${techOpen ? '▲' : '▼'}</button>
       ${techOpen ? `<div class="tech">
         ${row('Pour speed – last 1 hour', `${S.rate60.toFixed(1)} m³/h`, 'actual trucks received in the last 60 min')}
         ${row('Pour speed – average', `${S.avgRate.toFixed(1)} m³/h`, 'since first truck')}
         ${row('Planned speed', `${S.plannedRate.toFixed(1)} m³/h`, 'target qty ÷ planned hours')}
-        ${row('Speed needed to finish on time', timeUp ? 'time passed' : S.requiredRate !== null ? S.requiredRate.toFixed(1) + ' m³/h' : '—', 'balance ÷ time left')}
+        ${row('Speed needed to finish on time', V.timeUp ? 'time passed' : S.requiredRate !== null ? S.requiredRate.toFixed(1) + ' m³/h' : '—', 'balance ÷ time left')}
         ${row('Should be poured by now (plan)', `${n1(S.targetByNow)} m³`, S.trucks && S.totalH ? `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan` : '')}
         ${row('Plan start → end', `${S.start ? fmtDT(new Date(S.start)) : '—'} → ${S.end ? fmtDT(new Date(S.end)) : '—'}`, '')}
         ${row('Time used', S.totalH ? S.timePct.toFixed(0) + '%' : '—', `time left ${S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) + ' h' : '0 h') : '—'}`)}
-        ${row('Forecast finish', etaUnreal ? 'not realistic at current speed' : S.eta ? fmtDT(new Date(S.eta)) : '—', 'at last-hour speed')}
+        ${row('Forecast finish', V.etaUnreal ? 'not realistic at current speed' : S.eta ? fmtDT(new Date(S.eta)) : '—', 'at last-hour speed')}
         ${row('Average load per truck', `${S.avgLoad.toFixed(1)} m³`, '')}
-        <button class="abtn abtn-blue" type="button" style="width:100%;margin-top:6px;" onclick="openChart()">📈 Open pour rate chart</button>
+        <button class="lx-btn" type="button" style="width:100%;margin-top:6px;" onclick="openChart()">Open pour rate chart</button>
       </div>` : ''}
     </div>`;
   if ($('chartModal').classList.contains('open')) renderChart();
+  if ($('tvMode').classList.contains('on')) renderTV();
 }
+
+/* ---------- TV MODE: full-screen live display for site office / meeting room TV ---------- */
+let tvTimers = [], tvWake = null, tvHl = -1, tvMsgI = 0, tvIdleT = null, tvFs = false;
+const TV_TAG = { ALERT:'#b23a3a', ACTION:'#9a6a1c', QUALITY:'#b23a3a', 'ON TRACK':'#2f7d5b', INFO:'#2e4370' };
+function tvMessages(S, V) {
+  const m = [];
+  if (V.k === 'bad') m.push(['ALERT', `${V.txt} · ${V.sub}`]);
+  if (S.trucks && S.plannedRate && S.rate60 < S.plannedRate && !V.done) m.push(['ACTION', `Pour speed ${S.rate60.toFixed(0)} m³/h vs plan ${S.plannedRate.toFixed(0)} m³/h${!V.timeUp && S.requiredRate ? ` · need ${S.requiredRate.toFixed(0)} m³/h to finish on time` : ' · add trucks / pumps'}`]);
+  if (S.rejected || S.notOk) m.push(['QUALITY', `${S.rejected} truck(s) rejected · ${S.notOk} mix not OK`]);
+  if (V.k === 'ok') m.push(['ON TRACK', V.sub]);
+  m.push(['INFO', `${S.trucks} trucks received · last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${S.lastPlant ? ' · ' + S.lastPlant : ''}`]);
+  return m;
+}
+function drawTvChart(S) {
+  const svg = $('tvChart'); const W = Math.max(200, svg.clientWidth || 800), H = Math.max(80, svg.clientHeight || 220);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const fs = Math.max(10, Math.min(15, H / 16));
+  const t0 = S.start || S.firstTs || S.now, t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6);
+  const yMax = Math.max(S.target, S.received, 1) * 1.05, L = fs * 3.4, B = fs * 1.6;
+  const X = ts => L + (ts - t0) / (t1 - t0) * (W - L - 6), Y = v => H - B - v / yMax * (H - B - 6);
+  let g = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach(f => { const v = S.target * f; g += `<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1e2f55"/><text x="${L - 5}" y="${Y(v) + fs / 3}" font-size="${fs}" fill="#6e7fa0" text-anchor="end">${Math.round(v).toLocaleString()}</text>`; });
+  [t0, (t0 + t1) / 2, t1].forEach((ts, i) => { g += `<text x="${X(ts)}" y="${H - 3}" font-size="${fs}" fill="#6e7fa0" text-anchor="${['start','middle','end'][i]}">${fmtD(new Date(ts)).replace(/^\w+ /, '')} ${fmtT(new Date(ts))}</text>`; });
+  if (S.start && S.end) g += `<polyline points="${X(S.start)},${Y(0)} ${X(S.end)},${Y(S.target)} ${X(t1)},${Y(S.target)}" fill="none" stroke="#6b80b0" stroke-width="2" stroke-dasharray="7 6"/>`;
+  const pts = [{ ts: t0, cum: 0 }, ...S.points.filter(p => p.ts >= t0)]; const last = pts[pts.length - 1];
+  const line = [...pts.map(p => `${X(p.ts).toFixed(1)},${Y(p.cum).toFixed(1)}`), `${X(S.now).toFixed(1)},${Y(last.cum).toFixed(1)}`].join(' ');
+  g += `<polygon points="${line} ${X(S.now)},${Y(0)} ${X(t0)},${Y(0)}" fill="rgba(229,201,146,.12)"/><polyline points="${line}" fill="none" stroke="#e5c992" stroke-width="3"/>`;
+  g += `<line x1="${X(S.now)}" x2="${X(S.now)}" y1="4" y2="${H - B}" stroke="#5fd39c" stroke-dasharray="3 4" opacity=".7"/><circle cx="${X(S.now)}" cy="${Y(last.cum)}" r="5" fill="#e5c992"/>`;
+  svg.innerHTML = g;
+}
+function renderTV() {
+  const t = getActiveTower(), S = computeStats(t), V = verdictOf(S), C = 2 * Math.PI * 88, p = Math.max(0, Math.min(100, S.pct));
+  $('tvTitle').textContent = `${pourTitle(t)} · ${t.grade}`;
+  $('tvDate').textContent = `LIVE · ${fmtD(new Date())} · Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`;
+  $('tvPct').innerHTML = `${p.toFixed(1)}<small>%</small>`;
+  $('tvQ').textContent = `${n1(S.received)} of ${n1(S.target)} m³`;
+  $('tvArc').setAttribute('stroke-dasharray', `${Math.max(p, 0.3) / 100 * C} ${C}`);
+  $('tvPlanArc').setAttribute('stroke-dasharray', `${(S.totalH ? S.timePct : 0) / 100 * C} ${C}`);
+  const vb = $('tvVerdict'); vb.textContent = V.txt; vb.style.background = V.k === 'ok' ? 'rgba(47,125,91,.25)' : V.k === 'bad' ? 'rgba(178,58,58,.3)' : 'rgba(255,255,255,.08)'; vb.style.color = V.k === 'ok' ? '#7ddcaa' : V.k === 'bad' ? '#f5a3a3' : '#c9d2e3';
+  $('tvKpis').innerHTML = kpiList(S, V).map((k, i) => `<div class="tv-k6 ${k.k || ''} ${i === tvHl ? 'hl' : ''}"><div class="l">${k.l}</div><div class="v">${k.v}<small>${k.u}</small></div><div class="s">${k.s}</div></div>`).join('');
+  $('tvCps').style.gridTemplateColumns = `repeat(${Math.min(4, Math.max(1, S.cps.length))},minmax(0,1fr))`;
+  $('tvCps').innerHTML = S.cps.map(c => { const sh = S.received ? c.qty / S.received * 100 : 0;
+    return `<div class="tv-cp"><div class="r"><span>${esc(c.id)} · Pumps ${esc(c.pumps.join(', ') || '—')}</span><span>${c.n} trucks</span></div><div class="v">${n1(c.qty)} <small>m³ · ${sh.toFixed(0)}%</small></div><div class="bar"><i style="width:${sh}%"></i></div></div>`; }).join('');
+  drawTvChart(S);
+}
+function tvTick() { const d = new Date(); $('tvClock').textContent = `${fmtT(d)}:${String(d.getSeconds()).padStart(2, '0')}`; }
+function tvRotate() {
+  tvHl = (tvHl + 1) % 6; renderTV();
+  const t = getActiveTower(), S = computeStats(t), msgs = tvMessages(S, verdictOf(S)), cur = msgs[tvMsgI++ % msgs.length];
+  $('tvMsg').style.opacity = 0;
+  setTimeout(() => { $('tvTag').textContent = cur[0]; $('tvTag').style.background = TV_TAG[cur[0]] || '#2e4370'; $('tvMsg').textContent = cur[1]; $('tvMsg').style.opacity = 1; }, 450);
+}
+async function tvKeepAwake() { try { if ('wakeLock' in navigator && !document.hidden) tvWake = await navigator.wakeLock.request('screen'); } catch {} }
+async function enterTV() {
+  if ($('tvMode').classList.contains('on')) return;
+  $('tvLogo').src = LOGO; $('tvMode').classList.add('on'); document.body.style.overflow = 'hidden';
+  try { if (document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen(); tvFs = true; } } catch { tvFs = false; }
+  tvKeepAwake(); tvTick(); tvRotate();
+  tvTimers = [setInterval(tvTick, 1000), setInterval(tvRotate, 8000),
+    setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 20000)];
+}
+function exitTV() {
+  if (!$('tvMode').classList.contains('on')) return;
+  tvTimers.forEach(clearInterval); tvTimers = []; try { tvWake && tvWake.release(); } catch {} tvWake = null;
+  $('tvMode').classList.remove('on'); document.body.style.overflow = '';
+  if (document.fullscreenElement) { try { document.exitFullscreen(); } catch {} } tvFs = false;
+  refreshUI();
+}
+window.enterTV = enterTV; window.exitTV = exitTV;
 function cumChartSVG(S, W = 360, H = 190) {
   const L = 38, R = 8, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
   const t0 = S.start || S.firstTs || S.now; const span = (S.end || S.now) - t0; const t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6, (S.eta && S.eta - t0 < span * 1.6) ? S.eta : 0);
@@ -1552,7 +1753,7 @@ async function buildStatusImage() {
   // header
   g.fillStyle = NAVY; g.fillRect(0, 0, W, 210);
   try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(44, 40, 130, 130, 22); g.clip(); g.drawImage(li, 44, 40, 130, 130); g.restore(); } catch {}
-  txt('SOBHA CENTRAL', 200, 88, 48, '#fff', 900); txt('CONCRETE POUR STATUS', 200, 132, 26, '#fbbf24', 800);
+  txt('SOBHA CENTRAL', 200, 88, 48, '#fff', 900); txt('CONCRETE POUR STATUS', 200, 132, 26, '#d9bd86', 800);
 
   txt(fmtD(new Date()), W - 44, 86, 30, '#fff', 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 44, 128, 28, '#6ee7b7', 800, 'right');
   txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 44, 168, 24, '#cbd5e1', 600, 'right');
@@ -1571,9 +1772,9 @@ async function buildStatusImage() {
     [0, 25, 50, 75, 100].forEach(v => { const px = tx + tw2 * v / 100; txt(`${v}%`, Math.min(W - 50, Math.max(50, px)), ty + th + 32, 20, '#475569', 700, 'center'); }); }
   y += 330;
   // tiles
-  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { const c2 = { '#0f2238':'#1e3a8a', '#16a34a':'#22c55e', '#f59e0b':'#fbbf24', '#dc2626':'#f43f5e', '#2563eb':'#3b82f6' }[col] || col;
-    const gr = g.createLinearGradient(x, yy, x + tw, yy + 170); gr.addColorStop(0, col); gr.addColorStop(1, c2); rr(x, yy, tw, 170, 20, gr);
-    txt(lbl, x + 32, yy + 46, 24, 'rgba(255,255,255,.9)', 800); txt(val, x + 32, yy + 112, 58, '#fff', 900); g.font = `900 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, 'rgba(255,255,255,.85)', 700); txt(sub, x + 32, yy + 150, 22, 'rgba(255,255,255,.92)', 600); };
+  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { const vc = { '#0f2238':'#14213d', '#16a34a':'#2f7d5b', '#f59e0b':'#b7791f', '#dc2626':'#b23a3a', '#2563eb':'#14213d' }[col] || col;
+    rr(x, yy, tw, 170, 16, '#fff', '#e6e2da', 2);
+    txt(lbl, x + 32, yy + 46, 22, '#8a92a3', 700); txt(val, x + 32, yy + 112, 58, vc, 600); g.font = `600 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, '#8a92a3', 600); txt(sub, x + 32, yy + 150, 22, '#4a5468', 500); };
   tile(30, y, 'POURED', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a'); tile(60 + tw, y, 'BALANCE', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`, '#f59e0b');
   y += 190; tile(30, y, 'TARGET FINISH', S.end ? fmtT(new Date(S.end)) : '—', '', S.end ? fmtD(new Date(S.end)) : '', NAVY); tile(60 + tw, y, 'TIME LEFT', S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) : '0') : '—', 'h', `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan`, S.ahead >= 0 ? '#16a34a' : '#dc2626');
   y += 190; tile(30, y, 'RATE NOW (60 MIN)', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`, '#2563eb'); tile(60 + tw, y, 'NEED TO FINISH ON TIME', S.requiredRate !== null && S.timeLeftH > 0.25 ? S.requiredRate.toFixed(0) : '—', 'm³/h', S.timeLeftH !== null && S.timeLeftH <= 0.25 ? 'target time passed' : 'required rate', '#dc2626');
@@ -1582,7 +1783,7 @@ async function buildStatusImage() {
   y += 150; txt('CHECK POINT-WISE RECEIVED', 44, y, 26, NAVY, 900); y += 20;
   S.cps.forEach(cp => { const pp = S.received ? cp.qty / S.received : 0; rr(30, y, W - 60, 110, 14, '#fff', '#e2e8f0');
     txt(`${cp.id}  •  Pumps ${cp.pumps.join(', ') || '—'}`, 60, y + 42, 26, '#334155', 800); txt(`${n1(cp.qty)} m³`, W - 60, y + 46, 36, NAVY, 900, 'right');
-    rr(60, y + 64, W - 360, 18, 9, '#e2e8f0'); if (pp) rr(60, y + 64, Math.max(18, (W - 360) * pp), 18, 9, '#2563eb'); txt(`${cp.n} trucks • ${(pp * 100).toFixed(0)}%`, W - 60, y + 86, 22, '#64748b', 600, 'right'); y += 125; });
+    rr(60, y + 64, W - 360, 18, 9, '#e2e8f0'); if (pp) rr(60, y + 64, Math.max(18, (W - 360) * pp), 18, 9, '#14213d'); txt(`${cp.n} trucks • ${(pp * 100).toFixed(0)}%`, W - 60, y + 86, 22, '#64748b', 600, 'right'); y += 125; });
   y += 10; txt(`Generated ${new Date().toLocaleString('en-GB')} • Sobha Central Pour Tracker`, W / 2, y + 20, 20, '#94a3b8', 500, 'center');
   const finalH = y + 50; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.fillStyle = '#fff'; og.fillRect(0, 0, W, finalH); og.drawImage(c, 0, 0);
   return new Promise(res => out.toBlob(b => res(b), 'image/png'));
@@ -2131,6 +2332,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       const recs = Array.isArray(d) ? d : (d.records || []); for (const r of recs) { if (!records.some(x => x.id === r.id)) records.push(r); await saveRecordDB(r); }
       records.sort((a, b) => a.timestamp - b.timestamp); saveConfig(); renderMix(); refreshUI(); toast('Backup restored ✓'); } catch { toast('Invalid JSON'); } };
     rd.readAsText(f); };
+
+  // TV mode
+  $('tvPillBtn').onclick = enterTV; $('tvOpenBtn').onclick = enterTV; $('tvExit').onclick = exitTV;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('tvMode').classList.contains('on')) exitTV(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tvFs && $('tvMode').classList.contains('on')) exitTV(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && $('tvMode').classList.contains('on')) { tvKeepAwake(); renderTV(); } });
+  window.addEventListener('resize', () => { if ($('tvMode').classList.contains('on')) renderTV(); });
+  $('tvMode').addEventListener('pointermove', () => { $('tvMode').classList.remove('idle'); clearTimeout(tvIdleT); tvIdleT = setTimeout(() => $('tvMode').classList.add('idle'), 3000); });
+  if (location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1') enterTV();
 
   // live
   $('syncNowBtn').onclick = () => syncWithCloud(false);
