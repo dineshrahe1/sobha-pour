@@ -701,9 +701,9 @@
       </div>
       <div id="mixBody">
         <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-          <button class="pbtn pbtn-blue" type="button" onclick="pick('mixFileInput')">＋ Add Design Mix (Image / PDF)</button>
+          <button class="pbtn pbtn-blue" type="button" onclick="pick('mixFileInput')">＋ Add Design Mix (Photo)</button>
           <button class="pbtn" type="button" onclick="addBlankMix()">＋ Blank Mix</button>
-          <input id="mixFileInput" type="file" accept="image/*,application/pdf,.pdf" hidden>
+          <input id="mixFileInput" type="file" accept="image/*" hidden>
         </div>
         <div id="mixList" class="mix-list"></div>
         <div id="mixEditor"></div>
@@ -896,27 +896,15 @@
         </div>
       </div>
       <div class="sec">
-        <div class="sec-title">2. AI Auto-Fill (Gemini API Key)</div>
-        <div class="field"><label>Gemini API Key (saved only on this device)</label><input id="admGeminiKey" type="password" placeholder="AIza..."></div>
-        <div class="field" style="margin-top:5px;"><label>AI Model (optional – leave blank for automatic)</label><input id="admGeminiModel" type="text" placeholder="auto (gemini-3.8-flash …)"></div>
+        <div class="sec-title">2. AI Auto-Fill (Groq – free)</div>
+        <div class="field"><label>Groq key (console.groq.com → API Keys)</label><input id="admKeyGroq" type="password" placeholder="gsk_..."></div>
         <label style="display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;margin-top:6px;"><input id="admShareAi" type="checkbox" style="width:18px;height:18px;"> Share AI key with team phones (via cloud sync)</label>
-        <div class="mini-note">If Google retires a model, the app reads the suggested new model from the error and retries automatically.</div>
-        <div class="action-grid">
-          <button id="saveKeyBtn" class="abtn abtn-purple" type="button">Save AI Settings</button>
-          <button id="testKeyBtn" class="abtn abtn-slate" type="button">Test AI</button>
+        <div class="action-grid" style="margin-top:6px;">
+          <button id="saveBackupBtn" class="abtn abtn-purple" type="button">Save AI Key</button>
+          <button id="testBackupBtn" class="abtn abtn-slate" type="button">Test AI</button>
         </div>
-        <div style="margin-top:10px;padding:10px;border:1px dashed #a78bfa;border-radius:10px;background:#faf5ff;">
-          <div style="font-weight:800;font-size:12px;color:#6b21a8;margin-bottom:4px;">🆓 Free backup AI (used when Gemini's free limit is over)</div>
-          <div class="mini-note" style="margin-bottom:6px;">All free – no card. Make a key on each site and paste it here. Order: Gemini → Groq → OpenRouter → Phone OCR (no key, always works, less accurate).</div>
-          <div class="field"><label>Groq key (console.groq.com → API Keys)</label><input id="admKeyGroq" type="password" placeholder="gsk_..."></div>
-          <div class="field" style="margin-top:5px;"><label>OpenRouter key (openrouter.ai → Keys, free models)</label><input id="admKeyOpenrouter" type="password" placeholder="sk-or-..."></div>
-          <label style="display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;margin-top:6px;"><input id="admPhoneOcr" type="checkbox" style="width:18px;height:18px;"> Use Phone OCR as last backup (no internet AI needed)</label>
-          <div class="action-grid" style="margin-top:6px;">
-            <button id="saveBackupBtn" class="abtn abtn-purple" type="button">Save Backup Keys</button>
-            <button id="testBackupBtn" class="abtn abtn-slate" type="button">Test All AI</button>
-          </div>
-          <div id="aiTestResult" style="font-size:11.5px;margin-top:6px;white-space:pre-line;"></div>
-        </div>
+        <div id="aiTestResult" style="font-size:11.5px;margin-top:6px;white-space:pre-line;"></div>
+        <div style="display:none"><input id="admGeminiKey"><input id="admGeminiModel"><input id="admKeyOpenrouter"><input id="admPhoneOcr" type="checkbox"><button id="saveKeyBtn" type="button"></button><button id="testKeyBtn" type="button"></button></div>
       </div>
       <div class="sec">
         <div class="sec-title">3. Firebase Cloud Sync</div>
@@ -1399,10 +1387,11 @@ window.addBlankMix = () => {
 };
 async function importMixFile(file) {
   if (!canSetup()) return toast('View only');
-  const isPdf = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name);
+  if (!/^image\//i.test(file.type)) return toast('Design mix: use a photo / image only');
+  const isPdf = false;
   const m = { id: uid('m'), name: file.name.replace(/\.[^.]+$/, ''), grade:'', minSlump:0, maxSlump:0, maxTemp:32, tol:3, fileName:file.name, items: DEFAULT_MIX_ITEMS.map(n => ({ item:n, design:'', manual:'' })) };
   mixes.push(m); activeMixId = m.id; mixOpen = true; saveConfig(); renderMix();
-  if ((!geminiKey && !hasBackupAI()) || !navigator.onLine) { toast(!geminiKey && !hasBackupAI() ? 'Mix added – add Gemini key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
+  if (!aiKeys.groq || !navigator.onLine) { toast(!aiKeys.groq ? 'Mix added – add Groq key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
   busy(true, 'Reading design mix with AI…');
   try {
     let data, mime;
@@ -1641,31 +1630,11 @@ function parseTicketText(text, names) {
 }
 // One call for every AI job: Gemini first, then the free backups, then (for tickets) Phone OCR
 async function callAI(prompt, img, opts = {}) {
-  const errs = [], isPdf = img && img.mime === 'application/pdf';
+  if (!aiKeys.groq) throw new Error('No AI key – Owner: open 👑 Admin and save the Groq key (tick "Share with team").');
   const dataUrl = img ? `data:${img.mime};base64,${img.data}` : '';
-  const st = $('ocrStatus'), say = t => { if (st && opts.ticket) st.textContent = t; };
-  let pref = ''; try { pref = localStorage.getItem('horizon_ai_pref') || ''; } catch {}
-  const gemCool = Number(localStorage.getItem('horizon_gem_cool') || 0) > Date.now();
-  const okEngine = (eng, r) => { try { localStorage.setItem('horizon_ai_pref', eng); } catch {} return r; };
-  if (pref && pref !== 'gemini' && aiKeys[pref] && !isPdf) {
-    try { say(`Scanning… (${AI_PROVIDERS[pref].name})`); const x = await callOpenAIStyle(pref, prompt, dataUrl); return okEngine(pref, { r: x.r, engine: AI_PROVIDERS[pref].name }); }
-    catch (e) { errs.push(e.message); try { localStorage.removeItem('horizon_ai_pref'); } catch {} }
-  }
-  if (geminiKey && !(gemCool && (hasBackupAI() || (opts.ticket && phoneOcr)) && !isPdf)) {
-    try { say('Scanning… (Gemini)'); return okEngine('gemini', { r: await callGemini(img ? [{ text: prompt }, { inline_data:{ mime_type: img.mime, data: img.data } }] : [{ text: prompt }], opts.timeout || 30000, hasBackupAI() || (opts.ticket && phoneOcr) ? 35000 : 75000), engine:'Gemini' }); }
-    catch (e) { errs.push('Gemini: ' + (e.message || 'error').split('.')[0]); if (/busy|limit|quota|long/i.test(e.message || '')) try { localStorage.setItem('horizon_gem_cool', String(Date.now() + 30 * 6e4)); } catch {} }
-  }
-  if (!isPdf) for (const pv of ['groq','openrouter']) {
-    if (!aiKeys[pv] || pv === pref) continue;
-    try { say(`Scanning… (${AI_PROVIDERS[pv].name})`); const x = await callOpenAIStyle(pv, prompt, dataUrl); return okEngine(pv, { r: x.r, engine: AI_PROVIDERS[pv].name }); }
-    catch (e) { errs.push(e.message); }
-  }
-  if (opts.ticket && phoneOcr && !isPdf) {
-    try { say('Phone OCR…'); const text = await phoneOcrText(dataUrl); return { r: parseTicketText(text, opts.names || []), engine:'Phone OCR' }; }
-    catch (e) { errs.push('Phone OCR: needs internet the first time to download (about 10 MB)'); }
-  }
-  if (!errs.length) throw new Error('No AI set – open 👑 Admin and add a Gemini key or a free backup key.');
-  throw new Error('All AI options failed:\n• ' + errs.join('\n• ') + '\nPhoto is saved – type the values, or try ✨ again later.');
+  const st = $('ocrStatus'); if (st && opts.ticket) st.textContent = 'Scanning… (Groq)';
+  try { const x = await callOpenAIStyle('groq', prompt, dataUrl, opts.timeout); return { r: x.r, engine:'Groq' }; }
+  catch (e) { throw new Error(String(e.message || 'Groq error') + '\nPhoto is saved – type the values, or try ✨ again.'); }
 }
 
 // Truck no = the short fleet number (e.g. 416), never the plate below it (U-82097)
@@ -1673,7 +1642,7 @@ function cleanTruckNo(v) { const s = String(v || '').trim(); if (!s) return ''; 
 async function scanTicketWithAI() {
   const st = $('ocrStatus'); $('aiErrorBox').style.display = 'none';
   if (!ticket) { st.textContent = 'Add batch sheet photo first'; st.className = 'badge badge-fail'; return toast('Take or import a batch sheet photo first'); }
-  if (!geminiKey && !hasBackupAI() && !phoneOcr) { st.textContent = 'API key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add a Gemini or free backup key in 👑 Admin'); }
+  if (!aiKeys.groq) { st.textContent = 'Groq key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add the Groq key in 👑 Admin'); }
   if (!navigator.onLine) { st.textContent = 'Offline – enter manually'; st.className = 'badge badge-fail'; return toast('Offline: photo kept, scan later or type values'); }
   st.textContent = 'Scanning…'; st.className = 'badge badge-purple'; $('aiScanBtn').disabled = true;
   try {
@@ -2871,18 +2840,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('testKeyBtn').onclick = async () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); saveConfig(); busy(true, 'Testing AI…');
     try { const r = await callGemini([{ text:'Return JSON {"ok":true}' }], 20000); toast(r.ok ? `✅ AI working (${geminiModel})` : 'AI replied'); $('admGeminiModel').value = geminiModel; }
     catch (e) { toast('❌ ' + (e.message || 'AI error').slice(0, 120)); } busy(false); };
-  const readBackup = () => { aiKeys = { mistral: '', groq: $('admKeyGroq').value.trim(), openrouter: $('admKeyOpenrouter').value.trim() }; phoneOcr = $('admPhoneOcr').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
-  $('saveBackupBtn').onclick = () => { readBackup(); toast('Backup AI saved' + (shareAiKey ? ' – shared with team' : '')); };
+  const readBackup = () => { aiKeys = { mistral: '', groq: $('admKeyGroq').value.trim(), openrouter: '' }; phoneOcr = false; geminiKey = ''; shareAiKey = $('admShareAi').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
+  $('saveBackupBtn').onclick = () => { readBackup(); toast('Groq key saved' + (shareAiKey ? ' – shared with team' : '')); };
   $('testBackupBtn').onclick = async () => {
-    readBackup(); geminiKey = $('admGeminiKey').value.trim(); const box = $('aiTestResult'); box.textContent = 'Testing…'; busy(true, 'Testing every AI…');
+    readBackup(); const box = $('aiTestResult'); box.textContent = 'Testing…'; busy(true, 'Testing every AI…');
     // a tiny test picture with a number, so each AI proves it can READ images
     const c = document.createElement('canvas'); c.width = 360; c.height = 120; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 360, 120); g.fillStyle = '#000'; g.font = 'bold 54px Arial'; g.fillText('TRUCK 416', 20, 80);
     const img = c.toDataURL('image/jpeg', 0.9), pr = 'Read the picture. Return ONLY JSON {"text":"the text you see"}', lines = [];
     const ok = r => /416/.test(JSON.stringify(r || {}));
-    if (geminiKey) { try { const r = await callGemini([{ text: pr }, { inline_data:{ mime_type:'image/jpeg', data: img.split(',')[1] } }], 20000, 30000); lines.push(`Gemini: ${ok(r) ? '✅ working' : '⚠ replied'}`); } catch (e) { lines.push('Gemini: ❌ ' + String(e.message).split('.')[0]); } } else lines.push('Gemini: – no key');
-    for (const pv of ['groq','openrouter']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
+    if (false) { try { const r = await callGemini([{ text: pr }, { inline_data:{ mime_type:'image/jpeg', data: img.split(',')[1] } }], 20000, 30000); lines.push(`Gemini: ${ok(r) ? '✅ working' : '⚠ replied'}`); } catch (e) { lines.push('Gemini: ❌ ' + String(e.message).split('.')[0]); } }
+    for (const pv of ['groq']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
       try { const x = await callOpenAIStyle(pv, pr, img, 25000); lines.push(`${AI_PROVIDERS[pv].name}: ${ok(x.r) ? '✅ working' : '⚠ replied'} (${x.model})`); } catch (e) { lines.push(`${AI_PROVIDERS[pv].name}: ❌ ${String(e.message).replace(AI_PROVIDERS[pv].name + ': ', '').slice(0, 90)}`); } }
-    if (phoneOcr) { try { const t = await phoneOcrText(img); lines.push(`Phone OCR: ${/416/.test(t) ? '✅ working' : '⚠ read "' + t.trim().slice(0, 20) + '"'}`); } catch { lines.push('Phone OCR: ❌ could not download (needs internet once)'); } }
+    if (false) { try { const t = await phoneOcrText(img); lines.push(`Phone OCR: ${/416/.test(t) ? '✅ working' : '⚠ read "' + t.trim().slice(0, 20) + '"'}`); } catch { lines.push('Phone OCR: ❌ could not download (needs internet once)'); } }
     box.textContent = lines.join('\n'); busy(false);
   };
   $('saveFbBtn').onclick = () => { try { const c = JSON.parse($('admFbConfig').value.trim()); if (!c.databaseURL) throw 0; fbConfig = c; saveConfig(); toast('Firebase connected – syncing'); syncWithCloud(); } catch { toast('Invalid JSON / missing databaseURL'); } };
@@ -2974,7 +2943,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('ocrStatus').textContent = cropped ? 'Page auto-cropped ✓' : 'Photo ready ✓'; $('ocrStatus').className = 'badge badge-pass';
     } catch { toast('Could not read photo'); }
     busy(false);
-    if (ticket && geminiKey && navigator.onLine) scanTicketWithAI();
+    if (ticket && aiKeys.groq && navigator.onLine) scanTicketWithAI();
   };
   $('ticketCam').addEventListener('change', handleTicket); $('ticketImp').addEventListener('change', handleTicket);
   const handleTest = async e => { const files = Array.from(e.target.files || []); for (const f of files) currentTestPhotos.push(await shrink(await fileToDataURL(f), 1100, 0.65)); updateThumbs(); if (files.length) toast(`${files.length} photo(s) added`); };
