@@ -1545,13 +1545,13 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
 /* ---------- FREE backup AI: Mistral / Groq / OpenRouter (OpenAI-style APIs) + Phone OCR ---------- */
 const AI_PROVIDERS = {
   mistral:   { name:'Mistral',    base:'https://api.mistral.ai/v1',       models:['mistral-flash-latest','mistral-large-latest','mistral-medium-latest','mistral-small-latest','pixtral-large-latest'] },
-  groq:      { name:'Groq',       base:'https://api.groq.com/openai/v1',  models:['qwen/qwen3.8-27b','qwen/qwen3.6-27b','meta-models/muse-spark-open','meta-llama/llama-4-scout-17b-16e-instruct'] },
+  groq:      { name:'Groq',       base:'https://api.groq.com/openai/v1',  models:['meta-models/muse-spark-open','qwen/qwen3.8-27b'] },
   openrouter:{ name:'OpenRouter', base:'https://openrouter.ai/api/v1',    models:['google/gemma-3-27b-it:free','qwen/qwen2.5-vl-72b-instruct:free','mistralai/mistral-small-3.2-24b-instruct:free'] }
 };
 const hasBackupAI = () => ['groq','openrouter'].some(k => aiKeys[k]);
 // Find vision models the key can use today (cached 3 days), so the app keeps working when providers rename models
 async function visionModels(pv) {
-  const P = AI_PROVIDERS[pv], ck = 'horizon_vm_' + pv;
+  const P = AI_PROVIDERS[pv], ck = 'horizon_vm2_' + pv;
   try { const c = JSON.parse(localStorage.getItem(ck) || 'null'); if (c && Date.now() - c.t < 3 * 864e5 && c.m.length) return c.m; } catch {}
   let found = [];
   try {
@@ -1560,18 +1560,18 @@ async function visionModels(pv) {
     const list = Array.isArray(j?.data) ? j.data : [];
     if (pv === 'mistral') found = list.filter(m => m?.capabilities?.vision && /latest$/.test(m.id || '')).map(m => m.id);
     else if (pv === 'openrouter') found = list.filter(m => /:free$/.test(m.id || '') && (m.architecture?.input_modalities || []).includes('image')).map(m => m.id);
-    else found = list.map(m => m.id).filter(id => /qwen3\.\d+-27b|muse|llama-4|vision|scout|-vl|vl-/i.test(id || ''));
+    else found = list.map(m => m.id).filter(id => P.models.includes(id) || /muse-spark|qwen3\.\d+-27b|-vl|vl-|vision/i.test(id || ''));
   } catch {}
   const order = id => { const i = P.models.indexOf(id); return i < 0 ? 99 : i; };
-  const m = [...new Set([...found.sort((a, b) => order(a) - order(b)), ...P.models])].slice(0, 4);
+  const m = found.length ? [...new Set(found.sort((a, b) => order(a) - order(b)))].slice(0, 3) : P.models.slice();
   if (found.length) try { localStorage.setItem(ck, JSON.stringify({ t: Date.now(), m })); } catch {}
   return m;
 }
 async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
-  const P = AI_PROVIDERS[pv]; let lastErr = '';
+  const P = AI_PROVIDERS[pv]; let lastErr = ''; const errs = [];
   const tooBig = (st, msg) => st === 413 || /too large|reduce your message|tokens per minute|context length|maximum context/i.test(msg);
   for (const model of await visionModels(pv)) {
-    let img = imgDataUrl, size = 0, noEffort = false;
+    let img = imgDataUrl, size = 0, noEffort = false, maxTok = 800; lastErr = '';
     const sizes = [1100, 900, 700];   // a smaller photo uses fewer tokens (Groq free limit is per request)
     if (img && img.length > 400000) { try { img = await shrink(img, sizes[0], 0.72); } catch {} }
     for (let tries = 0; tries < 5; tries++) {
@@ -1581,21 +1581,23 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
         const extra = pv === 'groq' && /qwen/i.test(model) ? (noEffort ? { reasoning_format:'hidden' } : { reasoning_effort:'none' }) : {};
         const res = await fetch(`${P.base}/chat/completions`, { method:'POST', signal: ctrl.signal,
           headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + aiKeys[pv] },
-          body: JSON.stringify({ model, temperature:0, max_tokens:1200, messages:[{ role:'user', content }], ...extra }) });
+          body: JSON.stringify({ model, temperature:0, max_tokens:maxTok, messages:[{ role:'user', content }], ...extra }) });
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
         const txt = j?.choices?.[0]?.message?.content;
         const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt;
-        if (res.ok && out) { try { const ck = 'horizon_vm_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/g, '')), model }; }
+        if (res.ok && out) { try { const ck = 'horizon_vm2_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/g, '')), model }; }
         const msg = String(j?.error?.message || j?.message || j?.detail || `HTTP ${res.status}`);
         if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${msg.slice(0, 80)}`), { stop: true });
         if (res.status === 400 && /reasoning/i.test(msg) && !noEffort) { noEffort = true; continue; }
-        if (tooBig(res.status, msg)) { lastErr = `${P.name}: photo too big for the free limit`; if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
+        if (tooBig(res.status, msg)) { lastErr = `${model}: too big for the free limit`;
+          const lim = msg.match(/Limit\s*(\d+)[^\d]+Requested\s*(\d+)/i); if (lim) { const fit = maxTok - (Number(lim[2]) - Number(lim[1])) - 60; if (fit >= 250 && fit < maxTok) { maxTok = fit; continue; } } if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
         if (res.status === 429) { lastErr = `${P.name}: busy – too many scans this minute, wait 1 min and try ✨ again`; break; }
-        lastErr = `${P.name}: ${msg.slice(0, 100)}`; break;
+        lastErr = `${model}: ${msg.slice(0, 90)}`; break;
       } catch (e) { clearTimeout(tm); if (e.stop) throw e; lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer` : `${P.name}: ${e.message || 'network error'}`); break; }
     }
+    if (lastErr) errs.push(lastErr);
   }
-  throw new Error(lastErr || `${P.name}: no answer`);
+  throw new Error(errs.length ? `${P.name} – ` + errs.join(' | ') : `${P.name}: no answer`);
 }
 // Phone OCR – runs on the phone with Tesseract (free, no key, no limit). Less accurate: always check the values.
 async function phoneOcrText(imgDataUrl) {
