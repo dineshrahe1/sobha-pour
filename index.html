@@ -1502,7 +1502,17 @@ function updateAutoFields() {
 
 /* ---------- Gemini AI ---------- */
 function showAiError(e) { const b = $('aiErrorBox'); b.textContent = (e && e.message) || String(e); b.style.display = 'block'; }
-function parseJsonLoose(txt) { const raw = String(txt).replace(/```json|```/g, '').trim(); const m = raw.match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : raw); }
+function parseJsonLoose(txt) {
+  const raw = String(txt).replace(/<think>[\s\S]*?(<\/think>|$)/gi, '').replace(/```json|```/gi, '').trim();
+  const st = raw.indexOf('{'); if (st < 0) return JSON.parse(raw);
+  const m = raw.slice(st).match(/\{[\s\S]*\}/); if (m) { try { return JSON.parse(m[0]); } catch {} }
+  // cut-off answer: close the open string / arrays / objects and read what came
+  let t = raw.slice(st), out = '', stack = [], inStr = false, esc = false;
+  for (const ch of t) { out += ch; if (esc) { esc = false; continue; } if (ch === '\\') { esc = true; continue; } if (ch === '"') { inStr = !inStr; continue; } if (inStr) continue;
+    if (ch === '{' || ch === '[') stack.push(ch === '{' ? '}' : ']'); else if (ch === '}' || ch === ']') stack.pop(); }
+  if (inStr) out += '"'; out = out.replace(/,\s*"[^"]*"?\s*:?\s*"?$/, '').replace(/[,:]\s*$/, '');
+  return JSON.parse(out + stack.reverse().join(''));
+}
 async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
   if (!geminiKey) throw new Error('Gemini API key missing – open 👑 Admin and save it.');
   if (!navigator.onLine) throw new Error('Offline – AI needs internet.');
@@ -1571,7 +1581,7 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
   const P = AI_PROVIDERS[pv]; let lastErr = ''; const errs = [];
   const tooBig = (st, msg) => st === 413 || /too large|reduce your message|tokens per minute|context length|maximum context/i.test(msg);
   for (const model of await visionModels(pv)) {
-    let img = imgDataUrl, size = 0, noEffort = false, maxTok = 800; lastErr = '';
+    let img = imgDataUrl, size = 0, noEffort = false, maxTok = 1800, grew = false; lastErr = '';
     const sizes = [1100, 900, 700];   // a smaller photo uses fewer tokens (Groq free limit is per request)
     if (img && img.length > 400000) { try { img = await shrink(img, sizes[0], 0.72); } catch {} }
     for (let tries = 0; tries < 5; tries++) {
@@ -1584,7 +1594,8 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
           body: JSON.stringify({ model, temperature:0, max_tokens:maxTok, messages:[{ role:'user', content }], ...extra }) });
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
         const txt = j?.choices?.[0]?.message?.content;
-        const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt;
+        const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt; window.__lastAiOut = out || '';
+        if (res.ok && out && j?.choices?.[0]?.finish_reason === 'length' && !grew) { grew = true; maxTok = 3000; continue; }
         if (res.ok && out) { try { const ck = 'horizon_vm2_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/g, '')), model }; }
         const msg = String(j?.error?.message || j?.message || j?.detail || `HTTP ${res.status}`);
         if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${msg.slice(0, 80)}`), { stop: true });
@@ -1593,7 +1604,7 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
           const lim = msg.match(/Limit\s*(\d+)[^\d]+Requested\s*(\d+)/i); if (lim) { const fit = maxTok - (Number(lim[2]) - Number(lim[1])) - 60; if (fit >= 250 && fit < maxTok) { maxTok = fit; continue; } } if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
         if (res.status === 429) { lastErr = `${P.name}: busy – too many scans this minute, wait 1 min and try ✨ again`; break; }
         lastErr = `${model}: ${msg.slice(0, 90)}`; break;
-      } catch (e) { clearTimeout(tm); if (e.stop) throw e; lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer` : `${P.name}: ${e.message || 'network error'}`); break; }
+      } catch (e) { clearTimeout(tm); if (e.stop) throw e; if (e instanceof SyntaxError && !grew) { grew = true; maxTok = 3000; continue; } lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer (${String(window.__lastAiOut || '').replace(/\s+/g, ' ').slice(0, 60)}…)` : `${P.name}: ${e.message || 'network error'}`); break; }
     }
     if (lastErr) errs.push(lastErr);
   }
