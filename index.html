@@ -709,6 +709,11 @@
             <select id="shareRoleSelect"><option value="Tech">Lab Tech</option><option value="QC">QC Engineer</option><option value="Manager">Manager (View)</option></select></div>
           <div class="field" style="display:flex;align-items:flex-end;"><button id="shareRoleBtn" class="abtn abtn-wa" type="button" style="width:100%;height:30px;">Copy / Share Link</button></div>
         </div>
+        <button id="tvLinkBtn" class="abtn abtn-navy" type="button" style="width:100%;margin-top:8px;">📺 TV Screen Link (open on the TV's own browser)</button>
+        <div id="tvLinkBox" style="display:none;margin-top:6px;background:#0f2238;color:#fff;border-radius:8px;padding:8px;">
+          <div style="font-size:9px;color:#fbbf24;font-weight:800;margin-bottom:3px;">TYPE THIS ONCE IN THE SAMSUNG TV INTERNET BROWSER, THEN BOOKMARK IT</div>
+          <div id="tvLinkText" style="font-family:monospace;font-size:11px;word-break:break-all;user-select:all;-webkit-user-select:all;"></div>
+        </div>
       </div>
       <div class="sec">
         <div class="sec-title">2. AI Auto-Fill (Gemini API Key)</div>
@@ -965,9 +970,12 @@ function loadConfig() {
   mixOpen = localStorage.getItem('horizon_mix_open') !== '0';
   cfgUpdatedAt = Number(localStorage.getItem('horizon_cfg_updated') || 0); shareAiKey = localStorage.getItem('horizon_share_ai') === '1';
   cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
+  pourParam = new URLSearchParams(location.search).get('pour') || '';
+  if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
   const dbParam = new URLSearchParams(location.search).get('db');
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
+let pourParam = '';
 let cfgUpdatedAt = 0, shareAiKey = false, cfgSig = '';
 function saveConfig(fromCloud) {
   const L = localStorage;
@@ -1388,7 +1396,7 @@ async function syncWithCloud(silent) {
       towers = rc.towers.map(migrateTower); if (Array.isArray(rc.levels)) levels = rc.levels; if (Array.isArray(rc.locations)) locations = rc.locations;
       if (Array.isArray(rc.mixes) && rc.mixes.length) { mixes = rc.mixes; if (rc.activeMixId && mixes.some(m => m.id === rc.activeMixId)) activeMixId = rc.activeMixId; }
       if (rc.aiKey && !geminiKey) { geminiKey = rc.aiKey; if (rc.aiModel) geminiModel = rc.aiModel; }
-      cfgUpdatedAt = rc.updatedAt; if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
+      cfgUpdatedAt = rc.updatedAt; if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam; if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
       saveConfig(true); renderMix();
     } else if ((cfgUpdatedAt > 0 || isOwner()) && (!rc || !rc.updatedAt || rc.updatedAt < cfgUpdatedAt || (shareAiKey && geminiKey && !rc.aiKey))) {
       if (!cfgUpdatedAt) { cfgUpdatedAt = 1; saveConfig(true); }
@@ -2312,6 +2320,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   $('resetPinBtn').onclick = () => { const rc = prompt('Enter Recovery Code to reset ALL passwords:'); if (rc === null) return; if (rc.trim() !== recoveryCode) return toast('❌ Wrong code');
     rolePins = { Owner:'1234', QC:'2222', Tech:'3333', Manager:'4444' }; currentRole = 'Owner'; saveConfig(); openAdmin(); refreshUI(); toast('Reset: Owner 1234 • QC 2222 • Tech 3333 • Mgr 4444'); };
+  $('tvLinkBtn').onclick = async () => {
+    if (!fbConfig?.databaseURL) return toast('Connect Firebase first – the TV reads live data from the cloud');
+    const url = `${location.origin}${location.pathname}?tv=1&role=manager&pour=${encodeURIComponent(activeTowerId)}&db=${encodeURIComponent(fbConfig.databaseURL.replace(/\/$/, ''))}`;
+    $('tvLinkText').textContent = url; $('tvLinkBox').style.display = 'block';
+    try { await navigator.clipboard.writeText(url); toast('📋 TV link copied'); } catch {}
+  };
   $('shareRoleBtn').onclick = async () => {
     const r = $('shareRoleSelect').value, url = `${location.origin}${location.pathname}?role=${r.toLowerCase()}${fbConfig?.databaseURL ? '&db=' + encodeURIComponent(fbConfig.databaseURL.replace(/\/$/, '')) : ''}`;
     if (!fbConfig?.databaseURL) toast('Tip: connect Firebase first so team phones see the same data');
@@ -2340,7 +2354,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && $('tvMode').classList.contains('on')) { tvKeepAwake(); renderTV(); } });
   window.addEventListener('resize', () => { if ($('tvMode').classList.contains('on')) renderTV(); });
   $('tvMode').addEventListener('pointermove', () => { $('tvMode').classList.remove('idle'); clearTimeout(tvIdleT); tvIdleT = setTimeout(() => $('tvMode').classList.add('idle'), 3000); });
-  if (location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1') enterTV();
+  if (location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1') {
+    enterTV();
+    setTimeout(() => location.reload(), 6 * 3600e3);   // fresh page every 6 h on an always-on TV
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tvKeepAwake(); });
+  }
 
   // live
   $('syncNowBtn').onclick = () => syncWithCloud(false);
