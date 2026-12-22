@@ -437,6 +437,9 @@
   .tv-tag { font-size:1.8vh; font-weight:800; }
   .tv-msg { font-size:2.6vh; font-weight:700; color:#fff; }
   .tv-exit { color:#d6e4ff; border-color:rgba(150,190,255,.5); }
+  .tv-exit.tv-fs { color:#1a1a1a; background:#ffd65a; border-color:#ffd65a; font-weight:800; font-size:1.8vh; animation:tvblink 2s ease-in-out infinite; }
+  @keyframes tvblink { 50% { opacity:.55; } }
+  #tvMode.fs .tv-fs { display:none; }
   #tvMode.idle { cursor:none; } #tvMode.idle .tv-exit { opacity:0; }
   @media (orientation:portrait) {
     #tvMode.on { display:block; overflow-y:auto; padding:2vh 4vw 0; -webkit-overflow-scrolling:touch; }
@@ -867,7 +870,7 @@
         <div class="tv-svgw"><svg id="tvChart"></svg></div></div>
     </div>
   </div>
-  <div class="tv-bot"><span class="tv-tag" id="tvTag"></span><span class="tv-msg" id="tvMsg"></span><button class="tv-exit" id="tvExit" type="button">Exit TV mode ✕</button></div>
+  <div class="tv-bot"><span class="tv-tag" id="tvTag"></span><span class="tv-msg" id="tvMsg"></span><button class="tv-exit tv-fs" id="tvFsBtn" type="button">⛶ Full screen (press OK)</button><button class="tv-exit" id="tvExit" type="button" style="margin-left:1vw">Exit TV mode ✕</button></div>
 </div>
 
 <div id="busy" class="busy"><div id="busyText">Working…</div></div>
@@ -1023,6 +1026,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
+const TV_URL = location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1';
 let cfgUpdatedAt = 0, shareAiKey = false, cfgSig = '';
 function saveConfig(fromCloud) {
   const L = localStorage;
@@ -1731,11 +1735,17 @@ async function tvKeepAwake() { try { if ('wakeLock' in navigator && !document.hi
 async function enterTV() {
   if ($('tvMode').classList.contains('on')) return;
   $('tvLogo').src = LOGO; $('tvMode').classList.add('on'); document.body.style.overflow = 'hidden';
-  try { if (document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen(); tvFs = true; } } catch { tvFs = false; }
+  await tvGoFull();
   tvKeepAwake(); tvTick(); tvRotate();
   tvTimers = [setInterval(tvTick, 1000), setInterval(tvRotate, 8000),
     setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 20000)];
 }
+async function tvGoFull() {
+  const el = document.documentElement, fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.msRequestFullscreen;
+  if (!fn || document.fullscreenElement || document.webkitFullscreenElement) return;
+  try { await fn.call(el); tvFs = true; } catch { tvFs = false; }
+}
+function tvFsMark() { $('tvMode').classList.toggle('fs', !!(document.fullscreenElement || document.webkitFullscreenElement)); }
 function exitTV() {
   if (!$('tvMode').classList.contains('on')) return;
   tvTimers.forEach(clearInterval); tvTimers = []; try { tvWake && tvWake.release(); } catch {} tvWake = null;
@@ -2389,9 +2399,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     rd.readAsText(f); };
 
   // TV mode
-  $('tvPillBtn').onclick = enterTV; $('tvOpenBtn').onclick = enterTV; $('tvExit').onclick = exitTV;
+  $('tvPillBtn').onclick = enterTV; $('tvOpenBtn').onclick = enterTV; $('tvExit').onclick = e => { e.stopPropagation(); exitTV(); };
+  $('tvFsBtn').onclick = e => { e.stopPropagation(); tvGoFull(); };
+  // Any remote OK / click on the TV screen → go full screen (hides the address bar)
+  $('tvMode').addEventListener('click', () => tvGoFull());
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.keyCode === 13) && $('tvMode').classList.contains('on')) tvGoFull(); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, tvFsMark));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('tvMode').classList.contains('on')) exitTV(); });
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tvFs && $('tvMode').classList.contains('on')) exitTV(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tvFs && $('tvMode').classList.contains('on') && !TV_URL) exitTV(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && $('tvMode').classList.contains('on')) { tvKeepAwake(); renderTV(); } });
   window.addEventListener('resize', () => { if ($('tvMode').classList.contains('on')) renderTV(); });
   $('tvMode').addEventListener('pointermove', () => { $('tvMode').classList.remove('idle'); clearTimeout(tvIdleT); tvIdleT = setTimeout(() => $('tvMode').classList.add('idle'), 3000); });
