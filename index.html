@@ -33,7 +33,8 @@
   .pour-info .pi-h { font-size:10.5px; font-weight:900; letter-spacing:1.5px; color:#fbbf24; margin-bottom:2px; }
   .pour-info .pi-r { display:flex; gap:6px; font-size:13.5px; line-height:1.4; color:#fff; font-weight:700; }
   .pour-info .pi-r span:first-child { color:#93c5fd; min-width:66px; font-weight:800; font-size:12.5px; }
-  .header-pills { display:flex; gap:4px; flex-shrink:1; min-width:0; align-items:center; flex-wrap:wrap; justify-content:flex-end; row-gap:5px; }
+  .header-pills { display:flex; gap:5px; flex:1 1 100%; width:100%; max-width:100%; min-width:0; align-items:center; flex-wrap:wrap; justify-content:flex-start; row-gap:6px; }
+  html, body { max-width:100%; overflow-x:clip; }
   .pill { font-size:10.5px; font-weight:700; padding:4px 6px; border-radius:99px; display:inline-flex; align-items:center; gap:3px; white-space:nowrap; border:none; cursor:pointer; }
   .pill-online { background:rgba(16,185,129,.2); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); }
   .pill-offline { background:rgba(245,158,11,.2); color:#fde68a; border:1px solid rgba(245,158,11,.4); }
@@ -1436,7 +1437,7 @@ async function callGemini(parts, timeoutMs = 30000) {
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
         if (!res.ok && !noThink.has(model) && /thinking/i.test(j?.error?.message || '')) { noThink.add(model); i--; continue; }  // model must think: ask again without the switch
         const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-        if (res.ok && txt) { if (geminiModel !== model) { geminiModel = model; saveConfig(); } return parseJsonLoose(txt); }
+        if (res.ok && txt) return parseJsonLoose(txt);  // a busy-time fallback (e.g. lite) is NOT saved: next scan tries the best model first
         const msg = j?.error?.message || `HTTP ${res.status}`;
         if (/api key|API_KEY|permission/i.test(msg) && res.status !== 404) throw Object.assign(new Error('Gemini API key problem: ' + msg), { fatal: true });
         if (/quota|per day|limit: ?\d/i.test(msg) && res.status === 429) { quotaErr = msg; dead.add(model); continue; }
