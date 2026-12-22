@@ -1567,25 +1567,33 @@ async function visionModels(pv) {
   if (found.length) try { localStorage.setItem(ck, JSON.stringify({ t: Date.now(), m })); } catch {}
   return m;
 }
-async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 45000) {
+async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
   const P = AI_PROVIDERS[pv]; let lastErr = '';
+  const tooBig = (st, msg) => st === 413 || /too large|reduce your message|tokens per minute|context length|maximum context/i.test(msg);
   for (const model of await visionModels(pv)) {
-    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
-    try {
-      const content = imgDataUrl ? [{ type:'text', text: prompt }, { type:'image_url', image_url:{ url: imgDataUrl } }] : prompt;
-      const res = await fetch(`${P.base}/chat/completions`, { method:'POST', signal: ctrl.signal,
-        headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + aiKeys[pv] },
-        body: JSON.stringify({ model, temperature:0, max_tokens:2500, messages:[{ role:'user', content }], ...(pv === 'groq' && /qwen/i.test(model) ? { reasoning_format:'hidden' } : {}) }) });
-      const j = await res.json().catch(() => ({})); clearTimeout(tm);
-      const txt = j?.choices?.[0]?.message?.content;
-      const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt;
-      if (res.ok && out) { try { const ck = 'horizon_vm_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/gi, '')), model }; }
-      const msg = j?.error?.message || j?.message || j?.detail || `HTTP ${res.status}`;
-      if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${String(msg).slice(0, 80)}`), { stop: true });
-      if (res.status === 402 || /subscri|plan|billing|payment/i.test(msg)) throw Object.assign(new Error(`${P.name}: free plan not active – ${String(msg).slice(0, 70)}`), { stop: true });
-      if (res.status === 429) throw Object.assign(new Error(`${P.name}: limit – ${String(msg).slice(0, 70)}`), { stop: true });
-      lastErr = `${P.name}: ${String(msg).slice(0, 100)}`;
-    } catch (e) { clearTimeout(tm); if (e.stop) throw e; lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer` : `${P.name}: ${e.message || 'network error'}`); }
+    let img = imgDataUrl, size = 0, noEffort = false;
+    const sizes = [1100, 900, 700];   // a smaller photo uses fewer tokens (Groq free limit is per request)
+    if (img && img.length > 400000) { try { img = await shrink(img, sizes[0], 0.72); } catch {} }
+    for (let tries = 0; tries < 5; tries++) {
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const content = img ? [{ type:'text', text: prompt }, { type:'image_url', image_url:{ url: img } }] : prompt;
+        const extra = pv === 'groq' && /qwen/i.test(model) ? (noEffort ? { reasoning_format:'hidden' } : { reasoning_effort:'none' }) : {};
+        const res = await fetch(`${P.base}/chat/completions`, { method:'POST', signal: ctrl.signal,
+          headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + aiKeys[pv] },
+          body: JSON.stringify({ model, temperature:0, max_tokens:1200, messages:[{ role:'user', content }], ...extra }) });
+        const j = await res.json().catch(() => ({})); clearTimeout(tm);
+        const txt = j?.choices?.[0]?.message?.content;
+        const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt;
+        if (res.ok && out) { try { const ck = 'horizon_vm_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/g, '')), model }; }
+        const msg = String(j?.error?.message || j?.message || j?.detail || `HTTP ${res.status}`);
+        if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${msg.slice(0, 80)}`), { stop: true });
+        if (res.status === 400 && /reasoning/i.test(msg) && !noEffort) { noEffort = true; continue; }
+        if (tooBig(res.status, msg)) { lastErr = `${P.name}: photo too big for the free limit`; if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
+        if (res.status === 429) { lastErr = `${P.name}: busy – too many scans this minute, wait 1 min and try ✨ again`; break; }
+        lastErr = `${P.name}: ${msg.slice(0, 100)}`; break;
+      } catch (e) { clearTimeout(tm); if (e.stop) throw e; lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer` : `${P.name}: ${e.message || 'network error'}`); break; }
+    }
   }
   throw new Error(lastErr || `${P.name}: no answer`);
 }
@@ -1632,9 +1640,10 @@ function parseTicketText(text, names) {
 async function callAI(prompt, img, opts = {}) {
   if (!aiKeys.groq) throw new Error('No AI key – Owner: open 👑 Admin and save the Groq key (tick "Share with team").');
   const dataUrl = img ? `data:${img.mime};base64,${img.data}` : '';
-  const st = $('ocrStatus'); if (st && opts.ticket) st.textContent = 'Scanning… (Groq)';
-  try { const x = await callOpenAIStyle('groq', prompt, dataUrl, opts.timeout); return { r: x.r, engine:'Groq' }; }
-  catch (e) { throw new Error(String(e.message || 'Groq error') + '\nPhoto is saved – type the values, or try ✨ again.'); }
+  const st = $('ocrStatus'), t0 = Date.now(); let tick = null;
+  if (st && opts.ticket) { st.textContent = 'Scanning… (Groq)'; tick = setInterval(() => { st.textContent = `Scanning… ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000); }
+  try { const x = await callOpenAIStyle('groq', prompt, dataUrl, opts.timeout); clearInterval(tick); return { r: x.r, engine:`Groq ${((Date.now() - t0) / 1000).toFixed(1)}s` }; }
+  catch (e) { clearInterval(tick); throw new Error(String(e.message || 'Groq error') + '\nPhoto is saved – type the values, or try ✨ again.'); }
 }
 
 // Truck no = the short fleet number (e.g. 416), never the plate below it (U-82097)
@@ -1647,7 +1656,7 @@ async function scanTicketWithAI() {
   st.textContent = 'Scanning…'; st.className = 'badge badge-purple'; $('aiScanBtn').disabled = true;
   try {
     if (!ticket.final) await finalizeTicket();
-    const small = await shrink(ticket.final, 1600, 0.8);
+    const small = await shrink(ticket.final, 1100, 0.72);
     const m = activeMix(); const names = m ? m.items.map(i => i.item).filter(Boolean) : DEFAULT_MIX_ITEMS;
     const prompt = `You read ONE photo of a UAE ready-mix concrete DELIVERY TICKET / BATCH SHEET (e.g. Unimix). Read printed text carefully, digit by digit. Return ONLY JSON:
 {"plantName":"SHORT supplier brand + plant location only, e.g. Unimix - Jebel Ali (from the 'Plant Name / No' box; never the legal name 'Universal Concrete Products Limited')",
@@ -1661,7 +1670,7 @@ async function scanTicketWithAI() {
 Materials table: read every row (Dune Sand, 0-5mm Crushed Sand, 10mm / 20mm Aggregate, OPC, GGBS, Micro Silica, Water, Ice, admixtures). One entry per printed line, never add two lines together; set "item" only for the SAME material (Dune Sand is not Crushed/Fine sand; each admixture is separate) – otherwise "". Check each batched value is close to the target on the same row.
 Do NOT read slump, temperature, truck-in or pour times – the site team types those.
 Numbers only for numeric fields, "." as decimal (the ticket may print 7,50 meaning 7.5). Use "" for anything not clearly visible – never guess.`;
-    const { r: p, engine } = await callAI(prompt, { mime:'image/jpeg', data: small.split(',')[1] }, { ticket: true, names, timeout: 30000 });
+    const { r: p, engine } = await callAI(prompt, { mime:'image/jpeg', data: small.split(',')[1] }, { ticket: true, names, timeout: 20000 });
     const nv = v => num(String(v ?? '').replace(',', '.'));
     let filled = 0;
     const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; $(id).classList.add('ai-filled'); filled++; };
@@ -2797,6 +2806,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await openDB(); await loadRecords(); await migrateV11Records();
   renderMix(); renderCompare(); refreshUI(); updateThumbs();
   if (fbConfig && navigator.onLine) syncWithCloud(true);
+  if (aiKeys.groq && navigator.onLine) visionModels('groq').catch(() => {});   // ready before the first scan
   try { if (navigator.storage?.persist) navigator.storage.persist(); } catch {}
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
