@@ -609,7 +609,6 @@
           <div class="field"><label for="fEnd">Pour End (B)</label><input id="fEnd" type="time"></div>
           <div class="field"><label for="fSlump">Slump @site (mm)</label><input id="fSlump" type="number" inputmode="decimal" autocomplete="off"></div>
           <div class="field"><label for="fTemp">Temp @site (°C)</label><input id="fTemp" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div>
-          <div class="field"><label for="fTempCtrl">Temp Ctrl (Auto)</label><input id="fTempCtrl" type="text" readonly></div>
           <div class="field"><label for="fCubes">No of Cubes</label><input id="fCubes" type="number" inputmode="numeric" autocomplete="off"></div>
           <div class="field"><label for="fCubeId">Cube ID No</label><input id="fCubeId" type="text" autocomplete="off"></div>
           <div class="field"><label for="fMixOverride">Mix Check</label>
@@ -654,7 +653,8 @@
           <span class="badge">15 Trucks / Set</span>
         </div>
         <div style="display:flex;gap:4px;flex-wrap:wrap;">
-          <button id="exportPdfBtn" class="pbtn pbtn-dark" type="button">📄 PDF (Landscape)</button>
+          <button id="exportPdfBtn" class="pbtn pbtn-dark" type="button">📄 PDF (This Set)</button>
+          <button id="exportCpPdfBtn" class="pbtn pbtn-dark" type="button">📚 PDF (All Sets – CP)</button>
           <button id="exportXlsBtn" class="pbtn pbtn-green" type="button">Excel</button>
           <button id="exportCsvBtn" class="pbtn" type="button">CSV</button>
           <button id="dlSetPhotosBtn" class="pbtn pbtn-blue" type="button">🗂 Photos ZIP</button>
@@ -691,10 +691,10 @@
           <table class="fr-table">
             <thead>
               <tr>
-                <th>S.N</th><th>Plant</th><th>Delivery<br>Note No.</th><th>Truck<br>No</th><th>Pump</th>
+                <th>S.N</th><th>Plant</th><th>Delivery<br>Note No.</th><th>Truck<br>No</th>
                 <th>Grade<br>(N/mm²)</th><th>Qty<br>(m³)</th><th>Cum Qty<br>(m³)</th><th>Batch<br>Time (A)</th><th>Truck<br>In</th>
-                <th>Slump<br>@site (mm)</th><th>Temp<br>@site (°C)</th><th>Temp Ctrl<br>(Yes/No)</th><th>Pour<br>Start</th><th>Pour<br>End (B)</th>
-                <th>No of<br>Cubes</th><th>Cube<br>ID No</th><th>Mix Check<br>(Design Mix)</th><th>Concrete<br>Action</th><th>Remarks</th>
+                <th>Slump<br>@site (mm)</th><th>Temp<br>@site (°C)</th><th>Temp Ctrl<br>(Yes/No)</th><th>Pour<br>Start</th><th>Pour<br>End (B)</th><th>Total Time<br>(B − A)</th>
+                <th>No of<br>Cubes</th><th>Cube<br>ID No</th><th>Concrete<br>Action</th><th>Remarks</th>
                 <th class="no-print">Edit / Del</th>
               </tr>
             </thead>
@@ -883,7 +883,8 @@
    ===================================================================== */
 const LOGO = 'data:image/jpeg;base64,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';
 const BATCH_SIZE = 15;
-const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+const AI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+const noThink = new Set();  // models that refuse thinkingBudget:0
 
 const DEFAULT_TOWERS = [
   { id:'t4', name:'Tower 4 Raft', grade:'C56/70', plannedQty:15003.24, planStart:'2026-12-19T03:00', planEnd:'2026-12-21T18:00',
@@ -945,11 +946,13 @@ const isOwner = () => currentRole === 'Owner';
 const canAdd = () => currentRole !== 'Manager';
 const canEdit = () => currentRole !== 'Manager';
 const canExport = () => currentRole === 'Owner' || currentRole === 'QC';
-const canSetup = () => currentRole !== 'Manager';
+const canSetup = () => currentRole === 'Owner' || currentRole === 'QC';  // create / edit pours, CPs, pumps, design mix
+const canLockPour = () => currentRole === 'Owner' || currentRole === 'QC';
+const pourLocked = id => !!(towers.find(x => x.id === (id || activeTowerId)) || {}).locked;
 const ROLE_META = {
   Owner:{ cls:'rb-owner', text:'👑 Owner / Admin • Full Rights (Edit, Delete, Export, Share & Passwords)' },
-  QC:{ cls:'rb-qc', text:'🛡️ QC Engineer • Entry, Live, Pour Card (Edit/Delete) + Export' },
-  Tech:{ cls:'rb-tech', text:'👷 Lab Tech • Entry, Live, Pour Card (Edit/Delete) • No Export' },
+  QC:{ cls:'rb-qc', text:'🛡️ QC Engineer • Create & Lock Pours, Entry, Live, Pour Card (Edit/Delete) + Export' },
+  Tech:{ cls:'rb-tech', text:'👷 Lab Tech • Entry, Live, Pour Card (Edit/Delete) • No Pour Setup, No Export' },
   Manager:{ cls:'rb-manager', text:'👁️ Manager • View Only' }
 };
 
@@ -1019,6 +1022,9 @@ function loadConfig() {
   if (!mixes.some(m => m.id === activeMixId)) activeMixId = mixes[0].id;
   mixOpen = localStorage.getItem('horizon_mix_open') !== '0';
   cfgUpdatedAt = Number(localStorage.getItem('horizon_cfg_updated') || 0); shareAiKey = localStorage.getItem('horizon_share_ai') === '1';
+  try { deadTowers = JSON.parse(localStorage.getItem('horizon_dead_towers') || '{}') || {}; } catch { deadTowers = {}; }
+  mixU = Number(localStorage.getItem('horizon_mix_u') || 0);
+  towerSigs = Object.fromEntries(towers.map(t => [t.id, towerSig(t)])); mixSig = JSON.stringify([mixes, activeMixId]);
   cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
   pourParam = new URLSearchParams(location.search).get('pour') || '';
   if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
@@ -1028,10 +1034,25 @@ function loadConfig() {
 let pourParam = '';
 const TV_URL = location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1';
 let cfgUpdatedAt = 0, shareAiKey = false, cfgSig = '';
+// Per-pour sync: each pour keeps its own edit time (t.u); deleted pours are remembered, so one phone's old copy never wipes another's changes
+let towerSigs = {}, deadTowers = {}, mixU = 0, mixSig = '';
+function towerSig(t) { const { u, ...r } = t; return JSON.stringify(r); }
+function stampConfig(now) {
+  for (const t of towers) { const sg = towerSig(t); if (towerSigs[t.id] === undefined || towerSigs[t.id] !== sg) t.u = now; }
+  const ids = new Set(towers.map(t => t.id));
+  for (const id of Object.keys(towerSigs)) if (!ids.has(id)) deadTowers[id] = now;
+  for (const id of ids) if (deadTowers[id]) delete deadTowers[id];
+  const ms = JSON.stringify([mixes, activeMixId]); if (ms !== mixSig) mixU = now;
+}
 function saveConfig(fromCloud) {
   const L = localStorage;
   const sig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
-  if (sig !== cfgSig) { if (cfgSig && !fromCloud) { cfgUpdatedAt = Date.now(); clearTimeout(saveConfig._t); saveConfig._t = setTimeout(() => { if (fbConfig && navigator.onLine) fetch(`${fbBase()}/config.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(configPayload()) }).catch(() => {}); }, 1500); } cfgSig = sig; }
+  if (sig !== cfgSig) {
+    if (cfgSig && !fromCloud) { cfgUpdatedAt = Date.now(); stampConfig(cfgUpdatedAt); clearTimeout(saveConfig._t); saveConfig._t = setTimeout(() => { if (fbConfig && navigator.onLine) syncWithCloud(true); }, 1500); }
+    cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
+  }
+  towerSigs = Object.fromEntries(towers.map(t => [t.id, towerSig(t)])); mixSig = JSON.stringify([mixes, activeMixId]);
+  L.setItem('horizon_dead_towers', JSON.stringify(deadTowers)); L.setItem('horizon_mix_u', String(mixU));
   L.setItem('horizon_cfg_updated', String(cfgUpdatedAt)); L.setItem('horizon_share_ai', shareAiKey ? '1' : '0');
   L.setItem('horizon_towers', JSON.stringify(towers));
   L.setItem('horizon_levels', JSON.stringify(levels));
@@ -1274,6 +1295,12 @@ function mixRows(r) {
   Object.keys({ ...(r.ticketDesign || {}), ...(r.batchItems || {}) }).forEach(k => { if (!seen.has(k)) { seen.add(k); out.push({ item: k, tgt: num((r.ticketDesign || {})[k]), extra: true }); } });
   return out;
 }
+// Core materials decide Mix Check OK / NOT OK. Water, ice and admixtures are shown for info only.
+function isCoreMaterial(name) {
+  const k = ' ' + nameKey(name) + ' ';
+  if (/water|\bice\b|admix|\bumx\b|plastic|retard|accel|fib(re|er)|colou?r|\bsp\b|\bpc ?\d|\brp ?\d|\bwp ?\d/.test(k)) return false;
+  return /cement|\bopc\b|ggbs|ggbfs|slag|silica|fume|aggregate|\bagg\b|gravel|sand|crushed|dune|\b(10|20) ?mm\b/.test(k);
+}
 function evalMix(r) {
   const m = activeMix(); const fails = [], details = [];
   if (!m) return { auto:'—', fails, details };
@@ -1287,7 +1314,9 @@ function evalMix(r) {
     const tot = r.batchItems ? num(r.batchItems[item]) : NaN;
     const act = !isNaN(tot) && q > 0 ? Math.round(tot / q * 10) / 10 : NaN;
     if (isNaN(tgt) || tgt <= 0 || isNaN(act)) { details.push({ item, tgt: isNaN(tgt) ? null : tgt, act: isNaN(act) ? null : act, tot: isNaN(tot) ? null : tot, dev: null, ok: null }); return; }
-    const dev = (act - tgt) / tgt * 100, ok = Math.abs(dev) <= (Number(m.tol) || 3);
+    const dev = (act - tgt) / tgt * 100;
+    if (!isCoreMaterial(item)) { details.push({ item, tgt, act, tot, dev, ok: null, info: true }); return; }
+    const ok = Math.abs(dev) <= (Number(m.tol) || 3);
     checked++; if (!ok) fails.push(item);
     details.push({ item, tgt, act, tot, dev, ok });
   });
@@ -1312,7 +1341,6 @@ window.setBatchItem = el => { const k = el.dataset.item; if (el.value.trim() ===
 
 function updateAutoFields() {
   const tc = tempCtrlOf($('fTemp').value);
-  $('fTempCtrl').value = tc; $('fTempCtrl').className = tc === 'Yes' ? 'val-ok' : (tc === 'No' ? 'val-bad' : '');
   $('tempCtrlBadge').textContent = `Temp Ctrl: ${tc || '—'}`; $('tempCtrlBadge').className = 'badge ' + (tc === 'Yes' ? 'badge-pass' : tc === 'No' ? 'badge-fail' : '');
   const ev = evalMix(currentFormRec());
   const final = $('fMixOverride').value || ev.auto;
@@ -1332,6 +1360,8 @@ function updateAutoFields() {
   document.querySelectorAll('#cmpWrap td.dev').forEach(td => {
     const d = ev.details.find(x => x.item === td.dataset.item);
     if (!d || d.dev === null) { td.textContent = '—'; td.className = 'dev'; return; }
+    if (d.info) { td.textContent = `${d.dev > 0 ? '+' : ''}${d.dev.toFixed(1)}% · info`; td.className = 'dev'; td.style.color = '#64748b'; td.title = 'Not counted in Mix Check (water / ice / admixture)'; return; }
+    td.style.color = ''; td.title = '';
     td.textContent = `${d.dev > 0 ? '+' : ''}${d.dev.toFixed(1)}% ${d.ok ? '✓' : '✗'}`; td.className = 'dev ' + (d.ok ? 'val-ok' : 'val-bad');
   });
 }
@@ -1343,19 +1373,22 @@ async function callGemini(parts, timeoutMs = 30000) {
   if (!geminiKey) throw new Error('Gemini API key missing – open 👑 Admin and save it.');
   if (!navigator.onLine) throw new Error('Offline – AI needs internet.');
   let cands = [...new Set([...(geminiModel ? [geminiModel] : []), ...AI_MODELS])];
-  const dead = new Set(); let lastErr = '', busyErr = '';
+  const dead = new Set(); let lastErr = '', busyErr = ''; const t0 = Date.now();
   const isBusy = (st, msg) => st === 429 || st === 503 || st === 500 || /high demand|overload|unavailable|try again|resource.?exhausted|rate/i.test(msg);
-  for (let round = 0; round < 3; round++) {
+  for (let round = 0; round < 2; round++) {
     const busyNow = [];
     for (let i = 0; i < cands.length; i++) {
       const model = cands[i]; if (dead.has(model)) continue;
+      if (Date.now() - t0 > 75000) { busyErr = busyErr || 'AI took too long'; break; }  // never keep the user waiting minutes
+      const st0 = $('ocrStatus'); if (st0 && st0.textContent.startsWith('Scanning')) st0.textContent = `Scanning… ${Math.round((Date.now() - t0) / 1000)}s`;
       const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
           method:'POST', signal: ctrl.signal, headers:{ 'Content-Type':'application/json' },
-          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ responseMimeType:'application/json', temperature:0 } })
+          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ responseMimeType:'application/json', temperature:0, ...(noThink.has(model) ? {} : { thinkingConfig:{ thinkingBudget:0 } }) } })
         });
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
+        if (!res.ok && !noThink.has(model) && /thinking/i.test(j?.error?.message || '')) { noThink.add(model); i--; continue; }  // model must think: ask again without the switch
         const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
         if (res.ok && txt) { if (geminiModel !== model) { geminiModel = model; saveConfig(); } return parseJsonLoose(txt); }
         const msg = j?.error?.message || `HTTP ${res.status}`;
@@ -1365,12 +1398,15 @@ async function callGemini(parts, timeoutMs = 30000) {
       } catch (e) { clearTimeout(tm); if (e.fatal) throw e; if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
     }
     if (!busyNow.length) break;
-    const st = $('ocrStatus'); if (st) st.textContent = `AI busy – retrying (${round + 1}/2)…`;
-    await new Promise(r => setTimeout(r, 2500 * (round + 1)));
+    if (Date.now() - t0 > 75000) break;
+    const st = $('ocrStatus'); if (st) st.textContent = 'AI busy – retrying…';
+    await new Promise(r => setTimeout(r, 2000));
   }
   if (busyErr) throw new Error('Google AI is busy right now (high demand). Your photo is saved – tap ✨ Auto-Fill again in 1–2 minutes, or type the values.');
   throw new Error(lastErr || 'No response from Gemini');
 }
+// Truck no = the short fleet number (e.g. 416), never the plate below it (U-82097)
+function cleanTruckNo(v) { const s = String(v || '').trim(); if (!s) return ''; const m = s.match(/\b\d{2,4}\b/); return m ? m[0] : s.split(/[\s\/]/)[0]; }
 async function scanTicketWithAI() {
   const st = $('ocrStatus'); $('aiErrorBox').style.display = 'none';
   if (!ticket) { st.textContent = 'Add batch sheet photo first'; st.className = 'badge badge-fail'; return toast('Take or import a batch sheet photo first'); }
@@ -1379,27 +1415,29 @@ async function scanTicketWithAI() {
   st.textContent = 'Scanning…'; st.className = 'badge badge-purple'; $('aiScanBtn').disabled = true;
   try {
     if (!ticket.final) await finalizeTicket();
-    const small = await shrink(ticket.final, 1400, 0.75);
+    const small = await shrink(ticket.final, 1600, 0.8);
     const m = activeMix(); const names = m ? m.items.map(i => i.item).filter(Boolean) : DEFAULT_MIX_ITEMS;
-    const prompt = `You read a ready-mix concrete DELIVERY TICKET / BATCH SHEET photo (e.g. Unimix). Return ONLY JSON:
-{"plantName":"SHORT supplier brand + plant location only, e.g. Unimix - Jebel Ali (never the full legal company name like 'Universal Concrete Products Limited')","plantNo":"plant number as 'Plant N', e.g. Plant 4 (ticket may show P4 / P18)","delNote":"delivery ticket / note number",
- "truckNo":"truck / mixer number","grade":"strength class e.g. C56/70","qty":"quantity of THIS truck load in m3 (field like 'Del. This Load' / 'Load Qty'); normally 1 to 12, e.g. 7.5",
- "batchTime":"batching / loading time HH:MM 24h","pump":"pump no only if printed or written",
- "siteSlump":"handwritten number in the SITE column of the Slump row (NOT the PLANT column)","siteTemp":"handwritten number in the SITE column of the Concrete Temp row (NOT the PLANT column)",
- "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \\"\\" if none","design":"design kg/m3 printed","target":"target weight for this load","batched":"actual batched weight for this load"}]}
-Materials: one entry per printed line, never add two lines together; set "item" only when it is the SAME material (e.g. Dune Sand is not Crushed/Fine sand, each admixture is separate) – otherwise "".
-Rules: qty must be THIS load, never the cumulative/ordered/total quantity. If the SITE box is empty, return "" for siteSlump/siteTemp – never copy PLANT values. Numbers only for numeric fields, use "." as decimal (ticket may use comma). Use "" for anything not clearly visible – do not guess.`;
-    const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 35000);
+    const prompt = `You read ONE photo of a UAE ready-mix concrete DELIVERY TICKET / BATCH SHEET (e.g. Unimix). Read printed text carefully, digit by digit. Return ONLY JSON:
+{"plantName":"SHORT supplier brand + plant location only, e.g. Unimix - Jebel Ali (from the 'Plant Name / No' box; never the legal name 'Universal Concrete Products Limited')",
+ "plantNo":"plant number as 'Plant N' from the 'Plant Name / No' box (e.g. 'Plant 4'); the P04 / P18 code at the bottom also gives it",
+ "delNote":"the number in the 'Delivery Ticket #' box (usually 7 digits, e.g. 4176570 or 18000382) – not the barcode, not the order no",
+ "truckNo":"ONLY the short truck / mixer number on the FIRST line of the 'Truck' box – normally 3 digits, e.g. 416. NEVER the plate number on the line below it (like U-82097 or AA-35684)",
+ "grade":"strength class e.g. C56/70 (the 'Mix Grade' box)",
+ "qty":"quantity of THIS truck load in m3 = the number at the START of the first line under 'Qty (m3) / Description', e.g. '7.50 C56/70 Substructure…' → 7.5. Normally 1 to 12. NEVER the Ordered, Delivered or Balance numbers on the right",
+ "batchTime":"time in the 'Time' box at the top, HH:MM 24h",
+ "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \"\" if none","design":"SSD DESIGN kg/m3","target":"TARGET kg for this load","batched":"BATCHED kg for this load"}]}
+Materials table: read every row (Dune Sand, 0-5mm Crushed Sand, 10mm / 20mm Aggregate, OPC, GGBS, Micro Silica, Water, Ice, admixtures). One entry per printed line, never add two lines together; set "item" only for the SAME material (Dune Sand is not Crushed/Fine sand; each admixture is separate) – otherwise "". Check each batched value is close to the target on the same row.
+Do NOT read slump, temperature, truck-in or pour times – the site team types those.
+Numbers only for numeric fields, "." as decimal (the ticket may print 7,50 meaning 7.5). Use "" for anything not clearly visible – never guess.`;
+    const p = await callGemini([{ text: prompt }, { inline_data:{ mime_type:'image/jpeg', data: small.split(',')[1] } }], 30000);
     const nv = v => num(String(v ?? '').replace(',', '.'));
     let filled = 0;
     const set = (id, v, fn) => { if (v === undefined || v === null || String(v).trim() === '') return; const val = fn ? fn(v) : String(v).trim(); if (!val) return; $(id).value = val; $(id).classList.add('ai-filled'); filled++; };
     document.querySelectorAll('.ai-filled').forEach(e => e.classList.remove('ai-filled'));
     const numStr = v => isNaN(nv(v)) ? '' : String(nv(v));
-    set('fPlantName', cleanPlantName(p.plantName)); set('fPlantNo', cleanPlantNo(p.plantNo)); set('fNote', p.delNote); set('fTruck', p.truckNo); set('fGrade', p.grade);
+    set('fPlantName', cleanPlantName(p.plantName)); set('fPlantNo', cleanPlantNo(p.plantNo)); set('fNote', p.delNote, v => String(v).replace(/[^0-9A-Za-z\-\/]/g, '')); set('fTruck', p.truckNo, cleanTruckNo); set('fGrade', p.grade);
     const q = nv(p.qty); if (q > 0 && q <= 15) set('fQty', String(q)); else if (!isNaN(q)) toast(`Load qty read as ${q} – please enter manually`);
     set('fBatch', p.batchTime, toTime);
-    $('fSlump').value = ''; $('fTemp').value = '';
-    set('fSlump', p.siteSlump, numStr); set('fTemp', p.siteTemp, numStr);
     if (p.pump) { const pv = String(p.pump).replace(/\D/g, ''); const opt = [...$('fPump').options].find(o => o.value && o.value === pv); if (opt) { $('fPump').value = opt.value; filled++; } }
     currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = [];
     (Array.isArray(p.materials) ? p.materials : []).forEach(x => {
@@ -1432,7 +1470,7 @@ async function pushRecordToCloud(rec) {
     if (r1.ok && !rec._synced) { rec._synced = true; await saveRecordDB(rec); }
   } catch {}
 }
-function configPayload() { const p = { towers, levels, locations, mixes, activeMixId, updatedAt: cfgUpdatedAt }; if (shareAiKey && geminiKey) { p.aiKey = geminiKey; p.aiModel = geminiModel; } return p; }
+function configPayload() { const p = { towers, levels, locations, mixes, activeMixId, mixU, deadTowers, updatedAt: cfgUpdatedAt }; if (shareAiKey && geminiKey) { p.aiKey = geminiKey; p.aiModel = geminiModel; } return p; }
 let syncing = false;
 async function syncWithCloud(silent) {
   const sb = $('syncBadge');
@@ -1441,15 +1479,46 @@ async function syncWithCloud(silent) {
   if (syncing) return; syncing = true; sb.textContent = '(Syncing…)';
   try {
     const base = fbBase();
-    // 1) settings: newest wins
+    // 1) settings: merged per pour – the newest edit of EACH pour wins, deleted pours stay deleted
     const rc = await (await fetch(`${base}/config.json`)).json().catch(() => null);
-    if (rc && rc.updatedAt && rc.updatedAt > cfgUpdatedAt && Array.isArray(rc.towers)) {
-      towers = rc.towers.map(migrateTower); if (Array.isArray(rc.levels)) levels = rc.levels; if (Array.isArray(rc.locations)) locations = rc.locations;
-      if (Array.isArray(rc.mixes) && rc.mixes.length) { mixes = rc.mixes; if (rc.activeMixId && mixes.some(m => m.id === rc.activeMixId)) activeMixId = rc.activeMixId; }
+    let cfgChanged = false, needPush = false;
+    if (rc && Array.isArray(rc.towers)) {
+      const legacyRemoteNewer = (rc.updatedAt || 0) > cfgUpdatedAt;
+      const dead = { ...deadTowers };
+      for (const [k, v] of Object.entries(rc.deadTowers || {})) dead[k] = Math.max(dead[k] || 0, v || 0);
+      const local = new Map(towers.map(t => [t.id, t])), out = [], seen = new Set();
+      for (const rt0 of rc.towers) {
+        if (!rt0?.id) continue; const rt = migrateTower(rt0), lt = local.get(rt.id); seen.add(rt.id);
+        const ru = rt.u || 0, lu = lt?.u || 0;
+        if (dead[rt.id] && dead[rt.id] >= Math.max(ru, lu)) { if (lt) cfgChanged = true; else needPush = true; continue; }
+        if (dead[rt.id]) delete dead[rt.id];
+        if (!lt) { out.push(rt); cfgChanged = true; }
+        else if (ru > lu || (ru === lu && towerSig(rt) !== towerSig(lt) && (legacyRemoteNewer || !isOwner()))) { out.push(rt); cfgChanged = true; }
+        else { out.push(lt); if (towerSig(rt) !== towerSig(lt) || ru !== lu) needPush = true; }
+      }
+      for (const lt of towers) {
+        if (seen.has(lt.id)) continue;
+        if (dead[lt.id] && dead[lt.id] >= (lt.u || 0)) { cfgChanged = true; continue; }
+        if (!lt.u && !isOwner()) { cfgChanged = true; continue; } // old copy on a team phone: the cloud is the truth
+        out.push(lt); needPush = true;
+      }
+      if (JSON.stringify(dead) !== JSON.stringify(rc.deadTowers || {})) needPush = true;
+      deadTowers = dead;
+      if (out.length) towers = out;
+      for (const k of ['levels', 'locations']) if (Array.isArray(rc[k])) { const before = k === 'levels' ? levels : locations; const u = [...new Set([...before, ...rc[k]])]; if (u.length !== before.length) { if (k === 'levels') levels = u; else locations = u; cfgChanged = true; } if (u.length !== rc[k].length) needPush = true; }
+      const rmu = rc.mixU || 0;
+      if (Array.isArray(rc.mixes) && rc.mixes.length && (rmu > mixU || (rmu === mixU && (legacyRemoteNewer || !isOwner()) && JSON.stringify([rc.mixes, rc.activeMixId]) !== JSON.stringify([mixes, activeMixId])))) {
+        mixes = rc.mixes; if (rc.activeMixId && mixes.some(m => m.id === rc.activeMixId)) activeMixId = rc.activeMixId; mixU = rmu; cfgChanged = true;
+      } else if (mixU > rmu || (rmu === mixU && isOwner() && JSON.stringify([rc.mixes, rc.activeMixId]) !== JSON.stringify([mixes, activeMixId]))) needPush = true;
       if (rc.aiKey && !geminiKey) { geminiKey = rc.aiKey; if (rc.aiModel) geminiModel = rc.aiModel; }
-      cfgUpdatedAt = rc.updatedAt; if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam; if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
-      saveConfig(true); renderMix();
-    } else if ((cfgUpdatedAt > 0 || isOwner()) && (!rc || !rc.updatedAt || rc.updatedAt < cfgUpdatedAt || (shareAiKey && geminiKey && !rc.aiKey))) {
+      if (shareAiKey && geminiKey && !rc.aiKey) needPush = true;
+      cfgUpdatedAt = Math.max(cfgUpdatedAt, rc.updatedAt || 0);
+      if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
+      if (!towers.some(t => t.id === activeTowerId)) { activeTowerId = towers[0].id; currentCP = towers[0].checkpoints[0]?.id || 'CP1'; }
+      if (!getCP(getActiveTower(), currentCP)) currentCP = getActiveTower().checkpoints[0]?.id || 'CP1';
+      if (cfgChanged) { cfgSig = ''; saveConfig(true); cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]); renderMix(); }
+    } else if (cfgUpdatedAt > 0 || isOwner()) needPush = true;
+    if (needPush) {
       if (!cfgUpdatedAt) { cfgUpdatedAt = 1; saveConfig(true); }
       await fetch(`${base}/config.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(configPayload()) });
     }
@@ -1473,7 +1542,7 @@ async function syncWithCloud(silent) {
     for (const r of [...records]) if (r._synced && !remote[r.id]) { records = records.filter(x => x.id !== r.id); if (db) await new Promise(res => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(r.id); tx.oncomplete = res; tx.onerror = res; }); changed++; }
     records.sort((a, b) => a.timestamp - b.timestamp);
     sb.textContent = `(✓ ${fmtT(new Date())})`; if (added && !silent) toast(`Synced ${added} new truck(s)`);
-    if (added || changed || !silent) refreshUI(); else renderLive(getActiveTower());
+    if (added || changed || cfgChanged || !silent) refreshUI(); else renderLive(getActiveTower());
   } catch { sb.textContent = '(Error)'; }
   syncing = false;
 }
@@ -1523,7 +1592,7 @@ function refreshUI() {
   const mx = activeMix();
   $('hdrTitle').textContent = 'Sobha Central';
   $('piPour').textContent = pourTitle(t);
-  $('piPlan').textContent = t.planStart || t.planEnd ? `${t.planStart ? fmtDT(new Date(t.planStart)) : '—'} → ${t.planEnd ? fmtDT(new Date(t.planEnd)) : '—'}` : 'Tap to set start / end time';
+  $('piPlan').textContent = (t.locked ? '🔒 LOCKED • ' : '') + (t.planStart || t.planEnd ? `${t.planStart ? fmtDT(new Date(t.planStart)) : '—'} → ${t.planEnd ? fmtDT(new Date(t.planEnd)) : '—'}` : 'Tap to set start / end time');
   const mxName = mx ? mx.name.replace(t.grade, '').replace(/\s+/g, ' ').trim() : '';
   $('piConc').textContent = `Grade ${t.grade}${mxName ? ' • Mix ' + mxName : ''} • Target ${Number(t.plannedQty || 0).toLocaleString()} m³`;
   $('piPumps').textContent = t.checkpoints.map(c => `${c.id} → ${c.pumps.join(', ') || '—'}`).join('  |  ') + `  (${totalPumps} pumps)`;
@@ -1531,7 +1600,7 @@ function refreshUI() {
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
   $('quickCpPumpBtn').style.display = canSetup() ? 'inline-flex' : 'none';
-  ['exportPdfBtn','exportXlsBtn','exportCsvBtn','dlSetPhotosBtn','archiveBtn'].forEach(id => $(id).style.display = canExport() ? 'inline-block' : 'none');
+  ['exportPdfBtn','exportCpPdfBtn','exportXlsBtn','exportCsvBtn','dlSetPhotosBtn','archiveBtn'].forEach(id => $(id).style.display = canExport() ? 'inline-block' : 'none');
   $('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
   $('backupJsonBtn').style.display = canExport() ? 'flex' : 'none';
   const lb = $('cpLockBtn'); lb.textContent = cpLocked ? `🔒 ${currentCP}` : '🔓 Lock'; lb.classList.toggle('locked', cpLocked);
@@ -1543,8 +1612,8 @@ function refreshUI() {
   const cpRej = cpRecs.filter(r => r.action === 'Rejected').length;
   const setNo = Math.floor(cpRecs.length / BATCH_SIZE) + 1;
   const otherLocked = lockedByOther(t.id, currentCP);
-  $('saveBtn').disabled = !canAdd() || otherLocked;
-  $('saveBtn').textContent = otherLocked ? `🔒 ${currentCP} locked on another device` : canAdd() ? `💾 Save • ${currentCP} Set #${setNo} • Truck #${cpRecs.length + 1} (Offline Safe)` : 'View Only (Manager)';
+  $('saveBtn').disabled = !canAdd() || otherLocked || pourLocked();
+  $('saveBtn').textContent = pourLocked() ? '🔒 Pour locked – no new trucks' : otherLocked ? `🔒 ${currentCP} locked on another device` : canAdd() ? `💾 Save • ${currentCP} Set #${setNo} • Truck #${cpRecs.length + 1} (Offline Safe)` : 'View Only (Manager)';
   $('summaryLine').textContent = `${t.name} • ${currentCP}: ${cpRecs.length} trucks • ${cpQty.toFixed(1)} m³ • Set ${setNo} (${cpRecs.length % BATCH_SIZE}/${BATCH_SIZE}) • Rej: ${cpRej}`;
 
   renderLive(t);
@@ -1893,6 +1962,13 @@ function areaOf(rows) {
   return areaText(t.name, lv.join(', ') || ctx.level, lc.join(', ') || ctx.location);
 }
 function mixShort(r) { return r.mixCheck || '—'; }
+// Total time from batching (A) to pour end (B), e.g. "1 h 05 min" (crosses midnight correctly)
+function lapseText(r) {
+  const a = toTime(r.batchTime), b = toTime(r.pourEnd); if (!a || !b) return '';
+  const [ah, am] = a.split(':').map(Number), [bh, bm] = b.split(':').map(Number);
+  let d = (bh * 60 + bm) - (ah * 60 + am); if (d < 0) d += 1440;
+  return `${Math.floor(d / 60)} h ${String(d % 60).padStart(2, '0')} min`;
+}
 function renderReportTable(cpRecs, idx) {
   const t = getActiveTower(); const m = activeMix();
   const start = (idx - 1) * BATCH_SIZE; const rows = cpRecs.slice(start, start + BATCH_SIZE);
@@ -1905,20 +1981,20 @@ function renderReportTable(cpRecs, idx) {
   let html = '';
   for (let i = 0; i < BATCH_SIZE; i++) {
     const r = rows[i];
-    if (!r) { html += `<tr><td>${start + i + 1}</td>${'<td></td>'.repeat(19)}<td class="no-print"></td></tr>`; continue; }
+    if (!r) { html += `<tr><td>${start + i + 1}</td>${'<td></td>'.repeat(18)}<td class="no-print"></td></tr>`; continue; }
     const q = Number(r.qty) || 0; if (r.action === 'Approved') { cum += q; setQty += q; }
-    const mc = mixShort(r);
+    const locked = pourLocked(r.towerId);
     html += `<tr class="${r.action === 'Rejected' ? 'rej-row' : ''}">
       <td>${start + i + 1}</td><td class="wrap">${esc(plantText(r) || '—')}</td>
-      <td>${esc(r.delNote || '—')}</td><td>${esc(r.truckNo || '—')}</td><td>${esc(r.pump || '—')}</td><td>${esc(r.grade || '—')}</td>
+      <td>${esc(r.delNote || '—')}</td><td>${esc(r.truckNo || '—')}</td><td>${esc(r.grade || '—')}</td>
       <td>${q || '0'}</td><td>${cum.toFixed(1)}</td><td>${esc(r.batchTime || '—')}</td><td>${esc(r.truckIn || '—')}</td>
       <td>${esc(r.slump || '—')}</td><td>${esc(r.temp || '—')}</td><td><b>${esc(r.tempCtrl || '—')}</b></td>
-      <td>${esc(r.pourStart || '—')}</td><td>${esc(r.pourEnd || '—')}</td><td>${esc(r.cubes || '—')}</td><td>${esc(r.cubeId || '—')}</td>
-      <td class="${mc === 'OK' ? 'mc-ok' : mc === 'NOT OK' ? 'mc-bad' : ''}">${esc(mc)}</td><td><b>${esc(r.action)}</b></td><td class="wrap">${esc(r.remarks || '')}</td>
-      <td class="no-print">${canEdit() ? `<div class="row-act"><button class="ra-edit" type="button" onclick="openEditRecord('${r.id}')">Edit</button><button class="ra-del" type="button" onclick="deleteRecord('${r.id}')">Del</button></div>` : '—'}</td></tr>`;
+      <td>${esc(r.pourStart || '—')}</td><td>${esc(r.pourEnd || '—')}</td><td><b>${esc(lapseText(r) || '—')}</b></td><td>${esc(r.cubes || '—')}</td><td>${esc(r.cubeId || '—')}</td>
+      <td><b>${esc(r.action)}</b></td><td class="wrap">${esc(r.remarks || '')}</td>
+      <td class="no-print">${locked ? '🔒' : canEdit() ? `<div class="row-act"><button class="ra-edit" type="button" onclick="openEditRecord('${r.id}')">Edit</button><button class="ra-del" type="button" onclick="deleteRecord('${r.id}')">Del</button></div>` : '—'}</td></tr>`;
   }
   $('reportBody').innerHTML = html;
-  $('reportFooter').textContent = `Set Total: ${rows.length} trucks • ${setQty.toFixed(1)} m³ approved • Cum ${cum.toFixed(1)} m³ • Rejected ${rows.filter(r => r.action === 'Rejected').length} • Mix NOT OK ${rows.filter(r => r.mixCheck === 'NOT OK').length}`;
+  $('reportFooter').textContent = `Set Total: ${rows.length} trucks • ${setQty.toFixed(1)} m³ approved • Cum ${cum.toFixed(1)} m³ • Rejected ${rows.filter(r => r.action === 'Rejected').length}${pourLocked() ? ' • 🔒 Pour locked' : ''}`;
 
   // Appendix: batch sheets + truck photos with annotation
   lastSetPhotos = []; const safeT = t.name.replace(/[^a-zA-Z0-9]+/g, '_');
@@ -1936,14 +2012,14 @@ function renderReportTable(cpRecs, idx) {
 function mixDetailText(r) {
   const d = r.mixDetails || []; if (!d.length) return '';
   const v = d.filter(x => x.act !== null && x.tgt); if (!v.length) return '';
-  return 'Batched/m³ vs Design: ' + v.map(x => `${x.item} ${x.act}/${x.tgt} ${x.ok ? '✓' : '✗'}`).join(' • ');
+  return 'Batched/m³ vs Design: ' + v.map(x => `${x.item} ${x.act}/${x.tgt} ${x.info ? '(info)' : x.ok ? '✓' : '✗'}`).join(' • ');
 }
-window.deleteRecord = async id => { if (!canEdit()) return; const r = records.find(x => x.id === id); if (!r) return;
+window.deleteRecord = async id => { if (!canEdit()) return; const r = records.find(x => x.id === id); if (!r) return; if (pourLocked(r.towerId)) return toast('🔒 This pour is locked (Owner / QC can unlock)');
   if (!confirm(`Delete truck ${r.truckNo || ''} (DN ${r.delNote || '—'})? This can't be undone.`)) return; await deleteRecordDB(id); refreshUI(); toast('Deleted'); };
 
 window.openEditRecord = id => {
   if (!canEdit()) return toast('View only');
-  const r = records.find(x => x.id === id); if (!r) return;
+  const r = records.find(x => x.id === id); if (!r) return; if (pourLocked(r.towerId)) return toast('🔒 This pour is locked (Owner / QC can unlock)');
   const t = towers.find(x => x.id === r.towerId) || getActiveTower(); const cp = getCP(t, r.cp) || { pumps: [] };
   const pumps = [...new Set([...(cp.pumps || []), r.pump].filter(Boolean))];
   const f = (id, lbl, val, type = 'text', extra = '') => `<div class="field"><label>${lbl}</label><input id="${id}" type="${type}" ${extra} value="${esc(val ?? '')}"></div>`;
@@ -1986,12 +2062,13 @@ function renderManage(formTowerId) {
   const t = getActiveTower();
   const towerRows = towers.map(x => `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px;border:1px solid ${x.id === activeTowerId ? '#2563eb' : '#e2e8f0'};border-radius:8px;margin-bottom:4px;background:${x.id === activeTowerId ? '#eff6ff' : '#fff'};">
-      <div style="min-width:0;"><div style="font-size:11px;font-weight:800;">${esc(pourTitle(x))} ${x.id === activeTowerId ? '<span class="badge badge-pass">Active</span>' : ''}</div>
+      <div style="min-width:0;"><div style="font-size:11px;font-weight:800;">${esc(pourTitle(x))} ${x.id === activeTowerId ? '<span class="badge badge-pass">Active</span>' : ''} ${x.locked ? '<span class="badge badge-fail">🔒 Locked</span>' : ''}</div>
       <div style="font-size:8.5px;color:#475569;">${Number(x.plannedQty || 0).toLocaleString()} m³ • ${esc(x.grade)} • ${x.checkpoints.length} CP • ${x.checkpoints.reduce((s, c) => s + c.pumps.length, 0)} pumps</div></div>
       <div style="display:flex;gap:3px;flex-shrink:0;">
         <button class="pbtn" type="button" onclick="selectTower('${x.id}')">Open</button>
-        <button class="pbtn pbtn-blue" type="button" onclick="renderManage('${x.id}')">Edit</button>
-        <button class="pbtn pbtn-del" type="button" onclick="deleteTower('${x.id}')">×</button>
+        ${canLockPour() ? `<button class="pbtn ${x.locked ? 'pbtn-amber' : ''}" type="button" onclick="togglePourLock('${x.id}')">${x.locked ? '🔓 Unlock' : '🔒 Lock'}</button>` : ''}
+        ${x.locked ? '' : `<button class="pbtn pbtn-blue" type="button" onclick="renderManage('${x.id}')">Edit</button>
+        <button class="pbtn pbtn-del" type="button" onclick="deleteTower('${x.id}')">×</button>`}
       </div></div>`).join('');
   let form = '';
   if (formTowerId !== undefined) {
@@ -2034,7 +2111,17 @@ function renderManage(formTowerId) {
 function openManage() { if (!canSetup()) return toast('View only'); renderManage(); openModal('manageModal'); }
 window.renderManage = renderManage;
 window.selectTower = id => { activeTowerId = id; const t = getActiveTower(); currentCP = t.checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); renderManage(); toast(`Switched to ${t.name}`); };
+// Owner locks a finished pour by hand (never automatic): no new trucks, no edit / delete, no setup change. Export still works.
+window.togglePourLock = id => {
+  if (!canLockPour()) return toast('Owner / QC only');
+  const x = towers.find(p => p.id === id); if (!x) return;
+  if (!x.locked && !confirm(`🔒 Lock "${pourTitle(x)}"?\n\nNo new trucks, no edit or delete, no setup change on any phone.\nPDF / Excel / Archive still work.\nOnly Owner / QC can unlock.`)) return;
+  if (x.locked && !confirm(`🔓 Unlock "${pourTitle(x)}"? Trucks can be added and edited again.`)) return;
+  x.locked = !x.locked; if (x.locked) x.lockedAt = Date.now(); else delete x.lockedAt;
+  saveConfig(); refreshUI(); renderManage(); toast(x.locked ? '🔒 Pour locked' : '🔓 Pour unlocked');
+};
 window.saveTowerForm = id => {
+  if (!canSetup()) return toast('Owner / QC only'); if (id && pourLocked(id)) return toast('🔒 This pour is locked (Owner / QC can unlock)');
   const tw = $('twTower').value.trim(), lv = $('twLevel').value.trim(), lc = $('twLoc').value.trim();
   if (lv && !levels.includes(lv)) { levels.push(lv); sortLevels(); } if (lc && !locations.includes(lc)) locations.push(lc);
   const autoName = [tw, /full pour/i.test(lc) ? '' : lc].filter(Boolean).join(' ') || 'New Pour';
@@ -2044,6 +2131,7 @@ window.saveTowerForm = id => {
   saveConfig(); refreshUI(); renderManage(); toast(`Concrete pour saved: ${obj.name}`);
 };
 window.deleteTower = id => {
+  if (!canSetup()) return toast('Owner / QC only'); if (pourLocked(id)) return toast('🔒 Locked pour – unlock it first');
   if (towers.length <= 1) return toast('Keep at least 1 concrete pour');
   const n = records.filter(r => r.towerId === id).length;
   if (!confirm(`Delete concrete pour "${towers.find(x => x.id === id).name}"?${n ? ` Its ${n} truck record(s) stay saved but hidden.` : ''}`)) return;
@@ -2059,19 +2147,19 @@ window.genFloors = () => { const n = parseInt($('genTo').value); if (!(n > 0 && 
 window.addMeta = (key, inp) => { const v = $(inp).value.trim(); const arr = key === 'levels' ? levels : locations; if (!v || arr.includes(v)) return; arr.push(v); if (key === 'levels') sortLevels();
   saveConfig(); refreshUI(); renderManage(); };
 window.delMeta = (key, i) => { const arr = key === 'levels' ? levels : locations; if (arr.length <= 1) return toast('Keep at least 1'); arr.splice(i, 1); saveConfig(); refreshUI(); renderManage(); };
-window.addCP = () => { const t = getActiveTower(); const id = $('newCp').value.trim().toUpperCase() || ('CP' + (t.checkpoints.length + 1));
+window.addCP = () => { if (!canSetup()) return; if (pourLocked()) { renderManage(); return toast('🔒 This pour is locked (Owner / QC can unlock)'); } const t = getActiveTower(); const id = $('newCp').value.trim().toUpperCase() || ('CP' + (t.checkpoints.length + 1));
   if (t.checkpoints.some(c => c.id === id)) return toast('CP already exists'); t.checkpoints.push({ id, pumps: [] }); saveConfig(); refreshUI(); renderManage(); toast(`Added ${id} – now add its pumps`); };
-window.renameCP = (ci, val) => { const t = getActiveTower(); const id = val.trim().toUpperCase(); if (!id) return; const old = t.checkpoints[ci].id; if (old === id) return;
+window.renameCP = (ci, val) => { if (!canSetup()) return; if (pourLocked()) { renderManage(); return toast('🔒 This pour is locked (Owner / QC can unlock)'); } const t = getActiveTower(); const id = val.trim().toUpperCase(); if (!id) return; const old = t.checkpoints[ci].id; if (old === id) return;
   if (t.checkpoints.some(c => c.id === id)) { toast('Name already used'); return renderManage(); }
   t.checkpoints[ci].id = id;
   records.filter(r => r.towerId === t.id && r.cp === old).forEach(r => { r.cp = id; saveRecordDB(r); });
   if (currentCP === old) currentCP = id; saveConfig(); refreshUI(); renderManage(); };
-window.delCP = ci => { const t = getActiveTower(); if (t.checkpoints.length <= 1) return toast('Keep at least 1 CP');
+window.delCP = ci => { if (!canSetup()) return; if (pourLocked()) { renderManage(); return toast('🔒 This pour is locked (Owner / QC can unlock)'); } const t = getActiveTower(); if (t.checkpoints.length <= 1) return toast('Keep at least 1 CP');
   if (!confirm(`Delete ${t.checkpoints[ci].id}?`)) return; t.checkpoints.splice(ci, 1); saveConfig(); refreshUI(); renderManage(); };
-window.addPump = ci => { const t = getActiveTower(); const v = $('pumpAdd_' + ci).value.trim(); if (!v) return;
+window.addPump = ci => { if (!canSetup()) return; if (pourLocked()) { renderManage(); return toast('🔒 This pour is locked (Owner / QC can unlock)'); } const t = getActiveTower(); const v = $('pumpAdd_' + ci).value.trim(); if (!v) return;
   const list = /\d/.test(v) ? parsePumps(v) : [v]; const c = t.checkpoints[ci]; list.forEach(p => { if (!c.pumps.includes(p)) c.pumps.push(p); });
   c.pumps.sort((a, b) => (+a || 0) - (+b || 0)); saveConfig(); refreshUI(); renderManage(); };
-window.delPump = (ci, pi) => { const t = getActiveTower(); t.checkpoints[ci].pumps.splice(pi, 1); saveConfig(); refreshUI(); renderManage(); };
+window.delPump = (ci, pi) => { if (!canSetup()) return; if (pourLocked()) { renderManage(); return toast('🔒 This pour is locked (Owner / QC can unlock)'); } const t = getActiveTower(); t.checkpoints[ci].pumps.splice(pi, 1); saveConfig(); refreshUI(); renderManage(); };
 
 /* ---------- Photo view / crop modal ---------- */
 function updateThumbs() {
@@ -2125,11 +2213,12 @@ async function ensurePdfLibs() {
 }
 function imgSize(src) { return loadImg(src).then(i => ({ w: i.width, h: i.height })); }
 /* Builds one field-record PDF (page 1 landscape, then one portrait page per truck) and returns it as a Blob */
-async function buildSetPdf(CP, idx) {
+async function buildSetPdf(CP, idx, shared) {
   const t = getActiveTower(), m = activeMix();
   const cpRecs = records.filter(r => r.towerId === t.id && r.cp === CP);
   const start = (idx - 1) * BATCH_SIZE, rows = cpRecs.slice(start, start + BATCH_SIZE);
-    const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+    const { jsPDF } = window.jspdf; let doc;
+    if (shared && shared.doc) { doc = shared.doc; doc.addPage('a4', 'landscape'); } else { doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' }); if (shared) shared.doc = doc; }
     const PW = 297, PH = 210, M = 8;
     // header
     doc.setDrawColor(0); doc.setLineWidth(0.3); doc.rect(M, M, PW - 2 * M, 30);
@@ -2151,29 +2240,28 @@ async function buildSetPdf(CP, idx) {
     const body = [];
     for (let i = 0; i < BATCH_SIZE; i++) {
       const r = rows[i];
-      if (!r) { body.push([start + i + 1, ...Array(19).fill('')]); continue; }
+      if (!r) { body.push([start + i + 1, ...Array(18).fill('')]); continue; }
       const q = Number(r.qty) || 0; if (r.action === 'Approved') { cum += q; setQty += q; }
-      body.push([start + i + 1, plantText(r) || '-', r.delNote || '-', r.truckNo || '-', r.pump || '-', r.grade || '-', q, cum.toFixed(1),
-        r.batchTime || '-', r.truckIn || '-', r.slump || '-', r.temp || '-', r.tempCtrl || '-', r.pourStart || '-', r.pourEnd || '-', r.cubes || '-', r.cubeId || '-', r.mixCheck || '-', r.action, r.remarks || '']);
+      body.push([start + i + 1, plantText(r) || '-', r.delNote || '-', r.truckNo || '-', r.grade || '-', q, cum.toFixed(1),
+        r.batchTime || '-', r.truckIn || '-', r.slump || '-', r.temp || '-', r.tempCtrl || '-', r.pourStart || '-', r.pourEnd || '-', lapseText(r) || '-', r.cubes || '-', r.cubeId || '-', r.action, r.remarks || '']);
     }
     doc.autoTable({
       startY: M + 32, margin:{ left:M, right:M },
-      head:[['S.N','Plant','Del. Note No.','Truck No','Pump','Grade (N/mm²)','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site (mm)','Temp @site (°C)','Temp Ctrl (Yes/No)','Pour Start','Pour End (B)','No of Cubes','Cube ID No','Mix Check (Design Mix)','Concrete Action','Remarks']],
+      head:[['S.N','Plant','Del. Note No.','Truck No','Grade (N/mm²)','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site (mm)','Temp @site (°C)','Temp Ctrl (Yes/No)','Pour Start','Pour End (B)','Total Time (B − A)','No of Cubes','Cube ID No','Concrete Action','Remarks']],
       body, theme:'grid',
       styles:{ fontSize:6.6, cellPadding:1.1, halign:'center', valign:'middle', lineColor:[0,0,0], lineWidth:0.15, textColor:[0,0,0], minCellHeight:6.2, overflow:'linebreak' },
       headStyles:{ fillColor:[226,232,240], textColor:[0,0,0], fontStyle:'bold', fontSize:6.2 },
-      columnStyles:{ 0:{ cellWidth:7 }, 1:{ cellWidth:26 }, 2:{ cellWidth:15 }, 3:{ cellWidth:13 }, 4:{ cellWidth:9 }, 5:{ cellWidth:12 }, 6:{ cellWidth:9 }, 7:{ cellWidth:11 },
-        8:{ cellWidth:11 }, 9:{ cellWidth:10 }, 10:{ cellWidth:11 }, 11:{ cellWidth:11 }, 12:{ cellWidth:11 }, 13:{ cellWidth:10 }, 14:{ cellWidth:10 }, 15:{ cellWidth:9 },
-        16:{ cellWidth:14 }, 17:{ cellWidth:14 }, 18:{ cellWidth:14 }, 19:{ cellWidth:'auto', halign:'left' } },
+      columnStyles:{ 0:{ cellWidth:7 }, 1:{ cellWidth:28 }, 2:{ cellWidth:16 }, 3:{ cellWidth:11 }, 4:{ cellWidth:13 }, 5:{ cellWidth:10 }, 6:{ cellWidth:12 },
+        7:{ cellWidth:12 }, 8:{ cellWidth:11 }, 9:{ cellWidth:12 }, 10:{ cellWidth:11 }, 11:{ cellWidth:11 }, 12:{ cellWidth:11 }, 13:{ cellWidth:11 },
+        14:{ cellWidth:14, fontStyle:'bold' }, 15:{ cellWidth:9 }, 16:{ cellWidth:15 }, 17:{ cellWidth:15 }, 18:{ cellWidth:'auto', halign:'left' } },
       didParseCell: d => {
         if (d.section !== 'body') return; const r = rows[d.row.index]; if (!r) return;
         if (r.action === 'Rejected') { d.cell.styles.textColor = [153,27,27]; d.cell.styles.fillColor = [254,242,242]; }
-        if (d.column.index === 17) { if (r.mixCheck === 'NOT OK') { d.cell.styles.fillColor = [254,226,226]; d.cell.styles.textColor = [153,27,27]; d.cell.styles.fontStyle = 'bold'; } else if (r.mixCheck === 'OK') { d.cell.styles.textColor = [22,101,52]; d.cell.styles.fontStyle = 'bold'; } }
       }
     });
     let y = doc.lastAutoTable.finalY + 4;
     doc.setFontSize(7.5); doc.setFont('helvetica', 'bold');
-    doc.text(`Set Total: ${rows.length} trucks • ${setQty.toFixed(1)} m³ approved • Cumulative ${cum.toFixed(1)} m³ • Rejected ${rows.filter(r => r.action === 'Rejected').length} • Mix NOT OK ${rows.filter(r => r.mixCheck === 'NOT OK').length}`, M, y);
+    doc.text(`Set Total: ${rows.length} trucks • ${setQty.toFixed(1)} m³ approved • Cumulative ${cum.toFixed(1)} m³ • Rejected ${rows.filter(r => r.action === 'Rejected').length}`, M, y);
     y += 3; if (y > PH - 22) { doc.addPage(); y = M; }
     const s = sigs[`${t.id}_${CP}_R${idx}`] || {}; const bw = (PW - 2 * M - 8) / 3;
     [['Prepared By (Lab Technician)', s.tech], ['Checked By (QA/QC Engineer)', s.qc], ['Approved By (Project Manager)', s.pm]].forEach((g, i) => {
@@ -2216,6 +2304,7 @@ async function buildSetPdf(CP, idx) {
         }
       }
     }
+    if (shared) return null;  // whole-CP PDF: the caller adds page numbers and saves
     const pages = doc.getNumberOfPages();
     for (let p = 1; p <= pages; p++) { doc.setPage(p); const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${pourTitle(t)} • ${CP} • Set #${idx} • Page ${p}/${pages}`, pw - 8, ph - 4, { align:'right' }); }
     return doc.output('blob');
@@ -2233,6 +2322,28 @@ async function exportPdf() {
   busy(false);
 }
 
+/* 📚 One PDF with EVERY set of this check point (field record + delivery notes + photos) */
+async function exportCpPdf() {
+  if (!canExport()) return toast('Owner / QC only');
+  const t = getActiveTower(), cpRecs = records.filter(r => r.towerId === t.id && r.cp === currentCP), sets = Math.ceil(cpRecs.length / BATCH_SIZE);
+  if (!sets) return toast(`No trucks in ${currentCP} yet`);
+  const estMB = Math.round(cpRecs.reduce((a, r) => a + (r.ticketPhoto ? 450000 : 0) + (r.testPhotos || []).length * 250000, 0) / 1048576);
+  if (!confirm(`📚 One PDF for ALL of ${currentCP}?\n${sets} set(s) • ${cpRecs.length} trucks • about ${estMB} MB`)) return;
+  busy(true, 'Building PDF…');
+  const ok = await ensurePdfLibs();
+  if (!ok) { busy(false); return toast('Offline – connect to internet for the full PDF'); }
+  try {
+    const shared = {};
+    for (let idx = 1; idx <= sets; idx++) { busy(true, `📚 ${currentCP} • Set ${idx}/${sets} …`); await buildSetPdf(currentCP, idx, shared); }
+    const doc = shared.doc, pages = doc.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) { doc.setPage(p); const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6.5); doc.setTextColor(100); doc.text(`${pourTitle(t)} • ${currentCP} • All sets • Page ${p}/${pages}`, pw - 8, ph - 4, { align:'right' }); }
+    const blob = doc.output('blob');
+    download(blob, `${t.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${currentCP}_AllSets_FieldRecord.pdf`);
+    toast(`PDF ready ✓ ${sets} sets (${(blob.size / 1048576).toFixed(1)} MB)`);
+  } catch (e) { toast('PDF too big for this phone – use one set at a time'); }
+  busy(false);
+}
+
 /* 📦 Archive full pour: every check point → every set → PDF + photos, plus one Excel, all in ONE zip */
 function setPhotoFiles(r, sn) {
   const dn = String(r.delNote || 'NA').replace(/[^a-zA-Z0-9]+/g, ''), out = [], p2 = String(sn).padStart(2, '0');
@@ -2243,8 +2354,8 @@ function setPhotoFiles(r, sn) {
 function allRecordsXls(t, cps) {
   const head = ['Check Point', ...EXPORT_HEAD]; let rowsHtml = '';
   cps.forEach(cp => { let cum = 0; records.filter(r => r.towerId === t.id && r.cp === cp).forEach((r, i) => { if (r.action === 'Approved') cum += Number(r.qty) || 0;
-    const v = [cp, i + 1, plantText(r), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl, r.pourStart, r.pourEnd, r.cubes, r.cubeId, r.mixCheck, r.action, r.remarks, r.level, r.location, mixDetailText(r)];
-    rowsHtml += `<tr>${v.map((x, k) => `<td${k === 18 && x === 'NOT OK' ? ' style="background:#fee2e2;color:#991b1b"' : ''}>${esc(x)}</td>`).join('')}</tr>`; }); });
+    const v = [cp, i + 1, plantText(r), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl, r.pourStart, r.pourEnd, lapseText(r), r.cubes, r.cubeId, r.action, r.remarks];
+    rowsHtml += `<tr>${v.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`; }); });
   const html = `<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><td colspan="${head.length}"><b>SOBHA CONSTRUCTIONS LLC – FIELD RECORD OF CONCRETE • ${esc(pourTitle(t))}</b></td></tr>
     <tr>${head.map(h => `<th style="background:#e2e8f0">${esc(h)}</th>`).join('')}</tr>${rowsHtml}</table></body></html>`;
   return new TextEncoder().encode('\ufeff' + html);
@@ -2312,16 +2423,16 @@ function exportRows() {
   const t = getActiveTower(); const cpRecs = records.filter(r => r.towerId === t.id && r.cp === currentCP); let cum = 0;
   return cpRecs.map((r, i) => { if (r.action === 'Approved') cum += Number(r.qty) || 0;
     return [i + 1, plantText(r), r.delNote, r.truckNo, r.pump, r.grade, r.qty, cum.toFixed(1), r.batchTime, r.truckIn, r.slump, r.temp, r.tempCtrl,
-      r.pourStart, r.pourEnd, r.cubes, r.cubeId, r.mixCheck, r.action, r.remarks, r.level, r.location, mixDetailText(r)]; });
+      r.pourStart, r.pourEnd, lapseText(r), r.cubes, r.cubeId, r.action, r.remarks]; });
 }
-const EXPORT_HEAD = ['S.N','Plant','Del. Note No.','Truck No','Pump','Grade','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Pour Start','Pour End (B)','No of Cubes','Cube ID','Mix Check','Action','Remarks','Level','Location','Batch vs Design'];
+const EXPORT_HEAD = ['S.N','Plant','Del. Note No.','Truck No','Pump','Grade','Qty (m³)','Cum Qty (m³)','Batch Time (A)','Truck In','Slump @site','Temp @site','Temp Ctrl','Pour Start','Pour End (B)','Total Time (B − A)','No of Cubes','Cube ID','Action','Remarks'];
 function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 function exportXls() {
   const t = getActiveTower();
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
     <table border="1"><tr><td colspan="${EXPORT_HEAD.length}"><b>SOBHA CONSTRUCTIONS LLC – FIELD RECORD OF CONCRETE • ${esc(t.name)} • ${esc(cpLabel(t, currentCP))}</b></td></tr>
     <tr>${EXPORT_HEAD.map(h => `<th style="background:#e2e8f0">${esc(h)}</th>`).join('')}</tr>
-    ${exportRows().map(r => `<tr>${r.map((v, i) => `<td${i === 17 && v === 'NOT OK' ? ' style="background:#fee2e2;color:#991b1b"' : ''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></body></html>`;
+    ${exportRows().map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></body></html>`;
   download(new Blob(['\ufeff' + html], { type:'application/vnd.ms-excel' }), `${t.name.replace(/\s+/g, '_')}_${currentCP}_FieldRecord.xls`);
 }
 function exportCsv() {
@@ -2480,7 +2591,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const k = getSigKey(Number($('reportSelect').value || 1)); sigs[k] = { tech: $('sigTech').value, qc: $('sigQc').value, pm: $('sigPm').value }; saveConfig(); }));
 
   $('saveBtn').onclick = async () => {
-    if (!canAdd()) return; if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
+    if (!canAdd()) return; if (pourLocked()) return toast('🔒 This pour is locked (Owner / QC can unlock)'); if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
     if (!ticket && !currentTestPhotos.length && !['fNote','fTruck','fQty','fSlump','fTemp','fRemarks','fCubeId'].some(id => $(id).value.trim())) return toast('Nothing to save yet');
     const qv = num($('fQty').value); if (qv > 15 && !confirm(`Quantity is ${qv} m³ for one truck – is that correct?`)) return;
     if (ticket && !ticket.final) await finalizeTicket();
@@ -2495,7 +2606,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ticketPhoto: ticket ? ticket.final : null, testPhotos: [...currentTestPhotos]
     };
     records.push(rec); await saveRecordDB(rec); pushRecordToCloud(rec);
-    ['fPlantName','fPlantNo','fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fTempCtrl','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => { $(id).value = ''; $(id).classList.remove('ai-filled'); }); $('fPump').value = ''; currentTicketDesign = {}; currentMaterials = [];
+    ['fPlantName','fPlantNo','fNote','fTruck','fGrade','fQty','fBatch','fIn','fSlump','fTemp','fStart','fEnd','fCubes','fCubeId','fRemarks'].forEach(id => { $(id).value = ''; $(id).classList.remove('ai-filled'); }); $('fPump').value = ''; currentTicketDesign = {}; currentMaterials = [];
     $('fMixOverride').value = '';
     ticket = null; currentTestPhotos = []; currentBatchItems = {}; $('aiErrorBox').style.display = 'none';
     $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple';
@@ -2505,14 +2616,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // report
   $('reportSelect').onchange = () => renderReportTable(records.filter(r => r.towerId === activeTowerId && r.cp === currentCP), Number($('reportSelect').value));
-  $('clearAllBtn').onclick = async () => { if (!canEdit()) return; const n = records.filter(r => r.towerId === activeTowerId && r.cp === currentCP).length;
+  $('clearAllBtn').onclick = async () => { if (!canEdit()) return; if (pourLocked()) return toast('🔒 This pour is locked (Owner / QC can unlock)'); const n = records.filter(r => r.towerId === activeTowerId && r.cp === currentCP).length;
     if (!n) return toast('Nothing to clear'); if (!confirm(`Delete ALL ${n} records of ${getActiveTower().name} ${currentCP}? This can't be undone.`)) return;
     for (const r of records.filter(r => r.towerId === activeTowerId && r.cp === currentCP)) await deleteRecordDB(r.id); refreshUI(); toast(`Cleared ${currentCP}`); };
-  $('exportPdfBtn').onclick = exportPdf; $('exportXlsBtn').onclick = exportXls; $('exportCsvBtn').onclick = exportCsv;
+  $('exportPdfBtn').onclick = exportPdf; $('exportCpPdfBtn').onclick = exportCpPdf; $('exportXlsBtn').onclick = exportXls; $('exportCsvBtn').onclick = exportCsv;
   $('dlSetPhotosBtn').onclick = downloadPhotosZip;
   $('archiveBtn').onclick = archivePour;
 
   window.addEventListener('online', () => { updateNetworkUI(); if (fbConfig) syncWithCloud(true); });
+  window.addEventListener('storage', e => { if (e.key === 'horizon_towers' || e.key === 'horizon_mixes' || e.key === 'horizon_cfg_updated') { clearTimeout(window._stT); window._stT = setTimeout(() => { loadConfig(); refreshUI(); }, 300); } });
   setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 30000);
   setInterval(() => { if ($('tab-status').classList.contains('active') && !document.hidden) renderLive(getActiveTower()); }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && fbConfig) syncWithCloud(true); });
