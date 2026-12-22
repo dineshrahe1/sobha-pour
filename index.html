@@ -1581,10 +1581,10 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
   const P = AI_PROVIDERS[pv]; let lastErr = ''; const errs = [];
   const tooBig = (st, msg) => st === 413 || /too large|reduce your message|tokens per minute|context length|maximum context/i.test(msg);
   for (const model of await visionModels(pv)) {
-    let img = imgDataUrl, size = 0, noEffort = false, maxTok = 1800, grew = false; lastErr = '';
+    let img = imgDataUrl, size = 0, noEffort = false, maxTok = 900, grew = false, waited = 0; lastErr = '';
     const sizes = [1100, 900, 700];   // a smaller photo uses fewer tokens (Groq free limit is per request)
     if (img && img.length > 400000) { try { img = await shrink(img, sizes[0], 0.72); } catch {} }
-    for (let tries = 0; tries < 5; tries++) {
+    for (let tries = 0; tries < 7; tries++) {
       const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
         const content = img ? [{ type:'text', text: prompt }, { type:'image_url', image_url:{ url: img } }] : prompt;
@@ -1595,16 +1595,22 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
         const txt = j?.choices?.[0]?.message?.content;
         const out = Array.isArray(txt) ? txt.map(x => x.text || '').join('') : txt; window.__lastAiOut = out || '';
-        if (res.ok && out && j?.choices?.[0]?.finish_reason === 'length' && !grew) { grew = true; maxTok = 3000; continue; }
+        if (res.ok && out && j?.choices?.[0]?.finish_reason === 'length' && !grew) { grew = true; maxTok = 2200; continue; }
         if (res.ok && out) { try { const ck = 'horizon_vm2_' + pv, c = JSON.parse(localStorage.getItem(ck) || 'null'); const m = [model, ...((c && c.m) || []).filter(x => x !== model)]; localStorage.setItem(ck, JSON.stringify({ t: (c && c.t) || Date.now(), m })); } catch {} return { r: parseJsonLoose(out.replace(/<think>[\s\S]*?<\/think>/g, '')), model }; }
         const msg = String(j?.error?.message || j?.message || j?.detail || `HTTP ${res.status}`);
         if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${msg.slice(0, 80)}`), { stop: true });
         if (res.status === 400 && /reasoning/i.test(msg) && !noEffort) { noEffort = true; continue; }
+        const wait = msg.match(/try again in\s*(?:(\d+)m)?\s*([\d.]+)\s*(ms|s)/i);
+        if ((res.status === 429 || /\bUsed\s*\d+/i.test(msg) || wait) && waited < 70) {
+          const sec = wait ? Math.ceil((Number(wait[1] || 0) * 60) + Number(wait[2]) / (wait[3] === 'ms' ? 1000 : 1)) + 1 : 15;
+          if (waited + sec <= 70) { waited += sec; const st = $('ocrStatus');
+            window.__aiWaiting = true; for (let k = sec; k > 0; k--) { if (st) st.textContent = `Groq free limit – next scan in ${k}s…`; await new Promise(r => setTimeout(r, 1000)); } window.__aiWaiting = false;
+            continue; } }
         if (tooBig(res.status, msg)) { lastErr = `${model}: too big for the free limit`;
           const lim = msg.match(/Limit\s*(\d+)[^\d]+Requested\s*(\d+)/i); if (lim) { const fit = maxTok - (Number(lim[2]) - Number(lim[1])) - 60; if (fit >= 250 && fit < maxTok) { maxTok = fit; continue; } } if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
         if (res.status === 429) { lastErr = `${P.name}: busy – too many scans this minute, wait 1 min and try ✨ again`; break; }
         lastErr = `${model}: ${msg.slice(0, 90)}`; break;
-      } catch (e) { clearTimeout(tm); if (e.stop) throw e; if (e instanceof SyntaxError && !grew) { grew = true; maxTok = 3000; continue; } lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer (${String(window.__lastAiOut || '').replace(/\s+/g, ' ').slice(0, 60)}…)` : `${P.name}: ${e.message || 'network error'}`); break; }
+      } catch (e) { clearTimeout(tm); if (e.stop) throw e; if (e instanceof SyntaxError && !grew) { grew = true; maxTok = 2200; continue; } lastErr = e.name === 'AbortError' ? `${P.name}: took too long` : (e instanceof SyntaxError ? `${P.name}: unclear answer (${String(window.__lastAiOut || '').replace(/\s+/g, ' ').slice(0, 60)}…)` : `${P.name}: ${e.message || 'network error'}`); break; }
     }
     if (lastErr) errs.push(lastErr);
   }
@@ -1654,7 +1660,7 @@ async function callAI(prompt, img, opts = {}) {
   if (!aiKeys.groq) throw new Error('No AI key – Owner: open 👑 Admin and save the Groq key (tick "Share with team").');
   const dataUrl = img ? `data:${img.mime};base64,${img.data}` : '';
   const st = $('ocrStatus'), t0 = Date.now(); let tick = null;
-  if (st && opts.ticket) { st.textContent = 'Scanning… (Groq)'; tick = setInterval(() => { st.textContent = `Scanning… ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000); }
+  if (st && opts.ticket) { st.textContent = 'Scanning… (Groq)'; tick = setInterval(() => { if (!window.__aiWaiting) st.textContent = `Scanning… ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000); }
   try { const x = await callOpenAIStyle('groq', prompt, dataUrl, opts.timeout); clearInterval(tick); return { r: x.r, engine:`Groq ${((Date.now() - t0) / 1000).toFixed(1)}s` }; }
   catch (e) { clearInterval(tick); throw new Error(String(e.message || 'Groq error') + '\nPhoto is saved – type the values, or try ✨ again.'); }
 }
