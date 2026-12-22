@@ -32,6 +32,13 @@
   .pour-info { width:100%; background:rgba(255,255,255,.07); border:1px solid rgba(251,191,36,.35); border-radius:8px; padding:5px 8px; margin-bottom:6px; }
   .pour-info .pi-h { font-size:10.5px; font-weight:900; letter-spacing:1.5px; color:#fbbf24; margin-bottom:2px; }
   .pour-info .pi-r { display:flex; gap:6px; font-size:13.5px; line-height:1.4; color:#fff; font-weight:700; }
+  .pour-info .pi-title { font-size:17px; font-weight:900; color:#fff; line-height:1.25; margin:1px 0 4px; }
+  .pour-info .pi-chips { display:flex; flex-wrap:wrap; gap:5px; margin:3px 0; }
+  .pour-info .pi-chip { display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:2px 9px; font-size:12.5px; font-weight:800; color:#fff; white-space:nowrap; }
+  .pour-info .pi-chip.g { background:rgba(251,191,36,.18); border-color:rgba(251,191,36,.45); color:#fde68a; }
+  .pour-info .pi-chip.b { background:rgba(96,165,250,.18); border-color:rgba(96,165,250,.45); color:#bfdbfe; }
+  .pour-info .pi-line { font-size:13px; font-weight:700; color:#e2e8f0; margin:3px 0; }
+  .pour-info .pi-line b { color:#fff; }
   .pour-info .pi-r span:first-child { color:#93c5fd; min-width:66px; font-weight:800; font-size:12.5px; }
   .header-pills { display:flex; gap:5px; flex:1 1 100%; width:100%; max-width:100%; min-width:0; align-items:center; flex-wrap:wrap; justify-content:flex-start; row-gap:6px; }
   html, body { max-width:100%; overflow-x:clip; }
@@ -137,6 +144,8 @@
   .sec-qc { background:#fffbeb; border-color:#fcd34d; }
   .ss-t { font-size:12.5px; font-weight:900; letter-spacing:.6px; margin-bottom:5px; }
   .sec-ai .ss-t { color:#6b21a8; } .sec-qc .ss-t { color:#92400e; }
+  .ss-flex { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .ss-clear { flex-shrink:0; border:1px solid currentColor; background:#fff; color:inherit; border-radius:8px; padding:4px 10px; font-size:12.5px; font-weight:800; cursor:pointer; }
   .ss-t span { display:block; font-size:10.5px; font-weight:600; letter-spacing:0; opacity:.85; margin-top:1px; }
   .field input.ai-filled, .field select.ai-filled { background:#f3e8ff; border-color:#a855f7; }
   .field label .ai-tag { color:#7e22ce; }
@@ -295,11 +304,11 @@
   /* ===== Modals ===== */
   .modal-bg { display:none; position:fixed; inset:0; background:rgba(15,23,42,.65); z-index:100; align-items:center; justify-content:center; padding:10px; }
   .modal-bg.open { display:flex; }
-  .modal { background:#fff; border-radius:12px; width:100%; max-width:720px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; }
-  .modal-head { background:var(--navy); color:#fff; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .modal { background:#fff; border-radius:12px; width:100%; max-width:720px; max-height:92vh; max-height:calc(100dvh - 24px); display:flex; flex-direction:column; overflow:hidden; }
+  .modal-head { position:sticky; top:0; z-index:5; flex-shrink:0; background:var(--navy); color:#fff; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .modal-head h3 { margin:0; font-size:14.5px; font-weight:800; }
   .modal-close { background:rgba(255,255,255,.18); border:none; color:#fff; border-radius:6px; padding:4px 10px; font-weight:800; cursor:pointer; }
-  .modal-body { padding:10px 12px; overflow-y:auto; }
+  .modal-body { padding:10px 12px; overflow-y:auto; flex:1; min-height:0; -webkit-overflow-scrolling:touch; }
   .sec { border:1px solid #cbd5e1; border-radius:9px; padding:8px; margin-bottom:8px; background:#f8fafc; }
   .sec-title { font-size:12.5px; font-weight:900; color:#1e3a8a; margin-bottom:6px; text-transform:uppercase; }
   .chip-tag { display:inline-flex; align-items:center; gap:4px; background:#e2e8f0; padding:3px 4px 3px 8px; border-radius:6px; font-size:12.5px; font-weight:700; margin:2px; }
@@ -410,6 +419,33 @@
   .lx-tech { font-size:14px; font-weight:700; padding:12px; border-radius:12px; }
   .lx-btn { font-size:15px; font-weight:700; padding:14px 6px; border-radius:12px; }
   .lx-btn.tv { font-size:16px; padding:16px; background:linear-gradient(90deg,#173b8f,#0c1f52); }
+  /* ---- compact single-screen Live ---- */
+  .lx-head { padding-bottom:8px; gap:10px; } .lx-head img { width:42px; height:42px; }
+  .lx-k { font-size:11px; } .lx-t { font-size:21px; } .lx-s { font-size:13px; }
+  .lx-verdict { padding:8px 12px; font-size:13px; margin:8px 0; } .lx-verdict b { font-size:17px; display:inline; margin-right:6px; }
+  .lx-hero { padding:12px 14px 10px; border-radius:16px; }
+  .lx-pct { font-size:44px; } .lx-pct small { font-size:20px; }
+  .lx-of { text-align:right; font-size:12.5px; } .lx-of .lx-lbl { display:block; font-size:11px; } .lx-of b { display:block; font-size:26px; line-height:1.1; }
+  .lx-hero svg { margin-top:8px; }
+  .lx-rate { margin-top:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:7px 10px; }
+  .lx-rate-h { font-size:11px; font-weight:800; letter-spacing:.1em; color:#bcd4ff; display:flex; justify-content:space-between; }
+  .lx-rate-h b { letter-spacing:0; font-size:12px; } .lx-rate-h b.up { color:#4ade80; } .lx-rate-h b.dn { color:#fca5a5; }
+  .lx-rate-g { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:3px; }
+  .lx-rate-g > div { display:flex; flex-direction:column; align-items:center; text-align:center; padding:2px 4px; }
+  .lx-rate-g > div + div { border-left:1px solid rgba(255,255,255,.2); }
+  .lx-rate-g span { font-size:11.5px; color:#dbe7ff; font-weight:700; } .lx-rate-g b { font-size:22px; color:#fff; font-weight:800; line-height:1.15; } .lx-rate-g b small { font-size:12px; color:#ffd65a; }
+  .lx-rate-g em { font-style:normal; font-size:11px; color:#bcd4ff; }
+  .lx-grid { grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .lx-kpi { padding:8px 11px; border-top-width:4px; } .lx-kpi .lx-lbl { font-size:11px; }
+  .lx-kpi .v { font-size:24px; line-height:1.15; } .lx-kpi .v small { font-size:12px; } .lx-kpi .s { font-size:11.5px; line-height:1.3; }
+  .lx-cap { font-size:14px; margin:10px 0 6px; }
+  .lx-cps { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+  .lx-cp { padding:8px 11px; cursor:default; } .lx-cp .n { font-size:12px; } .lx-cp .v { font-size:22px; } .lx-cp .v small { font-size:12px; } .lx-cp .s { font-size:11.5px; }
+  .lx-tech { margin-top:10px; padding:9px; font-size:13px; }
+  .lx-rate.light { background:#f1f5ff; border-color:#c7d2fe; margin:4px 0 8px; } .lx-rate.light .lx-rate-h { color:#1e3a8a; } .lx-rate.light .lx-rate-g > div + div { border-left-color:#c7d2fe; }
+  .lx-rate.light .lx-rate-g span { color:#334155; } .lx-rate.light .lx-rate-g b { color:#0b1b3f; } .lx-rate.light .lx-rate-g b small { color:#b45309; } .lx-rate.light .lx-rate-g em { color:#475569; }
+  .lx-rate.light .lx-rate-h b.up { color:#15803d; } .lx-rate.light .lx-rate-h b.dn { color:#b91c1c; }
+  .hr-tbl { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; } .hr-tbl th { background:#0f2238; color:#fff; padding:4px; font-size:11px; } .hr-tbl td { border-bottom:1px solid #e2e8f0; padding:4px; text-align:center; }
 
   .pill-tv { background:#d9bd86; color:#14213d; border:1px solid #d9bd86; }
 
@@ -550,10 +586,10 @@
   </div>
   <div class="pour-info" id="pourInfoBox" style="cursor:pointer;">
     <div class="pi-h" style="display:flex;justify-content:space-between;"><span>CONCRETE POUR INFORMATION</span><span style="color:#93c5fd;letter-spacing:0;">✎ change</span></div>
-    <div class="pi-r"><span>Pour</span><b id="piPour"></b></div>
-    <div class="pi-r"><span>Concrete</span><b id="piConc"></b></div>
-    <div class="pi-r"><span>Plan</span><b id="piPlan"></b></div>
-    <div class="pi-r"><span>Pumps</span><b id="piPumps"></b></div>
+    <div class="pi-title" id="piPour"></div>
+    <div class="pi-chips" id="piConc"></div>
+    <div class="pi-line" id="piPlan"></div>
+    <div class="pi-chips" id="piPumps"></div>
   </div>
   <div class="cp-row">
     <div id="cpBar" class="cp-bar"></div>
@@ -636,7 +672,7 @@
         </div>
       </div>
       <div class="sub-sec sec-ai">
-        <div class="ss-t">📄 FROM DELIVERY TICKET <span>✨ AI fills from batch sheet photo – check & correct</span></div>
+        <div class="ss-t ss-flex"><div>📄 FROM DELIVERY TICKET <span>✨ AI fills from batch sheet photo – check & correct</span></div><button type="button" class="ss-clear" onclick="clearTicketBox()">🗑 Clear</button></div>
         <div class="form-grid-3">
           <div class="field"><label for="fNote">Delivery Note No.</label><input id="fNote" type="text" autocomplete="off"></div>
           <div class="field"><label for="fTruck">Truck No</label><input id="fTruck" type="text" autocomplete="off"></div>
@@ -648,7 +684,7 @@
         </div>
       </div>
       <div class="sub-sec sec-qc">
-        <div class="ss-t">👷 SITE QC CHECK <span>Lab technician / QC fills at site – no box is compulsory</span></div>
+        <div class="ss-t ss-flex"><div>👷 SITE QC CHECK <span>Lab technician / QC fills at site – no box is compulsory</span></div><button type="button" class="ss-clear" onclick="clearSiteBox()">🗑 Clear</button></div>
         <div class="form-grid-3">
           <div class="field"><label for="fPump">Pump No</label><select id="fPump"></select></div>
           <div class="field"><label for="fIn">Truck In</label><input id="fIn" type="time"></div>
@@ -824,9 +860,8 @@
         </div>
         <div style="margin-top:10px;padding:10px;border:1px dashed #a78bfa;border-radius:10px;background:#faf5ff;">
           <div style="font-weight:800;font-size:13px;color:#6b21a8;margin-bottom:4px;">🆓 Free backup AI (used when Gemini's free limit is over)</div>
-          <div class="mini-note" style="margin-bottom:6px;">All free – no card. Make a key on each site and paste it here. Order: Gemini → Mistral → Groq → OpenRouter → Phone OCR (no key, always works, less accurate).</div>
-          <div class="field"><label>Mistral key (console.mistral.ai → free "Experiment" plan)</label><input id="admKeyMistral" type="password" placeholder="paste key"></div>
-          <div class="field" style="margin-top:5px;"><label>Groq key (console.groq.com → API Keys)</label><input id="admKeyGroq" type="password" placeholder="gsk_..."></div>
+          <div class="mini-note" style="margin-bottom:6px;">All free – no card. Make a key on each site and paste it here. Order: Gemini → Groq → OpenRouter → Phone OCR (no key, always works, less accurate).</div>
+          <div class="field"><label>Groq key (console.groq.com → API Keys)</label><input id="admKeyGroq" type="password" placeholder="gsk_..."></div>
           <div class="field" style="margin-top:5px;"><label>OpenRouter key (openrouter.ai → Keys, free models)</label><input id="admKeyOpenrouter" type="password" placeholder="sk-or-..."></div>
           <label style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;margin-top:6px;"><input id="admPhoneOcr" type="checkbox" style="width:18px;height:18px;"> Use Phone OCR as last backup (no internet AI needed)</label>
           <div class="action-grid" style="margin-top:6px;">
@@ -877,12 +912,12 @@
   <div class="modal" style="max-width:640px;">
     <div class="modal-head"><h3 id="chartTitle">📈 Pour Rate Chart</h3><button class="modal-close" type="button" onclick="closeModal('chartModal')">Close</button></div>
     <div class="modal-body">
-      <div style="font-size:12px;font-weight:900;color:var(--navy);">Cumulative received vs plan</div>
+      <div style="font-size:13px;font-weight:900;color:var(--navy);">Concrete received vs plan</div>
       <div id="cumGraph"></div>
-      <div style="font-size:12px;font-weight:900;color:var(--navy);margin-top:8px;">Hourly pour rate (last 12 h) <span style="font-weight:600;color:#64748b;">• tap a bar</span></div>
+      <div style="font-size:12px;font-weight:900;color:var(--navy);margin-top:8px;">Pour rate every 30 min <span style="font-weight:600;color:#64748b;">• m³ by check point • tap a bar</span></div>
       <div id="hourGraph"></div>
       <div id="hourInfo" class="hour-info"></div>
-      <div style="font-size:12px;font-weight:900;color:var(--navy);margin-top:8px;">Check points <span style="font-weight:600;color:#64748b;">• tap to open Pour Card</span></div>
+      <div style="font-size:12px;font-weight:900;color:var(--navy);margin-top:8px;">Check points</div>
       <div id="cpProgress"></div>
     </div>
   </div>
@@ -1477,7 +1512,7 @@ const AI_PROVIDERS = {
   groq:      { name:'Groq',       base:'https://api.groq.com/openai/v1',  models:['qwen/qwen3.8-27b','qwen/qwen3.6-27b','meta-models/muse-spark-open','meta-llama/llama-4-scout-17b-16e-instruct'] },
   openrouter:{ name:'OpenRouter', base:'https://openrouter.ai/api/v1',    models:['google/gemma-3-27b-it:free','qwen/qwen2.5-vl-72b-instruct:free','mistralai/mistral-small-3.2-24b-instruct:free'] }
 };
-const hasBackupAI = () => ['mistral','groq','openrouter'].some(k => aiKeys[k]);
+const hasBackupAI = () => ['groq','openrouter'].some(k => aiKeys[k]);
 // Find vision models the key can use today (cached 3 days), so the app keeps working when providers rename models
 async function visionModels(pv) {
   const P = AI_PROVIDERS[pv], ck = 'horizon_vm_' + pv;
@@ -1566,7 +1601,7 @@ async function callAI(prompt, img, opts = {}) {
     try { say('Scanning… (Gemini)'); return { r: await callGemini(img ? [{ text: prompt }, { inline_data:{ mime_type: img.mime, data: img.data } }] : [{ text: prompt }], opts.timeout || 30000, hasBackupAI() || (opts.ticket && phoneOcr) ? 35000 : 75000), engine:'Gemini' }; }
     catch (e) { errs.push('Gemini: ' + (e.message || 'error').split('.')[0]); }
   }
-  if (!isPdf) for (const pv of ['mistral','groq','openrouter']) {
+  if (!isPdf) for (const pv of ['groq','openrouter']) {
     if (!aiKeys[pv]) continue;
     try { say(`Scanning… (${AI_PROVIDERS[pv].name})`); const x = await callOpenAIStyle(pv, prompt, dataUrl); return { r: x.r, engine: AI_PROVIDERS[pv].name }; }
     catch (e) { errs.push(e.message); }
@@ -1615,7 +1650,7 @@ Numbers only for numeric fields, "." as decimal (the ticket may print 7,50 meani
     if (p.pump) { const pv = String(p.pump).replace(/\D/g, ''); const opt = [...$('fPump').options].find(o => o.value && o.value === pv); if (opt) { $('fPump').value = opt.value; filled++; } }
     currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = [];
     (Array.isArray(p.materials) ? p.materials : []).forEach(x => {
-      if (!x) return; const key = (x.item && names.includes(x.item)) ? x.item : String(x.name || '').trim(); if (!key) return;
+      if (!x) return; const key = (x.item && names.includes(x.item)) ? x.item : (guessMixItem(String(x.name || x.item || ''), names) || String(x.name || x.item || '').trim()); if (!key) return;
       const d = nv(x.design), bt = nv(x.batched), tg = nv(x.target);
       currentMaterials.push({ name: x.name || key, item: key, design: isNaN(d) ? '' : d, target: isNaN(tg) ? '' : tg, batched: isNaN(bt) ? '' : bt });
       const k2 = (currentTicketDesign[key] !== undefined || currentBatchItems[key] !== undefined) ? String(x.name || key) : key;
@@ -1767,11 +1802,13 @@ function refreshUI() {
   const totalPumps = t.checkpoints.reduce((s, c) => s + c.pumps.length, 0);
   const mx = activeMix();
   $('hdrTitle').textContent = 'Sobha Central';
-  $('piPour').textContent = pourTitle(t);
-  $('piPlan').textContent = (t.locked ? '🔒 LOCKED • ' : '') + (t.planStart || t.planEnd ? `${t.planStart ? fmtDT(new Date(t.planStart)) : '—'} → ${t.planEnd ? fmtDT(new Date(t.planEnd)) : '—'}` : 'Tap to set start / end time');
+  $('piPour').textContent = pourTitle(t) + (t.locked ? '  🔒' : '');
+  { const ps = t.planStart ? new Date(t.planStart) : null, pe = t.planEnd ? new Date(t.planEnd) : null;
+    const sameDay = ps && pe && ps.toDateString() === pe.toDateString(), dur = ps && pe && pe > ps ? (pe - ps) / 3.6e6 : 0;
+    $('piPlan').innerHTML = ps || pe ? `🕒 <b>${ps ? fmtT(ps) : '—'} → ${pe ? (sameDay ? fmtT(pe) : fmtDT(pe)) : '—'}</b> · ${ps ? fmtD(ps) : fmtD(pe)}${dur ? ` · ${dur >= 1 ? dur.toFixed(dur % 1 ? 1 : 0) + ' h' : Math.round(dur * 60) + ' min'}` : ''}${t.locked ? ' · 🔒 Locked' : ''}` : `🕒 <span style="color:#93c5fd;">Tap to set plan time</span>${t.locked ? ' · 🔒 Locked' : ''}`; }
   const mxName = mx ? mx.name.replace(t.grade, '').replace(/\s+/g, ' ').trim() : '';
-  $('piConc').textContent = `Grade ${t.grade}${mxName ? ' • Mix ' + mxName : ''} • Target ${Number(t.plannedQty || 0).toLocaleString()} m³`;
-  $('piPumps').textContent = t.checkpoints.map(c => `${c.id} → ${c.pumps.join(', ') || '—'}`).join('  |  ') + `  (${totalPumps} pumps)`;
+  $('piConc').innerHTML = `<span class="pi-chip g">${esc(t.grade || '—')}</span>${mxName ? `<span class="pi-chip">🧪 ${esc(mxName)}</span>` : ''}<span class="pi-chip g">🎯 ${Number(t.plannedQty || 0).toLocaleString()} m³</span>`;
+  $('piPumps').innerHTML = t.checkpoints.map(c => `<span class="pi-chip b">${esc(c.id)} · Pump ${esc(c.pumps.join(', ') || '—')}</span>`).join('') + `<span class="pi-chip">${totalPumps} pump${totalPumps === 1 ? '' : 's'}</span>`;
   const rm = ROLE_META[currentRole] || ROLE_META.Tech; $('rolePillText').textContent = rm.text.split('•')[0].trim(); $('roleUnlockBtn').title = rm.text;
   $('adminMenuBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('towerMenuBtn').style.display = canSetup() ? 'inline-flex' : 'none';
@@ -1827,9 +1864,13 @@ function computeStats(t) {
   let cum = 0; const points = app.map(r => ({ ts: r.timestamp, cum: (cum += Number(r.qty) || 0) }));
   const cps = t.checkpoints.map(c => { const cr = app.filter(r => r.cp === c.id); return { id: c.id, pumps: c.pumps, qty: cr.reduce((s, r) => s + (Number(r.qty) || 0), 0), n: cr.length }; });
   const lastPlant = plantText([...tr].reverse().find(r => r.plantName) || {});
+  const rejByCp = t.checkpoints.map(c => ({ id: c.id, n: tr.filter(r => r.cp === c.id && r.action !== 'Approved').length }));
+  const failWhy = {}; tr.forEach(r => { const ev = r.batchItems ? evalMix(r) : null; const res = r.mixOverride || (ev ? ev.auto : r.mixCheck); if (res === 'NOT OK') (ev && ev.fails.length ? ev.fails : ['Manual']).forEach(f => failWhy[f] = (failWhy[f] || 0) + 1); });
+  const doneTs = balance === 0 && app.length ? lastTs : null;
+  const actualRate = firstTs ? received / Math.max(0.25, ((doneTs || now) - firstTs) / 3.6e6) : 0;
   return { t, target, received, balance, trucks: app.length, rejected: tr.length - app.length, notOk: tr.filter(r => (r.mixOverride || (r.batchItems ? evalMix(r).auto : r.mixCheck)) === 'NOT OK').length,
     start, end, now, elapsedH, totalH, timeLeftH, plannedRate, avgRate, rate60, requiredRate, eta, etaAvg, targetByNow, ahead: received - targetByNow,
-    avgLoad, truckLeft: Math.ceil(balance / Math.max(1, avgLoad)), status, points, cps, firstTs, lastTs, lastPlant,
+    avgLoad, truckLeft: Math.ceil(balance / Math.max(1, avgLoad)), status, points, cps, firstTs, lastTs, lastPlant, rejByCp, failWhy, doneTs, actualRate,
     pct: target ? received / target * 100 : 0, timePct: totalH ? Math.min(100, elapsedH / totalH * 100) : 0 };
 }
 const HATCH_DEF = `<pattern id="concHatch" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -1863,16 +1904,44 @@ function verdictOf(S) {
   }
   return { k, txt, sub, timeUp, etaUnreal, done: S.status === 'COMPLETED' };
 }
+function diffText(ms) { const m = Math.round(Math.abs(ms) / 60000); if (m < 2) return 'On time'; const h = Math.floor(m / 60), mm = m % 60; return `${h ? h + ' h ' : ''}${mm ? mm + ' min' : ''}`.trim() + (ms < 0 ? ' early' : ' late'); }
 function kpiList(S, V) {
   const slow = S.trucks && S.plannedRate && S.rate60 < S.plannedRate * 0.8 && !V.done;
+  const done = V.done && S.doneTs, dif = done && S.end ? S.doneTs - S.end : null;
+  const rejTxt = S.rejected ? 'Rejected ' + S.rejByCp.map(c => `${c.id}: ${c.n}`).join(' · ') : '0 rejected';
+  const why = Object.entries(S.failWhy).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, n]) => `${k} ${n}`).join(', ');
   return [
     { l:'Still to pour', v:n1(S.balance), u:'m³', s:`≈ ${S.truckLeft.toLocaleString()} more trucks` },
     { l:'Trucks received', v:S.trucks, u:'', s:`${S.avgLoad.toFixed(1)} m³ avg load` },
-    { l:'Pour speed now', v:S.rate60.toFixed(0), u:'m³/h', s: S.plannedRate ? `Plan ${S.plannedRate.toFixed(0)} m³/h` : `Avg ${S.avgRate.toFixed(0)} m³/h`, k: slow ? 'warn' : '', chart:true },
+    { l:'Pour speed now', v:(V.done ? S.actualRate : S.rate60).toFixed(0), u:'m³/h', s: V.done ? 'average for the pour' : S.plannedRate ? `Plan ${S.plannedRate.toFixed(0)} m³/h · chart ›` : `Avg ${S.avgRate.toFixed(0)} m³/h · chart ›`, k: slow ? 'warn' : '', chart:true },
     { l:'Planned finish', v:S.end ? fmtT(new Date(S.end)) : '—', u:'', s:S.end ? fmtD(new Date(S.end)) : 'Not set' },
-    { l:'Expected finish', v:V.done ? 'Done' : V.etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta)), u:'', s:V.done ? 'Completed' : V.etaUnreal ? 'Too slow – add trucks' : S.eta ? fmtD(new Date(S.eta)) : 'Waiting', k: V.done || V.k === 'ok' ? 'good' : V.k === 'bad' ? 'bad' : '' },
-    { l:'Quality issues', v:S.rejected + S.notOk, u:'', s:`${S.rejected} rejected · ${S.notOk} mix not OK`, k:(S.rejected || S.notOk) ? 'bad' : '' }
+    done ? { l:'Finished at', v:fmtT(new Date(S.doneTs)), u:'', s: dif === null ? fmtD(new Date(S.doneTs)) : diffText(dif) + ' vs plan', k: dif !== null && dif > 10 * 60000 ? 'warn' : 'good' }
+         : { l:'Expected finish', v:V.etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta)), u:'', s:V.etaUnreal ? 'Too slow – add trucks' : S.eta ? (S.end ? diffText(S.eta - S.end) + ' vs plan' : fmtD(new Date(S.eta))) : 'Waiting', k: V.k === 'ok' ? 'good' : V.k === 'bad' ? 'bad' : '' },
+    { l:'Quality issues', v:S.rejected + S.notOk, u:'', s:`${rejTxt} · ${S.notOk} mix not OK${why ? ` (${why})` : ''}`, k:(S.rejected || S.notOk) ? 'bad' : '' }
   ];
+}
+// Concrete-hatch progress bar (real concrete section hatch: grey with aggregate dots and stones), ticks every 10 %
+const CONC_DEF = id => `<pattern id="${id}" width="26" height="26" patternUnits="userSpaceOnUse">
+  <rect width="26" height="26" fill="#d3cdc0"/>
+  <circle cx="4" cy="5" r="1.3" fill="#5b5547"/><circle cx="17" cy="4" r=".9" fill="#5b5547"/><circle cx="12" cy="14" r="1.1" fill="#5b5547"/><circle cx="22" cy="19" r="1.3" fill="#5b5547"/><circle cx="7" cy="21" r=".9" fill="#5b5547"/><circle cx="24" cy="10" r=".7" fill="#5b5547"/><circle cx="2" cy="13" r=".7" fill="#5b5547"/>
+  <path d="M16 9 l3.5 5.5 h-7 z" fill="#a39b8a" stroke="#4a4438" stroke-width=".9"/><path d="M3 15 l3 4.5 h-6 z" fill="#b3ab9b" stroke="#4a4438" stroke-width=".9"/><path d="M10 22 l2.3 3.8 h-4.6 z" fill="#a39b8a" stroke="#4a4438" stroke-width=".8"/>
+  <ellipse cx="20" cy="24" rx="2.2" ry="1.4" fill="#9a927f" stroke="#4a4438" stroke-width=".7"/><ellipse cx="8" cy="9" rx="1.8" ry="1.2" fill="#b7af9d" stroke="#4a4438" stroke-width=".7"/>
+</pattern>`;
+function concreteBarSVG(pct, onDark = true, W = 340) {
+  const H = 46, x = 4, y = 4, w = W - 8, h = 22, p = Math.max(0, Math.min(100, pct)), fw = p > 0 ? Math.max(4, w * p / 100) : 0, id = 'cc' + Math.random().toString(36).slice(2, 7);
+  const tc = onDark ? '#c7d7ff' : '#475569';
+  let ticks = ''; for (let v = 0; v <= 100; v += 10) { const tx = x + w * v / 100; ticks += `<line x1="${tx}" x2="${tx}" y1="${y + h + 1}" y2="${y + h + (v % 50 ? 4 : 6)}" stroke="${tc}" stroke-width="${v % 50 ? 1 : 1.6}"/><text x="${tx}" y="${y + h + 15}" font-size="8.5" font-weight="${v % 50 ? 600 : 800}" text-anchor="${v === 0 ? 'start' : v === 100 ? 'end' : 'middle'}" fill="${tc}">${v}%</text>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"><defs>${CONC_DEF(id)}<clipPath id="${id}c"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11"/></clipPath></defs>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="${onDark ? 'rgba(255,255,255,.14)' : '#eef2f7'}"/>
+    ${fw ? `<g clip-path="url(#${id}c)"><rect x="${x}" y="${y}" width="${fw}" height="${h}" fill="url(#${id})"/><rect x="${x}" y="${y}" width="${fw}" height="${h * .28}" fill="#fff" opacity=".18"/><line x1="${x + fw}" x2="${x + fw}" y1="${y}" y2="${y + h}" stroke="#fbbf24" stroke-width="3"/></g>` : ''}
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="none" stroke="${onDark ? 'rgba(255,255,255,.55)' : '#0f2238'}" stroke-width="1.5"/>${ticks}</svg>`;
+}
+function rateRow(S) {
+  const pr = S.plannedRate, ar = S.status === 'COMPLETED' ? S.actualRate : (S.trucks ? S.actualRate : 0);
+  const cmp = pr && ar ? Math.round((ar - pr) / pr * 100) : null;
+  return `<div class="lx-rate"><div class="lx-rate-h">POUR RATING${cmp !== null ? ` <b class="${cmp >= -5 ? 'up' : 'dn'}">${cmp >= 0 ? '+' : ''}${cmp}% vs plan</b>` : ''}</div>
+    <div class="lx-rate-g"><div><span>Planned</span><b>${pr ? pr.toFixed(0) : '—'}<small> m³/h</small></b><em>${S.start && S.end ? fmtT(new Date(S.start)) + ' → ' + fmtT(new Date(S.end)) : 'plan not set'}</em></div>
+    <div><span>Actual</span><b>${ar ? ar.toFixed(0) : '—'}<small> m³/h</small></b><em>${S.firstTs ? fmtT(new Date(S.firstTs)) + ' → ' + (S.doneTs ? fmtT(new Date(S.doneTs)) : 'now') : 'waiting'}</em></div></div></div>`;
 }
 function renderLive(t) {
   const S = lastStats = computeStats(t); const m = activeMix(); const V = verdictOf(S);
@@ -1889,22 +1958,21 @@ function renderLive(t) {
 
       <div class="lx-hero">
         <div class="lx-hr"><div><div class="lx-lbl">Concrete poured</div><div class="lx-pct">${p.toFixed(1)}<small>%</small></div></div>
-          <div class="lx-of"><b>${n1(S.received)} m³</b>of ${n1(S.target)} m³</div></div>
-        <div class="lx-bar"><i style="width:${p > 0 ? Math.max(1, p) : 0}%"></i>${S.totalH ? `<em style="left:calc(${S.timePct}% - 1px)"></em>` : ''}</div>
-        <div class="lx-ticks"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-        ${S.totalH ? `<div class="lx-plan"><i></i>Plan position now: ${n1(S.targetByNow)} m³ (${S.timePct.toFixed(0)}% of time used)</div>` : ''}
+          <div class="lx-of"><span class="lx-lbl">Site delivered</span><b>${n1(S.received)} m³</b>of ${n1(S.target)} m³ · ${S.trucks} trucks</div></div>
+        ${concreteBarSVG(p, true)}
+        ${rateRow(S)}
       </div>
 
       <div class="lx-grid">
-        ${kpiList(S, V).map(k => `<div class="lx-kpi ${k.k || ''}"${k.chart ? ' onclick="openChart()" style="cursor:pointer;"' : ''}><div class="lx-lbl" style="color:#8a92a3;">${k.l}</div><div class="v">${k.v}<small>${k.u}</small></div><div class="s">${k.s}${k.chart ? ' · chart ›' : ''}</div></div>`).join('')}
+        ${kpiList(S, V).map(k => `<div class="lx-kpi ${k.k || ''}"${k.chart ? ' onclick="openChart()" style="cursor:pointer;"' : ''}><div class="lx-lbl">${k.l}</div><div class="v">${k.v}<small>${k.u}</small></div><div class="s">${k.s}</div></div>`).join('')}
       </div>
 
-      <div class="lx-cap">By check point <span>Tap for pour card ›</span></div>
+      <div class="lx-cap">By check point</div>
       <div class="lx-cps">
-        ${S.cps.map(c => { const share = S.received ? c.qty / S.received * 100 : 0;
-          return `<div class="lx-cp" onclick="gotoCP('${esc(c.id)}')"><div class="n">${esc(c.id)} · Pumps ${esc(c.pumps.join(', ') || '—')}</div>
-            <div class="v">${n1(c.qty)} <small>m³</small></div><div class="lx-mini"><i style="width:${share}%"></i></div>
-            <div class="s">${c.n} trucks · ${share.toFixed(0)}% of poured</div></div>`; }).join('')}
+        ${S.cps.map(c => { const share = S.received ? c.qty / S.received * 100 : 0; const rj = (S.rejByCp.find(x => x.id === c.id) || {}).n || 0;
+          return `<div class="lx-cp"><div class="n">${esc(c.id)} · Pump ${esc(c.pumps.join(', ') || '—')}</div>
+            <div class="v">${n1(c.qty)} <small>m³ · ${share.toFixed(0)}%</small></div><div class="lx-mini"><i style="width:${share}%"></i></div>
+            <div class="s">${c.n} trucks${rj ? ` · <span style="color:#dc2626;font-weight:800;">${rj} rejected</span>` : ''}</div></div>`; }).join('')}
       </div>
 
       <button class="lx-tech" type="button" onclick="toggleTech()">Technical details (QC / Engineers) ${techOpen ? '▲' : '▼'}</button>
@@ -1999,51 +2067,80 @@ function exitTV() {
   refreshUI();
 }
 window.enterTV = enterTV; window.exitTV = exitTV;
-function cumChartSVG(S, W = 360, H = 190) {
-  const L = 38, R = 8, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
-  const t0 = S.start || S.firstTs || S.now; const span = (S.end || S.now) - t0; const t1 = Math.max(S.end || 0, S.now, t0 + 3.6e6, (S.eta && S.eta - t0 < span * 1.6) ? S.eta : 0);
-  const yMax = Math.max(S.target, S.received, 1) * 1.08;
+// Time window of the pour, rounded to 30 min
+function chartRange(S) {
+  const H30 = 18e5, t0r = Math.min(...[S.start, S.firstTs].filter(Boolean), S.now);
+  const endCand = [S.end, S.lastTs, S.status === 'COMPLETED' ? 0 : S.now].filter(Boolean);
+  const t0 = Math.floor(t0r / H30) * H30, t1 = Math.max(t0 + 2 * H30, Math.ceil(Math.max(...endCand, t0r + H30) / H30) * H30);
+  return { t0, t1 };
+}
+function cumChartSVG(S, W = 360, H = 215) {
+  const L = 36, R = 10, T = 22, B = 30, pw = W - L - R, ph = H - T - B, { t0, t1 } = chartRange(S), id = 'cg' + Math.random().toString(36).slice(2, 7);
+  const top = Math.max(S.target, S.received, 1), step = top > 600 ? 100 : 50, yMax = Math.ceil(top * 1.05 / step) * step;
   const X = ts => L + (ts - t0) / (t1 - t0) * pw, Y = v => T + ph - v / yMax * ph;
-  const pts = [{ ts: t0, cum: 0 }, ...S.points.filter(p => p.ts >= t0)];
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.ts).toFixed(1)},${Y(p.cum).toFixed(1)}`).join(' ');
+  const spanH = (t1 - t0) / 3.6e6, tStep = spanH > 12 ? 7.2e6 : spanH > 6 ? 3.6e6 : 18e5;
+  let grid = '';
+  for (let v = 0; v <= yMax + 0.1; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? '#e2e8f0' : '#94a3b8'}"/><text x="${L - 4}" y="${Y(v) + 3}" font-size="8" text-anchor="end" fill="#475569" font-weight="700">${v}</text>`;
+  for (let ts = t0; ts <= t1 + 1; ts += tStep) { const lab = fmtT(new Date(ts)); grid += `<line x1="${X(ts)}" x2="${X(ts)}" y1="${T}" y2="${T + ph}" stroke="#f1f5f9"/><line x1="${X(ts)}" x2="${X(ts)}" y1="${T + ph}" y2="${T + ph + 3}" stroke="#64748b"/><text x="${X(ts)}" y="${T + ph + 12}" font-size="7.5" text-anchor="middle" fill="#475569" font-weight="${lab.endsWith(':00') ? 800 : 500}">${lab}</text>`; }
+  const pts = [{ ts: Math.min(S.firstTs || t0, S.start || S.firstTs || t0), cum: 0 }, ...S.points];
+  const endTs = S.status === 'COMPLETED' ? S.lastTs : Math.min(S.now, t1);
+  const line = [...pts.map(p => `${X(p.ts).toFixed(1)},${Y(p.cum).toFixed(1)}`), `${X(endTs).toFixed(1)},${Y(pts[pts.length - 1].cum).toFixed(1)}`];
   const last = pts[pts.length - 1];
-  let grid = ''; for (let i = 0; i <= 4; i++) { const v = yMax / 4 * i; grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${L - 3}" y="${Y(v) + 3}" font-size="7.5" text-anchor="end" fill="#64748b">${Math.round(v)}</text>`; }
-  const xl = [t0, (t0 + t1) / 2, t1].map(ts => `<text x="${X(ts)}" y="${H - 12}" font-size="7.5" text-anchor="middle" fill="#64748b">${fmtD(new Date(ts)).replace(/^\w+ /, '')}</text><text x="${X(ts)}" y="${H - 3}" font-size="7.5" text-anchor="middle" fill="#64748b">${fmtT(new Date(ts))}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${grid}${xl}
-    ${S.end && S.start ? `<line x1="${X(S.start)}" y1="${Y(0)}" x2="${X(S.end)}" y2="${Y(S.target)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(S.end) - 2}" y="${Y(S.target) - 4}" font-size="8" text-anchor="end" fill="#475569" font-weight="800">TARGET ${n1(S.target)} m³</text>` : ''}
-    <path d="${path} L${X(last.ts)},${Y(0)} L${X(t0)},${Y(0)} Z" fill="rgba(201,162,39,.18)"/>
-    <path d="${path}" fill="none" stroke="#c9a227" stroke-width="2"/>
-    <circle cx="${X(last.ts)}" cy="${Y(last.cum)}" r="3.5" fill="#c9a227"/>
-    <line x1="${X(S.now)}" x2="${X(S.now)}" y1="${T}" y2="${T + ph}" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 2"/><text x="${X(S.now)}" y="${T - 2}" font-size="7.5" text-anchor="middle" fill="#2563eb" font-weight="800">NOW</text>
-  </svg><div style="font-size:10.5px;color:#64748b;text-align:center;">Gold = actual received · Grey dashed = planned progress to target</div>`;
+  const plan = S.start && S.end ? `<polyline points="${X(S.start)},${Y(0)} ${X(S.end)},${Y(S.target)} ${X(t1)},${Y(S.target)}" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#fff;"><defs>${CONC_DEF(id)}</defs>
+    <rect x="${L}" y="4" width="10" height="4" fill="#2563eb"/><text x="${L + 14}" y="9" font-size="8" fill="#0f172a" font-weight="700">Actual (concrete)</text>
+    <line x1="${L + 100}" x2="${L + 112}" y1="6" y2="6" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4 3"/><text x="${L + 116}" y="9" font-size="8" fill="#0f172a" font-weight="700">Plan</text>
+    <text x="${W - R}" y="9" font-size="8" text-anchor="end" fill="#475569" font-weight="700">m³ · every ${tStep === 18e5 ? '30 min' : tStep / 3.6e6 + ' h'}</text>
+    ${grid}
+    ${S.target ? `<line x1="${L}" x2="${W - R}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#16a34a" stroke-width="1" opacity=".6"/><text x="${L + 3}" y="${Y(S.target) - 3}" font-size="8" fill="#15803d" font-weight="800">Target ${n1(S.target)} m³</text>` : ''}
+    <polygon points="${line.join(' ')} ${X(endTs).toFixed(1)},${Y(0)} ${X(pts[0].ts).toFixed(1)},${Y(0)}" fill="url(#${id})" opacity=".85"/>
+    ${plan}
+    <polyline points="${line.join(' ')}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="${X(endTs)}" cy="${Y(last.cum)}" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+    <text x="${Math.min(W - R - 2, X(endTs) + 5)}" y="${Y(last.cum) + (Y(last.cum) < T + 12 ? 12 : -5)}" font-size="9" font-weight="900" fill="#1d4ed8" text-anchor="${X(endTs) > W - 60 ? 'end' : 'start'}">${n1(last.cum)} m³</text>
+  </svg>`;
+}
+function hourBuckets(S) {
+  const app = records.filter(r => r.towerId === S.t.id && r.action === 'Approved'), { t0, t1 } = chartRange(S);
+  const bs = (t1 - t0) > 8 * 3.6e6 ? 3.6e6 : 18e5, out = [];
+  for (let s = t0; s < t1 && out.length < 48; s += bs) { const inH = app.filter(r => r.timestamp >= s && r.timestamp < s + bs);
+    out.push({ s, bs, q: inH.reduce((a, r) => a + (Number(r.qty) || 0), 0), n: inH.length, cps: S.cps.map(c => inH.filter(r => r.cp === c.id).reduce((a, r) => a + (Number(r.qty) || 0), 0)) }); }
+  return out.slice(-16);
+}
+function hourChartSVG(S, W = 360, H = 150) {
+  const hd = hourBuckets(S), per = hd.length ? hd[0].bs / 3.6e6 : 0.5, pr = S.plannedRate * per, L = 30, B = 26, T = 16, pw = W - L - 6, ph = H - T - B, unit = per === 1 ? 'm³/h' : 'm³ / 30 min';
+  const top = Math.max(pr, ...hd.map(h => h.q), 1), step = top > 300 ? 100 : 50, yMax = Math.ceil(top * 1.12 / step) * step, bw = pw / Math.max(1, hd.length);
+  const Y = v => T + ph - v / yMax * ph, cols = ['#2563eb', '#0ea5e9', '#8b5cf6', '#14b8a6'];
+  let g = ''; for (let v = 0; v <= yMax; v += step) g += `<line x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? '#eef2f7' : '#94a3b8'}"/><text x="${L - 4}" y="${Y(v) + 3}" font-size="7.5" text-anchor="end" fill="#475569" font-weight="700">${v}</text>`;
+  hd.forEach((h, i) => { const w = Math.min(bw - 6, 46), x = L + i * bw + (bw - w) / 2; let yb = Y(0);
+    h.cps.forEach((q, ci) => { if (!q) return; const hh = q / yMax * ph; g += `<rect x="${x}" y="${yb - hh}" width="${w}" height="${hh}" fill="${cols[ci % 4]}" ${ci ? '' : 'rx="2"'}/>`; yb -= hh; });
+    const ok = pr && h.q >= pr;
+    g += `<g onclick="hourTap(${i})" style="cursor:pointer;"><rect x="${L + i * bw}" y="${T}" width="${bw}" height="${ph + B}" fill="transparent"/></g>`;
+    if (h.q) g += `<text x="${x + w / 2}" y="${Y(h.q) - 9}" font-size="8" font-weight="900" text-anchor="middle" fill="${pr ? (ok ? '#15803d' : '#b45309') : '#0f172a'}">${h.q.toFixed(0)}</text><text x="${x + w / 2}" y="${Y(h.q) - 1.5}" font-size="6.5" text-anchor="middle" fill="#64748b">${h.n}T</text>`;
+    g += `<text x="${x + w / 2}" y="${H - 14}" font-size="7.5" text-anchor="middle" fill="#334155" font-weight="700">${fmtT(new Date(h.s))}</text>`; });
+  if (pr) g += `<line x1="${L}" x2="${W - 6}" y1="${Y(pr)}" y2="${Y(pr)}" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${W - 7}" y="${Y(pr) - 3}" font-size="8" text-anchor="end" fill="#15803d" font-weight="900">Plan ${pr.toFixed(0)} ${unit}</text>`;
+  const leg = S.cps.map((c, i) => `<rect x="${L + i * 60}" y="${H - 8}" width="8" height="6" fill="${cols[i % 4]}"/><text x="${L + i * 60 + 11}" y="${H - 2.5}" font-size="7.5" fill="#334155" font-weight="700">${esc(c.id)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#fff;">${g}${leg}</svg>`;
+}
+function hourTableHTML(S) {
+  const hd = hourBuckets(S).filter(h => h.n), pr = S.plannedRate; if (!hd.length) return '<div class="hour-info">No trucks yet</div>';
+  return `<table class="hr-tbl"><tr><th>Time</th><th>m³</th><th>Rate m³/h</th><th>Trucks</th>${S.cps.map(c => `<th>${esc(c.id)}</th>`).join('')}<th>vs plan</th></tr>${hd.map(h => { const a = new Date(h.s), b = new Date(h.s + h.bs), rate = h.q / (h.bs / 3.6e6); const vs = pr ? Math.round(rate / pr * 100) : null;
+    return `<tr><td>${fmtT(a)}–${fmtT(b)}</td><td><b>${h.q.toFixed(1)}</b></td><td>${rate.toFixed(0)}</td><td>${h.n}</td>${h.cps.map(q => `<td>${q ? q.toFixed(1) : '–'}</td>`).join('')}<td style="color:${vs === null ? '#475569' : vs >= 100 ? '#15803d' : '#b45309'};font-weight:800;">${vs === null ? '—' : vs + '%'}</td></tr>`; }).join('')}</table>`;
 }
 function renderChart() {
   const S = lastStats || computeStats(getActiveTower());
   $('chartTitle').textContent = `📈 Pour Rate • ${S.t.name}`;
-  $('cumGraph').innerHTML = cumChartSVG(S);
-  const now = new Date(); now.setMinutes(0, 0, 0); hourData = [];
-  const app = records.filter(r => r.towerId === S.t.id && r.action === 'Approved');
-  for (let i = 11; i >= 0; i--) { const s = now.getTime() - i * 3600000; const inH = app.filter(r => r.timestamp >= s && r.timestamp < s + 3600000);
-    hourData.push({ s, q: inH.reduce((a, r) => a + (Number(r.qty) || 0), 0), n: inH.length }); }
-  const planRate = S.plannedRate, base = Math.max(planRate, ...hourData.map(h => h.q), 1); const showReq = S.requiredRate && S.requiredRate <= base * 1.6; const maxQ = Math.max(base, showReq ? S.requiredRate : 0), W = 360, H = 100, bw = W / 12;
-  const yy = v => H - 14 - (v / maxQ) * (H - 24);
-  $('hourGraph').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-    ${hourData.map((h, i) => { const bh = (h.q / maxQ) * (H - 24); const col = h.q >= planRate && h.q > 0 ? '#10b981' : '#2563eb';
-      return `<g onclick="hourTap(${i})" style="cursor:pointer;"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>
-      <rect x="${i * bw + 3}" y="${H - 14 - bh}" width="${bw - 6}" height="${Math.max(1, bh)}" rx="3" fill="${col}"/>
-      <text x="${i * bw + bw / 2}" y="${H - 3}" font-size="8" text-anchor="middle" fill="#64748b">${String(new Date(h.s).getHours()).padStart(2, '0')}</text>
-      ${h.q ? `<text x="${i * bw + bw / 2}" y="${H - 17 - bh}" font-size="7.5" font-weight="800" text-anchor="middle" fill="#0f172a">${h.q.toFixed(0)}</text>` : ''}</g>`; }).join('')}
-    ${planRate ? `<line x1="0" x2="${W}" y1="${yy(planRate)}" y2="${yy(planRate)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${W - 2}" y="${yy(planRate) - 3}" font-size="8" text-anchor="end" fill="#b45309" font-weight="800">Plan ${planRate.toFixed(0)}</text>` : ''}
-    ${showReq ? `<line x1="0" x2="${W}" y1="${yy(S.requiredRate)}" y2="${yy(S.requiredRate)}" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 3"/><text x="2" y="${yy(S.requiredRate) - 3}" font-size="8" fill="#dc2626" font-weight="800">Required ${S.requiredRate.toFixed(0)}</text>` : ''}
-  </svg>${S.requiredRate && !showReq ? `<div class="hour-info" style="color:#dc2626;">Required rate ${S.requiredRate.toFixed(0)} m³/h (off scale)</div>` : ''}`;
+  $('cumGraph').innerHTML = rateRow(S).replace('class="lx-rate"', 'class="lx-rate light"') + cumChartSVG(S);
+  hourData = hourBuckets(S);
+  $('hourGraph').innerHTML = hourChartSVG(S) + hourTableHTML(S);
   const per = S.target / Math.max(1, S.cps.length);
   $('cpProgress').innerHTML = S.cps.map(c => { const p = per ? Math.min(100, c.qty / per * 100) : 0;
-    return `<div class="prog-row" onclick="closeModal('chartModal');gotoCP('${esc(c.id)}')"><div class="prog-name">${esc(c.id)}<small>Pumps ${esc(c.pumps.join(',') || '—')}</small></div>
+    return `<div class="prog-row"><div class="prog-name">${esc(c.id)}<small>Pump ${esc(c.pumps.join(',') || '—')}</small></div>
       <div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div><div class="prog-txt">${c.qty.toFixed(0)} m³ • ${c.n}T</div></div>`; }).join('');
 }
 window.openChart = () => { renderChart(); openModal('chartModal'); };
-window.hourTap = i => { const h = hourData[i]; if (!h) return; const a = new Date(h.s), b = new Date(h.s + 3600000);
-  $('hourInfo').textContent = `${String(a.getHours()).padStart(2,'0')}:00–${String(b.getHours()).padStart(2,'0')}:00 → ${h.q.toFixed(1)} m³ • ${h.n} truck(s)`; };
+window.hourTap = i => { const h = hourData[i]; if (!h) return; const a = new Date(h.s), b = new Date(h.s + (h.bs || 3600000)), S = lastStats;
+  $('hourInfo').textContent = `${fmtT(a)}–${fmtT(b)} → ${h.q.toFixed(1)} m³ • ${h.n} truck(s)` + (S ? ' • ' + S.cps.map((c, k) => `${c.id} ${h.cps[k].toFixed(1)}`).join(' / ') : ''); };
 
 /* WhatsApp status as image (canvas) */
 function hatchPattern(g, sc = 2) {
@@ -2053,49 +2150,63 @@ function hatchPattern(g, sc = 2) {
   q.strokeStyle = '#475569'; q.lineWidth = .9; [[14,8,3,5],[2,11,2.5,4],[8,19.5,2,3.5]].forEach(([x,y,hw,h]) => { q.beginPath(); q.moveTo(x, y); q.lineTo(x + hw, y + h); q.lineTo(x - hw, y + h); q.closePath(); q.stroke(); });
   return g.createPattern(pc, 'repeat');
 }
+const svgImg = svg => loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
 async function buildStatusImage() {
-  const S = computeStats(getActiveTower()), t = S.t, m = activeMix();
-  const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = 3000; const g = c.getContext('2d');
+  const S = computeStats(getActiveTower()), t = S.t, m = activeMix(), V = verdictOf(S), K = kpiList(S, V);
+  const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = 4200; const g = c.getContext('2d');
   const NAVY = '#0f2238', F = 'Helvetica, Arial, sans-serif';
-  const txt = (s, x, y, size, col, w = 700, align = 'left') => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; g.fillText(s, x, y); };
+  const txt = (s, x, y, size, col, w = 700, align = 'left', maxW) => { g.font = `${w} ${size}px ${F}`; g.fillStyle = col; g.textAlign = align; maxW ? g.fillText(s, x, y, maxW) : g.fillText(s, x, y); };
   const rr = (x, y, w, h, r, fill, stroke, lw = 2) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
-  g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height);
+  g.fillStyle = '#f4f6fb'; g.fillRect(0, 0, W, c.height);
   // header
-  g.fillStyle = NAVY; g.fillRect(0, 0, W, 210);
-  try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(44, 40, 130, 130, 22); g.clip(); g.drawImage(li, 44, 40, 130, 130); g.restore(); } catch {}
-  txt('SOBHA CENTRAL', 200, 88, 48, '#fff', 900); txt('CONCRETE POUR STATUS', 200, 132, 26, '#d9bd86', 800);
-
-  txt(fmtD(new Date()), W - 44, 86, 30, '#fff', 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 44, 128, 28, '#6ee7b7', 800, 'right');
-  txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 44, 168, 24, '#cbd5e1', 600, 'right');
-  let y = 262; txt(pourTitle(t).slice(0, 60), 44, y, 34, '#0f2238', 900); y += 44;
-  txt(`${t.grade}${m ? '  •  ' + m.name : ''}${S.lastPlant ? '  •  ' + S.lastPlant : ''}`.slice(0, 70), 44, y, 28, '#334155', 700); y += 40;
-  // pour tube
-  rr(30, y, W - 60, 300, 20, '#f8fafc', '#e2e8f0');
-  txt('CONCRETE COMPLETED', 64, y + 54, 26, '#64748b', 800); txt(`${S.pct.toFixed(1)}%`, 64, y + 140, 92, NAVY, 900);
-  txt('POURED / TARGET', W - 64, y + 60, 24, '#64748b', 800, 'right'); txt(`${n1(S.received)} / ${n1(S.target)} m³`, W - 64, y + 110, 40, NAVY, 900, 'right');
-  txt(`Balance ${n1(S.balance)} m³ • ${S.trucks} trucks`, W - 64, y + 146, 24, '#475569', 700, 'right');
-  { const tx = 64, ty = y + 185, tw2 = W - 128, th = 70, p = Math.max(0, Math.min(100, S.pct)), fw = p > 0 ? Math.max(10, tw2 * p / 100) : 0;
-    rr(tx, ty, tw2, th, 35, '#fff');
-    if (fw) { g.save(); g.beginPath(); g.roundRect(tx, ty, tw2, th, 35); g.clip(); g.fillStyle = hatchPattern(g, 3); g.fillRect(tx, ty, fw, th); g.fillStyle = NAVY; g.fillRect(tx + fw - 3, ty, 6, th); g.restore(); }
-    rr(tx, ty, tw2, th, 35, null, NAVY, 5);
-    if (S.totalH) { const px = tx + tw2 * S.timePct / 100; g.setLineDash([10, 6]); g.strokeStyle = '#f59e0b'; g.lineWidth = 4; g.beginPath(); g.moveTo(px, ty - 14); g.lineTo(px, ty + th + 4); g.stroke(); g.setLineDash([]); txt('PLAN NOW', Math.min(W - 110, Math.max(110, px)), ty - 20, 20, '#b45309', 900, 'center'); }
-    [0, 25, 50, 75, 100].forEach(v => { const px = tx + tw2 * v / 100; txt(`${v}%`, Math.min(W - 50, Math.max(50, px)), ty + th + 32, 20, '#475569', 700, 'center'); }); }
-  y += 330;
-  // tiles
-  const tw = (W - 60 - 30) / 2; const tile = (x, yy, lbl, val, unit, sub, col) => { const vc = { '#0f2238':'#14213d', '#16a34a':'#2f7d5b', '#f59e0b':'#b7791f', '#dc2626':'#b23a3a', '#2563eb':'#14213d' }[col] || col;
-    rr(x, yy, tw, 170, 16, '#fff', '#e6e2da', 2);
-    txt(lbl, x + 32, yy + 46, 22, '#8a92a3', 700); txt(val, x + 32, yy + 112, 58, vc, 600); g.font = `600 58px ${F}`; const vw = g.measureText(val).width; txt(unit, x + 42 + vw, yy + 112, 26, '#8a92a3', 600); txt(sub, x + 32, yy + 150, 22, '#4a5468', 500); };
-  tile(30, y, 'POURED', n1(S.received), 'm³', `${S.trucks} trucks approved`, '#16a34a'); tile(60 + tw, y, 'BALANCE', n1(S.balance), 'm³', `≈ ${S.truckLeft} trucks`, '#f59e0b');
-  y += 190; tile(30, y, 'TARGET FINISH', S.end ? fmtT(new Date(S.end)) : '—', '', S.end ? fmtD(new Date(S.end)) : '', NAVY); tile(60 + tw, y, 'TIME LEFT', S.timeLeftH !== null ? (S.timeLeftH > 0 ? S.timeLeftH.toFixed(1) : '0') : '—', 'h', `${S.ahead >= 0 ? '+' : ''}${n1(S.ahead)} m³ vs plan`, S.ahead >= 0 ? '#16a34a' : '#dc2626');
-  y += 190; tile(30, y, 'RATE NOW (60 MIN)', S.rate60.toFixed(0), 'm³/h', `plan ${S.plannedRate.toFixed(0)} m³/h`, '#2563eb'); tile(60 + tw, y, 'NEED TO FINISH ON TIME', S.requiredRate !== null && S.timeLeftH > 0.25 ? S.requiredRate.toFixed(0) : '—', 'm³/h', S.timeLeftH !== null && S.timeLeftH <= 0.25 ? 'target time passed' : 'required rate', '#dc2626');
-  y += 190; rr(30, y, W - 60, 120, 16, '#eff6ff', '#bfdbfe'); txt('FORECAST FINISH', 64, y + 46, 24, '#1e40af', 800); txt(S.eta ? fmtDT(new Date(S.eta)) : '—', 64, y + 96, 44, NAVY, 900);
-  txt(`Rejected ${S.rejected}  •  Mix NOT OK ${S.notOk}`, W - 64, y + 80, 26, S.rejected || S.notOk ? '#b91c1c' : '#475569', 800, 'right');
-  y += 150; txt('CHECK POINT-WISE RECEIVED', 44, y, 26, NAVY, 900); y += 20;
-  S.cps.forEach(cp => { const pp = S.received ? cp.qty / S.received : 0; rr(30, y, W - 60, 110, 14, '#fff', '#e2e8f0');
-    txt(`${cp.id}  •  Pumps ${cp.pumps.join(', ') || '—'}`, 60, y + 42, 26, '#334155', 800); txt(`${n1(cp.qty)} m³`, W - 60, y + 46, 36, NAVY, 900, 'right');
-    rr(60, y + 64, W - 360, 18, 9, '#e2e8f0'); if (pp) rr(60, y + 64, Math.max(18, (W - 360) * pp), 18, 9, '#14213d'); txt(`${cp.n} trucks • ${(pp * 100).toFixed(0)}%`, W - 60, y + 86, 22, '#64748b', 600, 'right'); y += 125; });
-  y += 10; txt(`Generated ${new Date().toLocaleString('en-GB')} • Sobha Central Pour Tracker`, W / 2, y + 20, 20, '#94a3b8', 500, 'center');
-  const finalH = y + 50; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.fillStyle = '#fff'; og.fillRect(0, 0, W, finalH); og.drawImage(c, 0, 0);
+  g.fillStyle = NAVY; g.fillRect(0, 0, W, 190);
+  try { const li = await loadImg(LOGO); g.save(); g.beginPath(); g.roundRect(40, 34, 120, 120, 22); g.clip(); g.drawImage(li, 40, 34, 120, 120); g.restore(); } catch {}
+  txt('SOBHA CENTRAL', 186, 86, 46, '#fff', 900); txt('LIVE CONCRETE POUR STATUS', 186, 128, 24, '#fbbf24', 800);
+  txt(fmtD(new Date()), W - 40, 78, 28, '#fff', 800, 'right'); txt(`● LIVE ${fmtT(new Date())}`, W - 40, 118, 28, '#4ade80', 800, 'right');
+  txt(`Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}`, W - 40, 156, 24, '#cbd5e1', 600, 'right');
+  let y = 246; txt(pourTitle(t), 40, y, 44, NAVY, 900, 'left', W - 80); y += 42;
+  txt(`${t.grade}${m ? '  ·  ' + m.name : ''}${S.lastPlant ? '  ·  ' + S.lastPlant : ''}`, 40, y, 26, '#334155', 700, 'left', W - 80); y += 26;
+  // verdict
+  const vc = V.k === 'ok' ? ['#dcfce7', '#16a34a', '#14532d'] : V.k === 'bad' ? ['#fee2e2', '#dc2626', '#7f1d1d'] : ['#e0e7ff', '#4f46e5', '#312e81'];
+  rr(40, y, W - 80, 96, 18, vc[0]); g.fillStyle = vc[1]; g.fillRect(40, y, 10, 96);
+  txt(V.txt, 74, y + 44, 34, vc[2], 900); txt(V.sub, 74, y + 80, 22, vc[2], 600, 'left', W - 140); y += 120;
+  // hero
+  const hh = 560, grd = g.createLinearGradient(40, y, W - 40, y + hh); grd.addColorStop(0, '#2a56c6'); grd.addColorStop(.5, '#173b8f'); grd.addColorStop(1, '#0c1f52');
+  rr(40, y, W - 80, hh, 34, grd);
+  txt('CONCRETE POURED', 84, y + 62, 24, '#bcd4ff', 800); txt(`${Math.min(100, S.pct).toFixed(1)}`, 80, y + 178, 120, '#fff', 900); g.font = `900 120px ${F}`; const pw2 = g.measureText(`${Math.min(100, S.pct).toFixed(1)}`).width; txt('%', 88 + pw2, y + 178, 52, '#ffd65a', 900);
+  txt('SITE DELIVERED', W - 84, y + 62, 24, '#bcd4ff', 800, 'right'); txt(`${n1(S.received)} m³`, W - 84, y + 132, 64, '#ffd65a', 900, 'right'); txt(`of ${n1(S.target)} m³ · ${S.trucks} trucks`, W - 84, y + 174, 26, '#dbe7ff', 700, 'right');
+  try { const bar = await svgImg(concreteBarSVG(S.pct, true, 340)); g.drawImage(bar, 70, y + 205, W - 140, (W - 140) * 46 / 340); } catch {}
+  { const ry = y + 365, pr = S.plannedRate, ar = S.trucks ? S.actualRate : 0, cmp = pr && ar ? Math.round((ar - pr) / pr * 100) : null;
+    rr(70, ry, W - 140, 170, 22, 'rgba(255,255,255,.09)', 'rgba(255,255,255,.22)', 2);
+    txt('POUR RATING', 100, ry + 36, 22, '#bcd4ff', 800); if (cmp !== null) txt(`${cmp >= 0 ? '+' : ''}${cmp}% vs plan`, W - 100, ry + 36, 24, cmp >= -5 ? '#4ade80' : '#fca5a5', 900, 'right');
+    g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(W / 2, ry + 52, 2, 100);
+    [[W / 4 + 20, 'Planned', pr, S.start && S.end ? fmtT(new Date(S.start)) + ' → ' + fmtT(new Date(S.end)) : 'plan not set'], [W * 3 / 4 - 20, 'Actual', ar, S.firstTs ? fmtT(new Date(S.firstTs)) + ' → ' + (S.doneTs ? fmtT(new Date(S.doneTs)) : 'now') : 'waiting']].forEach(([cx, l, v, sub]) => {
+      txt(l, cx, ry + 74, 24, '#dbe7ff', 700, 'center'); txt(`${v ? v.toFixed(0) : '—'} m³/h`, cx, ry + 120, 44, '#fff', 900, 'center'); txt(sub, cx, ry + 154, 22, '#bcd4ff', 600, 'center'); }); }
+  y += hh + 24;
+  // KPI tiles
+  const tw = (W - 100) / 2, tc = ['#0ea5e9', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#f97316'];
+  K.forEach((k, i) => { const x = 40 + (i % 2) * (tw + 20), yy = y + Math.floor(i / 2) * 190;
+    rr(x, yy, tw, 170, 20, '#fff', '#e2e8f0'); g.save(); g.beginPath(); g.roundRect(x, yy, tw, 170, 20); g.clip(); g.fillStyle = tc[i]; g.fillRect(x, yy, tw, 8); g.restore();
+    txt(k.l.toUpperCase(), x + 26, yy + 48, 21, '#475569', 800);
+    const col = k.k === 'bad' ? '#dc2626' : k.k === 'warn' ? '#d97706' : k.k === 'good' ? '#059669' : '#0b1b3f';
+    txt(String(k.v), x + 26, yy + 112, 54, col, 900); g.font = `900 54px ${F}`; const vw = g.measureText(String(k.v)).width; if (k.u) txt(k.u, x + 34 + vw, yy + 112, 24, '#64748b', 700);
+    txt(String(k.s).replace(' · chart ›', ''), x + 26, yy + 148, 20, '#334155', 600, 'left', tw - 46); });
+  y += 3 * 190 + 10;
+  // check points
+  txt('BY CHECK POINT', 44, y + 10, 26, NAVY, 900); y += 30;
+  const cw = (W - 80 - 20 * (S.cps.length - 1)) / Math.max(1, S.cps.length);
+  if (S.cps.length <= 3) { S.cps.forEach((cp, i) => { const x = 40 + i * (cw + 20), sh = S.received ? cp.qty / S.received : 0, rj = (S.rejByCp.find(r => r.id === cp.id) || {}).n || 0;
+      rr(x, y, cw, 160, 20, '#fff', '#e2e8f0'); txt(`${cp.id} · Pump ${cp.pumps.join(', ') || '—'}`, x + 24, y + 42, 22, '#1e3a8a', 800, 'left', cw - 40);
+      txt(`${n1(cp.qty)} m³`, x + 24, y + 96, 44, '#0b1b3f', 900); txt(`${(sh * 100).toFixed(0)}%`, x + cw - 24, y + 96, 26, '#475569', 800, 'right');
+      rr(x + 24, y + 112, cw - 48, 12, 6, '#e2e8f0'); if (sh) rr(x + 24, y + 112, Math.max(12, (cw - 48) * sh), 12, 6, '#2563eb');
+      txt(`${cp.n} trucks${rj ? ' · ' + rj + ' rejected' : ''}`, x + 24, y + 148, 20, rj ? '#dc2626' : '#475569', 700); }); y += 184; }
+  else { S.cps.forEach(cp => { const sh = S.received ? cp.qty / S.received : 0; rr(40, y, W - 80, 80, 16, '#fff', '#e2e8f0'); txt(`${cp.id} · Pump ${cp.pumps.join(', ') || '—'}`, 64, y + 48, 24, '#1e3a8a', 800); txt(`${n1(cp.qty)} m³ · ${cp.n} T · ${(sh * 100).toFixed(0)}%`, W - 64, y + 48, 26, '#0b1b3f', 900, 'right'); y += 92; }); y += 10; }
+  // charts (same drawings as the app)
+  for (const [title, svg, ratio] of [['CONCRETE RECEIVED VS PLAN', cumChartSVG(S), 215 / 360], ['POUR RATE EVERY 30 MIN (m³, by check point)', hourChartSVG(S), 150 / 360]]) {
+    const ch = (W - 120) * ratio; rr(40, y, W - 80, ch + 80, 20, '#fff', '#e2e8f0'); txt(title, 64, y + 46, 24, NAVY, 900);
+    try { const im = await svgImg(svg); g.drawImage(im, 60, y + 62, W - 120, ch); } catch {} y += ch + 100; }
+  txt(`Generated ${new Date().toLocaleString('en-GB')} • Sobha Central Pour Tracker`, W / 2, y + 16, 20, '#64748b', 600, 'center');
+  const finalH = y + 44; const out = document.createElement('canvas'); out.width = W; out.height = finalH; const og = out.getContext('2d'); og.drawImage(c, 0, 0);
   return new Promise(res => out.toBlob(b => res(b), 'image/png'));
 }
 async function shareStatusImage() {
@@ -2342,6 +2453,17 @@ function updateThumbs() {
   $('ticketThumb').innerHTML = ticket?.final ? `<img src="${ticket.final}"><span class="thumb-tag">✓</span><button class="thumb-del" type="button" onclick="clearTicket(event)">×</button>` : 'No<br>Ticket';
   $('testThumb').innerHTML = currentTestPhotos.length ? `<img src="${currentTestPhotos[0]}"><span class="thumb-tag">${currentTestPhotos.length}</span><button class="thumb-del" type="button" onclick="clearTests(event)">×</button>` : 'No<br>Photo';
 }
+window.clearTicketBox = () => {
+  if (!confirm('Clear all delivery-ticket values (purple box + batch weights)?')) return;
+  ['fNote','fTruck','fQty','fGrade','fPlantName','fPlantNo','fBatch'].forEach(id => { const el = $(id); if (el) { el.value = ''; el.classList.remove('ai-filled'); } });
+  currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = []; renderCompare(); updateAutoFields(); toast('Ticket values cleared');
+};
+window.clearSiteBox = () => {
+  if (!confirm('Clear all site QC values (yellow box)?')) return;
+  ['fIn','fStart','fEnd','fSlump','fTemp','fCubes','fCubeId','fRemarks'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  $('fMixOverride').value = ''; if ($('fPump').options.length) $('fPump').selectedIndex = 0;
+  $('stOk').click(); updateAutoFields(); toast('Site values cleared');
+};
 window.clearTicket = e => { e.stopPropagation(); ticket = null; currentBatchItems = {}; currentTicketDesign = {}; currentMaterials = []; renderCompare(); updateThumbs(); $('ocrStatus').textContent = 'AI Auto-Fill: Ready'; $('ocrStatus').className = 'badge badge-purple'; };
 window.clearTests = e => { e.stopPropagation(); currentTestPhotos = []; updateThumbs(); };
 let cropTimer = null;
@@ -2621,7 +2743,7 @@ function updateNetworkUI() { const p = $('netPill'); if (navigator.onLine) { p.c
 function openAdmin() {
   $('admRole').value = currentRole; $('admRecoveryCode').value = recoveryCode;
   $('pinOwner').value = rolePins.Owner || ''; $('pinQC').value = rolePins.QC || ''; $('pinTech').value = rolePins.Tech || ''; $('pinManager').value = rolePins.Manager || '';
-  $('admKeyMistral').value = aiKeys.mistral || ''; $('admKeyGroq').value = aiKeys.groq || ''; $('admKeyOpenrouter').value = aiKeys.openrouter || ''; $('admPhoneOcr').checked = phoneOcr; $('aiTestResult').textContent = '';
+  $('admKeyGroq').value = aiKeys.groq || ''; $('admKeyOpenrouter').value = aiKeys.openrouter || ''; $('admPhoneOcr').checked = phoneOcr; $('aiTestResult').textContent = '';
   $('admGeminiKey').value = geminiKey; $('admGeminiModel').value = geminiModel; $('admShareAi').checked = shareAiKey; $('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
   openModal('adminModal');
 }
@@ -2675,7 +2797,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('testKeyBtn').onclick = async () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); saveConfig(); busy(true, 'Testing AI…');
     try { const r = await callGemini([{ text:'Return JSON {"ok":true}' }], 20000); toast(r.ok ? `✅ AI working (${geminiModel})` : 'AI replied'); $('admGeminiModel').value = geminiModel; }
     catch (e) { toast('❌ ' + (e.message || 'AI error').slice(0, 120)); } busy(false); };
-  const readBackup = () => { aiKeys = { mistral: $('admKeyMistral').value.trim(), groq: $('admKeyGroq').value.trim(), openrouter: $('admKeyOpenrouter').value.trim() }; phoneOcr = $('admPhoneOcr').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
+  const readBackup = () => { aiKeys = { mistral: '', groq: $('admKeyGroq').value.trim(), openrouter: $('admKeyOpenrouter').value.trim() }; phoneOcr = $('admPhoneOcr').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
   $('saveBackupBtn').onclick = () => { readBackup(); toast('Backup AI saved' + (shareAiKey ? ' – shared with team' : '')); };
   $('testBackupBtn').onclick = async () => {
     readBackup(); geminiKey = $('admGeminiKey').value.trim(); const box = $('aiTestResult'); box.textContent = 'Testing…'; busy(true, 'Testing every AI…');
@@ -2684,7 +2806,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const img = c.toDataURL('image/jpeg', 0.9), pr = 'Read the picture. Return ONLY JSON {"text":"the text you see"}', lines = [];
     const ok = r => /416/.test(JSON.stringify(r || {}));
     if (geminiKey) { try { const r = await callGemini([{ text: pr }, { inline_data:{ mime_type:'image/jpeg', data: img.split(',')[1] } }], 20000, 30000); lines.push(`Gemini: ${ok(r) ? '✅ working' : '⚠ replied'}`); } catch (e) { lines.push('Gemini: ❌ ' + String(e.message).split('.')[0]); } } else lines.push('Gemini: – no key');
-    for (const pv of ['mistral','groq','openrouter']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
+    for (const pv of ['groq','openrouter']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
       try { const x = await callOpenAIStyle(pv, pr, img, 25000); lines.push(`${AI_PROVIDERS[pv].name}: ${ok(x.r) ? '✅ working' : '⚠ replied'} (${x.model})`); } catch (e) { lines.push(`${AI_PROVIDERS[pv].name}: ❌ ${String(e.message).replace(AI_PROVIDERS[pv].name + ': ', '').slice(0, 90)}`); } }
     if (phoneOcr) { try { const t = await phoneOcrText(img); lines.push(`Phone OCR: ${/416/.test(t) ? '✅ working' : '⚠ read "' + t.trim().slice(0, 20) + '"'}`); } catch { lines.push('Phone OCR: ❌ could not download (needs internet once)'); } }
     box.textContent = lines.join('\n'); busy(false);
