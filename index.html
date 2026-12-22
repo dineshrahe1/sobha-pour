@@ -439,7 +439,7 @@
   .tv-exit { color:#d6e4ff; border-color:rgba(150,190,255,.5); }
   .tv-exit.tv-fs { color:#1a1a1a; background:#ffd65a; border-color:#ffd65a; font-weight:800; font-size:1.8vh; animation:tvblink 2s ease-in-out infinite; }
   @keyframes tvblink { 50% { opacity:.55; } }
-  #tvMode.fs .tv-fs { display:none; }
+  #tvMode.fs .tv-fs { display:none; } #tvMode.fs #tvExit { margin-left:auto !important; }
   #tvMode.idle { cursor:none; } #tvMode.idle .tv-exit { opacity:0; }
   @media (orientation:portrait) {
     #tvMode.on { display:block; overflow-y:auto; padding:2vh 4vw 0; -webkit-overflow-scrolling:touch; }
@@ -1623,7 +1623,7 @@ function kpiList(S, V) {
   return [
     { l:'Still to pour', v:n1(S.balance), u:'m³', s:`≈ ${S.truckLeft.toLocaleString()} more trucks` },
     { l:'Trucks received', v:S.trucks, u:'', s:`${S.avgLoad.toFixed(1)} m³ avg load` },
-    { l:'Pour speed now', v:S.rate60.toFixed(0), u:'m³/h', s:`Plan ${S.plannedRate.toFixed(0)} m³/h`, k: slow ? 'warn' : '', chart:true },
+    { l:'Pour speed now', v:S.rate60.toFixed(0), u:'m³/h', s: S.plannedRate ? `Plan ${S.plannedRate.toFixed(0)} m³/h` : `Avg ${S.avgRate.toFixed(0)} m³/h`, k: slow ? 'warn' : '', chart:true },
     { l:'Planned finish', v:S.end ? fmtT(new Date(S.end)) : '—', u:'', s:S.end ? fmtD(new Date(S.end)) : 'Not set' },
     { l:'Expected finish', v:V.done ? 'Done' : V.etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta)), u:'', s:V.done ? 'Completed' : V.etaUnreal ? 'Too slow – add trucks' : S.eta ? fmtD(new Date(S.eta)) : 'Waiting', k: V.done || V.k === 'ok' ? 'good' : V.k === 'bad' ? 'bad' : '' },
     { l:'Quality issues', v:S.rejected + S.notOk, u:'', s:`${S.rejected} rejected · ${S.notOk} mix not OK`, k:(S.rejected || S.notOk) ? 'bad' : '' }
@@ -2008,9 +2008,9 @@ function renderManage(formTowerId) {
         <datalist id="dlLocs">${[...new Set([...locations, ...STD_LOCATIONS])].map(o => `<option value="${esc(o)}">`).join('')}</datalist>
         <div class="field"><label>Pour Name (auto if blank)</label><input id="twName" value="${esc(f.name)}" placeholder="e.g. Tower 4 Raft"></div>
         <div class="field"><label>Grade</label><input id="twGrade" value="${esc(f.grade)}"></div>
-        <div class="field"><label>Planned Qty (m³)</label><input id="twQty" type="number" step="0.01" value="${esc(f.plannedQty)}"></div>
-        <div class="field"><label>Planned Start</label><input id="twStart" type="datetime-local" value="${esc(f.planStart || '')}"></div>
-        <div class="field"><label>Planned End</label><input id="twEnd" type="datetime-local" value="${esc(f.planEnd || '')}"></div>
+        <div class="field"><label>Planned Qty (m³, optional)</label><input id="twQty" type="number" step="0.01" value="${esc(f.plannedQty)}"></div>
+        <div class="field"><label>Planned Start (optional)</label><div style="display:flex;gap:6px;"><input id="twStart" type="datetime-local" style="flex:1;min-width:0;" value="${esc(f.planStart || '')}"><button type="button" class="pbtn" title="Clear" style="flex-shrink:0;padding:0 12px;" onclick="$('twStart').value=''">✕</button></div></div>
+        <div class="field"><label>Planned End (optional)</label><div style="display:flex;gap:6px;"><input id="twEnd" type="datetime-local" style="flex:1;min-width:0;" value="${esc(f.planEnd || '')}"><button type="button" class="pbtn" title="Clear" style="flex-shrink:0;padding:0 12px;" onclick="$('twEnd').value=''">✕</button></div></div>
       </div>
       <button class="pbtn pbtn-green" style="width:100%;height:32px;margin-top:6px;font-size:11px;" type="button" onclick="saveTowerForm('${isNew ? '' : f.id}')">💾 Save Concrete Pour</button></div>`;
   }
