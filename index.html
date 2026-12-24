@@ -1938,7 +1938,8 @@ async function syncWithCloud(silent) {
       const rr = remote[k]; if (!rr?.id) continue;
       const loc = records.find(x => x.id === rr.id);
       if (!loc) {
-        let ph = {}; if (rr.hasPhotos) { try { ph = await (await fetch(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
+        let ph = {}; const tvOnly = TV_URL || $('tvMode').classList.contains('on');   // the TV never shows photos: skip the heavy download so numbers update fast
+        if (rr.hasPhotos && !tvOnly) { try { ph = await (await fetch(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
         const rec = { ...rr, ticketPhoto: rr.ticketPhoto || ph.ticketPhoto || null, testPhotos: rr.testPhotos || ph.testPhotos || [], _synced: true };
         records.push(rec); await saveRecordDB(rec); added++;
       } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) {
@@ -2258,7 +2259,7 @@ async function enterTV() {
   await tvGoFull();
   tvKeepAwake(); tvTick(); tvRotate();
   tvTimers = [setInterval(tvTick, 1000), setInterval(tvRotate, 8000),
-    setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 20000)];
+    setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 12000)];
 }
 async function tvGoFull() {
   const el = document.documentElement, fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.msRequestFullscreen;
@@ -3130,6 +3131,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!canAdd()) return; if (pourLocked()) return toast('🔒 This pour is locked (Owner / QC can unlock)'); if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
     if (!ticket && !currentTestPhotos.length && !['fNote','fTruck','fQty','fSlump','fTemp','fRemarks','fCubeId'].some(id => $(id).value.trim())) return toast('Nothing to save yet');
     const qv = num($('fQty').value); if (qv > 15 && !confirm(`Quantity is ${qv} m³ for one truck – is that correct?`)) return;
+    { const dn = $('fNote').value.trim().replace(/\s+/g, '');
+      if (dn) { const dup = records.find(r => r.towerId === activeTowerId && String(r.delNote || '').replace(/\s+/g, '') === dn);
+        if (dup && !confirm(`⚠️ Delivery note ${dn} is already saved in this pour (${dup.cp}, truck ${dup.truckNo || '—'}, ${new Date(dup.timestamp).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })}).\n\nSave it again?`)) return; }
+      const g = $('fGrade').value.trim().replace(/\s+/g, '').toUpperCase(), tg = String(towers.find(t => t.id === activeTowerId)?.grade || '').replace(/\s+/g, '').toUpperCase();
+      if (g && tg && !g.includes(tg) && !tg.includes(g) && !confirm(`⚠️ Ticket grade ${$('fGrade').value.trim()} is not the pour grade ${tg}.\n\nSave anyway?`)) return; }
     if (ticket && !ticket.final) await finalizeTicket();
     const ev = evalMix(currentFormRec()); const ov = $('fMixOverride').value;
     const rec = {
