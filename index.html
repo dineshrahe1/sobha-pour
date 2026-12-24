@@ -1052,6 +1052,7 @@ function aiStatusText() {
 }
 const nextUtcMidnight = () => { const d = new Date(); d.setUTCHours(24, 0, 0, 0); return d.getTime(); };
 const nextPacificMidnight = () => { const d = new Date(); d.setUTCHours(8, 0, 0, 0); if (d.getTime() <= Date.now()) d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); };
+const plainGen = new Set();
 const noThink = new Set();  // models that refuse thinkingBudget:0
 
 const DEFAULT_TOWERS = [
@@ -1203,7 +1204,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.7';
+const APP_VER = '2026-12-24.8';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1668,10 +1669,12 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
           method:'POST', signal: ctrl.signal, headers:{ 'Content-Type':'application/json' },
-          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ responseMimeType:'application/json', temperature:0, ...(noThink.has(model) ? {} : { thinkingConfig:{ thinkingBudget:0 } }) } })
+          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ ...(plainGen.has(model) ? {} : { responseMimeType:'application/json' }), temperature:0, ...(noThink.has(model) ? {} : { thinkingConfig:{ thinkingBudget:0 } }) } })
         });
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
-        if (!res.ok && !noThink.has(model) && /thinking/i.test(j?.error?.message || '')) { noThink.add(model); i--; continue; }  // model must think: ask again without the switch
+        if (!res.ok && !noThink.has(model) && /thinking|invalid argument/i.test(j?.error?.message || '')) { noThink.add(model); i--; continue; }  // model refuses the 'no thinking' switch
+        if (!res.ok && res.status === 400 && !plainGen.has(model) && /invalid argument/i.test(j?.error?.message || '')) { plainGen.add(model); i--; continue; }
+        if (!res.ok && res.status === 400 && /invalid argument/i.test(j?.error?.message || '')) aiDead.set('g:' + model, Date.now() + 3.6e6);   // still refused: skip this model for 1 h  // model must think: ask again without the switch
         const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
         if (res.ok && txt) { try { localStorage.setItem('horizon_gemini_model', model); } catch {} geminiModel = model; return parseJsonLoose(txt); }  // a busy-time fallback (e.g. lite) is NOT saved: next scan tries the best model first
         const msg = j?.error?.message || `HTTP ${res.status}`;
