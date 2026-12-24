@@ -1255,7 +1255,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.20';
+const APP_VER = '2026-12-24.21';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1709,6 +1709,8 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
   let cands = [...new Set([...lite, ...AI_MODELS])].filter(m => !aiDead.get('g:' + m) && aiPaceOk(m));
   if (!cands.length) throw Object.assign(new Error(AI_MODELS.some(m => { try { const v = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}')['g:' + m]; return v && v - Date.now() < 120000; } catch { return false; } }) ? 'Gemini busy this minute' : 'Gemini free limit used up today'), { used: true });
   const dead = new Set(); let lastErr = '', busyErr = '', quotaErr = ''; const t0 = Date.now();
+  const why = [], sn = m => m.replace(/gemini-(\d)\.(\d)-flash-lite/, 'L$1$2').replace(/gemini-(\d)\.(\d)-flash/, 'F$1$2').replace(/gemma-4-(\d+)b.*/, 'G$1');
+  const note = (m, st, msg) => why.push(`${sn(m)} ${st} ${String(msg || '').replace(/[.\n]/g, ' ').split(/\s+/).slice(0, 4).join(' ')}`);
   const isBusy = (st, msg) => st === 429 || st === 503 || st === 500 || /high demand|overload|unavailable|try again|resource.?exhausted|rate/i.test(msg);
   for (let round = 0; round < 1; round++) {   // one pass only: every refused request still counts for the day
     const busyNow = [];
@@ -1729,22 +1731,22 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
         if (!res.ok && res.status === 400 && /invalid argument/i.test(j?.error?.message || '')) aiDead.set('g:' + model, Date.now() + 3.6e6);   // still refused: skip this model for 1 h  // model must think: ask again without the switch
         const txt = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
         if (res.ok && txt) { try { localStorage.setItem('horizon_gemini_model', model); } catch {} geminiModel = model; return parseJsonLoose(txt); }  // a busy-time fallback (e.g. lite) is NOT saved: next scan tries the best model first
-        const msg = j?.error?.message || `HTTP ${res.status}`;
+        const msg = j?.error?.message || `HTTP ${res.status}`; note(model, res.status, msg);
         if (/api key|API_KEY|permission/i.test(msg) && res.status !== 404) throw Object.assign(new Error('Gemini API key problem: ' + msg), { fatal: true });
         if (/quota|per day|limit: ?\d/i.test(msg) && res.status === 429) { quotaErr = msg; dead.add(model); { const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); const daily = /per.?day|daily|PerDay/i.test(msg) || (AI_DAY_LIMIT[model] && ((aiUseAll || {})[model] || aiUseGet().m[model] || 0) >= AI_DAY_LIMIT[model]); aiDead.set('g:' + model, daily ? nextPacificMidnight() : Date.now() + (rd ? Math.ceil(Number(rd[1])) + 2 : 62) * 1000); if (daily) aiDeadShare('g:' + model, nextPacificMidnight()); } continue; }
         if (res.status === 404) aiDead.set('g:' + model, Date.now() + 7 * 864e5);
         if (isBusy(res.status, msg)) { busyErr = msg; busyNow.push(model); const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); aiDead.set('g:' + model, Date.now() + (rd ? (Number(rd[1]) + 1) * 1000 : res.status === 429 ? 30000 : 15000)); }
         else { lastErr = msg; dead.add(model); [...msg.matchAll(/models\/([\w.\-]+)/g)].map(x => x[1]).forEach(x => { if (!cands.includes(x)) cands.splice(i + 1, 0, x); }); }
-      } catch (e) { clearTimeout(tm); if (e.fatal) throw e; if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
+      } catch (e) { clearTimeout(tm); if (e.fatal) throw e; note(model, e.name === 'AbortError' ? 'timeout' : 'net', ''); if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
     }
     if (!busyNow.length) break;
     if (Date.now() - t0 > maxMs) break;
     const st = $('ocrStatus'); if (st) st.textContent = 'AI busy – retrying…';
     await new Promise(r => setTimeout(r, 2000));
   }
-  if (quotaErr && !busyErr) throw new Error('Free AI limit used up for this API key (Google allows only a few scans per minute / per day on the free plan). Wait a minute and tap ✨ Auto-Fill again; if it still fails, the daily limit is over – type the values today, it resets tomorrow (or add billing / another key in 👑 Admin).');
-  if (busyErr) throw new Error('Google AI is busy right now (high demand). Your photo is saved – tap ✨ Auto-Fill again in 1–2 minutes, or type the values.');
-  throw new Error(lastErr || 'No response from Gemini');
+  if (quotaErr && !busyErr) throw new Error(`Gemini limit [${why.join(' | ')}]` + '. Free AI limit used up for this API key (Google allows only a few scans per minute / per day on the free plan). Wait a minute and tap ✨ Auto-Fill again; if it still fails, the daily limit is over – type the values today, it resets tomorrow (or add billing / another key in 👑 Admin).');
+  if (busyErr) throw new Error(`Google AI busy [${why.join(' | ')}]` + '. Your photo is saved – tap ✨ Auto-Fill again in 1–2 minutes, or type the values.');
+  throw new Error(`Gemini failed [${why.join(' | ')}]` + '. ' + (lastErr || 'No response from Gemini'));
 }
 
 /* ---------- FREE backup AI: Mistral / Groq / OpenRouter (OpenAI-style APIs) + Phone OCR ---------- */
