@@ -1227,7 +1227,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.16';
+const APP_VER = '2026-12-24.17';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -2385,7 +2385,7 @@ function xmasStart() {
     lastDraw = now; const dt = Math.min(.1, (now - last) / 1000); last = now;
     ctx.clearRect(0, 0, W, H);
     // Santa sleigh across the sky every ~70 s
-    if (santa.t < 0 && now > santa.next) { santa = { t: 0, dir: Math.random() < .5 ? 1 : -1, y: R(H * .12, H * .3), next: 0, drop: R(.25, .45) }; }
+    if (false && santa.t < 0 && now > santa.next) { /* flying sleigh off – only the Santa in the % box */ santa = { t: 0, dir: Math.random() < .5 ? 1 : -1, y: R(H * .12, H * .3), next: 0, drop: R(.25, .45) }; }
     if (santa.t >= 0) {
       santa.t += dt / 16; const p = santa.t, sw = Math.min(W, H * 1.9) * .34;
       const x = santa.dir > 0 ? -sw + p * (W + sw * 2) : W + sw - p * (W + sw * 2);
