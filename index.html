@@ -1057,7 +1057,7 @@ const STD_LOCATIONS = ['Full Pour','Zone A','Zone B','Zone C','Zone D','Core Wal
 const DEFAULT_MIX_ITEMS = ['Cement (OPC)','GGBS','Micro Silica','Fine Aggregate (Sand)','Coarse Aggregate 10mm','Coarse Aggregate 20mm','Water','Admixture (SP)'];
 
 let towers = [], levels = [], locations = [], ctx = { level:'', location:'' };
-let activeTowerId = 't4', currentCP = 'CP1', cpLocked = false, cpLocks = {}, deviceId = '';
+let activeTowerId = 't4', currentCP = 'CP1', cpLocked = false, cpLocks = {}, deviceId = '', cpHome = '';
 let currentRole = 'Tech', rolePins = { Owner:'1234', QC:'2222', Tech:'3333', Manager:'4444' }, recoveryCode = 'SOBHA2026';
 let aiKeys = { mistral:'', groq:'', openrouter:'' }, phoneOcr = true;
 let geminiKey = '', geminiModel = '', fbConfig = null, sigs = {};
@@ -1153,7 +1153,7 @@ function loadConfig() {
   activeTowerId = localStorage.getItem('horizon_active_tower') || towers[0].id;
   if (!towers.some(t => t.id === activeTowerId)) activeTowerId = towers[0].id;
   currentCP = localStorage.getItem('horizon_active_cp') || 'CP1';
-  cpLocked = localStorage.getItem('horizon_cp_locked') === '1';
+  cpLocked = localStorage.getItem('horizon_cp_locked') === '1'; cpHome = localStorage.getItem('horizon_cp_home') || ''; if (cpLocked && !cpHome) cpHome = currentCP;
   deviceId = localStorage.getItem('horizon_device_id');
   if (!deviceId) { deviceId = uid('dev_'); localStorage.setItem('horizon_device_id', deviceId); }
   try { cpLocks = JSON.parse(localStorage.getItem('horizon_cp_locks') || '{}'); } catch { cpLocks = {}; }
@@ -1192,6 +1192,12 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
+const APP_VER = '2026-12-24.4';
+// TV: check every 5 min for a newer index.html on GitHub and reload by itself
+async function checkNewVersion() {
+  try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
+    const m = tx.match(/const APP_VER = '([^']+)'/); if (m && m[1] !== APP_VER) location.reload(); } catch {}
+}
 const TV_URL = location.hash === '#tv' || new URLSearchParams(location.search).get('tv') === '1';
 let cfgUpdatedAt = 0, shareAiKey = false, cfgSig = '';
 // Per-pour sync: each pour keeps its own edit time (t.u); deleted pours are remembered, so one phone's old copy never wipes another's changes
@@ -1220,7 +1226,7 @@ function saveConfig(fromCloud) {
   L.setItem('horizon_ctx', JSON.stringify(ctx));
   L.setItem('horizon_active_tower', activeTowerId);
   L.setItem('horizon_active_cp', currentCP);
-  L.setItem('horizon_cp_locked', cpLocked ? '1' : '0');
+  L.setItem('horizon_cp_locked', cpLocked ? '1' : '0'); L.setItem('horizon_cp_home', cpHome || '');
   L.setItem('horizon_cp_locks', JSON.stringify(cpLocks));
   L.setItem('horizon_role', currentRole);
   L.setItem('horizon_role_pins', JSON.stringify(rolePins));
@@ -1982,11 +1988,14 @@ function renderCpBar() {
   t.checkpoints.forEach(c => {
     const b = document.createElement('button'); b.type = 'button';
     const other = lockedByOther(t.id, c.id), mine = lockedByMe(t.id, c.id);
-    b.className = 'cp-btn' + (c.id === currentCP ? ' active' : '') + ((cpLocked && c.id !== currentCP) || other ? ' locked-other' : '');
+    const viewing = !$('tab-entry').classList.contains('active');
+    b.className = 'cp-btn' + (c.id === currentCP ? ' active' : '') + (!viewing && ((cpLocked && c.id !== currentCP) || other) ? ' locked-other' : '');
     b.textContent = (other ? '🔒 ' : mine ? '🔐 ' : '') + cpLabel(t, c.id);
     b.onclick = () => {
-      if (cpLocked && c.id !== currentCP) return toast(`Locked to ${currentCP}. Tap Lock to unlock.`);
-      if (other) return toast(`${c.id} is locked on another device`);
+      if (!viewing) {
+        if (cpLocked && c.id !== currentCP) return toast(`Locked to ${currentCP}. Tap Lock to unlock.`);
+        if (other) return toast(`${c.id} is locked on another device`);
+      }
       currentCP = c.id; saveConfig(); refreshUI();
     };
     bar.appendChild(b);
@@ -2020,7 +2029,7 @@ function refreshUI() {
   ['exportPdfBtn','exportCpPdfBtn','exportXlsBtn','exportCsvBtn','dlSetPhotosBtn','archiveBtn'].forEach(id => $(id).style.display = canExport() ? 'inline-block' : 'none');
   $('clearAllBtn').style.display = canEdit() ? 'inline-block' : 'none';
   $('backupJsonBtn').style.display = canExport() ? 'flex' : 'none';
-  const lb = $('cpLockBtn'); lb.textContent = cpLocked ? `🔒 ${currentCP}` : '🔓 Lock'; lb.classList.toggle('locked', cpLocked);
+  const lb = $('cpLockBtn'); lb.textContent = cpLocked ? `🔒 ${cpHome || currentCP}` : '🔓 Lock'; lb.classList.toggle('locked', cpLocked);
   $('activeCpBadge').textContent = cpLabel(t, currentCP);
 
   const towerRecs = records.filter(r => r.towerId === t.id);
@@ -2239,7 +2248,7 @@ function drawTvChart(S) {
 function renderTV() {
   const t = getActiveTower(), S = computeStats(t), V = verdictOf(S), C = 2 * Math.PI * 88, p = Math.max(0, Math.min(100, S.pct));
   $('tvTitle').textContent = `${pourTitle(t)} · ${t.grade}`;
-  $('tvDate').textContent = `LIVE · ${fmtD(new Date())} · Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${lastSyncOk ? ' · Synced ' + new Date(lastSyncOk).toLocaleTimeString('en-GB') : ''}`;
+  $('tvDate').textContent = `LIVE · ${fmtD(new Date())} · Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${lastSyncOk ? ' · Synced ' + new Date(lastSyncOk).toLocaleTimeString('en-GB') : ' · Not synced yet'} · v${APP_VER}`;
   $('tvPct').innerHTML = `${p.toFixed(1)}<small>%</small>`;
   $('tvQ').textContent = `${n1(S.received)} of ${n1(S.target)} m³`;
   $('tvArc').setAttribute('stroke-dasharray', `${Math.max(p, 0.3) / 100 * C} ${C}`);
@@ -2265,7 +2274,7 @@ async function enterTV() {
   await tvGoFull();
   tvKeepAwake(); tvTick(); tvRotate();
   tvTimers = [setInterval(tvTick, 1000), setInterval(tvRotate, 8000),
-    setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 12000)];
+    setInterval(() => { if (fbConfig && navigator.onLine && !document.hidden) syncWithCloud(true); }, 12000), setInterval(checkNewVersion, 300000)];
 }
 async function tvGoFull() {
   const el = document.documentElement, fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.msRequestFullscreen;
@@ -2438,11 +2447,12 @@ async function shareStatusImage() {
     download(blob, file.name); toast('Image saved – send it in WhatsApp');
   } catch (e) { busy(false); toast('Could not create image'); }
 }
-window.gotoCP = id => { if (cpLocked && id !== currentCP) return toast(`Locked to ${currentCP}`); currentCP = id; saveConfig(); gotoTab('report'); };
+window.gotoCP = id => { currentCP = id; saveConfig(); gotoTab('report'); };
 let hdrPinned = false;
 function setHeader(collapse) { const h = $('appHeader'); if (!h) return; h.classList.toggle('collapsed', !!collapse); $('hdrHandleTxt').textContent = collapse ? 'Show pour info ▼' : 'Hide info ▲'; }
 window.toggleHeader = () => { const c = !$('appHeader').classList.contains('collapsed'); hdrPinned = c; setHeader(c); if (!c) window.scrollTo({ top:0, behavior:'smooth' }); };
 function gotoTab(tab) {
+  if (tab === 'entry' && cpLocked && cpHome && currentCP !== cpHome && getCP(getActiveTower(), cpHome)) { currentCP = cpHome; saveConfig(); }
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
   refreshUI(); window.scrollTo(0, 0);
@@ -3086,14 +3096,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // lock
   $('cpLockBtn').onclick = async () => {
+    if (cpLocked && cpHome && currentCP !== cpHome) currentCP = cpHome;
     const key = lockKey(activeTowerId, currentCP), info = lockInfo(activeTowerId, currentCP);
     if (!cpLocked && !(info && info.locked)) {
       const pw = prompt(`Set a QC password to LOCK ${currentCP} to this device:`); if (!pw || !pw.trim()) return toast('Password required');
-      cpLocks[key] = { locked:true, password: pw.trim(), deviceId, lockedAt: Date.now() }; cpLocked = true; saveConfig(); await pushLock(key, cpLocks[key]); refreshUI(); toast(`🔒 ${currentCP} locked to this device`);
+      cpLocks[key] = { locked:true, password: pw.trim(), deviceId, lockedAt: Date.now() }; cpLocked = true; cpHome = currentCP; saveConfig(); await pushLock(key, cpLocks[key]); refreshUI(); toast(`🔒 ${currentCP} locked to this device`);
     } else {
       const pw = prompt(`Enter QC password to UNLOCK ${currentCP}:`); if (pw === null) return;
       if (info && pw.trim() !== info.password && pw.trim() !== rolePins.Owner) return toast('❌ Wrong password');
-      delete cpLocks[key]; cpLocked = false; saveConfig(); await pushLock(key, null); refreshUI(); toast(`🔓 ${currentCP} unlocked`);
+      delete cpLocks[key]; cpLocked = false; cpHome = ''; saveConfig(); await pushLock(key, null); refreshUI(); toast(`🔓 ${currentCP} unlocked`);
     }
   };
 
