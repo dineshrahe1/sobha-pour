@@ -1255,7 +1255,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.22';
+const APP_VER = '2026-12-24.24';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1712,18 +1712,23 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
   const why = [], sn = m => m.replace(/gemini-(\d)\.(\d)-flash-lite/, 'L$1$2').replace(/gemini-(\d)\.(\d)-flash/, 'F$1$2').replace(/gemma-4-(\d+)b.*/, 'G$1');
   const note = (m, st, msg) => why.push(`${sn(m)} ${st} ${String(msg || '').replace(/[.\n]/g, ' ').split(/\s+/).slice(0, 4).join(' ')}`);
   const isBusy = (st, msg) => st === 429 || st === 503 || st === 500 || /high demand|overload|unavailable|try again|resource.?exhausted|rate/i.test(msg);
+  let gParts = null;   // Gemma gets a smaller photo: much faster
+  const partsFor = async m => { if (!/gemma/.test(m)) return parts; if (gParts) return gParts;
+    gParts = await Promise.all(parts.map(async pt => { if (!pt.inline_data) return pt; try { const d = await shrink(`data:${pt.inline_data.mime_type};base64,${pt.inline_data.data}`, 1100, 0.85); return { inline_data:{ mime_type:'image/jpeg', data: d.split(',')[1] } }; } catch { return pt; } }));
+    return gParts; };
   for (let round = 0; round < 1; round++) {   // one pass only: every refused request still counts for the day
     const busyNow = [];
     for (let i = 0; i < cands.length; i++) {
       const model = cands[i]; if (dead.has(model)) continue;
       if (Date.now() - t0 > maxMs) { busyErr = busyErr || 'AI took too long'; break; }  // never keep the user waiting minutes
       const st0 = $('ocrStatus'); if (st0 && st0.textContent.startsWith('Scanning')) st0.textContent = `Scanning… ${Math.round((Date.now() - t0) / 1000)}s`;
-      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), /gemma/.test(model) ? Math.max(timeoutMs, 30000) : timeoutMs);   // Gemma is slower
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), /gemma/.test(model) ? Math.max(timeoutMs, 45000) : timeoutMs);   // Gemma is slower
+      const tq = Date.now(), sendParts = await partsFor(model);
       try {
         aiUseAdd(model);
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
           method:'POST', signal: ctrl.signal, headers:{ 'Content-Type':'application/json' },
-          body: JSON.stringify({ contents:[{ parts }], generationConfig:{ ...(plainGen.has(model) ? {} : { responseMimeType:'application/json' }), temperature:0, ...(noThink.has(model) ? {} : { thinkingConfig: /gemma/.test(model) ? { thinkingLevel:'minimal' } : { thinkingBudget:0 } }) } })
+          body: JSON.stringify({ contents:[{ parts: sendParts }], generationConfig:{ ...(plainGen.has(model) ? {} : { responseMimeType:'application/json' }), temperature:0, ...(noThink.has(model) ? {} : { thinkingConfig: /gemma/.test(model) ? { thinkingLevel:'minimal' } : { thinkingBudget:0 } }) } })
         });
         const j = await res.json().catch(() => ({})); clearTimeout(tm);
         if (!res.ok && !noThink.has(model) && /thinking|invalid argument/i.test(j?.error?.message || '')) { noThink.add(model); i--; continue; }  // model refuses the 'no thinking' switch
@@ -1735,9 +1740,9 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
         if (/api key|API_KEY|permission/i.test(msg) && res.status !== 404) throw Object.assign(new Error('Gemini API key problem: ' + msg), { fatal: true });
         if (/quota|per day|limit: ?\d/i.test(msg) && res.status === 429) { quotaErr = msg; dead.add(model); { const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); const daily = /per.?day|daily|PerDay/i.test(msg) || (AI_DAY_LIMIT[model] && ((aiUseAll || {})[model] || aiUseGet().m[model] || 0) >= AI_DAY_LIMIT[model]); aiDead.set('g:' + model, daily ? nextPacificMidnight() : Date.now() + (rd ? Math.ceil(Number(rd[1])) + 2 : 62) * 1000); if (daily) aiDeadShare('g:' + model, nextPacificMidnight()); } continue; }
         if (res.status === 404) aiDead.set('g:' + model, Date.now() + 7 * 864e5);
-        if (isBusy(res.status, msg)) { busyErr = msg; busyNow.push(model); const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); aiDead.set('g:' + model, Date.now() + (rd ? (Number(rd[1]) + 1) * 1000 : res.status === 429 ? 30000 : 15000)); }
+        if (isBusy(res.status, msg)) { busyErr = msg; busyNow.push(model); const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); aiDead.set('g:' + model, Date.now() + (rd ? (Number(rd[1]) + 1) * 1000 : /gemma/.test(model) ? 600000 : res.status === 429 ? 30000 : 15000)); }   // busy Gemma: rest 10 min, no long waits
         else { lastErr = msg; dead.add(model); [...msg.matchAll(/models\/([\w.\-]+)/g)].map(x => x[1]).forEach(x => { if (!cands.includes(x)) cands.splice(i + 1, 0, x); }); }
-      } catch (e) { clearTimeout(tm); if (e.fatal) throw e; note(model, e.name === 'AbortError' ? 'timeout' : 'net', ''); if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
+      } catch (e) { clearTimeout(tm); if (e.fatal) throw e; note(model, e.name === 'AbortError' ? `timeout ${Math.round((Date.now() - tq) / 1000)}s` : 'net', ''); if (e.name === 'AbortError' && /gemma/.test(model)) { AI_MODELS.filter(x => /gemma/.test(x)).forEach(x => dead.add(x)); aiDead.set('g:' + model, Date.now() + 600000); } if (e.name === 'AbortError') { busyErr = 'AI took too long'; busyNow.push(model); } else lastErr = e.message || 'Network error'; }
     }
     if (!busyNow.length) break;
     if (Date.now() - t0 > maxMs) break;
