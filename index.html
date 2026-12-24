@@ -1204,7 +1204,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.9';
+const APP_VER = '2026-12-24.10';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1906,14 +1906,14 @@ function lightRec(r) { const o = { ...r }; PHOTO_KEYS.forEach(k => delete o[k]);
 async function pushRecordToCloud(rec) {
   if (!fbConfig?.databaseURL || !navigator.onLine) return;
   try {
-    const put = (p, body) => fetch(`${fbBase()}/${p}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    const put = (p, body) => fx(`${fbBase()}/${p}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) }, 30000);
     const r1 = await put(`records/${rec.id}`, lightRec(rec)); put(`recMeta/${rec.id}`, rec.updatedAt || rec.timestamp || Date.now()).catch(() => {});
     if (rec.ticketPhoto || (rec.testPhotos || []).length) await put(`photos/${rec.id}`, { ticketPhoto: rec.ticketPhoto || null, testPhotos: rec.testPhotos || [] });
     if (r1.ok && !rec._synced) { rec._synced = true; await saveRecordDB(rec); }
   } catch {}
 }
 function configPayload() { const p = { towers, levels, locations, mixes, activeMixId, mixU, deadTowers, updatedAt: cfgUpdatedAt }; if (shareAiKey && geminiKey) { p.aiKey = geminiKey; p.aiModel = geminiModel; } if (shareAiKey && Object.values(aiKeys).some(Boolean)) p.aiKeys = aiKeys; return p; }
-let syncing = false, syncStarted = 0, lastSyncOk = 0, lastSyncErr = '';
+let syncing = false, syncStarted = 0, lastSyncOk = 0, lastSyncErr = '', syncProgress = '';
 // fetch with a time limit (a hung request on a TV browser used to freeze all later syncs)
 function fx(url, opts = {}, ms = 15000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t)); }
 async function syncWithCloud(silent) {
@@ -1970,27 +1970,34 @@ async function syncWithCloud(silent) {
     }
     try { const l = await (await fx(`${base}/cpLocks.json`)).json(); if (l && typeof l === 'object') { cpLocks = l; saveConfig(true); } } catch {}
     // 2) push local records not yet in cloud
-    for (const r of records) if (!r._synced) await pushRecordToCloud(r);
+    const viewer = TV_URL || !canAdd();
+    if (!viewer) for (const r of records) if (!r._synced) await pushRecordToCloud(r);
     // 3) pull – light: truck ids only + tiny change stamps; download just the new / edited trucks
     const ids = await (await fx(`${base}/records.json?shallow=true`, {}, 20000)).json() || {};
     let meta = {}; try { meta = await (await fx(`${base}/recMeta.json`, {}, 20000)).json() || {}; } catch {}
     const tvOnly = TV_URL || $('tvMode').classList.contains('on');   // the TV never shows photos
     const byId = new Map(records.map(r => [r.id, r]));
-    const need = Object.keys(ids).filter(k => { const loc = byId.get(k); return !loc || (meta[k] && meta[k] > (loc.updatedAt || 0)); });
     let added = 0, changed = 0;
-    for (let i = 0; i < need.length; i += 8) {
-      const got = await Promise.all(need.slice(i, i + 8).map(k => fx(`${base}/records/${k}.json`).then(r => r.json()).catch(() => null)));
+    const dropLocal = id => { if (db) { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(id); } };
+    const gone = records.filter(r => (r._synced || tvOnly) && !ids[r.id]);
+    if (gone.length) { const g = new Set(gone.map(r => r.id)); records = records.filter(r => !g.has(r.id)); gone.forEach(r => dropLocal(r.id)); changed += gone.length; byId.clear(); records.forEach(r => byId.set(r.id, r)); if (tvOnly) renderTV(); }
+    // active pour first, so the TV shows the right numbers soonest
+    const need = Object.keys(ids).filter(k => { const loc = byId.get(k); return !loc || (meta[k] && meta[k] > (loc.updatedAt || 0)); });
+    const par = tvOnly ? 12 : 8;
+    for (let i = 0; i < need.length; i += par) {
+      if (need.length > par) { syncProgress = `${Math.min(need.length, i + par)}/${need.length}`; }
+      const got = await Promise.all(need.slice(i, i + par).map(k => fx(`${base}/records/${k}.json`).then(r => r.json()).catch(() => null)));
       for (const rr of got) {
         if (!rr?.id) continue; const loc = byId.get(rr.id);
         if (!loc) {
           let ph = {}; if (rr.hasPhotos && !tvOnly) { try { ph = await (await fx(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
           const rec = { ...rr, ticketPhoto: rr.ticketPhoto || ph.ticketPhoto || null, testPhotos: rr.testPhotos || ph.testPhotos || [], _synced: true };
-          records.push(rec); byId.set(rec.id, rec); await saveRecordDB(rec); added++;
-        } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) { Object.assign(loc, lightRec(rr), { _synced: true }); await saveRecordDB(loc); changed++; }
+          records.push(rec); byId.set(rec.id, rec); if (tvOnly) saveRecordDB(rec); else await saveRecordDB(rec); added++;
+        } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) { Object.assign(loc, lightRec(rr), { _synced: true }); if (tvOnly) saveRecordDB(loc); else await saveRecordDB(loc); changed++; }
       }
-      if (need.length > 16 && (TV_URL || $('tvMode').classList.contains('on'))) renderTV();   // big first load: show progress
+      if (tvOnly && need.length > par) { records.sort((a, b) => a.timestamp - b.timestamp); renderTV(); }
     }
-    for (const r of [...records]) if (r._synced && !ids[r.id]) { records = records.filter(x => x.id !== r.id); if (db) await new Promise(res => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(r.id); tx.oncomplete = res; tx.onerror = res; }); changed++; }
+    syncProgress = '';
     records.sort((a, b) => a.timestamp - b.timestamp);
     lastSyncOk = Date.now(); lastSyncErr = ''; sb.textContent = `(✓ ${fmtT(new Date())})`; if (added && !silent) toast(`Synced ${added} new truck(s)`);
     if (added || changed || cfgChanged || !silent) refreshUI(); else renderLive(getActiveTower());
@@ -2280,7 +2287,7 @@ function drawTvChart(S) {
 function renderTV() {
   const t = getActiveTower(), S = computeStats(t), V = verdictOf(S), C = 2 * Math.PI * 88, p = Math.max(0, Math.min(100, S.pct));
   $('tvTitle').textContent = `${pourTitle(t)} · ${t.grade}`;
-  $('tvDate').textContent = `LIVE · ${fmtD(new Date())} · Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${lastSyncErr ? ' · ⚠ Sync: ' + lastSyncErr : lastSyncOk ? ' · Synced ' + new Date(lastSyncOk).toLocaleTimeString('en-GB') : ' · Syncing…'} · v${APP_VER}`;
+  $('tvDate').textContent = `LIVE · ${fmtD(new Date())} · Last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${syncProgress ? ' · Loading trucks ' + syncProgress : lastSyncErr ? ' · ⚠ Sync: ' + lastSyncErr : lastSyncOk ? ' · Synced ' + new Date(lastSyncOk).toLocaleTimeString('en-GB') : ' · Syncing…'} · v${APP_VER}`;
   $('tvPct').innerHTML = `${p.toFixed(1)}<small>%</small>`;
   $('tvQ').textContent = `${n1(S.received)} of ${n1(S.target)} m³`;
   $('tvArc').setAttribute('stroke-dasharray', `${Math.max(p, 0.3) / 100 * C} ${C}`);
