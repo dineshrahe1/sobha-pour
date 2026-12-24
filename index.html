@@ -1510,7 +1510,7 @@ async function importMixFile(file) {
   const isPdf = false;
   const m = { id: uid('m'), name: file.name.replace(/\.[^.]+$/, ''), grade:'', minSlump:0, maxSlump:0, maxTemp:32, tol:3, fileName:file.name, items: DEFAULT_MIX_ITEMS.map(n => ({ item:n, design:'', manual:'' })) };
   mixes.push(m); activeMixId = m.id; mixOpen = true; saveConfig(); renderMix();
-  if (!aiKeys.groq || !navigator.onLine) { toast(!aiKeys.groq ? 'Mix added – add Groq key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
+  if ((!aiKeys.groq && !geminiKey) || !navigator.onLine) { toast(!aiKeys.groq && !geminiKey ? 'Mix added – add an AI key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
   busy(true, 'Reading design mix with AI…');
   try {
     let data, mime;
@@ -1814,25 +1814,26 @@ function cleanTruckNo(v) { const s = String(v || '').trim(); if (!s) return ''; 
 async function scanTicketWithAI() {
   const st = $('ocrStatus'); $('aiErrorBox').style.display = 'none';
   if (!ticket) { st.textContent = 'Add batch sheet photo first'; st.className = 'badge badge-fail'; return toast('Take or import a batch sheet photo first'); }
-  if (!aiKeys.groq) { st.textContent = 'Groq key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add the Groq key in 👑 Admin'); }
+  if (!aiKeys.groq && !geminiKey && !phoneOcr) { st.textContent = 'AI key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add the Gemini / Groq key in 👑 Admin'); }
   if (!navigator.onLine) { st.textContent = 'Offline – enter manually'; st.className = 'badge badge-fail'; return toast('Offline: photo kept, scan later or type values'); }
   st.textContent = 'Scanning…'; st.className = 'badge badge-purple'; $('aiScanBtn').disabled = true;
   try {
     if (!ticket.final) await finalizeTicket();
     const small = await shrink(ticket.final, 1600, 0.82);   // small dot-matrix digits need the extra detail
     const m = activeMix(); const names = m ? m.items.map(i => i.item).filter(Boolean) : DEFAULT_MIX_ITEMS;
-    const prompt = `You read ONE photo of a UAE ready-mix concrete DELIVERY TICKET / BATCH SHEET (e.g. Unimix). Read printed text carefully, digit by digit. Return ONLY JSON:
-{"plantName":"SHORT supplier brand + plant location only, e.g. Unimix - Jebel Ali (from the 'Plant Name / No' box; never the legal name 'Universal Concrete Products Limited')",
- "plantNo":"plant number as 'Plant N' from the 'Plant Name / No' box (e.g. 'Plant 4'); the P04 / P18 code at the bottom also gives it",
- "delNote":"the number in the 'Delivery Ticket #' box (usually 7 digits, e.g. 4176570 or 18000382) – not the barcode, not the order no",
- "truckNo":"ONLY the short truck / mixer number on the FIRST line of the 'Truck' box – normally 3 digits, e.g. 416. NEVER the plate number on the line below it (like U-82097 or AA-35684)",
- "grade":"strength class e.g. C56/70 (the 'Mix Grade' box)",
- "qty":"quantity of THIS truck load in m3 = the number at the START of the first line under 'Qty (m3) / Description', e.g. '7.50 C56/70 Substructure…' → 7.5. Normally 1 to 12. NEVER the Ordered, Delivered or Balance numbers on the right",
- "batchTime":"time in the 'Time' box at the top, HH:MM 24h",
- "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \"\" if none","design":"SSD DESIGN kg/m3","target":"TARGET kg for this load","batched":"BATCHED kg for this load"}]}
-Materials table: read every row (Dune Sand, 0-5mm Crushed Sand, 10mm / 20mm Aggregate, OPC, GGBS, Micro Silica, Water, Ice, admixtures). One entry per printed line, never add two lines together; set "item" only for the SAME material (Dune Sand is not Crushed/Fine sand; each admixture is separate) – otherwise "". Check each batched value is close to the target on the same row.
+    const prompt = `You read ONE photo of a UAE ready-mix concrete DELIVERY NOTE / BATCH SHEET. Suppliers differ (Unimix, Oryx Mix and others): find each value by its LABEL, not by its position. Read printed (often faint dot-matrix) digits one by one. Return ONLY JSON:
+{"plantName":"SHORT supplier brand + plant/depot location, e.g. 'Unimix - Jebel Ali' or 'Oryx Mix - Jebel Ali' (never the legal company name)",
+ "plantNo":"plant number as 'Plant N' (labels 'Plant No.', 'Plant Name / No', or a P04 / P18 code)",
+ "delNote":"the delivery note / ticket number – labels 'No.', 'Delivery Note No', 'Delivery Ticket #'. Copy ALL its digits (often 7 to 10 digits, e.g. 4176570, 18000382, 1426242012). Never the Order No, LPO, customer code or barcode",
+ "truckNo":"truck / mixer number – labels 'Truck', 'Truck No.' (e.g. 'TM - 293' → 293, first line '416' → 416). Never the plate number",
+ "grade":"strength class exactly as printed – labels 'Mix Grade' or 'Strength Class' (e.g. C56/70, 90/20)",
+ "mixCode":"the 'Mix Code' / mix design code if printed (e.g. F90A0GM4R1, 2831W2FL), else \"\"",
+ "qty":"m3 of THIS truck load – labels 'Del. This Load', 'Load Qty', or the first number under 'Qty (m3) / Description'. Normally 1 to 12. NEVER Order Qty, Delivered, Total Del. or Balance",
+ "batchTime":"loading / batching time – labels 'Loading Time', 'Batch Time' or the 'Time' box at the top. 24h HH:MM (4:50 AM → 04:50, 3:39 PM → 15:39)",
+ "materials":[{"name":"material as printed","item":"best match from ${JSON.stringify(names)} or \"\" if none","design":"DESIGN kg/m3 (column 'Design Qty' / 'SSD Design')","target":"REQUIRED / TARGET kg for this load","batched":"BATCHED / ACTUAL kg for this load"}]}
+Materials table ('Batch Record' / materials): read every row (OPC / cement, GGBS / slag, micro silica, 20mm, 10mm, wash / crushed sand, dune sand, water, ice, admixtures). Keep each row's numbers on the same row – do not shift a number to the row above or below. One entry per printed line, never add two lines together; set "item" only for the SAME material (Dune Sand is not Crushed/Wash Sand).
 Do NOT read slump, temperature, truck-in or pour times – the site team types those.
-Numbers only for numeric fields, "." as decimal (the ticket may print 7,50 meaning 7.5). Use "" for anything not clearly visible – never guess.`;
+Numbers only for numeric fields, "." as decimal (7,50 means 7.5). Use "" for anything not clearly visible – never guess.`;
     const { r: p, engine } = await callAI(prompt, { mime:'image/jpeg', data: small.split(',')[1] }, { ticket: true, names, timeout: 20000 });
     const nv = v => num(String(v ?? '').replace(',', '.'));
     let filled = 0;
@@ -1852,6 +1853,9 @@ Numbers only for numeric fields, "." as decimal (the ticket may print 7,50 meani
       if (!isNaN(d) && d > 0) currentTicketDesign[k2] = d;
       if (!isNaN(bt) && bt > 0) { currentBatchItems[k2] = String(bt); filled++; }
     });
+    { const odd = currentMaterials.filter(m => m.target > 0 && m.batched > 0 && Math.abs(m.batched - m.target) / m.target > 0.03 && !/water|ice|admix|sika|pc5|rp2|wp40/i.test(m.name + ' ' + m.item));
+      window.__readCheck = odd.map(m => `${m.name}: batched ${m.batched} vs required ${m.target}`);
+      if (odd.length) setTimeout(() => toast(`⚠️ Check on photo: ${odd.map(m => m.name).join(', ')} (batched ≠ required)`), 1500); }
     renderCompare(); updateAutoFields();
     st.textContent = filled ? `Auto-Filled (${filled}) ✓ ${engine}${/Phone OCR/.test(engine) ? ' – check carefully' : ''}` : 'Nothing read – check photo'; st.className = 'badge ' + (filled ? 'badge-pass' : 'badge-fail');
     toast(filled ? `Auto-filled ${filled} fields – please verify` : 'Could not read the sheet clearly');
