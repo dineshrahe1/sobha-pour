@@ -1203,7 +1203,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.5';
+const APP_VER = '2026-12-24.7';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1275,7 +1275,7 @@ function saveRecordDB(rec) {
 }
 async function deleteRecordDB(id) {
   records = records.filter(r => r.id !== id);
-  if (fbConfig && fbConfig.databaseURL && navigator.onLine) { try { await fetch(`${fbBase()}/records/${id}.json`, { method:'DELETE' }); await fetch(`${fbBase()}/photos/${id}.json`, { method:'DELETE' }); } catch {} }
+  if (fbConfig && fbConfig.databaseURL && navigator.onLine) { try { await fetch(`${fbBase()}/records/${id}.json`, { method:'DELETE' }); fetch(`${fbBase()}/recMeta/${id}.json`, { method:'DELETE' }).catch(() => {}); await fetch(`${fbBase()}/photos/${id}.json`, { method:'DELETE' }); } catch {} }
   if (!db) { localStorage.setItem('horizon_records_fallback', JSON.stringify(records)); return; }
   return new Promise(resolve => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(id); tx.oncomplete = resolve; tx.onerror = resolve; });
 }
@@ -1652,7 +1652,9 @@ function parseJsonLoose(txt) {
 async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
   if (!geminiKey) throw new Error('Gemini API key missing – open 👑 Admin and save it.');
   if (!navigator.onLine) throw new Error('Offline – AI needs internet.');
-  let cands = [...new Set([...(geminiModel ? [geminiModel] : []), ...AI_MODELS])].filter(m => !aiDead.get('g:' + m));
+  let rr = 0; try { rr = (Number(localStorage.getItem('horizon_gem_rr') || 0) + 1) % 2; localStorage.setItem('horizon_gem_rr', String(rr)); } catch {}
+  const lite = rr ? [AI_MODELS[1], AI_MODELS[0]] : [AI_MODELS[0], AI_MODELS[1]];
+  let cands = [...new Set([...lite, ...AI_MODELS])].filter(m => !aiDead.get('g:' + m));
   if (!cands.length) throw Object.assign(new Error('Gemini free limit used up today'), { used: true });
   const dead = new Set(); let lastErr = '', busyErr = '', quotaErr = ''; const t0 = Date.now();
   const isBusy = (st, msg) => st === 429 || st === 503 || st === 500 || /high demand|overload|unavailable|try again|resource.?exhausted|rate/i.test(msg);
@@ -1674,7 +1676,7 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
         if (res.ok && txt) { try { localStorage.setItem('horizon_gemini_model', model); } catch {} geminiModel = model; return parseJsonLoose(txt); }  // a busy-time fallback (e.g. lite) is NOT saved: next scan tries the best model first
         const msg = j?.error?.message || `HTTP ${res.status}`;
         if (/api key|API_KEY|permission/i.test(msg) && res.status !== 404) throw Object.assign(new Error('Gemini API key problem: ' + msg), { fatal: true });
-        if (/quota|per day|limit: ?\d/i.test(msg) && res.status === 429) { quotaErr = msg; dead.add(model); aiDead.set('g:' + model, /per.?day|daily|PerDay/i.test(msg) ? nextPacificMidnight() : Date.now() + 65000); continue; }
+        if (/quota|per day|limit: ?\d/i.test(msg) && res.status === 429) { quotaErr = msg; dead.add(model); { const rd = msg.match(/retry in\s*([\d.]+)\s*s/i); aiDead.set('g:' + model, /per.?day|daily|PerDay/i.test(msg) ? nextPacificMidnight() : Date.now() + (rd ? Math.ceil(Number(rd[1])) + 2 : 62) * 1000); } continue; }
         if (res.status === 404) aiDead.set('g:' + model, Date.now() + 7 * 864e5);
         if (isBusy(res.status, msg)) { busyErr = msg; busyNow.push(model); }
         else { lastErr = msg; dead.add(model); [...msg.matchAll(/models\/([\w.\-]+)/g)].map(x => x[1]).forEach(x => { if (!cands.includes(x)) cands.splice(i + 1, 0, x); }); }
@@ -1821,6 +1823,14 @@ async function callAI(prompt, img, opts = {}) {
       try { const x = await callOpenAIStyle('groq', prompt, dataUrl, opts.timeout); return done(x.r, 'Groq'); }
       catch (e) { errs.push(e.message); }
     }
+    { let o = {}; try { o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); } catch {}
+      const soon = Object.entries(o).filter(([k, v]) => (k === 'groq' ? !!aiKeys.groq : k.startsWith('g:') && !!geminiKey) && v > Date.now() && v - Date.now() < 45000).map(([, v]) => v);
+      if (soon.length && navigator.onLine && !opts._again) {
+        const wait = Math.ceil((Math.min(...soon) - Date.now()) / 1000) + 1; window.__aiWaiting = true;
+        for (let k = wait; k > 0; k--) { say(`AI busy (free limit per minute) – trying again in ${k}s…`); await new Promise(r => setTimeout(r, 1000)); }
+        window.__aiWaiting = false; clearInterval(tick);
+        return await callAI(prompt, img, { ...opts, _again: true });
+      } }
     if (useOcr && dataUrl) {
       window.__aiEng = 'Phone'; say('Scanning… Phone OCR');
       try { const t = await phoneOcrText(dataUrl); const r = parseTicketText(t, opts.names || []); if (Object.keys(r).length) return done(r, 'Phone OCR'); errs.push('Phone OCR: nothing clear'); }
@@ -1894,7 +1904,7 @@ async function pushRecordToCloud(rec) {
   if (!fbConfig?.databaseURL || !navigator.onLine) return;
   try {
     const put = (p, body) => fetch(`${fbBase()}/${p}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
-    const r1 = await put(`records/${rec.id}`, lightRec(rec));
+    const r1 = await put(`records/${rec.id}`, lightRec(rec)); put(`recMeta/${rec.id}`, rec.updatedAt || rec.timestamp || Date.now()).catch(() => {});
     if (rec.ticketPhoto || (rec.testPhotos || []).length) await put(`photos/${rec.id}`, { ticketPhoto: rec.ticketPhoto || null, testPhotos: rec.testPhotos || [] });
     if (r1.ok && !rec._synced) { rec._synced = true; await saveRecordDB(rec); }
   } catch {}
@@ -1907,7 +1917,7 @@ async function syncWithCloud(silent) {
   const sb = $('syncBadge');
   if (!fbConfig?.databaseURL) { sb.textContent = '(Local)'; if (!silent) toast('Cloud not set – Owner adds Firebase in Admin'); return; }
   if (!navigator.onLine) { sb.textContent = '(Offline)'; return; }
-  if (syncing && Date.now() - syncStarted < 90000) return; syncing = true; syncStarted = Date.now(); sb.textContent = '(Syncing…)';
+  if (syncing && Date.now() - syncStarted < 240000) return; syncing = true; syncStarted = Date.now(); sb.textContent = '(Syncing…)';
   try {
     const base = fbBase();
     // 1) settings: merged per pour – the newest edit of EACH pour wins, deleted pours stay deleted
@@ -1958,22 +1968,26 @@ async function syncWithCloud(silent) {
     try { const l = await (await fx(`${base}/cpLocks.json`)).json(); if (l && typeof l === 'object') { cpLocks = l; saveConfig(true); } } catch {}
     // 2) push local records not yet in cloud
     for (const r of records) if (!r._synced) await pushRecordToCloud(r);
-    // 3) pull: add new, update edited, remove deleted
-    const remote = await (await fx(`${base}/records.json`)).json() || {};
+    // 3) pull – light: truck ids only + tiny change stamps; download just the new / edited trucks
+    const ids = await (await fx(`${base}/records.json?shallow=true`, {}, 20000)).json() || {};
+    let meta = {}; try { meta = await (await fx(`${base}/recMeta.json`, {}, 20000)).json() || {}; } catch {}
+    const tvOnly = TV_URL || $('tvMode').classList.contains('on');   // the TV never shows photos
+    const byId = new Map(records.map(r => [r.id, r]));
+    const need = Object.keys(ids).filter(k => { const loc = byId.get(k); return !loc || (meta[k] && meta[k] > (loc.updatedAt || 0)); });
     let added = 0, changed = 0;
-    for (const k of Object.keys(remote)) {
-      const rr = remote[k]; if (!rr?.id) continue;
-      const loc = records.find(x => x.id === rr.id);
-      if (!loc) {
-        let ph = {}; const tvOnly = TV_URL || $('tvMode').classList.contains('on');   // the TV never shows photos: skip the heavy download so numbers update fast
-        if (rr.hasPhotos && !tvOnly) { try { ph = await (await fx(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
-        const rec = { ...rr, ticketPhoto: rr.ticketPhoto || ph.ticketPhoto || null, testPhotos: rr.testPhotos || ph.testPhotos || [], _synced: true };
-        records.push(rec); await saveRecordDB(rec); added++;
-      } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) {
-        Object.assign(loc, lightRec(rr), { _synced: true }); await saveRecordDB(loc); changed++;
+    for (let i = 0; i < need.length; i += 8) {
+      const got = await Promise.all(need.slice(i, i + 8).map(k => fx(`${base}/records/${k}.json`).then(r => r.json()).catch(() => null)));
+      for (const rr of got) {
+        if (!rr?.id) continue; const loc = byId.get(rr.id);
+        if (!loc) {
+          let ph = {}; if (rr.hasPhotos && !tvOnly) { try { ph = await (await fx(`${base}/photos/${rr.id}.json`)).json() || {}; } catch {} }
+          const rec = { ...rr, ticketPhoto: rr.ticketPhoto || ph.ticketPhoto || null, testPhotos: rr.testPhotos || ph.testPhotos || [], _synced: true };
+          records.push(rec); byId.set(rec.id, rec); await saveRecordDB(rec); added++;
+        } else if ((rr.updatedAt || 0) > (loc.updatedAt || 0)) { Object.assign(loc, lightRec(rr), { _synced: true }); await saveRecordDB(loc); changed++; }
       }
+      if (need.length > 16 && (TV_URL || $('tvMode').classList.contains('on'))) renderTV();   // big first load: show progress
     }
-    for (const r of [...records]) if (r._synced && !remote[r.id]) { records = records.filter(x => x.id !== r.id); if (db) await new Promise(res => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(r.id); tx.oncomplete = res; tx.onerror = res; }); changed++; }
+    for (const r of [...records]) if (r._synced && !ids[r.id]) { records = records.filter(x => x.id !== r.id); if (db) await new Promise(res => { const tx = db.transaction('trucks', 'readwrite'); tx.objectStore('trucks').delete(r.id); tx.oncomplete = res; tx.onerror = res; }); changed++; }
     records.sort((a, b) => a.timestamp - b.timestamp);
     lastSyncOk = Date.now(); sb.textContent = `(✓ ${fmtT(new Date())})`; if (added && !silent) toast(`Synced ${added} new truck(s)`);
     if (added || changed || cfgChanged || !silent) refreshUI(); else renderLive(getActiveTower());
