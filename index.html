@@ -2627,6 +2627,17 @@ window.saveTowerForm = id => {
   const tw = $('twTower').value.trim(), lv = $('twLevel').value.trim(), lc = $('twLoc').value.trim();
   if (lv && !levels.includes(lv)) { levels.push(lv); sortLevels(); } if (lc && !locations.includes(lc)) locations.push(lc);
   const autoName = [tw, /full pour/i.test(lc) ? '' : lc].filter(Boolean).join(' ') || 'New Pour';
+  // planned end before start = usually AM/PM or date slip: offer the fix
+  if ($('twStart').value && $('twEnd').value) {
+    const ps = new Date($('twStart').value), pe = new Date($('twEnd').value);
+    if (pe <= ps) {
+      let fix = new Date(pe); while (fix <= ps) fix = new Date(fix.getTime() + 12 * 3.6e6);
+      const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const nice = d => d.toLocaleString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true });
+      if (!confirm(`Planned END (${nice(pe)}) is before START (${nice(ps)}).\n\nUse ${nice(fix)} instead?`)) return toast('Fix the planned end time');
+      $('twEnd').value = iso(fix);
+    }
+  }
   const obj = { name: $('twName').value.trim() || autoName, tower: tw, level: lv, location: lc, grade: $('twGrade').value.trim() || 'C56/70', plannedQty: num($('twQty').value) || 0, planStart: $('twStart').value, planEnd: $('twEnd').value };
   if (!id) { const nt = { id: uid('t_'), ...obj, checkpoints:[{ id:'CP1', pumps:['1'] }] }; towers.push(nt); activeTowerId = nt.id; currentCP = 'CP1'; }
   else Object.assign(towers.find(x => x.id === id), obj);
