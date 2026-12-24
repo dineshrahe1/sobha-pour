@@ -926,6 +926,8 @@
           <button id="testBackupBtn" class="abtn abtn-slate" type="button">Test AI</button>
         </div>
         <div id="aiTestResult" style="font-size:11.5px;margin-top:6px;white-space:pre-line;"></div>
+        <div style="display:flex;gap:6px;align-items:flex-start;margin-top:6px;"><div id="aiStatus" style="flex:1;font-size:11.5px;white-space:pre-line;color:#334155;"></div>
+          <button type="button" class="abtn abtn-slate" style="flex:0 0 auto;padding:6px 10px;font-size:11px;" onclick="try{localStorage.removeItem('horizon_ai_dead')}catch{};$('aiStatus').textContent=aiStatusText();toast('AI engines will be tried again')">Try all again</button></div>
         <div style="display:none"><input id="admGeminiModel"><input id="admKeyOpenrouter"><button id="saveKeyBtn" type="button"></button><button id="testKeyBtn" type="button"></button></div>
       </div>
       <div class="sec">
@@ -1039,6 +1041,15 @@ const AI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8
 // engines / models used up for today (or for a minute) are skipped, so no time is wasted on them
 const aiDead = { get(k) { try { return Number(JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}')[k] || 0) > Date.now(); } catch { return false; } },
   set(k, until) { try { const o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); o[k] = until; localStorage.setItem('horizon_ai_dead', JSON.stringify(o)); } catch {} } };
+// when a used-up engine comes back, as Dubai/local clock time
+function aiUntil(k) { try { const o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}');
+  const ts = k === 'gem' ? Math.min(...AI_MODELS.map(m => Number(o['g:' + m] || 0))) : Number(o[k] || 0);
+  return ts > Date.now() ? new Date(ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : 'now'; } catch { return '?'; } }
+function aiStatusText() {
+  const now = Date.now(); let o = {}; try { o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); } catch {}
+  const line = (n, ts) => `${n}: ${Number(ts || 0) > now ? '⛔ used up – back at ' + new Date(Number(ts)).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '✅ ready'}`;
+  return [...AI_MODELS.slice(0, 2).map(m => line(m.replace('gemini-', 'Gemini '), o['g:' + m])), line('Groq', o.groq)].join('\n');
+}
 const nextUtcMidnight = () => { const d = new Date(); d.setUTCHours(24, 0, 0, 0); return d.getTime(); };
 const nextPacificMidnight = () => { const d = new Date(); d.setUTCHours(8, 0, 0, 0); if (d.getTime() <= Date.now()) d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); };
 const noThink = new Set();  // models that refuse thinkingBudget:0
@@ -1192,7 +1203,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.4';
+const APP_VER = '2026-12-24.5';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1794,7 +1805,11 @@ async function callAI(prompt, img, opts = {}) {
   const dataUrl = img ? `data:${img.mime};base64,${img.data}` : '';
   const say = t => { if (st && opts.ticket) st.textContent = t; };
   if (st && opts.ticket) tick = setInterval(() => { if (!window.__aiWaiting && /^Scanning/.test(st.textContent)) st.textContent = `Scanning… ${window.__aiEng || ''} ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000);
-  const done = (r, eng) => { clearInterval(tick); window.__aiEng = ''; return { r, engine: `${eng} ${((Date.now() - t0) / 1000).toFixed(1)}s` }; };
+  const skipped = [];
+  if (aiKeys.groq && !useGroq) skipped.push(`Groq limit till ${aiUntil('groq')}`);
+  if (geminiKey && !useGem) skipped.push(`Gemini limit till ${aiUntil('gem')}`);
+  const done = (r, eng) => { clearInterval(tick); window.__aiEng = ''; const why = eng === 'Phone OCR' ? [...skipped, ...errs.map(e => String(e).slice(0, 60))].join(' · ') : '';
+    return { r, engine: `${eng} ${((Date.now() - t0) / 1000).toFixed(1)}s${why ? ' (' + why + ')' : ''}` }; };
   try {
     if (useGem && navigator.onLine) {
       window.__aiEng = 'Gemini'; window.__aiHasNext = useGroq || useOcr; say('Scanning… Gemini');
@@ -2984,6 +2999,7 @@ function exportCsv() {
 /* ---------- Network ---------- */
 function updateNetworkUI() { const p = $('netPill'); if (navigator.onLine) { p.className = 'pill pill-online'; p.innerHTML = '<span class="dot"></span>Online'; } else { p.className = 'pill pill-offline'; p.innerHTML = '<span class="dot"></span>Offline'; } }
 function openAdmin() {
+  setTimeout(() => { if ($('aiStatus')) $('aiStatus').textContent = aiStatusText(); }, 50);
   $('admRole').value = currentRole; $('admRecoveryCode').value = recoveryCode;
   $('pinOwner').value = rolePins.Owner || ''; $('pinQC').value = rolePins.QC || ''; $('pinTech').value = rolePins.Tech || ''; $('pinManager').value = rolePins.Manager || '';
   $('admKeyGroq').value = aiKeys.groq || ''; $('admKeyOpenrouter').value = aiKeys.openrouter || ''; $('admPhoneOcr').checked = phoneOcr; $('aiTestResult').textContent = '';
