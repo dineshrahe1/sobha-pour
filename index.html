@@ -940,9 +940,10 @@
       <div class="sec">
         <div class="sec-title">2. AI Auto-Fill (free)</div>
         <div class="field"><label>Groq key (console.groq.com → API Keys)</label><input id="admKeyGroq" type="password" placeholder="gsk_..."></div>
+        <div class="field" style="margin-top:6px;"><label>Mistral key – free, big daily limit (console.mistral.ai → Experiment plan → API Keys). Free plan: Mistral may use the scans to improve its AI.</label><input id="admKeyMistral" type="password" placeholder="Mistral key"></div>
         <div class="field" style="margin-top:6px;"><label>Gemini key – used first, most free scans (aistudio.google.com → Get API key)</label><input id="admGeminiKey" type="password" placeholder="AIza..."></div>
         <label style="display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;margin-top:6px;"><input id="admPhoneOcr" type="checkbox" style="width:18px;height:18px;"> Phone OCR when free AI limits are used up (unlimited, less accurate)</label>
-        <div style="font-size:10.5px;color:#64748b;margin-top:4px;">Order: Gemini (most free scans) → Groq → Phone OCR. A used-up engine is skipped till its limit resets.</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:4px;">Order: Gemini → Gemma → Mistral → Groq → Phone OCR. A used-up engine is skipped till its limit resets.</div>
         <label style="display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;margin-top:6px;"><input id="admShareAi" type="checkbox" style="width:18px;height:18px;"> Share AI key with team phones (via cloud sync)</label>
         <div class="action-grid" style="margin-top:6px;">
           <button id="saveBackupBtn" class="abtn abtn-purple" type="button">Save AI Keys</button>
@@ -1073,7 +1074,7 @@ let aiUseAll = null, aiUsePushT = null;
 function aiUseGet() { try { const o = JSON.parse(localStorage.getItem('horizon_ai_use') || '{}'); return o.day === aiDay() ? o : { day: aiDay(), m: {} }; } catch { return { day: aiDay(), m: {} }; } }
 function aiUseAdd(m) {
   const o = aiUseGet(); o.m[m] = (o.m[m] || 0) + 1; try { localStorage.setItem('horizon_ai_use', JSON.stringify(o)); } catch {}
-  if (m.startsWith('g')) (aiPaceLog[m] = aiPaceLog[m] || []).push(Date.now());
+  if (m.startsWith('gem')) (aiPaceLog[m] = aiPaceLog[m] || []).push(Date.now());
   clearTimeout(aiUsePushT); aiUsePushT = setTimeout(aiUsePush, 4000);
 }
 async function aiUsePush() { try { if (!fbBase() || !deviceId) return; const o = aiUseGet();
@@ -1087,7 +1088,7 @@ function aiUseText() {
   const mine = aiUseGet().m, all = aiUseAll || mine, name = m => m.replace('gemini-', 'Gemini ').replace('gemma-', 'Gemma ').replace('-it', '').replace(/-/g, ' ');
   const rows = AI_MODELS.map(m => `${name(m)}: ${all[m] || 0}${AI_DAY_LIMIT[m] ? ' / ' + AI_DAY_LIMIT[m] : ''}`);
   const tot = Object.values(all).reduce((a, b) => a + b, 0);
-  return `AI requests today (all phones, resets 12:00 PM): ${tot}\n` + rows.join('\n') + `\nGroq: ${all.groq || 0}  ·  this phone: ${Object.values(mine).reduce((a, b) => a + b, 0)}`;
+  return `AI requests today (all phones, resets 12:00 PM): ${tot}\n` + rows.join('\n') + `\nMistral: ${all.mistral || 0}  ·  Groq: ${all.groq || 0}  ·  this phone: ${Object.values(mine).reduce((a, b) => a + b, 0)}`;
 }
 // engines / models used up for today (or for a minute) are skipped, so no time is wasted on them
 const aiDead = { get(k) { try { return Number(JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}')[k] || 0) > Date.now(); } catch { return false; } },
@@ -1099,7 +1100,7 @@ function aiUntil(k) { try { const o = JSON.parse(localStorage.getItem('horizon_a
 function aiStatusText() {
   const now = Date.now(); let o = {}; try { o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); } catch {}
   const line = (n, ts) => `${n}: ${Number(ts || 0) > now ? '⛔ used up – back at ' + new Date(Number(ts)).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '✅ ready'}`;
-  return [...AI_MODELS.slice(0, 4).map(m => line(m.replace('gemini-', 'Gemini ').replace('gemma-', 'Gemma '), o['g:' + m])), line('Groq', o.groq), '', aiUseText()].join('\n');
+  return [...AI_MODELS.slice(0, 4).map(m => line(m.replace('gemini-', 'Gemini ').replace('gemma-', 'Gemma '), o['g:' + m])), line('Mistral', o.mistral), line('Groq', o.groq), '', aiUseText()].join('\n');
 }
 const nextUtcMidnight = () => { const d = new Date(); d.setUTCHours(24, 0, 0, 0); return d.getTime(); };
 const nextPacificMidnight = () => { const d = new Date(); d.setUTCHours(8, 0, 0, 0); if (d.getTime() <= Date.now()) d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); };
@@ -1255,7 +1256,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-24.24';
+const APP_VER = '2026-12-25.1';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1511,7 +1512,7 @@ async function processTicketPhoto(dataUrl, quadHint) {
     $('ocrStatus').textContent = flat ? 'Page scanned ✓' : 'Photo ready ✓'; $('ocrStatus').className = 'badge badge-pass';
   } catch { toast('Could not read photo'); }
   busy(false);
-  if (ticket && (aiKeys.groq || geminiKey || phoneOcr) && navigator.onLine) scanTicketWithAI();
+  if (ticket && (anyAiKey() || phoneOcr) && navigator.onLine) scanTicketWithAI();
 }
 async function finalizeTicket() { ticket.final = await renderPhoto(ticket.orig, ticket.crop, ticket.rot, ticket.enhance, 1800, 0.82); }
 
@@ -1579,7 +1580,7 @@ async function importMixFile(file) {
   const isPdf = false;
   const m = { id: uid('m'), name: file.name.replace(/\.[^.]+$/, ''), grade:'', minSlump:0, maxSlump:0, maxTemp:32, tol:3, fileName:file.name, items: DEFAULT_MIX_ITEMS.map(n => ({ item:n, design:'', manual:'' })) };
   mixes.push(m); activeMixId = m.id; mixOpen = true; saveConfig(); renderMix();
-  if ((!aiKeys.groq && !geminiKey) || !navigator.onLine) { toast(!aiKeys.groq && !geminiKey ? 'Mix added – add an AI key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
+  if (!anyAiKey() || !navigator.onLine) { toast(!anyAiKey() ? 'Mix added – add an AI key in Admin to auto-read it' : 'Offline – mix added, fill values manually'); return; }
   busy(true, 'Reading design mix with AI…');
   try {
     let data, mime;
@@ -1756,11 +1757,12 @@ async function callGemini(parts, timeoutMs = 30000, maxMs = 75000) {
 
 /* ---------- FREE backup AI: Mistral / Groq / OpenRouter (OpenAI-style APIs) + Phone OCR ---------- */
 const AI_PROVIDERS = {
-  mistral:   { name:'Mistral',    base:'https://api.mistral.ai/v1',       models:['mistral-flash-latest','mistral-large-latest','mistral-medium-latest','mistral-small-latest','pixtral-large-latest'] },
+  mistral:   { name:'Mistral',    base:'https://api.mistral.ai/v1',       models:['mistral-small-latest','pixtral-12b-latest','mistral-medium-latest','pixtral-large-latest','mistral-large-latest'] },
   groq:      { name:'Groq',       base:'https://api.groq.com/openai/v1',  models:['meta-models/muse-spark-open','qwen/qwen3.8-27b'] },
   openrouter:{ name:'OpenRouter', base:'https://openrouter.ai/api/v1',    models:['google/gemma-3-27b-it:free','qwen/qwen2.5-vl-72b-instruct:free','mistralai/mistral-small-3.2-24b-instruct:free'] }
 };
-const hasBackupAI = () => ['groq','openrouter'].some(k => aiKeys[k]);
+const hasBackupAI = () => ['groq','openrouter','mistral'].some(k => aiKeys[k]);
+const anyAiKey = () => !!(aiKeys.groq || aiKeys.mistral || geminiKey);
 // Find vision models the key can use today (cached 3 days), so the app keeps working when providers rename models
 async function visionModels(pv) {
   const P = AI_PROVIDERS[pv], ck = 'horizon_vm2_' + pv;
@@ -1791,7 +1793,7 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
       try {
         const content = img ? [{ type:'text', text: prompt }, { type:'image_url', image_url:{ url: img } }] : prompt;
         const extra = pv === 'groq' && /qwen/i.test(model) ? (noEffort ? { reasoning_format:'hidden' } : { reasoning_effort:'none' }) : {};
-        if (pv === 'groq') aiUseAdd('groq');
+        aiUseAdd(pv);
         const res = await fetch(`${P.base}/chat/completions`, { method:'POST', signal: ctrl.signal,
           headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + aiKeys[pv] },
           body: JSON.stringify({ model, temperature:0, max_tokens:maxTok, messages:[{ role:'user', content }], ...extra }) });
@@ -1804,13 +1806,14 @@ async function callOpenAIStyle(pv, prompt, imgDataUrl, timeoutMs = 22000) {
         if (res.status === 401 || res.status === 403) throw Object.assign(new Error(`${P.name}: key problem – ${msg.slice(0, 80)}`), { stop: true });
         if (res.status === 400 && /reasoning/i.test(msg) && !noEffort) { noEffort = true; continue; }
         const wait = msg.match(/try again in\s*(?:(\d+)m)?\s*([\d.]+)\s*(ms|s)/i);
-        if (/per day|\(TPD\)|\(RPD\)/i.test(msg)) { aiDead.set('groq', nextUtcMidnight()); aiDeadShare('groq', nextUtcMidnight()); throw Object.assign(new Error('Groq free limit used up today'), { stop: true, used: true }); }
+        if (/per day|\(TPD\)|\(RPD\)|per month|monthly/i.test(msg)) { const u = /month/i.test(msg) ? Date.now() + 864e5 : nextUtcMidnight(); aiDead.set(pv, u); aiDeadShare(pv, u); throw Object.assign(new Error(`${P.name} free limit used up`), { stop: true, used: true }); }
+        if (pv === 'mistral' && res.status === 429 && waited < 12) { waited += 2; await new Promise(r => setTimeout(r, 1500 + Math.random() * 1500)); continue; }   // 1 request / second: wait a moment
         if ((res.status === 429 || /\bUsed\s*\d+/i.test(msg) || wait) && window.__aiHasNext) { const sec = wait ? Math.ceil(Number(wait[1] || 0) * 60 + Number(wait[2]) / (wait[3] === 'ms' ? 1000 : 1)) : 20;
-          aiDead.set('groq', Date.now() + (sec + 1) * 1000); throw Object.assign(new Error(`Groq: free limit this minute (${sec}s)`), { stop: true }); }
+          aiDead.set(pv, Date.now() + (sec + 1) * 1000); throw Object.assign(new Error(`${P.name}: free limit this minute (${sec}s)`), { stop: true }); }
         if ((res.status === 429 || /\bUsed\s*\d+/i.test(msg) || wait) && waited < 70) {
           const sec = wait ? Math.ceil((Number(wait[1] || 0) * 60) + Number(wait[2]) / (wait[3] === 'ms' ? 1000 : 1)) + 1 : 15;
           if (waited + sec <= 70) { waited += sec; const st = $('ocrStatus');
-            window.__aiWaiting = true; for (let k = sec; k > 0; k--) { if (st) st.textContent = `Groq free limit – next scan in ${k}s…`; await new Promise(r => setTimeout(r, 1000)); } window.__aiWaiting = false;
+            window.__aiWaiting = true; for (let k = sec; k > 0; k--) { if (st) st.textContent = `${P.name} free limit – next scan in ${k}s…`; await new Promise(r => setTimeout(r, 1000)); } window.__aiWaiting = false;
             continue; } }
         if (tooBig(res.status, msg)) { lastErr = `${model}: too big for the free limit`;
           const lim = msg.match(/Limit\s*(\d+)[^\d]+Requested\s*(\d+)/i); if (lim) { const fit = maxTok - (Number(lim[2]) - Number(lim[1])) - 60; if (fit >= 250 && fit < maxTok) { maxTok = fit; continue; } } if (img && size < sizes.length - 1) { size++; try { img = await shrink(img, sizes[size], 0.7); } catch {} continue; } break; }
@@ -1864,22 +1867,28 @@ function parseTicketText(text, names) {
 // One call for every AI job: Gemini first, then the free backups, then (for tickets) Phone OCR
 async function callAI(prompt, img, opts = {}) {
   const st = $('ocrStatus'), t0 = Date.now(), errs = []; let tick = null;
-  const useGroq = aiKeys.groq && !aiDead.get('groq'), useGem = !!geminiKey && AI_MODELS.some(m => !aiDead.get('g:' + m)), useOcr = opts.ticket && phoneOcr;
-  if (!aiKeys.groq && !geminiKey && !useOcr) throw new Error('No AI key – Owner: open 👑 Admin and save the Groq / Gemini key (tick "Share with team").');
+  const useMis = aiKeys.mistral && !aiDead.get('mistral'), useGroq = aiKeys.groq && !aiDead.get('groq'), useGem = !!geminiKey && AI_MODELS.some(m => !aiDead.get('g:' + m)), useOcr = opts.ticket && phoneOcr;
+  if (!anyAiKey() && !useOcr) throw new Error('No AI key – Owner: open 👑 Admin and save the Groq / Gemini key (tick "Share with team").');
   if (!navigator.onLine && !useOcr) throw new Error('Offline – AI needs internet.');
   const dataUrl = img ? `data:${img.mime};base64,${img.data}` : '';
   const say = t => { if (st && opts.ticket) st.textContent = t; };
   if (st && opts.ticket) tick = setInterval(() => { if (!window.__aiWaiting && /^Scanning/.test(st.textContent)) st.textContent = `Scanning… ${window.__aiEng || ''} ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000);
   const skipped = [];
+  if (aiKeys.mistral && !useMis) skipped.push(`Mistral limit till ${aiUntil('mistral')}`);
   if (aiKeys.groq && !useGroq) skipped.push(`Groq limit till ${aiUntil('groq')}`);
   if (geminiKey && !useGem) skipped.push(`Gemini limit till ${aiUntil('gem')}`);
   const done = (r, eng) => { clearInterval(tick); window.__aiEng = ''; const why = eng === 'Phone OCR' ? [...skipped, ...errs.map(e => String(e).slice(0, 60))].join(' · ') : '';
     return { r, engine: `${eng} ${((Date.now() - t0) / 1000).toFixed(1)}s${why ? ' (' + why + ')' : ''}` }; };
   try {
     if (useGem && navigator.onLine) {
-      window.__aiEng = 'Gemini'; window.__aiHasNext = useGroq || useOcr; say('Scanning… Gemini');
+      window.__aiEng = 'Gemini'; window.__aiHasNext = useMis || useGroq || useOcr; say('Scanning… Gemini');
       try { const r = await callGemini([{ text: prompt }, ...(img ? [{ inline_data:{ mime_type: img.mime, data: img.data } }] : [])], 15000, 18000); return done(r, 'Gemini'); }
       catch (e) { errs.push(String(e.message).split('.')[0]); }
+    }
+    if (useMis && navigator.onLine) {
+      window.__aiEng = 'Mistral'; window.__aiHasNext = useGroq || useOcr; say('Scanning… Mistral');
+      try { const x = await callOpenAIStyle('mistral', prompt, dataUrl, Math.max(opts.timeout || 0, 30000)); return done(x.r, 'Mistral'); }
+      catch (e) { errs.push(String(e.message).slice(0, 90)); }
     }
     if (useGroq && navigator.onLine) {
       window.__aiEng = 'Groq'; window.__aiHasNext = useOcr; say('Scanning… Groq');
@@ -1887,7 +1896,7 @@ async function callAI(prompt, img, opts = {}) {
       catch (e) { errs.push(e.message); }
     }
     { let o = {}; try { o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); } catch {}
-      const soon = Object.entries(o).filter(([k, v]) => (k === 'groq' ? !!aiKeys.groq : k.startsWith('g:') && !!geminiKey) && v > Date.now() && v - Date.now() < 45000).map(([, v]) => v);
+      const soon = Object.entries(o).filter(([k, v]) => (k === 'groq' || k === 'mistral' ? !!aiKeys[k] : k.startsWith('g:') && !!geminiKey) && v > Date.now() && v - Date.now() < 45000).map(([, v]) => v);
       if (soon.length && navigator.onLine && !opts._again) {
         const wait = Math.ceil((Math.min(...soon) - Date.now()) / 1000) + 1; window.__aiWaiting = true;
         for (let k = wait; k > 0; k--) { say(`AI busy (free limit per minute) – trying again in ${k}s…`); await new Promise(r => setTimeout(r, 1000)); }
@@ -1908,7 +1917,7 @@ function cleanTruckNo(v) { const s = String(v || '').trim(); if (!s) return ''; 
 async function scanTicketWithAI() {
   const st = $('ocrStatus'); $('aiErrorBox').style.display = 'none';
   if (!ticket) { st.textContent = 'Add batch sheet photo first'; st.className = 'badge badge-fail'; return toast('Take or import a batch sheet photo first'); }
-  if (!aiKeys.groq && !geminiKey && !phoneOcr) { st.textContent = 'AI key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add the Gemini / Groq key in 👑 Admin'); }
+  if (!anyAiKey() && !phoneOcr) { st.textContent = 'AI key missing'; st.className = 'badge badge-fail'; if (isOwner()) openAdmin(); return toast('Owner: add the Gemini / Groq key in 👑 Admin'); }
   if (!navigator.onLine) { st.textContent = 'Offline – enter manually'; st.className = 'badge badge-fail'; return toast('Offline: photo kept, scan later or type values'); }
   st.textContent = 'Scanning…'; st.className = 'badge badge-purple'; $('aiScanBtn').disabled = true;
   try {
@@ -2609,6 +2618,31 @@ function xmasMusicBtn() {
   ['keydown', 'click', 'touchstart'].forEach(ev => document.addEventListener(ev, kick, { once: false, passive: true }));
   if (want()) { XMUSIC.start(); setTimeout(paint, 300); } paint();
 }
+
+// Share a link as a big QR code: the other phone just points its camera at the screen – no copy, paste or share needed
+async function showLinkQr(url, title) {
+  let ov = $('qrOverlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'qrOverlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(10,20,40,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+    document.body.appendChild(ov); }
+  ov.innerHTML = `<div style="background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center;font-family:inherit">
+    <div style="font-weight:800;font-size:17px;color:#14213d">📷 Scan with the other phone's camera</div>
+    <div style="font-size:12px;color:#556;margin:4px 0 10px">${title} – opens the app with the right role and cloud data</div>
+    <div id="qrBox" style="display:flex;justify-content:center;min-height:200px;align-items:center;color:#889">Making QR…</div>
+    <div style="font-size:10px;color:#667;word-break:break-all;margin-top:10px;user-select:all">${url.replace(/</g, '&lt;')}</div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button id="qrShare" class="abtn abtn-wa" type="button" style="flex:1">Share / Copy</button><button id="qrClose" class="abtn abtn-navy" type="button" style="flex:1">Close</button></div></div>`;
+  ov.style.display = 'flex';
+  $('qrClose').onclick = () => ov.style.display = 'none';
+  ov.onclick = e => { if (e.target === ov) ov.style.display = 'none'; };
+  $('qrShare').onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title:'Sobha Central Pour Tracker', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); toast('📋 Link copied'); } catch { toast('This phone blocks copy/share – use the QR code'); } };
+  try {
+    if (!window.qrcode) await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');
+    const q = window.qrcode(0, 'M'); q.addData(url); q.make();
+    $('qrBox').innerHTML = q.createSvgTag({ cellSize: 5, margin: 3, scalable: true }).replace('<svg ', '<svg style="width:min(78vw,300px);height:auto" ');
+  } catch { $('qrBox').textContent = 'QR needs internet once – use Share / Copy'; }
+}
 window.enterTV = enterTV; window.exitTV = exitTV;
 // Time window of the pour, rounded to 30 min
 function chartRange(S) {
@@ -3307,7 +3341,7 @@ function openAdmin() {
   setTimeout(() => { if ($('aiStatus')) $('aiStatus').textContent = aiStatusText(); }, 50); aiUsePull().then(() => { if ($('aiStatus')) $('aiStatus').textContent = aiStatusText(); });
   $('admRole').value = currentRole; $('admRecoveryCode').value = recoveryCode;
   $('pinOwner').value = rolePins.Owner || ''; $('pinQC').value = rolePins.QC || ''; $('pinTech').value = rolePins.Tech || ''; $('pinManager').value = rolePins.Manager || '';
-  $('admKeyGroq').value = aiKeys.groq || ''; $('admKeyOpenrouter').value = aiKeys.openrouter || ''; $('admPhoneOcr').checked = phoneOcr; $('aiTestResult').textContent = '';
+  $('admKeyGroq').value = aiKeys.groq || ''; $('admKeyMistral').value = aiKeys.mistral || ''; $('admKeyOpenrouter').value = aiKeys.openrouter || ''; $('admPhoneOcr').checked = phoneOcr; $('aiTestResult').textContent = '';
   $('admGeminiKey').value = geminiKey; $('admGeminiModel').value = geminiModel; $('admShareAi').checked = shareAiKey; $('admFbConfig').value = fbConfig ? JSON.stringify(fbConfig, null, 2) : '';
   openModal('adminModal');
 }
@@ -3349,20 +3383,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('tvLinkBtn').onclick = async () => {
     if (!fbConfig?.databaseURL) return toast('Connect Firebase first – the TV reads live data from the cloud');
     const url = `${location.origin}${location.pathname}?tv=1&role=manager&pour=${encodeURIComponent(activeTowerId)}&db=${encodeURIComponent(fbConfig.databaseURL.replace(/\/$/, ''))}`;
-    $('tvLinkText').textContent = url; $('tvLinkBox').style.display = 'block';
+    $('tvLinkText').textContent = url; $('tvLinkBox').style.display = 'block'; showLinkQr(url, 'TV link');
     try { await navigator.clipboard.writeText(url); toast('📋 TV link copied'); } catch {}
   };
   $('shareRoleBtn').onclick = async () => {
     const r = $('shareRoleSelect').value, url = `${location.origin}${location.pathname}?role=${r.toLowerCase()}${fbConfig?.databaseURL ? '&db=' + encodeURIComponent(fbConfig.databaseURL.replace(/\/$/, '')) : ''}`;
     if (!fbConfig?.databaseURL) toast('Tip: connect Firebase first so team phones see the same data');
-    if (navigator.share) { try { await navigator.share({ title:'Sobha Central Pour Tracker', text:`Access link (${r})`, url }); return; } catch {} }
-    try { await navigator.clipboard.writeText(url); toast('📋 Link copied'); } catch { prompt('Copy link:', url); }
+    showLinkQr(url, `${r} link`);   // QR works even on company-managed phones that block share / copy-paste
   };
   $('saveKeyBtn').onclick = () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); shareAiKey = $('admShareAi').checked; saveConfig(); if (shareAiKey) syncWithCloud(true); toast(geminiKey ? 'AI settings saved' : 'AI key cleared'); };
   $('testKeyBtn').onclick = async () => { geminiKey = $('admGeminiKey').value.trim(); geminiModel = $('admGeminiModel').value.trim(); saveConfig(); busy(true, 'Testing AI…');
     try { const r = await callGemini([{ text:'Return JSON {"ok":true}' }], 20000); toast(r.ok ? `✅ AI working (${geminiModel})` : 'AI replied'); $('admGeminiModel').value = geminiModel; }
     catch (e) { toast('❌ ' + (e.message || 'AI error').slice(0, 120)); } busy(false); };
-  const readBackup = () => { aiKeys = { mistral: '', groq: $('admKeyGroq').value.trim(), openrouter: '' }; phoneOcr = $('admPhoneOcr').checked; const gk = $('admGeminiKey').value.trim(); if (gk !== geminiKey) { geminiKey = gk; geminiModel = ''; } try { localStorage.removeItem('horizon_ai_dead'); } catch {} shareAiKey = $('admShareAi').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
+  const readBackup = () => { aiKeys = { mistral: $('admKeyMistral').value.trim(), groq: $('admKeyGroq').value.trim(), openrouter: '' }; phoneOcr = $('admPhoneOcr').checked; const gk = $('admGeminiKey').value.trim(); if (gk !== geminiKey) { geminiKey = gk; geminiModel = ''; } try { localStorage.removeItem('horizon_ai_dead'); } catch {} shareAiKey = $('admShareAi').checked; ['mistral','groq','openrouter'].forEach(k => localStorage.removeItem('horizon_vm_' + k)); saveConfig(); if (shareAiKey) syncWithCloud(true); };
   $('saveBackupBtn').onclick = () => { readBackup(); toast('AI keys saved' + (shareAiKey ? ' – shared with team' : '')); };
   $('testBackupBtn').onclick = async () => {
     readBackup(); const box = $('aiTestResult'); box.textContent = 'Testing…'; busy(true, 'Testing every AI…');
@@ -3371,7 +3404,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const img = c.toDataURL('image/jpeg', 0.9), pr = 'Read the picture. Return ONLY JSON {"text":"the text you see"}', lines = [];
     const ok = r => /416/.test(JSON.stringify(r || {}));
     if (geminiKey) { try { const r = await callGemini([{ text: pr }, { inline_data:{ mime_type:'image/jpeg', data: img.split(',')[1] } }], 20000, 30000); lines.push(`Gemini: ${ok(r) ? '✅ working' : '⚠ replied'}`); } catch (e) { lines.push('Gemini: ❌ ' + String(e.message).split('.')[0]); } } else lines.push('Gemini: – no key (optional)');
-    for (const pv of ['groq']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
+    for (const pv of ['mistral', 'groq']) { if (!aiKeys[pv]) { lines.push(`${AI_PROVIDERS[pv].name}: – no key`); continue; }
       try { const x = await callOpenAIStyle(pv, pr, img, 25000); lines.push(`${AI_PROVIDERS[pv].name}: ${ok(x.r) ? '✅ working' : '⚠ replied'} (${x.model})`); } catch (e) { lines.push(`${AI_PROVIDERS[pv].name}: ❌ ${String(e.message).replace(AI_PROVIDERS[pv].name + ': ', '').slice(0, 90)}`); } }
     if (phoneOcr) { try { const t = await phoneOcrText(img); lines.push(`Phone OCR: ${/416/.test(t) ? '✅ working' : '⚠ read "' + t.trim().slice(0, 20) + '"'}`); } catch { lines.push('Phone OCR: ❌ could not download (needs internet once)'); } }
     box.textContent = lines.join('\n'); busy(false);
