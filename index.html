@@ -1256,7 +1256,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-25.1';
+const APP_VER = '2026-12-27.1';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -3498,7 +3498,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['sigTech','sigQc','sigPm'].forEach(id => $(id).addEventListener('input', () => {
     const k = getSigKey(Number($('reportSelect').value || 1)); sigs[k] = { tech: $('sigTech').value, qc: $('sigQc').value, pm: $('sigPm').value }; saveConfig(); }));
 
+  let saving = false;
   $('saveBtn').onclick = async () => {
+    if (saving) return;   // a double tap must not save the truck twice
+    saving = true; $('saveBtn').disabled = true;
+    try { await doSave(); } finally { saving = false; $('saveBtn').disabled = false; }
+  };
+  const doSave = async () => {
     if (!canAdd()) return; if (pourLocked()) return toast('🔒 This pour is locked (Owner / QC can unlock)'); if (lockedByOther(activeTowerId, currentCP)) return toast(`${currentCP} is locked on another device`);
     if (!ticket && !currentTestPhotos.length && !['fNote','fTruck','fQty','fSlump','fTemp','fRemarks','fCubeId'].some(id => $(id).value.trim())) return toast('Nothing to save yet');
     const qv = num($('fQty').value); if (qv > 15 && !confirm(`Quantity is ${qv} m³ for one truck – is that correct?`)) return;
@@ -3508,6 +3514,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const g = $('fGrade').value.trim().replace(/\s+/g, '').toUpperCase(), tg = String(towers.find(t => t.id === activeTowerId)?.grade || '').replace(/\s+/g, '').toUpperCase();
       if (g && tg && !g.includes(tg) && !tg.includes(g) && !confirm(`⚠️ Ticket grade ${$('fGrade').value.trim()} is not the pour grade ${tg}.\n\nSave anyway?`)) return; }
     if (ticket && !ticket.final) await finalizeTicket();
+    { const dn = $('fNote').value.trim().replace(/\s+/g, '');   // same note saved seconds ago (double tap / two taps) → don't add again
+      if (dn && records.some(r => r.towerId === activeTowerId && r.cp === currentCP && String(r.delNote || '').replace(/\s+/g, '') === dn && Date.now() - r.timestamp < 20000)) return toast(`Already saved ✓ (${dn})`); }
     const ev = evalMix(currentFormRec()); const ov = $('fMixOverride').value;
     const rec = {
       id: uid('r'), timestamp: Date.now(), updatedAt: Date.now(), towerId: activeTowerId, level: ctx.level, location: ctx.location, cp: currentCP, pump: $('fPump').value,
