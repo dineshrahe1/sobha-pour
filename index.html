@@ -1239,7 +1239,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-28.3';
+const APP_VER = '2026-12-28.4';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -1943,7 +1943,7 @@ Numbers only for numeric fields, "." as decimal (7,50 means 7.5). Use "" for any
       window.__readCheck = odd.map(m => `${m.name}: batched ${m.batched} vs required ${m.target}`);
       if (odd.length) setTimeout(() => toast(`⚠️ Check on photo: ${odd.map(m => m.name).join(', ')} (batched ≠ required)`), 1500); }
     renderCompare(); updateAutoFields();
-    st.textContent = filled ? `Auto-Filled (${filled}) ✓ ${engine}${/Phone OCR/.test(engine) ? ' – check carefully' : ''}` : 'Nothing read – check photo'; st.className = 'badge ' + (filled ? 'badge-pass' : 'badge-fail');
+    st.textContent = filled ? `Auto-Filled (${filled}) ✓ ${engine}${/Phone OCR/.test(engine) ? ' – check carefully' : ''}` : `Nothing read – check photo · ${engine}`; st.className = 'badge ' + (filled ? 'badge-pass' : 'badge-fail');
     toast(filled ? `Auto-filled ${filled} fields – please verify` : 'Could not read the sheet clearly');
   } catch (e) { st.textContent = 'Scan failed'; st.className = 'badge badge-fail'; showAiError(e); }
   $('aiScanBtn').disabled = false;
