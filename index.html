@@ -1256,7 +1256,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-27.1';
+const APP_VER = '2026-12-28.2';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -2239,7 +2239,7 @@ function kpiList(S, V) {
     { l:'Planned finish', v:S.end ? fmtT(new Date(S.end)) : '—', u:'', s:S.end ? fmtD(new Date(S.end)) : 'Not set' },
     done ? { l:'Finished at', v:fmtT(new Date(S.doneTs)), u:'', s: dif === null ? fmtD(new Date(S.doneTs)) : diffText(dif) + ' vs plan', k: dif !== null && dif > 10 * 60000 ? 'warn' : 'good' }
          : { l:'Expected finish', v:V.etaUnreal || !S.eta ? '—' : fmtT(new Date(S.eta)), u:'', s:V.etaUnreal ? 'Too slow – add trucks' : S.eta ? (S.end ? diffText(S.eta - S.end) + ' vs plan' : fmtD(new Date(S.eta))) : 'Waiting', k: V.k === 'ok' ? 'good' : V.k === 'bad' ? 'bad' : '' },
-    { l:'Quality issues', v:S.rejected + S.notOk, u:'', s:`${rejTxt} · ${S.notOk} mix not OK${why ? ` (${why})` : ''}`, k:(S.rejected || S.notOk) ? 'bad' : '' }
+    { l:'Rejected trucks', v:S.rejected, u:'', s:S.rejected ? rejTxt : 'None rejected', k:S.rejected ? 'bad' : 'good' }
   ];
 }
 // Concrete-hatch progress bar (real concrete section hatch: grey with aggregate dots and stones), ticks every 10 %
@@ -2278,7 +2278,7 @@ function renderLive(t) {
   const ahead = S.received - S.targetByNow;
   const chips = [S.firstTs ? `${dur((S.doneTs || S.now) - S.firstTs)} ${done ? 'total' : 'done'}` : 'Not started', `${p.toFixed(1)} %`, `${S.trucks} trucks`,
     ...S.cps.map(c => `${c.id} ${n1(c.qty)}`), ar ? `Pour rate ${ar.toFixed(0)} m³/h avg` : ''].filter(Boolean);
-  const bad = [S.rejected ? `${S.rejected} rejected (${S.rejByCp.filter(c => c.n).map(c => c.id + ' ' + c.n).join(', ')})` : '', S.notOk ? `${S.notOk} mix not OK` : ''].filter(Boolean);
+  const bad = [S.rejected ? `${S.rejected} rejected (${S.rejByCp.filter(c => c.n).map(c => c.id + ' ' + c.n).join(', ')})` : ''].filter(Boolean);   // only rejected trucks are shown, not mix checks
   $('liveCard').innerHTML = `
     <div class="cx">
       <div class="cx-head"><div><img class="cx-logo" src="${LOGO_WIDE}" alt="Sobha Central"><div class="cx-t">Concrete Pour Tracker</div></div>
@@ -2332,7 +2332,7 @@ function tvMessages(S, V) {
   const m = [];
   if (V.k === 'bad') m.push(['ALERT', `${V.txt} · ${V.sub}`]);
   if (S.trucks && S.plannedRate && S.rate60 < S.plannedRate && !V.done) m.push(['ACTION', `Pour speed ${S.rate60.toFixed(0)} m³/h vs plan ${S.plannedRate.toFixed(0)} m³/h${!V.timeUp && S.requiredRate ? ` · need ${S.requiredRate.toFixed(0)} m³/h to finish on time` : ' · add trucks / pumps'}`]);
-  if (S.rejected || S.notOk) m.push(['QUALITY', `${S.rejected} truck(s) rejected · ${S.notOk} mix not OK`]);
+  if (S.rejected) m.push(['QUALITY', `${S.rejected} truck(s) rejected`]);
   if (V.k === 'ok') m.push(['ON TRACK', V.sub]);
   m.push(['INFO', `${S.trucks} trucks received · last truck ${S.lastTs ? fmtT(new Date(S.lastTs)) : '—'}${S.lastPlant ? ' · ' + S.lastPlant : ''}`]);
   return m;
@@ -2385,6 +2385,9 @@ async function enterTV() {
   tvTimers = [setInterval(tvTick, 1000), setInterval(tvRotate, 8000),
     setInterval(() => syncWithCloud(true), 12000), setInterval(checkNewVersion, 300000)];
   syncWithCloud(true);
+  // TV browser froze the page (standby / energy saving)? When it wakes, the clock jumps: reload to get fresh data and the newest version
+  { let tick = Date.now(); tvTimers.push(setInterval(() => { const n = Date.now(); if (n - tick > 120000) location.reload(); tick = n; }, 10000)); }
+  ['visibilitychange', 'pageshow', 'focus'].forEach(ev => window.addEventListener(ev, () => { if (!document.hidden && $('tvMode').classList.contains('on')) syncWithCloud(true); }));
   try { xmasStart(); if (XMAS) { xmasBoxStart(); $('xmasMusic').style.display = ''; xmasMusicBtn(); } } catch (e) { console.warn('xmas', e); }
 }
 async function tvGoFull() {
@@ -2752,7 +2755,7 @@ async function buildStatusImage() {
   // green card with chips
   const chips = [S.firstTs ? `${dur((S.doneTs || S.now) - S.firstTs)} ${done ? 'total' : 'done'}` : 'Not started', `${p.toFixed(1)} %`, `${S.trucks} trucks`,
     ...S.cps.map(c => `${c.id} ${n1(c.qty)}`), ar ? `Pour rate ${ar.toFixed(0)} m³/h avg` : ''].filter(Boolean);
-  if (S.rejected) chips.push(`⚠ ${S.rejected} rejected`); if (S.notOk) chips.push(`⚠ ${S.notOk} mix not OK`);
+  if (S.rejected) chips.push(`⚠ ${S.rejected} rejected`);
   g.font = `800 26px ${F}`; let cx = 0, rows = 1; chips.forEach(ch => { const w = g.measureText(ch).width + 40; if (cx + w > W - 140) { rows++; cx = 0; } cx += w + 12; });
   const gh = 190 + rows * 60, gg = g.createLinearGradient(40, y, W - 40, y + gh); gg.addColorStop(0, '#16a34a'); gg.addColorStop(1, '#0f9a4a');
   rr(40, y, W - 80, gh, 30, gg);
@@ -3444,7 +3447,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('waImgBtn').onclick = shareStatusImage;
   $('waStatusBtn').onclick = () => {
     const S = computeStats(getActiveTower()), t = S.t;
-    const msg = `🏗️ *SOBHA CENTRAL – CONCRETE UPDATE*\n📍 *${pourTitle(t)}* • ${t.grade}\n🎯 Target: ${n1(S.target)} m³ by ${S.end ? fmtDT(new Date(S.end)) : '—'}\n✅ Received: *${n1(S.received)} m³* (${S.pct.toFixed(1)}%) • ${S.trucks} trucks\n⏳ Balance: *${n1(S.balance)} m³* (~${S.truckLeft} trucks)\n⚡ Current ${S.rate60.toFixed(1)} m³/h • Avg ${S.avgRate.toFixed(1)} • Plan ${S.plannedRate.toFixed(1)} • Required ${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'}\n🏁 Expected finish: ${S.eta ? fmtDT(new Date(S.eta)) : '—'} • *${S.status}*\n📌 ${S.cps.map(c => `${c.id} (P ${c.pumps.join(',')}): ${n1(c.qty)} m³`).join(' | ')}\n🚫 Rejected ${S.rejected} • Mix NOT OK ${S.notOk}\n🕒 ${new Date().toLocaleString('en-GB')}`;
+    const msg = `🏗️ *SOBHA CENTRAL – CONCRETE UPDATE*\n📍 *${pourTitle(t)}* • ${t.grade}\n🎯 Target: ${n1(S.target)} m³ by ${S.end ? fmtDT(new Date(S.end)) : '—'}\n✅ Received: *${n1(S.received)} m³* (${S.pct.toFixed(1)}%) • ${S.trucks} trucks\n⏳ Balance: *${n1(S.balance)} m³* (~${S.truckLeft} trucks)\n⚡ Current ${S.rate60.toFixed(1)} m³/h • Avg ${S.avgRate.toFixed(1)} • Plan ${S.plannedRate.toFixed(1)} • Required ${S.requiredRate !== null ? S.requiredRate.toFixed(1) : '—'}\n🏁 Expected finish: ${S.eta ? fmtDT(new Date(S.eta)) : '—'} • *${S.status}*\n📌 ${S.cps.map(c => `${c.id} (P ${c.pumps.join(',')}): ${n1(c.qty)} m³`).join(' | ')}\n🚫 Rejected trucks: ${S.rejected}\n🕒 ${new Date().toLocaleString('en-GB')}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
