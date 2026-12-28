@@ -1082,8 +1082,8 @@ function aiUntil(k) { try { const o = JSON.parse(localStorage.getItem('horizon_a
   return ts > Date.now() ? new Date(ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : 'now'; } catch { return '?'; } }
 function aiStatusText() {
   const now = Date.now(); let o = {}; try { o = JSON.parse(localStorage.getItem('horizon_ai_dead') || '{}'); } catch {}
-  const line = (n, ts) => `${n}: ${Number(ts || 0) > now ? '⛔ used up – back at ' + new Date(Number(ts)).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '✅ ready'}`;
-  return [...AI_MODELS.slice(0, 4).map(m => line(m.replace('gemini-', 'Gemini ').replace('gemma-', 'Gemma '), o['g:' + m])), line('Mistral', o.mistral), line('Groq', o.groq), '', aiUseText()].join('\n');
+  const line = (n, ts, key) => `${n}: ${!key ? '❌ no key – paste it above' : Number(ts || 0) > now ? '⛔ used up – back at ' + fmtT(new Date(Number(ts))) : '✅ ready'}`;
+  return [...AI_MODELS.slice(0, 4).map(m => line(m.replace('gemini-', 'Gemini ').replace('gemma-', 'Gemma '), o['g:' + m], geminiKey)), line('Groq', o.groq, aiKeys.groq), '', aiUseText()].join('\n');
 }
 const nextUtcMidnight = () => { const d = new Date(); d.setUTCHours(24, 0, 0, 0); return d.getTime(); };
 const nextPacificMidnight = () => { const d = new Date(); d.setUTCHours(8, 0, 0, 0); if (d.getTime() <= Date.now()) d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); };
@@ -1239,7 +1239,7 @@ function loadConfig() {
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
 }
 let pourParam = '';
-const APP_VER = '2026-12-28.4';
+const APP_VER = '2026-12-28.5';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
