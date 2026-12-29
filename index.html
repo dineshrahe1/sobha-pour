@@ -1262,14 +1262,16 @@ function loadConfig() {
   towerSigs = Object.fromEntries(towers.map(t => [t.id, towerSig(t)])); mixSig = JSON.stringify([mixes, activeMixId]);
   cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]);
   pourParam = new URLSearchParams(location.search).get('pour') || '';
-  if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
+  /* the link's ?pour= opens that pour only the FIRST time; after that the phone keeps the pour you pick (home-screen icon keeps the old link) */
+  try { if (pourParam && localStorage.getItem('horizon_pour_seen') === pourParam) pourParam = ''; } catch {}
+  if (pourParam && towers.some(t => t.id === pourParam)) { activeTowerId = pourParam; usePourParam(); }
   const dbParam = new URLSearchParams(location.search).get('db');
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
   // home-screen app / fresh phone without the link: join the Sobha Central cloud by default (keys and pours come from there)
   if (!fbConfig && localStorage.getItem('horizon_fb_off') !== '1') fbConfig = { databaseURL: DEFAULT_DB };
 }
 let pourParam = '';
-const APP_VER = '2026-12-29.6';
+const APP_VER = '2026-12-29.7';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -2041,7 +2043,7 @@ async function syncWithCloud(silent) {
       if (shareAiKey && geminiKey && rc.aiKey !== geminiKey && isOwner()) needPush = true;
       if (shareAiKey && ['mistral','groq','openrouter'].some(k => aiKeys[k] && (!rc.aiKeys || rc.aiKeys[k] !== aiKeys[k]))) needPush = true;
       cfgUpdatedAt = Math.max(cfgUpdatedAt, rc.updatedAt || 0);
-      if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
+      if (pourParam && towers.some(t => t.id === pourParam)) { activeTowerId = pourParam; usePourParam(); }
       if (!towers.some(t => t.id === activeTowerId)) { activeTowerId = towers[0].id; currentCP = towers[0].checkpoints[0]?.id || 'CP1'; }
       if (!getCP(getActiveTower(), currentCP)) currentCP = getActiveTower().checkpoints[0]?.id || 'CP1';
       if (cfgChanged) { cfgSig = ''; saveConfig(true); cfgSig = JSON.stringify([towers, levels, locations, mixes, activeMixId]); renderMix(); }
@@ -2910,7 +2912,8 @@ function renderManage(formTowerId) {
 }
 function openManage() { if (!canSetup()) return toast('View only'); renderManage(); openModal('manageModal'); }
 window.renderManage = renderManage;
-window.selectTower = id => { activeTowerId = id; const t = getActiveTower(); currentCP = t.checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); renderManage(); toast(`Switched to ${t.name}`); };
+function usePourParam() { try { localStorage.setItem('horizon_pour_seen', pourParam); } catch {} pourParam = ''; }
+window.selectTower = id => { if (pourParam) usePourParam(); activeTowerId = id; const t = getActiveTower(); currentCP = t.checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); renderManage(); toast(`Switched to ${t.name}`); };
 // Owner locks a finished pour by hand (never automatic): no new trucks, no edit / delete, no setup change. Export still works.
 window.togglePourLock = id => {
   if (!canLockPour()) return toast('Owner / QC only');
@@ -3285,7 +3288,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // context selects
   $('pourInfoBox').onclick = () => canSetup() ? openManage() : toast('View only');
-  window.selectTowerQuiet = id => { activeTowerId = id; currentCP = getActiveTower().checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); };
+  window.selectTowerQuiet = id => { if (pourParam) usePourParam(); activeTowerId = id; currentCP = getActiveTower().checkpoints[0]?.id || 'CP1'; cpLocked = false; saveConfig(); refreshUI(); };
   $('towerMenuBtn').onclick = openManage; $('quickCpPumpBtn').onclick = () => { openManage(); setTimeout(() => $('manageBody').lastElementChild?.scrollIntoView({ behavior:'smooth' }), 80); };
   $('adminMenuBtn').onclick = () => isOwner() ? openAdmin() : toast('Owner only');
   $('mixToggleBtn').onclick = () => { mixOpen = !mixOpen; saveConfig(); renderMix(); };
