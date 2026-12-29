@@ -266,7 +266,7 @@
     .stop-res small{display:block;font-weight:700;opacity:.75;font-size:12px}
     .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #fff}
 
-    /* v36: bigger text, see-through boxes */
+    /* v37: bigger text, see-through boxes */
     .nav-hdr{background:rgba(11,18,32,.62)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding-bottom:6px!important}
     .nav-hdr .turn-arrow{width:86px!important;height:86px!important;font-size:62px!important}
     .nav-hdr.near .turn-arrow{width:96px!important;height:96px!important;font-size:70px!important}
@@ -274,7 +274,8 @@
     .turn-road{font-size:23px!important;color:#e0f2fe!important;white-space:normal!important;line-height:1.15}
     .and-then{font-size:18px!important;color:#e2e8f0!important;font-weight:800}
     .ln{min-width:38px!important;height:42px!important;font-size:24px!important}
-    .lanes{margin-top:6px!important}
+    .lanes{margin:0 0 0 4px!important;flex-wrap:nowrap!important;flex-shrink:0;align-self:center;gap:4px!important;max-width:46%;overflow:hidden}
+    .lanes .ln{min-width:32px!important;height:40px!important;font-size:20px!important;padding:0 3px!important}
     .exit-row{font-size:19px!important}
     .road-now{font-size:21px!important;padding:9px 18px!important;background:rgba(15,23,42,.8)!important}
     .hud{background:rgba(15,23,42,.6)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -294,9 +295,9 @@
         <div class="turn-dist" id="turnDist">--</div>
         <div class="turn-road" id="turnRoad">Starting route…</div>
       </div>
+      <div class="lanes" id="laneRow"></div>
     </div>
     <div class="exit-row" id="exitRow"></div>
-    <div class="lanes" id="laneRow"></div>
     <div class="and-then" id="andThenLine">Follow the blue route</div>
   </div>
 
@@ -353,7 +354,7 @@
     <div class="drw-top">
       <div>
         <div style="font-size:20px;font-weight:900">⚙️ Settings</div>
-        <div style="font-size:12.5px;color:#16a34a;font-weight:800" id="wakeTxt">UAE Smart Drive Pro v36</div>
+        <div style="font-size:12.5px;color:#16a34a;font-weight:800" id="wakeTxt">UAE Smart Drive Pro v37</div>
       </div>
       <button class="mb r" onclick="toggleMenu()">✕ Done</button>
     </div>
@@ -901,7 +902,7 @@
           wakeLock.addEventListener("release", () => { wakeLock = null; });
         }
       } catch (_) {}
-      $("wakeTxt").textContent = (wakeLock && !wakeLock.released) ? "🔆 Screen stays on" : "UAE Smart Drive Pro v36";
+      $("wakeTxt").textContent = (wakeLock && !wakeLock.released) ? "🔆 Screen stays on" : "UAE Smart Drive Pro v37";
     }
 
     /* ================= Sound ================= */
