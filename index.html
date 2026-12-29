@@ -1135,6 +1135,7 @@ let activeTowerId = 't4', currentCP = 'CP1', cpLocked = false, cpLocks = {}, dev
 let currentRole = 'Tech', rolePins = { Owner:'1234', QC:'2222', Tech:'3333', Manager:'4444' }, recoveryCode = 'SOBHA2026';
 let aiKeys = { mistral:'', groq:'', openrouter:'' }, phoneOcr = true;
 let geminiKey = '', geminiModel = '', fbConfig = null, sigs = {};
+const DEFAULT_DB = 'https://sobha-pour-default-rtdb.europe-west1.firebasedatabase.app';
 let mixes = [], activeMixId = '', mixOpen = true;
 let records = [], db = null;
 let currentAction = 'Approved';
@@ -1264,9 +1265,11 @@ function loadConfig() {
   if (pourParam && towers.some(t => t.id === pourParam)) activeTowerId = pourParam;
   const dbParam = new URLSearchParams(location.search).get('db');
   if (dbParam && /^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(dbParam) && (!fbConfig || fbConfig.databaseURL !== dbParam)) fbConfig = { databaseURL: dbParam };
+  // home-screen app / fresh phone without the link: join the Sobha Central cloud by default (keys and pours come from there)
+  if (!fbConfig && localStorage.getItem('horizon_fb_off') !== '1') fbConfig = { databaseURL: DEFAULT_DB };
 }
 let pourParam = '';
-const APP_VER = '2026-12-29.5';
+const APP_VER = '2026-12-29.6';
 // TV: check every 5 min for a newer index.html on GitHub and reload by itself
 async function checkNewVersion() {
   try { const tx = await (await fetch(location.pathname + '?nocache=' + Date.now(), { cache:'no-store' })).text();
@@ -3333,8 +3336,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (phoneOcr) { try { const t = await phoneOcrText(img); lines.push(`Phone OCR: ${/416/.test(t) ? '✅ working' : '⚠ read "' + t.trim().slice(0, 20) + '"'}`); } catch { lines.push('Phone OCR: ❌ could not download (needs internet once)'); } }
     box.textContent = lines.join('\n'); busy(false);
   };
-  $('saveFbBtn').onclick = () => { try { const c = JSON.parse($('admFbConfig').value.trim()); if (!c.databaseURL) throw 0; fbConfig = c; saveConfig(); toast('Firebase connected – syncing'); syncWithCloud(); } catch { toast('Invalid JSON / missing databaseURL'); } };
-  $('clearFbBtn').onclick = () => { fbConfig = null; saveConfig(); $('syncBadge').textContent = '(Local)'; toast('Disconnected'); };
+  $('saveFbBtn').onclick = () => { try { const c = JSON.parse($('admFbConfig').value.trim()); if (!c.databaseURL) throw 0; fbConfig = c; localStorage.removeItem('horizon_fb_off'); saveConfig(); toast('Firebase connected – syncing'); syncWithCloud(); } catch { toast('Invalid JSON / missing databaseURL'); } };
+  $('clearFbBtn').onclick = () => { fbConfig = null; localStorage.setItem('horizon_fb_off', '1'); saveConfig(); $('syncBadge').textContent = '(Local)'; toast('Disconnected'); };
   $('backupJsonBtn').onclick = () => download(new Blob([JSON.stringify({ towers, levels, locations, mixes, records, sigs })], { type:'application/json' }), `sobha_pour_backup_${new Date().toISOString().slice(0, 10)}.json`);
   $('restoreJsonInput').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
     rd.onload = async () => { try { const d = JSON.parse(rd.result);
