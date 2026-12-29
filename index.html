@@ -266,7 +266,7 @@
     .stop-res small{display:block;font-weight:700;opacity:.75;font-size:12px}
     .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #fff}
 
-    /* v35: bigger text, see-through boxes */
+    /* v36: bigger text, see-through boxes */
     .nav-hdr{background:rgba(11,18,32,.62)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding-bottom:6px!important}
     .nav-hdr .turn-arrow{width:86px!important;height:86px!important;font-size:62px!important}
     .nav-hdr.near .turn-arrow{width:96px!important;height:96px!important;font-size:70px!important}
@@ -353,7 +353,7 @@
     <div class="drw-top">
       <div>
         <div style="font-size:20px;font-weight:900">⚙️ Settings</div>
-        <div style="font-size:12.5px;color:#16a34a;font-weight:800" id="wakeTxt">UAE Smart Drive Pro v35</div>
+        <div style="font-size:12.5px;color:#16a34a;font-weight:800" id="wakeTxt">UAE Smart Drive Pro v36</div>
       </div>
       <button class="mb r" onclick="toggleMenu()">✕ Done</button>
     </div>
@@ -901,7 +901,7 @@
           wakeLock.addEventListener("release", () => { wakeLock = null; });
         }
       } catch (_) {}
-      $("wakeTxt").textContent = (wakeLock && !wakeLock.released) ? "🔆 Screen stays on" : "UAE Smart Drive Pro v35";
+      $("wakeTxt").textContent = (wakeLock && !wakeLock.released) ? "🔆 Screen stays on" : "UAE Smart Drive Pro v36";
     }
 
     /* ================= Sound ================= */
@@ -1841,6 +1841,13 @@
       const diff = Math.abs(((b - lastHeading + 540) % 360) - 180);
       return (d < 40 || (kmh > 10 && diff < 45)) ? d : null;
     }
+    // one camera = one alert: two camera points close together (both sides / same pole) count as one
+    const camSaid = [];
+    function camNearDone(c, k = "") {
+      const t = Date.now(); for (let i = camSaid.length - 1; i >= 0; i--) if (t - camSaid[i].t > 90000) camSaid.splice(i, 1);
+      if (camSaid.some(x => x.k === k && distM(x.lat, x.lng, c.lat, c.lng) < 300)) return true;
+      camSaid.push({ k, lat: c.lat, lng: c.lng, t }); return false;
+    }
     function warnOnce(key, p, fn) {
       if (warned.has(key)) return;
       warned.set(key, p);
@@ -1850,7 +1857,7 @@
       camBannerTick(kmh);
       if (st.en.cam) cams.forEach(c => {
         const d = aheadDist(c, 520, kmh);
-        if (d != null) warnOnce("c" + c.id, c, () => {
+        if (d != null && !camNearDone(c)) warnOnce("c" + c.id, c, () => {
           const ri = roadInfo(), lm = c.ms || (ri.sure ? ri.road : 0);
           if (hasClip("camera") && lm && hasClip("limit_" + lm)) { say("camera", "Speed camera ahead", true); say("limit_" + lm, "Speed limit " + lm, true); }
           else say(lm ? "_" : "camera", `Speed camera ahead${lm ? ", limit " + lm : ""}`, true);
@@ -1858,9 +1865,9 @@
       });
       if (st.en.cam) cams.forEach(c => {
         const d = aheadDist(c, 220, kmh);
-        if (d != null && d > 40) warnOnce("cs" + c.id, c, () => {
+        if (d != null && d > 40 && !camNearDone(c, "s")) warnOnce("cs" + c.id, c, () => {
           const k = Math.round(nowKmh()), ri = roadInfo(), lm = c.ms || (ri.sure ? ri.road : 0);
-          say("_", `Camera${lm ? ", limit " + lm : ""}${k >= 10 ? ", your speed " + k : ""}`, true);
+          if (k >= 10) say("_", `Your speed ${k}`, true);
         });
       });
       if (st.en.sig && isNav()) sigs.forEach(s => {
